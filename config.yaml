@@ -1,0 +1,73 @@
+canal:
+  nome: "Império em Jogo"
+  idioma: pt-BR
+  regiao: BR
+  fuso: America/Sao_Paulo
+  aviso: "Conteúdo educativo, não é recomendação de investimento."
+
+video:
+  duracao_min_s: 600
+  duracao_max_s: 840
+  palavras_por_minuto: 150
+  largura: 1920
+  altura: 1080
+  fps: 30
+
+shorts:
+  por_video: 3
+  duracao_max_s: 60
+
+publicacao:
+  auto_publish: true          # publica sem aprovação manual
+  nao_listados_iniciais: 3    # os 3 primeiros saem como "não listado"
+  dias_semana: [1, 4]         # 0 = segunda; terça e sexta
+  hora: "19:00"
+  marcar_sintetico: true      # voz e imagens geradas por IA
+
+custos:
+  teto_mensal_usd: 30         # provisório
+  # US$ por milhão de tokens / de caracteres. Confira os preços vigentes.
+  llm_entrada: 4.0
+  llm_saida: 20.0
+  llm_cache_leitura: 0.2
+  busca_web_por_mil: 10.0
+  tts_google_por_milhao: 16.0
+
+llm:
+  modelo: claude-opus-5-6
+  esforco: medium
+  max_tokens: 32000
+  max_buscas: 15
+
+voz:
+  provedor: auto              # auto | google | sapi
+  google_voz: pt-BR-Neural2-B
+  sapi_voz: "Microsoft Maria Desktop"
+  sapi_velocidade: 1
+  pausa_s: 0.28
+
+radar:
+  janela_dias: 7
+  paginas: {InfoMoney: 12, Money Times: 12, NeoFeed: 6}   # demais feeds: só a primeira
+  buscas_youtube:
+    - "como empresa ganha dinheiro Brasil"
+    - "história da empresa brasileira documentário"
+    - "por que empresa quebrou Brasil"
+    - "guerra de empresas Brasil"
+    - "caso empresarial varejo bancos Brasil"
+  feeds:
+    InfoMoney: https://www.infomoney.com.br/feed/
+    Money Times: https://www.moneytimes.com.br/feed/
+    Brazil Journal: https://braziljournal.com/feed/
+    NeoFeed: https://neofeed.com.br/feed/
+    G1 Economia: https://g1.globo.com/rss/g1/economia/
+    Agência Brasil: https://agenciabrasil.ebc.com.br/rss/economia/feed.xml
+    Exame: https://exame.com/feed/
+
+estrategia:
+  pesos: {tendencia: 25, busca: 15, concorrencia: 15, historia: 20, dados: 15, risco: 10}
+  dias_sem_repetir_empresa: 60
+
+gates:
+  similaridade_max: 0.6
+  dimensoes_diferentes_min: 3

@@ -1,0 +1,93 @@
+name: Império em Jogo
+# O horário automático só funciona com a variável ATIVO = sim (Settings > Secrets and variables > Actions > Variables).
+on:
+  schedule:
+    - cron: "0 11 * * 1,4"   # segunda e quinta, 8h em Brasília: produz e publica
+    - cron: "0 12 * * *"     # todo dia, 9h em Brasília: métricas e notícias
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: O que rodar
+        type: choice
+        default: dry-run
+        options: [dry-run, run, radar, analisar, status]
+      retomar:
+        description: ID de uma execução que parou (opcional)
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: imperio
+  cancel-in-progress: false
+jobs:
+  imperio:
+    if: github.event_name == 'workflow_dispatch' || vars.ATIVO == 'sim'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TZ: America/Sao_Paulo
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar FFmpeg, fontes e dependências
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-open-sans
+          python -m pip install -q -r requirements.txt
+      - name: Recuperar a memória
+        uses: actions/cache/restore@v6
+        with:
+          path: &memoria |
+            data
+            !data/ciclo.trava
+            output/*/0[0-6]_*.json
+            output/*/09_shorts.json
+            output/*/11_publicacao.json
+            output/*/thumbnail.png
+          key: memoria-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: memoria-
+      - name: Rodar
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          MANUAL: ${{ inputs.comando }}
+          RETOMAR: ${{ inputs.retomar }}
+          HORARIO: ${{ github.event.schedule }}
+        run: |
+          if [ -n "$YOUTUBE_TOKEN" ]; then
+            mkdir -p secrets
+            (umask 077 && printf '%s' "$YOUTUBE_TOKEN" > secrets/token.json)
+          fi
+          unset YOUTUBE_TOKEN
+          comando="$MANUAL"
+          if [ -z "$comando" ]; then
+            if [ "$HORARIO" = "0 11 * * 1,4" ]; then comando=run; else comando=analisar; fi
+          fi
+          args=("$comando")
+          if [ -n "$RETOMAR" ] && { [ "$comando" = run ] || [ "$comando" = dry-run ]; }; then
+            [[ "$RETOMAR" =~ ^[0-9]{8}-[0-9]{4}$ ]] || { echo "ID inválido"; exit 1; }
+            args+=(--retomar "$RETOMAR")
+          fi
+          python main.py "${args[@]}"
+      - name: Apagar o login da máquina
+        if: always()
+        run: rm -rf secrets
+      - name: Mostrar o relatório (só em repositório privado)
+        if: always() && github.event.repository.private
+        run: cat reports/*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Guardar a memória
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: *memoria
+          key: memoria-${{ github.run_id }}-${{ github.run_attempt }}

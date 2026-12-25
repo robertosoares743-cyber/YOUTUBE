@@ -1,0 +1,44 @@
+# nome: como aparece no canal | termos: como aparece nas notícias
+# cvm: trecho da razão social no cadastro da CVM (confirmado a cada execução)
+empresas:
+  - {nome: Magazine Luiza, termos: [Magazine Luiza, Magalu], cvm: MAGAZINE LUIZA, setor: varejo}
+  - {nome: Americanas, termos: [Americanas], cvm: AMERICANAS S, setor: varejo}
+  - {nome: Casas Bahia, termos: [Casas Bahia], cvm: CASAS BAHIA, setor: varejo}
+  - {nome: Lojas Renner, termos: [Lojas Renner, Renner], cvm: LOJAS RENNER, setor: varejo}
+  - {nome: Mercado Livre, termos: [Mercado Livre, Mercado Libre], cvm: null, setor: e-commerce}
+  - {nome: Shopee, termos: [Shopee], cvm: null, setor: e-commerce}
+  - {nome: Amazon, termos: [Amazon], cvm: null, setor: e-commerce}
+  - {nome: iFood, termos: [iFood], cvm: null, setor: delivery}
+  - {nome: Rappi, termos: [Rappi], cvm: null, setor: delivery}
+  - {nome: Nubank, termos: [Nubank], cvm: null, setor: bancos}
+  - {nome: Itaú, termos: [Itaú, Itau Unibanco], cvm: ITAU UNIBANCO HOLDING, setor: bancos}
+  - {nome: Bradesco, termos: [Bradesco], cvm: BANCO BRADESCO, setor: bancos}
+  - {nome: Banco do Brasil, termos: [Banco do Brasil], cvm: BANCO DO BRASIL S, setor: bancos}
+  - {nome: Santander Brasil, termos: [Santander], cvm: BANCO SANTANDER, setor: bancos}
+  - {nome: BTG Pactual, termos: [BTG Pactual, BTG], cvm: BANCO BTG PACTUAL, setor: bancos}
+  - {nome: Petrobras, termos: [Petrobras], cvm: PETROLEO BRASILEIRO, setor: energia}
+  - {nome: Vale, termos: ["Vale (VALE3)", mineradora Vale, VALE3], cvm: VALE S, setor: mineração}
+  - {nome: Ambev, termos: [Ambev], cvm: AMBEV, setor: bebidas}
+  - {nome: Natura, termos: [Natura], cvm: NATURA COSM, setor: cosméticos}
+  - {nome: Azul, termos: ["Azul (AZUL", companhia aérea Azul, Azul Linhas], cvm: AZUL S, setor: aviação}
+  - {nome: Gol, termos: ["Gol (GOLL", companhia aérea Gol, Gol Linhas], cvm: null, setor: aviação}
+  - {nome: Embraer, termos: [Embraer], cvm: EMBRAER, setor: aviação}
+  - {nome: JBS, termos: [JBS], cvm: JBS S, setor: alimentos}
+  - {nome: MBRF, termos: [MBRF, BRF, Marfrig], cvm: MARFRIG, setor: alimentos}
+  - {nome: Raízen, termos: [Raízen, Raizen], cvm: RAIZEN S, setor: energia}
+  - {nome: Cosan, termos: [Cosan], cvm: COSAN S, setor: energia}
+  - {nome: Assaí, termos: [Assaí, Assai], cvm: SENDAS, setor: atacarejo}
+  - {nome: Carrefour, termos: [Carrefour, Atacadão], cvm: null, setor: atacarejo}
+  - {nome: Pão de Açúcar, termos: [GPA, Pão de Açúcar], cvm: BRASILEIRA DE DISTRIBUICAO, setor: varejo}
+  - {nome: RD Saúde, termos: [RD Saúde, Raia Drogasil, RaiaDrogasil], cvm: RAIA DROGASIL, setor: farmácias}
+  - {nome: Hapvida, termos: [Hapvida], cvm: HAPVIDA, setor: saúde}
+  - {nome: Localiza, termos: [Localiza], cvm: LOCALIZA RENT, setor: mobilidade}
+  - {nome: WEG, termos: [WEG], cvm: WEG S, setor: indústria}
+  - {nome: Vivo, termos: [Vivo, Telefônica Brasil], cvm: TELEFONICA BRASIL, setor: telecom}
+  - {nome: Oi, termos: ["Oi (OIBR", operadora Oi], cvm: "OI S", setor: telecom}
+  - {nome: Sabesp, termos: [Sabesp], cvm: SABESP, setor: saneamento}
+  - {nome: Braskem, termos: [Braskem], cvm: BRASKEM, setor: química}
+  - {nome: Banco Master, termos: [Banco Master], cvm: null, setor: bancos}
+  - {nome: Correios, termos: [Correios], cvm: null, setor: logística}
+  - {nome: BYD, termos: [BYD], cvm: null, setor: automóveis}
+  - {nome: Netflix, termos: [Netflix], cvm: null, setor: streaming}
