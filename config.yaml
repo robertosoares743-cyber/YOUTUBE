@@ -12,6 +12,10 @@ video:
   largura: 1920
   altura: 1080
   fps: 30
+  abertura_s: 4               # entrada do canal, com o título do episódio; 0 desliga
+  abertura_apos_s: 25         # ela entra depois do gancho, perto deste segundo
+  imagem_real_min: 0.6        # parte do vídeo com foto, vídeo ou tela de verdade
+  legenda_no_longo: false     # a legenda vai em arquivo .srt; nos Shorts ela fica na imagem
 
 shorts:
   por_video: 3
@@ -20,7 +24,8 @@ shorts:
 publicacao:
   auto_publish: true          # publica sem aprovação manual
   nao_listados_iniciais: 3    # os 3 primeiros saem como "não listado"
-  dias_semana: [1, 4]         # 0 = segunda; terça e sexta
+  dias_semana: [0, 1, 2, 3, 4, 5, 6]   # todo dia; 0 = segunda
+  horas_shorts: ["08:00", "12:00", "16:00"]   # no dia seguinte ao vídeo de que saíram
   hora: "19:00"
   marcar_sintetico: true      # voz e imagens geradas por IA
 
@@ -40,21 +45,29 @@ llm:
   max_buscas: 15
 
 voz:
-  provedor: auto              # auto | google | sapi
+  provedor: local             # local (gratuita) | google | sapi | auto
+  local_modelo: supertonic-3
+  local_voz: F2
+  local_passos: 12
+  local_velocidade: 0.98
   google_voz: pt-BR-Neural2-B
   sapi_voz: "Microsoft Maria Desktop"
   sapi_velocidade: 1
-  pausa_s: 0.28
+  pausa_s: 0.32
 
 radar:
   janela_dias: 7
   paginas: {InfoMoney: 12, Money Times: 12, NeoFeed: 6}   # demais feeds: só a primeira
+  canais_referencia: [MagnatesMedia, ColdFusion, ModernMBA, BusinessCasual, PolyMatter, HowMoneyWorks, johnnyharris, kurzgesagt, Wendoverproductions]
   buscas_youtube:
     - "como empresa ganha dinheiro Brasil"
     - "história da empresa brasileira documentário"
     - "por que empresa quebrou Brasil"
     - "guerra de empresas Brasil"
     - "caso empresarial varejo bancos Brasil"
+    - "inteligência artificial nas empresas na prática"
+    - "criando sistema com Claude IA"
+    - "agentes de IA empresas Brasil"
   feeds:
     InfoMoney: https://www.infomoney.com.br/feed/
     Money Times: https://www.moneytimes.com.br/feed/
@@ -63,10 +76,20 @@ radar:
     G1 Economia: https://g1.globo.com/rss/g1/economia/
     Agência Brasil: https://agenciabrasil.ebc.com.br/rss/economia/feed.xml
     Exame: https://exame.com/feed/
+    Tecnoblog: https://tecnoblog.net/feed/
+    Canaltech: https://canaltech.com.br/rss/
+    Olhar Digital: https://olhardigital.com.br/feed/
+    Startups: https://startups.com.br/feed/
+    MIT Technology Review Brasil: https://mittechreview.com.br/feed/
+    Mobile Time: https://www.mobiletime.com.br/feed/
+    TI Inside: https://tiinside.com.br/feed/
 
 estrategia:
   pesos: {tendencia: 25, busca: 15, concorrencia: 15, historia: 20, dados: 15, risco: 10}
-  dias_sem_repetir_empresa: 60
+  dias_sem_repetir_empresa: 30
+  assuntos_medidos: 6          # os primeiros da lista têm o público medido no YouTube (100 unidades de cota cada)
+  publico_min: 50000           # mediana de visualizações em 30 dias; abaixo disso o assunto não vira vídeo
+  publico_videos_min: 3        # com menos vídeos que isso, não há prova de interesse
 
 gates:
   similaridade_max: 0.6

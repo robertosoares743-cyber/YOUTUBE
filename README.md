@@ -1,6 +1,6 @@
 # Império em Jogo
 
-Sistema que pesquisa, escreve, narra, edita e publica documentários curtos sobre empresas que atuam no Brasil.
+Sistema que pesquisa, escreve, narra, edita e publica vídeos sobre empresas e tecnologia: como elas crescem e caem, o que a inteligência artificial muda nelas e o que dá para construir com IA, com demonstração real na tela.
 
 ## Instalação (Windows)
 
@@ -66,8 +66,8 @@ O modelo padrão, Claude Opus 5.6, exige retenção de dados por 30 dias na Anth
 
 ### Opcionais
 
-- `GOOGLE_TTS_API_KEY`: ative **Cloud Text-to-Speech API** no mesmo projeto. Exige faturamento ativo. Pode ser a mesma chave do YouTube, se as restrições dela incluírem as duas APIs; preencha os dois campos com ela. É obrigatória na nuvem; no Windows, sem ela, a narração usa a voz do sistema.
-- `PEXELS_API_KEY`: crie em <https://www.pexels.com/api>. Sem ela, os vídeos usam só cartões e gráficos próprios.
+- `PEXELS_API_KEY`: gratuita, em <https://www.pexels.com/api>. Com ela, algumas cenas usam vídeo filmado; sem ela, usam fotos reais do Wikimedia Commons.
+- `GOOGLE_TTS_API_KEY`: só para trocar a voz local pela do Google (`voz.provedor: google`). Exige faturamento ativo.
 
 ## Na nuvem (GitHub Actions)
 
@@ -79,18 +79,52 @@ O fluxo **Império em Jogo** roda numa máquina do GitHub, com o computador desl
    |---|---|
    | `ANTHROPIC_API_KEY` | chave do Claude |
    | `YOUTUBE_API_KEY` | chave de leitura do YouTube |
-   | `GOOGLE_TTS_API_KEY` | chave da voz do Google |
    | `YOUTUBE_TOKEN` | conteúdo do arquivo `secrets/token.json`, criado por `python main.py auth` |
    | `PEXELS_API_KEY` | opcional |
 
 2. Em **Actions > Império em Jogo > Run workflow**, rode `dry-run` para testar sem publicar.
 3. Para ligar o horário automático, crie a **Variable** `ATIVO` com o valor `sim`. Para desligar, apague-a.
 
-Com o horário ligado, o vídeo é produzido e publicado às segundas e quintas, às 8h, e as métricas são lidas todo dia às 9h. O GitHub pode atrasar alguns minutos e, em repositório público, desliga o horário automático após 60 dias sem alterações no código.
+Com o horário ligado, o vídeo é produzido e publicado todo dia: a produção começa às 8h, o vídeo entra no ar às 19h, os 3 Shorts dele saem no dia seguinte (8h, 12h e 16h) e as métricas são lidas às 20h. O GitHub pode atrasar alguns minutos e, em repositório público, desliga o horário automático após 60 dias sem alterações no código.
 
 A memória do sistema (custos, métricas e notícias) fica no cache do GitHub, que expira após 7 dias sem uso. Os vídeos já publicados são relidos do próprio canal. Se o cache se perder, a soma de custos do mês recomeça do zero: defina também um limite de gasto no Claude Console.
 
 Não use a nuvem e um agendamento local ao mesmo tempo.
+
+## Voz
+
+A narração é gerada na própria máquina, sem chave nem custo, com a voz F2 da Supertonic 3. O modelo (cerca de 400 MB) é baixado uma vez. Números são escritos por extenso antes da leitura. Voz, velocidade e pausas ficam em `voz`, no `config.yaml`.
+
+## Imagem
+
+A base de cada vídeo é imagem real: fotos, gravações de tela e documentos. Gráficos, mapa, logos e objetos animados entram por cima. Tudo é desenhado quadro a quadro em `src/animacao.py` e muda na palavra exata em que a voz fala do assunto.
+
+- O roteiro pede as cenas. `src/direcao.py` reprova tela parada, cena repetida, texto longo, excesso de ícones e foto de gente em fala de acusação.
+- As fotos vêm do Wikimedia Commons, só com licença livre, a partir de um índice que já vem no projeto. O crédito vai para a descrição do vídeo. O que o índice não tem é procurado pelas categorias e pelo nome do arquivo, o que ajuda com prédios, órgãos e cidades.
+- Uma gravação de tela pode mostrar um documento oficial. A barra da janela diz a origem (campo `unidade` da cena); sem origem, ela avisa que os dados são fictícios.
+- Os logos seguem a mesma regra. Sem logo livre, a cena mostra o nome da marca.
+- Efeitos sonoros e música são sintetizados pelo sistema.
+- As técnicas e suas fontes estão em [docs/tecnicas-de-video.md](docs/tecnicas-de-video.md) e a estrutura dos vídeos, em [docs/analise-dos-grandes-canais.md](docs/analise-dos-grandes-canais.md).
+- Licenças de terceiros: [LICENCAS.md](LICENCAS.md).
+
+## Tema: um vídeo, um assunto
+
+1. O estrategista mede no YouTube quanta gente viu vídeos sobre cada assunto em alta. Abaixo de `estrategia.publico_min`, o assunto sai.
+2. Dentro do assunto, uma única manchete, com link, vira o vídeo. Aviso de serviço, promoção e propaganda não servem.
+3. O roteiro começa por `historia`: assunto, uma pergunta e uma resposta. O começo traz a notícia e a pergunta, o meio caminha até a resposta e o fim responde.
+4. `gates.historia` reprova título, bloco ou Short que não fale do assunto, e um revisor de IA aponta trecho que conta outra história.
+
+A medição usa os vídeos mais vistos da busca. Serve para comparar assuntos, não para prever a audiência do canal.
+
+## Demonstrações de IA
+
+Cada pasta em `demos/` guarda um sistema que a IA construiu, os pedidos feitos a ela, os dados fictícios, a medição contra um gabarito e a gravação da tela. Uma demonstração só vira vídeo quando o `demo.yaml` traz `noticia` (titulo, url, data de até 30 dias) ligada a ela: estar pronta não é motivo.
+
+- `demo.yaml` traz o título, o setor, as telas e os fatos medidos. Só esses fatos dispensam uma página que os comprove.
+- `gravar.py` abre o sistema num navegador invisível (Chrome ou Edge instalado) e grava a tela de novo a cada vídeo.
+- `medir.py` refaz a medição. Se um número mudar, corrija o `demo.yaml` antes de publicar.
+
+Para criar outra, copie a estrutura de `demos/notas`.
 
 ## Como funciona
 
@@ -108,11 +142,12 @@ Não use a nuvem e um agendamento local ao mesmo tempo.
 | Shorts e carrossel | `a11_reaproveitador` | `short1.mp4` a `short3.mp4`, `carrossel.md` |
 | Publicação | `a09_publicador` | `09_metadados.json`, `11_publicacao.json` |
 
-Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar ID`.
+Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar ID`. Roteiros de versões antigas precisam ser refeitos: as cenas mudaram de formato.
 
 ### Checagens antes de publicar
 
 - **Fatos:** todo número falado ou desenhado precisa casar com um fato do dossiê. Cada fato tem o trecho procurado na página de origem; o que não for encontrado é descartado.
+- **Direção visual:** ritmo, variedade, proporção de imagem real, tamanho do texto e sincronia das cenas com a fala.
 - **Linguagem:** barra recomendação de investimento, promessa de ganho e acusação sem fato documentado.
 - **Molde:** pelo menos 3 de 5 dimensões mudam entre vídeos seguidos.
 - **Similaridade:** compara com títulos do nicho e com roteiros anteriores do canal.
@@ -131,3 +166,5 @@ Vídeo reprovado não é publicado, e o motivo aparece em `reports/AAAA-MM-DD.md
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
+
+Para incluir a voz real no teste, defina antes `$env:VOZ_REAL = "1"`.

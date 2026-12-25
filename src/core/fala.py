@@ -1,0 +1,90 @@
+"""Escreve números por extenso: vozes que rodam na própria máquina tropeçam em '17,3' e 'R$'."""
+import re
+
+_ATE19 = ("zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze "
+          "dezesseis dezessete dezoito dezenove").split()
+_DEZENAS = "vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+_CENTENAS = "cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+_ESCALAS = [(10**12, "trilhão", "trilhões"), (10**9, "bilhão", "bilhões"), (10**6, "milhão", "milhões"), (1000, "mil", "mil")]
+_MASCULINAS = {"dias", "problemas", "programas", "sistemas", "planetas", "mapas", "temas", "esquemas", "dia", "programa", "sistema"}
+_NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
+
+
+def _ate999(n, fem):
+    if n == 100:
+        return "cem"
+    partes = []
+    if n >= 100:
+        c = _CENTENAS[n // 100 - 1]
+        partes.append(c[:-2] + "as" if fem and n >= 200 else c)
+        n %= 100
+    if n >= 20:
+        partes.append(_DEZENAS[n // 10 - 2])
+        n %= 10
+    if n:
+        partes.append({1: "uma", 2: "duas"}.get(n, _ATE19[n]) if fem else _ATE19[n])
+    return " e ".join(partes)
+
+
+def extenso(n, fem=False):
+    if n == 0:
+        return "zero"
+    partes = []
+    for valor, um, varios in _ESCALAS:
+        q, n = divmod(n, valor)
+        if q:
+            partes.append("mil" if valor == 1000 and q == 1 else f"{_ate999(q, fem and valor == 1000)} {um if q == 1 else varios}")
+    if n:
+        partes.append(("e " if partes and (n <= 100 or n % 100 == 0) else "") + _ate999(n, fem))
+    return " ".join(partes)
+
+
+def _numero(t, fem=False):
+    inteiro, _, dec = t.replace(".", "").partition(",")
+    fala = extenso(int(inteiro), fem and not dec)
+    if dec:
+        zeros = len(dec) - len(dec.lstrip("0"))
+        resto = dec.lstrip("0")
+        fala += " vírgula " + " ".join(["zero"] * zeros + ([extenso(int(resto))] if resto else []))
+    return fala
+
+
+def _reais(m):
+    num, escala = m[1], m[2]
+    if escala:
+        return f"{_numero(num)} {escala}" + (" reais" if escala == "mil" else " de reais")
+    inteiro, _, cent = num.replace(".", "").partition(",")
+    n = int(inteiro)
+    fala = f"{extenso(n)} " + ("real" if n == 1 else "de reais" if n and n % 10**6 == 0 else "reais")
+    if cent and int(cent):
+        c = int(cent.ljust(2, "0")[:2])
+        fala += f" e {extenso(c)} " + ("centavo" if c == 1 else "centavos")
+    return fala
+
+
+def _solto(m):
+    prox = (m[2] or "").strip().lower()
+    fem = prox.endswith(("as", "ções", "sões", "dades")) and prox not in _MASCULINAS or prox in {"loja", "empresa", "pessoa", "vez"}
+    return _numero(m[1], fem) + (m[2] or "")
+
+
+_LETRAS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "á bê cê dê é éfe gê agá i jota cá éle ême êne ó pê quê érre ésse tê u vê dáblio xis ípsilon zê".split()))
+_ABREVIADAS = {"ltda": "limitada", "cia": "companhia", "s.a": "ésse á", "s/a": "ésse á"}
+
+
+def _sigla(m):
+    """Soletra só o que não dá para ler como palavra: APQC, NF e CNPJ sim; IBGE e SAP também; SELIC e PIX não."""
+    s = m[0]
+    if s == "TOTVS":
+        return "Tótus"
+    soletra = not re.search("[AEIOU]", s) or re.search("[^AEIOU]{3}|^[^AEIOU]{2}[AEIOU]$|Q(?!U)|^(IBGE|SAP|AWS|CEO|UPI)$", s)
+    return " ".join(_LETRAS[x] for x in s) if soletra else s
+
+
+def por_extenso(t):
+    t = re.sub(r"\b(ltda|cia|s\.a|s/a)\b(\.(?=\s+[a-zà-ú]))?", lambda m: _ABREVIADAS[m[1].lower()], t, flags=re.I)
+    t = re.sub(r"\b[A-Z]{2,5}\b", _sigla, t)
+    t = re.sub(rf"R\$\s*({_NUM})(?:\s+(mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões)\b(?:\s+de\s+reais)?)?", _reais, t)
+    t = re.sub(rf"({_NUM})\s*%", lambda m: _numero(m[1]) + " por cento", t)
+    t = re.sub(r"\b1º(?=\s+de\b)", "primeiro", t)
+    return re.sub(rf"(?<![\w,.])({_NUM})(?!\w)(\s+[a-zà-ú]+)?", _solto, t)

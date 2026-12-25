@@ -2,8 +2,8 @@ name: Império em Jogo
 # O horário automático só funciona com a variável ATIVO = sim (Settings > Secrets and variables > Actions > Variables).
 on:
   schedule:
-    - cron: "0 11 * * 1,4"   # segunda e quinta, 8h em Brasília: produz e publica
-    - cron: "0 12 * * *"     # todo dia, 9h em Brasília: métricas e notícias
+    - cron: "0 11 * * *"     # todo dia, 8h em Brasília: produz o vídeo das 19h e os 3 Shorts
+    - cron: "0 23 * * *"     # todo dia, 20h em Brasília: métricas e notícias
   workflow_dispatch:
     inputs:
       comando:
@@ -39,8 +39,13 @@ jobs:
       - name: Instalar FFmpeg, fontes e dependências
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-open-sans
+          sudo apt-get install -y -qq ffmpeg fonts-open-sans libegl1 libgl1
           python -m pip install -q -r requirements.txt
+      - name: Guardar o modelo de voz entre execuções
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/supertonic3
+          key: voz-supertonic-3-${{ hashFiles('requirements.txt') }}
       - name: Recuperar a memória
         uses: actions/cache/restore@v6
         with:
@@ -71,7 +76,7 @@ jobs:
           unset YOUTUBE_TOKEN
           comando="$MANUAL"
           if [ -z "$comando" ]; then
-            if [ "$HORARIO" = "0 11 * * 1,4" ]; then comando=run; else comando=analisar; fi
+            if [ "$HORARIO" = "0 11 * * *" ]; then comando=run; else comando=analisar; fi
           fi
           args=("$comando")
           if [ -n "$RETOMAR" ] && { [ "$comando" = run ] || [ "$comando" = dry-run ]; }; then

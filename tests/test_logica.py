@@ -5,7 +5,7 @@ import pytest
 from src import gates, variacao
 from src.agents import a01_radar, a03_estrategista, a04_pesquisador, a07_voz, a08_editor, a09_publicador, a10_analista
 from src.core import custos
-from src.core.erros import TetoCusto
+from src.core.erros import ErroModulo, TetoCusto
 from src.core.numeros import casa, extrair, reais
 from src.ganchos import GANCHOS
 
@@ -27,14 +27,14 @@ def test_reais():
     assert reais(-2.3e6) == "-R$ 2,3 milhões"
 
 
-def test_21_ganchos():
-    assert len(GANCHOS) == 21
+def test_25_ganchos():
+    assert len(GANCHOS) == 25
 
 
 def test_variacao_nunca_repete_em_seguida():
     hist = []
     for n in range(12):
-        combo = variacao.sortear("ABCD"[n % 4], hist)
+        combo = variacao.sortear("ABCDEF"[n % 6], hist)
         if hist:
             assert variacao.diferencas(combo, hist[0]) >= 3
         hist.insert(0, combo)
@@ -89,16 +89,93 @@ def test_duracao_iso():
     assert a01_radar.segundos("PT1H2M3S") == 3723
 
 
-def test_rotacao_de_pilar(ctx):
-    ctx.db.salvar_video("v1", empresa="X", pilar="A", youtube_id="yt1")
-    pauta = {"empresa": "Y", "pilares": ["A", "D", "B", "C"], "rivais": []}
-    assert a03_estrategista.escolher(ctx, [pauta])["pilar"] == "B"
+def test_rotacao_de_pilar(ctx, monkeypatch):
+    from src.core import demos
+    monkeypatch.setattr(demos, "livres", lambda db: [])
+    man = [{"titulo": "Empresa usa IA", "url": "https://x"}, {"titulo": "Lucro em queda após compra", "url": "https://x"}]
+    pauta = {"empresa": "Y", "pilares": ["F", "A", "D", "B", "C"], "rivais": [], "sinais_tecnologia": 2, "noticias": man}
+    vistos = []
+    for n in range(9):
+        p = a03_estrategista.escolher(ctx, [{**pauta, "empresa": f"E{n}"}])["pilar"]
+        vistos.append(p)
+        ctx.db.salvar_video(f"v{n}", criado=f"2026-12-{n + 1:02d}T10:00:00-03:00", empresa=f"E{n}", pilar=p, youtube_id=f"yt{n}")
+    assert sum(p in a03_estrategista.TECNOLOGIA for p in vistos) == 6 and vistos[2] == "A" and vistos[2] == vistos[5] == vistos[8]
+
+
+def test_demonstracao_pronta_vira_video_uma_vez(ctx, monkeypatch):
+    from src.core import demos
+    d = {"titulo": "Teste", "setor": "finanças", "nome": "teste"}
+    monkeypatch.setattr(demos, "livres", lambda db: [d] if not db.enviados() else [])
+    with pytest.raises(ErroModulo):  # estar pronta não basta
+        a03_estrategista.escolher(ctx, [])
+    d["noticia"] = {"titulo": "Claude ganha função nova", "url": "https://x", "data": "2020-01-01"}
+    with pytest.raises(ErroModulo):  # notícia velha também não
+        a03_estrategista.escolher(ctx, [])
+    d["noticia"]["data"] = datetime.now().date().isoformat()
+    p = a03_estrategista.escolher(ctx, [])
+    assert p["demo"] == "teste" and p["links"] == ["https://x"]
+
+
+def test_assunto_sem_publico_nao_vira_video(ctx):
+    base = {"nota": 90, "justificativa": "x"}
+    medidas = {"nota fiscal": {"videos": 0, "mediana": 0}, "Pix": {"videos": 6, "mediana": 1_100_000}, "raro": {"videos": 9, "mediana": 900}}
+    r = a03_estrategista.medir_publico(ctx, [{**base, "termos": [t]} for t in medidas], lambda c, t, b=None: medidas[t[0]])
+    assert [p["termos"] for p in r] == [["Pix"]]
+
+
+def test_aviso_de_servico_nao_vira_video(ctx, monkeypatch):
+    monkeypatch.setattr(a03_estrategista, "env", lambda k: None)
+    m = lambda t: {"titulo": t, "url": "https://x", "data": "2026-12-25"}
+    p = {"empresa": "Pix", "noticias": [m("Bancos abrem no dia 25 de dezembro? Veja como fica o Pix no Natal"), m("Soundbar com IA tem melhor preço"),
+                                      {**m("PayZu leva Pix para o WhatsApp"), "url": "https://x/branded-content/payzu"}]}
+    assert a03_estrategista.noticia(ctx, p, "F") is None
+    p["noticias"].append(m("Bradesco usa IA para sugerir valores em transferências via Pix"))
+    assert a03_estrategista.noticia(ctx, p, "F")["titulo"].startswith("Bradesco")
+
+
+def test_historia_unica_do_titulo_ao_fim(roteiro):
+    assert gates.historia(roteiro, "Por que a receita não bastou?") == []
+    assert any("título" in e for e in gates.historia(roteiro, "A nota dos cinco zeros"))
+    roteiro["blocos"][1]["narracao"] = "Entre 2013 e 2015, outra empresa caiu num golpe."
+    assert any("bloco 2" in e for e in gates.historia(roteiro))
+    roteiro["blocos"][2]["parte"] = "meio"
+    assert any("começo, meio e fim" in e for e in gates.historia(roteiro))
+    del roteiro["historia"]
+    assert gates.historia(roteiro)
+
+
+def test_abertura_entra_depois_do_gancho():
+    frases = [{"bloco": 0, "texto": "x", "ini": i, "fim": i + 5} for i in (0.0, 12.0, 24.0, 40.0)]
+    cenas = [{"ini": i * 30} for i in (0, 12, 24, 40)]
+    assert a08_editor.hora_da_abertura(cenas, frases, 30, 25) == 24
+    v = a08_editor.adiar({"duracao": 50, "frases": frases}, 4, 23.6)
+    assert [f["ini"] for f in v["frases"]] == [0, 12, 28, 44] and v["duracao"] == 54
+
+
+def test_imagem_real_e_obrigatoria(roteiro):
+    from src import direcao
+    for b in roteiro["blocos"]:
+        b["visuais"][0]["trecho"] = " ".join(b["narracao"].split()[:3])
+    roteiro["blocos"][0]["visuais"][0]["trecho"] = " ".join(roteiro["gancho"].split()[:3])
+    assert any("imagem real" in e for e in direcao.conferir(roteiro))
+    for b in roteiro["blocos"]:
+        b["visuais"][0]["broll"] = "warehouse"
+    assert not any("imagem real" in e for e in direcao.conferir(roteiro))
+
+
+def test_foto_antiga_ou_politica_fica_fora():
+    from src.core import fotos
+    f = {"licenca": "CC0", "mime": "image/jpeg", "w": 3000, "h": 2000, "ano": 2016, "titulo": "Desk (Unsplash).jpg"}
+    assert fotos._serve(f) and not fotos._serve({**f, "ano": 1950}) and not fotos._serve({**f, "titulo": "Protest sign.jpg"})
+    assert not fotos._serve({**f, "licenca": "CC BY-SA 4.0"}) and fotos._bate("office desk", "Desks in an office.jpg") == 1
 
 
 def test_calendario(ctx):
-    for v in a03_estrategista.calendario(ctx.cfg, 4):
+    vagas = a03_estrategista.calendario(ctx.cfg, 4)
+    assert len({v[:10] for v in vagas}) == 4 and (datetime.fromisoformat(vagas[-1]) - datetime.fromisoformat(vagas[0])).days == 3  # todo dia
+    for v in vagas:
         d = datetime.fromisoformat(v)
-        assert d.weekday() in (1, 4) and d.hour == 19
+        assert d.hour == 19
 
 
 def test_checagem_de_fato():
@@ -120,8 +197,15 @@ def test_legendas_cobrem_a_frase():
 
 def test_plano_de_cenas_cobre_todo_o_audio():
     voz = {"duracao": 40.0, "frases": [{"bloco": b, "texto": "x", "ini": i, "fim": i + 4} for b, i in ((0, 0), (0, 5), (1, 14), (1, 30))]}
-    cenas = a08_editor.planejar([{"visuais": [{}, {}]}, {"visuais": [{}]}], voz, 8, 30)
-    assert sum(c["quadros"] for c in cenas) == 1200 and max(c["quadros"] for c in cenas) <= 241
+    cenas = a08_editor.planejar([{"visuais": [{}, {}]}, {"visuais": [{}]}], voz, 30)
+    assert sum(c["quadros"] for c in cenas) == 1200 and [c["ini"] for c in cenas] == [0, 150, 420]
+
+
+def test_cena_entra_na_palavra_falada():
+    voz = {"duracao": 12.0, "frases": [{"bloco": 0, "texto": "O banco abriu contas e depois comprou a corretora", "ini": 0, "fim": 10}]}
+    vis = [{"trecho": "O banco abriu"}, {"trecho": "depois comprou"}, {"trecho": "não existe"}]
+    cenas = a08_editor.planejar([{"visuais": vis}], voz, 30)
+    assert 130 < cenas[1]["ini"] < 165 and sum(c["quadros"] for c in cenas) == 360
 
 
 def test_tres_primeiros_nao_listados(ctx):
@@ -170,12 +254,46 @@ def test_visual_acompanha_a_fala():
     assert a08_editor.casar(falas, vis) == [0, 2, 3, 5]
 
 
-def test_short_troca_a_tela_do_gancho():
-    from src.agents import a11_reaproveitador
-    s = {"gancho": "Isso surpreende.", "titulo": "Título", "visual": {"tipo": "numero", "titulo": "lojas", "texto": "298", "rotulos": [], "series": [], "eventos": []}}
-    voz = {"duracao": 12.0, "frases": [{"bloco": 0, "texto": x, "ini": i, "fim": i + 3} for x, i in (("Isso surpreende.", 0), ("Uma frase.", 4), ("São 298 lojas.", 8))]}
-    blocos, nova = a11_reaproveitador.telas(s, voz)
-    assert [f["bloco"] for f in nova["frases"]] == [0, 1, 1] and len(blocos[1]["visuais"]) == 2
+def _cena(trecho, acao="destaque", **k):
+    from src import direcao
+    return {**direcao.VAZIO, "trecho": trecho, "acao": acao, "icones": ["airplane"], **k}
+
+
+def test_direcao_barra_tela_parada_e_repetida():
+    from src import direcao
+    fala = "A empresa abriu a primeira rota em um avião alugado e depois cresceu por todo o país com passagens baratas"
+    bom = [_cena("A empresa abriu", "destaque"), _cena("depois cresceu", "cresce")]
+    assert direcao._sequencia(bom, fala, "b") == []
+    assert any("iguais" in e for e in direcao._sequencia([bom[0], _cena("depois cresceu")], fala, "b"))
+    assert any("não encontrado" in e for e in direcao._sequencia([bom[0], _cena("depois sumiu", "cai")], fala, "b"))
+    assert any("no ar" in e for e in direcao._sequencia([bom[0]], fala + " " + fala, "b"))
+    assert any("catálogo" in e for e in direcao._sequencia([bom[0], _cena("depois cresceu", "cresce", icones=["inexistente"])], fala, "b"))
+
+
+@pytest.mark.parametrize("setor,ic", [
+    ("bancos", ["maquininha", "bank", "credit-card"]), ("aviação", ["airplane", "luggage", "fuel-pump"]),
+    ("energia", ["turbina-eolica", "torre-energia", "plataforma-petroleo"]), ("tecnologia", ["aplicativo", "robot", "laptop"]),
+    ("alimentos", ["cow", "hamburger", "beer-mug"]), ("saúde", ["pill", "hospital", "syringe"])])
+def test_todas_as_acoes_desenham_em_qualquer_setor(setor, ic):
+    from src import animacao, direcao
+    assert set(ic) <= set(animacao.CATALOGO)
+    for tam in ((320, 180), (180, 320)):
+        palco = animacao.Palco(tam, "petroleo_agua")
+        vazio = palco.desenhar(direcao.completar({"tipo": "cena", "acao": "destaque"}) | {"icones": [ic[0]]}, 0, 5, 1).copy()
+        for acao in animacao.ACOES:
+            q = palco.desenhar({**direcao.VAZIO, "acao": acao, "icones": ic, "rotulos": ["Um", "Dois", "Três"]}, 2.5, 5, 1)
+            assert abs(q.astype(int) - vazio).max() > 60, (setor, acao)
+
+
+def test_logo_sem_licenca_livre_fica_de_fora():
+    from src.core import logos
+    assert all(logos.LIVRES.match(x) for x in ("Public domain", "CC0", "CC BY 4.0"))
+    assert not any(logos.LIVRES.match(x) for x in ("CC BY-SA 4.0", "Fair use", ""))
+
+
+def test_efeitos_nao_se_atropelam(tmp_path):
+    cenas = [{"visual": {"tipo": "numero", "acao": "cai"}, "ini": n * 90, "quadros": 90} for n in range(10)]
+    assert a08_editor.sons(tmp_path / "e.wav", cenas, 30, 30.0) == 5
 
 
 class _Pedido:
@@ -213,6 +331,8 @@ def test_memoria_vem_do_canal(ctx):
     assert set(linhas) == {"v1", "v4"} and linhas["v1"]["empresa"] == "Casas Bahia" and linhas["v1"]["pilar"] == "A"
     assert linhas["v4"]["publicado"] == "2026-12-29T19:00:00-03:00"
     assert variacao.sortear("B", ctx.db.enviados())["gancho"] in GANCHOS and a10_analista.aprender(ctx.db) == []
+    itens.clear()  # o dono apagou tudo no YouTube
+    assert memoria.sincronizar(ctx, a03_estrategista.PILARES, yt) == 0 and ctx.db.enviados() == []
 
 
 def test_publicar_sem_chave_para_antes_de_gastar(ctx, monkeypatch):
@@ -231,3 +351,115 @@ def test_chaves_preservam_o_arquivo(tmp_path):
     arq.write_text("# nota\nYOUTUBE_API_KEY=\nOUTRA=1\n", encoding="utf-8")
     chaves.gravar(arq, {"YOUTUBE_API_KEY": "abc", "PEXELS_API_KEY": "def"})
     assert arq.read_text(encoding="utf-8") == "# nota\nYOUTUBE_API_KEY=abc\nOUTRA=1\nPEXELS_API_KEY=def\n"
+
+
+@pytest.mark.parametrize("escrito,falado", [
+    ("R$ 38 bilhões", "trinta e oito bilhões de reais"), ("R$ 1.234,50", "mil duzentos e trinta e quatro reais e cinquenta centavos"),
+    ("4,07 bilhões", "quatro vírgula zero sete bilhões"), ("298 lojas", "duzentas e noventa e oito lojas"),
+    ("em 1952.", "em mil novecentos e cinquenta e dois."), ("33,1%.", "trinta e três vírgula um por cento."),
+    ("21 dias", "vinte e um dias"), ("R$ 70 mil", "setenta mil reais"), ("R$ 1 milhão", "um milhão de reais"),
+    ("100 lojas", "cem lojas"), ("G1 disse", "G1 disse")])
+def test_numeros_por_extenso(escrito, falado):
+    from src.core.fala import por_extenso
+    assert por_extenso(escrito) == falado
+
+
+def test_analista_descobre_a_cena_que_perde_publico():
+    cenas = [[30 + 10 * n, ("mapa", "barras", "numero")[n % 3], ""] for n in range(27)]
+    curva, r = [], 1.0
+    for n in range(101):
+        t = n * 3
+        curva.append((n / 100, r))
+        if t >= 30 and int((t - 30) // 10) % 3 == 2:
+            r -= .02
+    licao = a10_analista.cenas_que_seguram(curva, {"duracao": 300.0, "cenas": cenas})
+    assert "perderam: numero" in licao
+
+
+def test_numeros_de_fonte_em_ingles():
+    from src.core.numeros import casa, em_portugues, extrair
+    refs = extrair(em_portugues("They stole $1,234.5 million, or 0.8% of 17.3 billion, in 2019."))
+    for t in ("US$ 1.234,5 milhões", "0,8%", "17,3 bilhões", "2019"):
+        assert casa(extrair(t)[0], refs), t
+    assert not casa(extrair("8%")[0], refs)
+
+
+def test_acusacao_nunca_vem_com_foto_de_gente(roteiro):
+    from src import direcao
+    v = roteiro["shorts"][0]["visuais"][0]
+    roteiro["shorts"][0]["narracao"] += " O executivo se declarou culpado na Justiça."
+    v.update(broll="businessman|office building")
+    assert any("mostra gente" in m for m in direcao.conferir(roteiro))
+    v.update(broll="office building")
+    assert not any("mostra gente" in m for m in direcao.conferir(roteiro))
+
+
+def test_siglas_e_abreviaturas_na_fala():
+    from src.core.fala import por_extenso
+    assert por_extenso("Horizonte Ltda no fim") == "Horizonte limitada no fim"
+    assert por_extenso("A APQC e a NF") == "A á pê quê cê e a êne éfe"
+    assert por_extenso("a SELIC, o PIX e a IA") == "a SELIC, o PIX e a IA"
+
+
+def test_trava_impede_dois_ciclos_e_ignora_arquivo_velho(tmp_path):
+    from src.core.erros import ErroModulo
+    from src.pipeline import Trava
+    arq = tmp_path / "ciclo.trava"
+    arq.write_text("5288")  # sobrou de um programa que caiu
+    with Trava(arq):
+        with pytest.raises(ErroModulo):
+            Trava(arq).__enter__()
+    with Trava(arq):
+        pass
+
+
+def test_logo_de_multinacional_com_nome_curto(monkeypatch):
+    from src.core import logos
+    def pedir(url, **p):
+        if p["action"] == "wbsearchentities":
+            return {"search": [{"id": "Q1", "label": "Visa", "description": "Corporação multinacional americana de serviços financeiros"},
+                               {"id": "Q2", "label": "Visa", "description": "documento de viagem"}]}
+        if p["action"] == "wbgetentities":
+            assert p["ids"] == "Q1"
+            return {"entities": {"Q1": {"claims": {"P154": [{"rank": "normal", "mainsnak": {"datavalue": {"value": "Visa logo.svg"}}}]}}}}
+        return {"query": {"pages": [{"title": "File:Visa logo.svg"}]}}
+    monkeypatch.setattr(logos, "_pedir", pedir)
+    assert [p["title"] for p in logos._candidatos("Visa")] == ["File:Visa logo.svg"]
+
+
+def test_foto_nao_insiste_quando_o_acervo_pede_pausa_longa(monkeypatch):
+    import requests
+    from src.core import fotos
+    pedidos = []
+    def get(url, **k):
+        r = requests.Response()
+        r.status_code, r.headers["Retry-After"] = 429, "600"
+        pedidos.append(url)
+        return r
+    monkeypatch.setattr(fotos.requests, "get", get)
+    monkeypatch.setattr(fotos.time, "sleep", lambda s: None)
+    with pytest.raises(requests.HTTPError):
+        fotos._baixar("https://exemplo.test/a.jpg")
+    assert len(pedidos) == 1
+
+
+def test_sigla_upi_e_soletrada():
+    from src.core.fala import por_extenso
+    assert por_extenso("a UPI da Índia") == "a u pê i da Índia"
+
+
+def test_grafico_nao_arredonda_o_numero_da_fonte():
+    from src import animacao
+    assert [animacao.escrever(x, animacao.casas_de(x, [2.2, 0.22])) for x in (2.2, 0.22)] == ["2,2", "0,22"]
+    assert [animacao.escrever(x, animacao.casas_de(x, [6, 43.5])) for x in (6, 43.5)] == ["6,0", "43,5"]
+    assert animacao.escrever(43, animacao.casas_de(43, [6, 43])) == "43"
+
+
+def test_descricao_encurta_creditos_sem_perder_autoria():
+    foto = lambda n, autor, lic: {"obra": f'Foto "{n}"', "autor": autor, "licenca": lic, "url": f"https://commons.wikimedia.org/?curid={n}"}
+    itens = [foto(1, "Ana from Recife, Brazil", "CC BY 2.0"), foto(2, "Ana from Recife, Brazil", "CC BY 2.0"), foto(3, "P &amp; B", "CC BY 3.0 br"), foto(4, "Zé", "CC0"),
+             {"obra": "Mapa", "autor": "IBGE", "licenca": "uso livre com citação", "url": "https://ibge.test"}]
+    texto = "\n".join(a09_publicador.creditos(itens, curto=True))
+    assert "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/): Ana 1, 2" in texto and "/by/3.0/br/): P & B 3" in texto
+    assert "Mapa: IBGE" in texto and "Zé" not in texto and "Demais fotos" in texto
+    assert 'Foto "1": Ana from Recife, Brazil (CC BY 2.0) https://' in "\n".join(a09_publicador.creditos(itens))

@@ -1,0 +1,44 @@
+titulo: Conferidor de notas de fornecedor
+setor: qualquer empresa que compra de fornecedores
+pesquisar: >-
+  quanto as empresas perdem com pagamento em dobro ou errado a fornecedores, quanto custa e quanto demora processar uma nota,
+  casos reais de grandes empresas que pagaram cobrança falsa
+pedido: pedido.txt
+telas:
+  vazio.jpg: tela inicial do sistema, esperando as planilhas
+  planilha: as mil notas em texto, como a IA recebeu
+  codigo: o código que a IA escreveu, rolando
+  diario1: diário da primeira construção, com hora e o que deu errado
+  diario2: diário do conserto
+  limpo-pronto.jpg: planilhas carregadas, botão Conferir
+  limpo-rodando: o sistema conferindo as mil notas, um quadrado por nota
+  limpo-resultado.jpg: resultado com o total em jogo e os quatro tipos de erro
+  limpo-tabela: lista das 41 cobranças, rolando
+  limpo-prova.jpg: a nota 5982 ao lado da mesma nota escrita 000005982
+  sujo-rodando: a primeira versão conferindo as notas bagunçadas, cheia de alarmes
+  sujo-resultado.jpg: resultado errado da primeira versão nas notas bagunçadas
+  sujo-tabela: lista de alarmes falsos, rolando
+  sujo-prova.jpg: um dos avisos da primeira versão, aberto
+  consertado-pronto.jpg: lote novo carregado na versão consertada
+  consertado-rodando: a versão consertada conferindo um lote inédito e bagunçado
+  consertado-resultado.jpg: resultado certo da versão consertada
+  consertado-tabela: lista de cobranças da versão consertada, rolando
+  consertado-prova.jpg: uma cobrança aberta na versão consertada
+  consertado-olhar.jpg: o bloco para uma pessoa olhar, vazio neste lote
+fatos:
+  - {id: base, texto: "Lote 1, com dados fictícios: 1.000 notas, 900 pedidos e R$ 1.951.965,25 em compras; 41 erros plantados, que somam R$ 45.856,06."}
+  - {id: maior, texto: "Maior erro do lote 1: a nota 5982, de R$ 15.773,80, lançada de novo com o número 000005982 (cinco zeros na frente)."}
+  - {id: tipos, texto: "Erros do lote 1 por tipo: 17 cobranças em dobro (R$ 34.386,04), 6 de quantidade acima do pedido (R$ 5.491,66), 10 de preço acima do contrato (R$ 5.295,78) e 8 contas erradas (R$ 682,58)."}
+  - {id: parte, texto: "No lote 1, a cobrança em dobro responde por 75% do valor errado (R$ 34.386,04 de R$ 45.856,06)."}
+  - {id: tempo1, texto: "A primeira versão pronta levou 6 minutos e 29 segundos, das 17:26:48 às 17:33:17; as primeiras regras saíram em 23 segundos."}
+  - {id: v1, texto: "Na revisão, 17 notas mudaram de motivo e o total subiu de R$ 45.576,89 para R$ 45.856,06, porque o frete repetido entrou na conta."}
+  - {id: med1, texto: "Medição do lote 1 contra o gabarito: 41 de 41 erros achados, nenhum alarme falso."}
+  - {id: med2, texto: "Lote 2, também com 1.000 notas e nunca visto pela IA: 41 de 41 erros achados, nenhum alarme falso."}
+  - {id: sujo, texto: "Lote 3, com nomes escritos de outro jeito: a primeira versão acusou 200 notas e R$ 405.879,17; o certo eram 41 erros e R$ 89.585,95. Achou 38 dos 41, deixou passar 3 e deu 162 alarmes falsos."}
+  - {id: causa, texto: "Dos 200 avisos do lote 3, 171 nasceram da comparação de nomes letra por letra, segundo o diário da IA."}
+  - {id: disfarce, texto: "Notas repetidas do lote 1 com o número escrito de outro jeito: 5982 como 000005982, 3651 como NF-3651, 2933 como 2933-1 e 2676 como 2676/2026."}
+  - {id: outros, texto: "Outros erros do lote 1: contrato de R$ 692,48 e nota de R$ 803,35 por unidade; pedido de 5 e cobrança de 7; conta de R$ 3.997,60 e cobrança de R$ 4.379,50."}
+  - {id: conserto, texto: "O conserto levou 10 minutos e 26 segundos, das 17:34:41 às 17:45:07; somadas as duas etapas, foram 16 minutos e 55 segundos, menos de 17 minutos de trabalho da IA."}
+  - {id: seis_mil, texto: "Durante o conserto, a IA testou 6.000 nomes escritos de outro jeito e nenhum foi confundido com outra empresa ou outro item."}
+  - {id: med3, texto: "Depois do conserto, no mesmo lote 3: 41 de 41 erros achados e 0 alarmes falsos, contra 162 antes."}
+  - {id: med4, texto: "Lote 4, bagunçado e nunca visto pela IA, com 1.001 notas: 41 de 41 erros achados, R$ 52.588,67, nenhum alarme falso e nenhuma nota separada para revisão."}

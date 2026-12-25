@@ -22,6 +22,15 @@ def extrair(texto):
     return saida
 
 
+def em_portugues(texto):
+    """Números escritos à inglesa ("$1,234.5 million") na forma que `extrair` lê; o resto do texto não importa."""
+    t = re.sub(r"(?<!R)(?<!US)\$\s?", "US$ ", texto)
+    t = re.sub(r"\d[\d.,]*\d|\d", lambda m: m[0].translate(str.maketrans(",.", ".,")), t)
+    for en, pt in (("thousand", "mil"), ("million", "milhões"), ("billion", "bilhões"), ("trillion", "trilhões"), ("percent", "%")):
+        t = re.sub(rf"\b{en}\b", pt, t, flags=re.I)
+    return t
+
+
 def casa(numero, referencias):
     """Aceita arredondamento só até a precisão com que o número foi escrito."""
     return any(abs(numero["valor"] - r["valor"]) <= max(numero["precisao"], 1e-9) * 1.001

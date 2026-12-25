@@ -34,6 +34,13 @@ def sincronizar(ctx, pilares, yt=None):
                 raise
             ids = []
         conhecidos = {v["youtube_id"] for v in ctx.db.enviados()}
+        sumidos = sorted(conhecidos - set(ids))
+        for n in range(0, len(sumidos), 50):  # vídeo apagado no canal deixa de contar como publicado
+            lote = sumidos[n:n + 50]
+            vivos = {v["id"] for v in yt.videos().list(part="id", id=",".join(lote)).execute().get("items", [])}
+            for v in ctx.db.enviados():
+                if v["youtube_id"] in set(lote) - vivos:
+                    ctx.db.salvar_video(v["id"], youtube_id=None, status="excluído do canal")
         novos, faltam = 0, [i for i in ids if i not in conhecidos]
         for n in range(0, len(faltam), 50):
             for v in yt.videos().list(part="snippet,status", id=",".join(faltam[n:n + 50])).execute().get("items", []):

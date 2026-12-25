@@ -2,6 +2,7 @@
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from statistics import median
 
 import feedparser
 import requests
@@ -73,7 +74,7 @@ def cruzar(itens, empresas, agora_=None):
                    for i in achados)
         fontes = sorted({i["fonte"] for i in achados})
         achados.sort(key=lambda i: i["data"], reverse=True)
-        saida.append({"empresa": emp["nome"], "setor": emp["setor"], "cvm": emp.get("cvm"),
+        saida.append({"empresa": emp["nome"], "setor": emp["setor"], "cvm": emp.get("cvm"), "termos": emp["termos"], "busca": emp.get("busca"),
                       "mencoes": len(achados), "fontes": fontes,
                       "calor": round(peso * (1 + 0.25 * (len(fontes) - 1)), 2),
                       "manchetes": achados[:12]})
@@ -124,6 +125,27 @@ def videos_youtube(ctx):
                       "engajamento": round((int(st.get("likeCount", 0)) + int(st.get("commentCount", 0))) / views, 4) if views else 0})
         ctx.db.exe("INSERT OR REPLACE INTO radar_videos VALUES(?,?,?,?)", (v["id"], agora(), s["title"], views))
     return sorted(saida, key=lambda x: -x["views_hora"])
+
+
+def publico(ctx, termos, busca=None, yt=None):
+    """Quanta gente assiste a vídeos sobre isso: mediana dos longos mais vistos em 30 dias com o assunto no título."""
+    yt = yt or youtube.consulta()
+    desde = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ids = [i["id"]["videoId"] for i in yt.search().list(
+        part="id", q=busca or termos[0], type="video", order="viewCount", maxResults=50, regionCode=ctx.cfg["canal"]["regiao"],
+        relevanceLanguage="pt", publishedAfter=desde).execute().get("items", [])]
+    achados = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute().get("items", []) if ids else []
+    pads, longos = [re.compile(padrao(t).pattern, re.I) for t in termos], []
+    for v in achados:
+        s = v["snippet"]
+        lingua = s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "pt"
+        dura = segundos(v["contentDetails"].get("duration"))
+        # transmissão de horas é jogo ou evento, não vídeo sobre o assunto
+        if lingua.startswith("pt") and 180 < dura <= 5400 and any(p.search(s["title"]) for p in pads):
+            longos.append((int(v["statistics"].get("viewCount", 0)), s["title"]))
+    longos.sort(reverse=True)
+    return {"videos": len(longos), "mediana": round(median(x for x, _ in longos)) if longos else 0,
+            "exemplos": [{"titulo": t, "views": x} for x, t in longos[:3]]}
 
 
 def executar(ctx, _=None):

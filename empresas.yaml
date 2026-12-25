@@ -1,4 +1,5 @@
 # nome: como aparece no canal | termos: como aparece nas notícias
+# busca: como procurar no YouTube, quando o nome sozinho traz vídeo de outro assunto ou de outro país
 # cvm: trecho da razão social no cadastro da CVM (confirmado a cada execução)
 empresas:
   - {nome: Magazine Luiza, termos: [Magazine Luiza, Magalu], cvm: MAGAZINE LUIZA, setor: varejo}
@@ -7,7 +8,6 @@ empresas:
   - {nome: Lojas Renner, termos: [Lojas Renner, Renner], cvm: LOJAS RENNER, setor: varejo}
   - {nome: Mercado Livre, termos: [Mercado Livre, Mercado Libre], cvm: null, setor: e-commerce}
   - {nome: Shopee, termos: [Shopee], cvm: null, setor: e-commerce}
-  - {nome: Amazon, termos: [Amazon], cvm: null, setor: e-commerce}
   - {nome: iFood, termos: [iFood], cvm: null, setor: delivery}
   - {nome: Rappi, termos: [Rappi], cvm: null, setor: delivery}
   - {nome: Nubank, termos: [Nubank], cvm: null, setor: bancos}
@@ -38,7 +38,17 @@ empresas:
   - {nome: Oi, termos: ["Oi (OIBR", operadora Oi], cvm: "OI S", setor: telecom}
   - {nome: Sabesp, termos: [Sabesp], cvm: SABESP, setor: saneamento}
   - {nome: Braskem, termos: [Braskem], cvm: BRASKEM, setor: química}
+  - {nome: Pix, termos: [Pix, PIX], cvm: null, setor: pagamentos}
+  - {nome: Visa e Mastercard, termos: [Visa, Mastercard], cvm: null, setor: pagamentos}
   - {nome: Banco Master, termos: [Banco Master], cvm: null, setor: bancos}
   - {nome: Correios, termos: [Correios], cvm: null, setor: logística}
   - {nome: BYD, termos: [BYD], cvm: null, setor: automóveis}
   - {nome: Netflix, termos: [Netflix], cvm: null, setor: streaming}
+  - {nome: OpenAI, termos: [OpenAI, ChatGPT], busca: ChatGPT novo, cvm: null, setor: inteligência artificial}
+  - {nome: Anthropic, termos: [Anthropic, Claude], busca: Claude IA, cvm: null, setor: inteligência artificial}
+  - {nome: Google, termos: [Google, Alphabet, Gemini], busca: Gemini IA, cvm: null, setor: inteligência artificial}
+  - {nome: Microsoft, termos: [Microsoft, Copilot], cvm: null, setor: inteligência artificial}
+  - {nome: Nvidia, termos: [Nvidia], cvm: null, setor: chips}
+  - {nome: Meta, termos: [Meta AI, WhatsApp, Instagram], cvm: null, setor: tecnologia}
+  - {nome: Amazon, termos: [Amazon, AWS], busca: Amazon empresa, cvm: null, setor: tecnologia}
+  - {nome: Totvs, termos: [Totvs], cvm: TOTVS, setor: tecnologia}

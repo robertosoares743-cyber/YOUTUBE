@@ -1,0 +1,3 @@
+Rodei o sistema nas notas como elas chegam de verdade (pasta dados_reais) e ele apontou 200 problemas. Conferi alguns e quase tudo é alarme falso: o fornecedor escreveu o nome abreviado, o item veio com outro nome, a data em outro formato. Assim eu ligaria brigando com fornecedor que não fez nada.
+
+Conserte para o sistema entender que é a mesma empresa e o mesmo item escritos de outro jeito, sem deixar passar o que está errado de verdade. Quando ele não tiver certeza, quero que separe e me peça para olhar, em vez de acusar.

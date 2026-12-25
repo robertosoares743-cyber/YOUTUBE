@@ -1,0 +1,140 @@
+[
+ {
+  "hora": "17:26:48",
+  "etapa": "Leitura",
+  "o_que": "Li o pedido e as primeiras linhas das três planilhas: 1.000 notas, 900 pedidos e 82 preços de contrato.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:27:11",
+  "etapa": "Primeira versão",
+  "o_que": "Escrevi e rodei a primeira versão das regras, sem revisar nada. O resultado foi guardado em v1.json.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:27:25",
+  "etapa": "Primeira versão",
+  "o_que": "A primeira versão apontou 41 cobranças, R$ 45.576,89 em jogo. Nenhuma caiu na regra de nota repetida, o que é suspeito: há pedidos cobrados duas vezes por inteiro que ela chamou de 'quantidade acima'.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:27:38",
+  "etapa": "Investigação",
+  "o_que": "A primeira listagem das notas suspeitas saiu grande demais e veio cortada. Refiz em formato resumido.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:29:27",
+  "etapa": "Investigação",
+  "o_que": "Achei a causa: 11 notas repetidas vieram com o número escrito de outro jeito (zeros na frente, 'NF-', '-1', '/2026') e 6 pedidos foram cobrados de novo por inteiro com outro número. A primeira versão encontrou as notas, mas deu o motivo errado e deixou o frete de fora do valor. Também não conferia se o item da nota é o do pedido.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:29:27",
+  "etapa": "Investigação",
+  "o_que": "Separei o que só parece errado: 83 pedidos entregues em duas partes que fecham com o total pedido, preço novo já em vigor no contrato e números de nota iguais entre fornecedores diferentes.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:29:29",
+  "etapa": "Versão final das regras",
+  "o_que": "Reescrevi as regras. Continuam 41 cobranças, as mesmas notas da primeira versão, mas 17 mudaram de motivo (agora 'cobrança em dobro') e o total subiu para R$ 45.856,06, porque o frete das notas repetidas também foi cobrado duas vezes.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:31:06",
+  "etapa": "Tela",
+  "o_que": "Escrevi a tela conferidor.html, com as mesmas regras em JavaScript e sem nenhuma ligação com a internet.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:31:21",
+  "etapa": "Teste da tela",
+  "o_que": "Abri a tela no Edge a 1600x900: 41 cobranças, resultado idêntico ao do Python, nenhum acesso à rede.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:32:03",
+  "etapa": "Teste da tela",
+  "o_que": "Dois defeitos visuais nas capturas: o texto do preço de contrato saía para fora do quadro nas provas, e o aviso 'Dados fictícios' cobria parte da tabela. Corrigi os dois.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:32:30",
+  "etapa": "Prova com casos próprios",
+  "o_que": "Meu teste automático travou: a trava de segurança da página bloqueou o comando que o teste usava. O erro era do teste, não do sistema. Ajustei só o teste.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:32:44",
+  "etapa": "Prova com casos próprios",
+  "o_que": "18 situações inventadas por mim com resposta conhecida, todas certas. Depois, 26 lotes (25 bagunçados de propósito): Python e tela deram resultados idênticos em todos.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:33:06",
+  "etapa": "Teste da tela",
+  "o_que": "Testei também arrastar e soltar os três arquivos: funcionou, com o mesmo resultado.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:33:06",
+  "etapa": "Entrega",
+  "o_que": "Resultado final gravado em final.json: 41 cobranças, R$ 45.856,06 em jogo. Ainda não sei quantas estão certas: falta comparar com o gabarito.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:34:41",
+  "etapa": "Rodada 2: leitura",
+  "o_que": "A pessoa rodou o sistema em dados reais e quase tudo era alarme falso. Li o segundo pedido e as planilhas novas.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:39:20",
+  "etapa": "Rodada 2: diagnóstico",
+  "o_que": "Dos 200 avisos, 171 eram 'sem pedido' só porque o nome estava escrito de outro jeito: abreviação, maiúsculas, sem acento, Ltda, plural, ordem trocada. Meu sistema comparava os nomes letra por letra. O erro foi meu.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:39:23",
+  "etapa": "Rodada 2: nomes",
+  "o_que": "Nova comparação de nomes: nos dados novos caiu de 200 avisos para 41, e nos dados antigos segue igual (41 notas, R$ 45.856,06).",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:40:21",
+  "etapa": "Rodada 2: nomes",
+  "o_que": "Testei com escritas inventadas por mim e achei falhas: 'un' (unidade) casava com 'Uniforme', 'mens.' virava outra palavra, e 'Forte Serviços' era aceito como 'Norte Serviços' sem outra prova. Corrigindo.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:40:41",
+  "etapa": "Rodada 2: nomes",
+  "o_que": "Falhas corrigidas. Em 6.000 escritas sujas inventadas, nenhuma foi aceita como outra empresa ou outro item; o que não dá para garantir vira dúvida.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:42:31",
+  "etapa": "Rodada 2: tela",
+  "o_que": "Passei as regras novas para a tela e criei o bloco 'para você olhar', separado e fora do total.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:43:50",
+  "etapa": "Rodada 2: provas",
+  "o_que": "Inventei 21 notas sujas com resposta conhecida: todas certas. Comparando Python e tela em 24 lotes aleatórios, 3 deram diferente quando o contrato tinha preço negativo. Agora preço de contrato zero ou negativo é ignorado nas duas versões.",
+  "deu_errado": true
+ },
+ {
+  "hora": "17:45:05",
+  "etapa": "Rodada 2: provas",
+  "o_que": "Repeti tudo depois do conserto: 27 lotes com resultado idêntico no Python e na tela, 21 de 21 casos certos, nenhum acesso à rede.",
+  "deu_errado": false
+ },
+ {
+  "hora": "17:45:06",
+  "etapa": "Rodada 2: entrega",
+  "o_que": "final2.json gravado: 41 erros, R$ 89.585,95 em jogo, nenhuma nota em dúvida neste lote. Falta medir contra o gabarito.",
+  "deu_errado": false
+ }
+]

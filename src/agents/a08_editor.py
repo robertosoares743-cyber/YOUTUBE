@@ -1,22 +1,26 @@
 """Agente 8: transforma roteiro, voz e dados em vídeo."""
 import math
+import os
 import re
 import unicodedata
 import wave
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import requests
 
-from .. import visual
+from .. import animacao, direcao, fontes as letras
+from ..core import fotos, logos
 from ..core.config import env
+from ..core.erros import ErroModulo
 from ..core.ff import ffmpeg
-from ..variacao import PALETAS, RITMOS
 
 ACORDES = {"calmo": [(220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7), (164.8, 207.7, 246.9)],
            "medio": [(146.8, 174.6, 220), (174.6, 220, 261.6), (130.8, 164.8, 196), (196, 233.1, 293.7)],
            "rapido": [(164.8, 196, 246.9), (196, 246.9, 293.7), (146.8, 185, 220), (220, 261.6, 329.6)]}
+
+LONGE = 15  # cenas com foto entre uma aparição e outra da mesma imagem
 
 
 def trilha(destino, ritmo, sr=24000):
@@ -102,24 +106,117 @@ def casar(textos, visuais):
     return cortes[::-1]
 
 
-def planejar(blocos, voz, maximo, fps):
-    """Distribui os visuais de cada bloco pelas frases e corta cenas longas demais."""
+def entradas(frases, visuais):
+    """Momento em que cada visual entra: quando a voz chega às palavras do "trecho"."""
+    fala, quando = [], []
+    for f in frases:
+        ps = direcao.palavras(f["texto"])
+        total, lido = sum(len(p) + 1 for p in ps) or 1, 0
+        for p in ps:
+            fala.append(p)
+            quando.append(f["ini"] + (f["fim"] - f["ini"]) * lido / total)
+            lido += len(p) + 1
+    pos = direcao.localizar(fala, [v.get("trecho", "") for v in visuais])
+    return [None if p is None else max(frases[0]["ini"], quando[p] - .12) for p in pos]
+
+
+def planejar(blocos, voz, fps):
+    """Uma cena por visual, na hora exata em que se fala dele."""
     cenas, frases = [], voz["frases"]
-    marcos = [f["ini"] for f in frases] + [voz["duracao"]]
-    marcos[0] = 0.0
+    comeco = {}
+    for f in frases:
+        comeco.setdefault(f["bloco"], f["ini"])
+    comeco[0] = 0.0
     for n, b in enumerate(blocos):
-        idx = [i for i, f in enumerate(frases) if f["bloco"] == n]
-        vis = b["visuais"][:len(idx)]
-        cortes = casar([frases[i]["texto"] for i in idx], vis) if vis else []
-        for j, v in enumerate(vis):
-            a, z = idx[cortes[j]], idx[cortes[j + 1] - 1] + 1
-            ini, fim = marcos[a], marcos[z]
-            partes = max(1, math.ceil((fim - ini) / maximo))
-            for p in range(partes):
-                q0 = round((ini + (fim - ini) * p / partes) * fps)
-                q1 = round((ini + (fim - ini) * (p + 1) / partes) * fps)
-                cenas.append({"visual": v, "parte": p, "quadros": q1 - q0})
-    return [c for c in cenas if c["quadros"] > 0]
+        minhas, vis = [f for f in frases if f["bloco"] == n], b["visuais"]
+        if not minhas or not vis:
+            continue
+        ini, fim = comeco[n], comeco.get(n + 1, voz["duracao"])
+        t = entradas(minhas, vis)
+        if all(x is None for x in t):  # roteiro sem marcação: divide pelas frases
+            vis = vis[:len(minhas)]
+            t = [minhas[a]["ini"] for a in casar([f["texto"] for f in minhas], vis)[:-1]]
+        t = [ini, *t[1:], fim]
+        for k in range(1, len(t) - 1):
+            if t[k] is None:
+                prox = next(m for m in range(k + 1, len(t)) if t[m] is not None)
+                t[k] = t[k - 1] + (t[prox] - t[k - 1]) / (prox - k + 1)
+        for v, a, z in zip(vis, t, t[1:]):
+            q0, q1 = round(a * fps), round(z * fps)
+            if q1 > q0:
+                cenas.append({"visual": v, "bloco": n, "ini": q0, "quadros": q1 - q0})
+    return cenas
+
+
+def _efeito(nome, sr):
+    """Efeitos sintetizados aqui: sem direitos de terceiros."""
+    t = lambda s: np.arange(int(s * sr)) / sr
+    rnd = np.random.default_rng(4)
+    if nome == "vento":
+        x = t(.7)
+        esp = np.fft.rfft(rnd.normal(size=len(x)))
+        fr = np.fft.rfftfreq(len(x), 1 / sr)
+        som = np.fft.irfft(esp * np.exp(-((np.log2(fr + 1) - 9.6) / .9) ** 2), len(x))
+        return .10 * som / np.abs(som).max() * np.sin(np.pi * x / .7) ** 2
+    if nome == "batida":
+        x = t(.8)
+        return .34 * np.sin(2 * np.pi * (48 * x + 5 * (1 - np.exp(-x * 14)))) * np.exp(-x * 5.5) * np.minimum(x / .004, 1)
+    if nome == "moedas":
+        x, som = t(.9), np.zeros(int(.9 * sr))
+        for k in range(5):
+            i = int(k * .1 * sr)
+            y = x[:len(x) - i]
+            f = 2600 + 450 * (k * 7 % 5)
+            som[i:] += (np.sin(2 * np.pi * f * y) + .5 * np.sin(2 * np.pi * f * 1.48 * y)) * np.exp(-y * 22)
+        return .045 * som
+    x = t(.9)  # sino
+    return .07 * (np.sin(2 * np.pi * 880 * x) + .5 * np.sin(2 * np.pi * 1320 * x)) * np.exp(-x * 6)
+
+
+def _som_da_cena(v, d):
+    """Som só onde algo acontece na tela: impacto, dinheiro, viagem de câmera."""
+    tipo, acao = v["tipo"], v["acao"]
+    if acao == "quebra":
+        return "batida", min(1.5, d * .4)
+    if acao == "troca":
+        return "vento", min(1.3, d * .35)
+    if acao == "une":
+        return "batida", 1.6
+    if acao == "entra":
+        return "moedas", .4
+    if tipo == "numero":
+        return ("batida" if acao == "cai" else "sino"), min(1.6, d * .45)
+    if tipo in ("mapa", "logo") or acao in ("cresce", "cai", "sobe"):
+        return ("batida" if tipo == "logo" else "vento"), .1
+    return None
+
+
+def sons(destino, cenas, fps, duracao, sr=48000, folga=6.0):
+    """Faixa de efeitos; nunca dois com menos de `folga` segundos entre si."""
+    faixa, ultimo, usados = np.zeros(int((duracao + 2) * sr)), -folga, 0
+    def soar(nome, quando):
+        onda = _efeito(nome, sr)
+        i = int(quando * sr)
+        faixa[i:i + len(onda)] += onda[:len(faixa) - i]
+
+    for c in cenas:
+        if c["visual"]["tipo"] == "abertura":  # a vinheta tem os próprios sons
+            for nome, quando in (("vento", .1), ("batida", animacao.POUSO), ("sino", 2.0)):
+                soar(nome, c["ini"] / fps + quando)
+            ultimo, usados = c["ini"] / fps + 2.0, usados + 3
+            continue
+        som = _som_da_cena(c["visual"], c["quadros"] / fps)
+        if not som:
+            continue
+        quando = c["ini"] / fps + som[1]
+        if quando - ultimo < folga or quando >= duracao:
+            continue
+        soar(som[0], quando)
+        ultimo, usados = quando, usados + 1
+    with wave.open(str(destino), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes((np.clip(faixa, -1, 1) * 32000).astype(np.int16).tobytes())
+    return usados
 
 
 def broll(ctx, termo, vertical, destino):
@@ -136,84 +233,114 @@ def broll(ctx, termo, vertical, destino):
             if arqs:
                 a = min(arqs, key=lambda x: x["width"] * x["height"])
                 destino.write_bytes(requests.get(a["link"], timeout=120).content)
-                return {"arquivo": destino.name, "autor": v["user"]["name"], "url": v["url"], "licenca": "Pexels"}
+                return {"arquivo": destino.name, "obra": "Vídeo", "autor": v["user"]["name"], "url": v["url"], "licenca": "Pexels"}
     except requests.RequestException as e:
         ctx.log("a08_editor").warning("pexels: %s", type(e).__name__)
     return None
 
 
-def montar(ctx, nome, blocos, voz, combo, dossie, tam):
+def adiar(voz, s, desde=0.0):
+    """Empurra `s` segundos a narração que vem depois de `desde`, para caber a abertura."""
+    m = lambda f: s if f["ini"] >= desde - .01 else 0
+    return {**voz, "duracao": voz["duracao"] + s, "frases": [{**f, "ini": f["ini"] + m(f), "fim": f["fim"] + m(f)} for f in voz["frases"]]}
+
+
+def hora_da_abertura(cenas, frases, fps, alvo):
+    """A vinheta entra depois do gancho, onde uma frase e uma cena começam juntas, perto de `alvo` segundos."""
+    cortes = [c["ini"] / fps for c in cenas]
+    boas = [f["ini"] for f in frases if alvo * .5 <= f["ini"] <= alvo * 2.4 and min(abs(f["ini"] - x) for x in cortes) < .4]
+    if not boas:
+        return 0.0
+    t = min(boas, key=lambda x: abs(x - alvo))
+    return min(cortes, key=lambda x: abs(x - t))
+
+
+def imagem_real(ctx, v, vertical, pasta, n, usadas):
+    """Vídeo (com chave do Pexels) ou foto de licença livre para a cena; "broll" aceita opções separadas por "|"."""
+    termos = [t.strip() for t in v["broll"].split("|") if t.strip()]
+    if v["tipo"] in ("foto", "numero"):
+        for t in termos:
+            filme = broll(ctx, t, vertical, pasta / f"b{n:03d}.mp4")
+            if filme and filme["url"] not in usadas:
+                return filme
+    # foto em pé perde nitidez na tela deitada; quando acaba o que é inédito, repete uma que apareceu há bastante tempo
+    for vistas, deitada in ((usadas, not vertical), (usadas[-LONGE:], not vertical), (usadas[-LONGE:], False)):
+        for t in termos:
+            foto = fotos.buscar(ctx, t, vistas, deitada)
+            if foto:
+                return foto
+    if termos and v["tipo"] == "foto":
+        raise ErroModulo(f"nenhuma foto livre para '{v['broll']}': troque o termo da cena '{v['trecho'][:30]}'")
+    return None
+
+
+def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
     pasta = ctx.pasta / f"cenas_{nome}"
     pasta.mkdir(exist_ok=True)
-    fps, (w, h), vertical = ctx.cfg["video"]["fps"], tam, tam[1] > tam[0]
-    fundo = PALETAS[combo["paleta"]]["fundo"].replace("#", "0x")
-    fontes = {f["id"]: f["fonte"] for f in dossie["fatos"]}
-    cenas = planejar(blocos, voz, RITMOS[combo["ritmo"]], fps)
-    imagens, creditos = {}, []
-    for c in cenas:
-        v = c["visual"]
-        if id(v) in imagens:
-            continue
-        n = len(imagens)
-        origem = creditar(fontes[i] for i in v["fatos"] if i in fontes)
-        cheio, vazio = pasta / f"v{n:03d}.png", pasta / f"v{n:03d}b.png"
-        visual.desenhar(cheio, tam, combo["paleta"], v, origem)
-        dados = v["tipo"] not in ("cartao", "numero")
-        if dados:
-            visual.desenhar(vazio, tam, combo["paleta"], v, origem, completo=False)
-        cred = None if dados else broll(ctx, v["broll"], vertical, pasta / f"b{n:03d}.mp4")
-        if cred:
-            creditos.append(cred)
-        imagens[id(v)] = (cheio.name, vazio.name if dados else None, cred and cred["arquivo"])
+    fps, vertical = ctx.cfg["video"]["fps"], tam[1] > tam[0]
+    origens = {f["id"]: f["fonte"] for f in dossie["fatos"]}
+    blocos = [{**b, "visuais": [direcao.completar(v) for v in b["visuais"]]} for b in blocos]
+    cenas, creditos, marcas = planejar(blocos, voz, fps), [], {}
+    espera = round(ctx.cfg["video"]["abertura_s"] * fps) / fps if abertura else 0
+    entra = hora_da_abertura(cenas, voz["frases"], fps, ctx.cfg["video"]["abertura_apos_s"]) if espera else 0.0
+    if espera:
+        q, corte = round(espera * fps), round(entra * fps)
+        voz = adiar(voz, espera, entra - .4)
+        cenas = ([c for c in cenas if c["ini"] < corte] + [{"visual": {**direcao.VAZIO, "tipo": "abertura", "titulo": abertura}, "bloco": -1, "ini": corte, "quadros": q}]
+                 + [{**c, "ini": c["ini"] + q} for c in cenas if c["ini"] >= corte])
+    for m in dict.fromkeys(m for c in cenas if c["visual"]["tipo"] == "logo" for m in c["visual"]["rotulos"]):
+        achada = logos.buscar(ctx, m)
+        if achada:
+            marcas[m] = achada.pop("arquivo")
+            creditos.append(achada)
+    if any(c["visual"]["tipo"] == "mapa" for c in cenas):
+        creditos.append({"obra": "Mapa", "autor": "IBGE, malha municipal", "licenca": "uso livre com citação", "url": "https://servicodados.ibge.gov.br/api/docs/malhas"})
 
     (ctx.pasta / f"{nome}.srt").write_text(legendas(voz["frases"], 26 if vertical else 72), encoding="utf-8")
     (pasta / "leg.srt").write_bytes((ctx.pasta / f"{nome}.srt").read_bytes())
-    estilo = f"FontName={visual.FAMILIA}," + ("Bold=1,FontSize=13,MarginV=34" if vertical else "FontSize=14,MarginV=16")
-    antes = 0
-    for c in cenas:
-        c["ini"], antes = antes / fps, antes + c["quadros"]
-
-    def cena(par):
-        n, c = par
-        fecho = (f"format=yuv420p,setpts=PTS+{c['ini']:.6f}/TB,subtitles=leg.srt:force_style='{estilo},PrimaryColour=&H00FFFFFF,"
-                 f"OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0',setpts=PTS-{c['ini']:.6f}/TB[v]")
-        cheio, vazio, fundo_video = imagens[id(c["visual"])]
-        q, d = c["quadros"], c["quadros"] / fps + .5
-        img = lambda a: ["-loop", "1", "-framerate", fps, "-t", f"{d:.3f}", "-i", a]
-        if vazio and c["parte"] == 0:
-            ent = img(vazio) + img(cheio)
-            fx = f"[0:v][1:v]xfade=transition={'wipedown' if vertical else 'wiperight'}:duration={min(1.2, d / 3):.2f}:offset=0.2,{fecho}"
-        elif fundo_video and c["parte"] % 2 == 0:
-            ent = ["-stream_loop", "-1", "-i", fundo_video] + img(cheio)
-            fx = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},eq=brightness=-0.25[b];"
-                  f"[1:v]format=rgba,colorkey={fundo}:0.03:0.02[t];[b][t]overlay,{fecho}")
-        else:
-            ent = ["-framerate", fps, "-i", cheio]
-            sentido = f"n/{q}" if (n % 2 == 0) else f"(1-n/{q})"
-            fx = (f"[0:v]scale={int(w * 1.05) // 2 * 2}:-2,loop=loop=-1:size=1:start=0,crop={w}:{h}:x='(iw-ow)*{sentido}':y='(ih-oh)/2',"
-                  f"fade=t=in:d=0.25:color={fundo},{fecho}")
-        ffmpeg([*ent, "-filter_complex", fx, "-map", "[v]", "-frames:v", q, "-r", fps, "-c:v", "libx264",
-                "-preset", "veryfast", "-crf", "20", "-video_track_timescale", "15360", f"c{n:04d}.mp4"], cwd=pasta)
-
-    with ThreadPoolExecutor(3) as ex:
-        list(ex.map(cena, enumerate(cenas)))
+    estilo = ""
+    if vertical or ctx.cfg["video"]["legenda_no_longo"]:
+        estilo = (f"FontName={letras.FAMILIA}," + ("Bold=1,FontSize=13,MarginV=34" if vertical else "FontSize=14,MarginV=16") +
+                  ",PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0")
+    pedidos, visto, usadas = [], set(), []
+    for n, c in enumerate(cenas):
+        v = c["visual"]
+        real = imagem_real(ctx, v, vertical, pasta, n, usadas)
+        if real:
+            usadas.append(real["url"])
+            creditos.append({k: x for k, x in real.items() if k != "arquivo"})
+        filme = real and real["arquivo"].endswith(".mp4") and real["arquivo"]
+        pedidos.append({"visual": v, "tam": tam, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
+                        "ini": c["ini"] / fps, "origem": creditar(origens[i] for i in v["fatos"] if i in origens),
+                        "capitulo": blocos[c["bloco"]].get("titulo", "") if c["bloco"] >= 0 else "", "primeira": c["bloco"] not in visto,
+                        "estilo": estilo, "pasta": str(pasta), "saida": f"c{n:04d}.mp4", "video": filme or None, "foto": real["arquivo"] if real and not filme else None})
+        visto.add(c["bloco"])
+    if not vertical:  # o analista cruza estas cenas com a curva de retenção
+        ctx.salvar("05_cenas", {"duracao": voz["duracao"], "cenas": [[round(c["ini"] / fps, 1), c["visual"]["tipo"], c["visual"]["acao"]] for c in cenas]})
+    nucleos = os.cpu_count() or 2
+    with ProcessPoolExecutor(min(6, nucleos if nucleos <= 4 else nucleos // 2)) as ex:
+        list(ex.map(animacao.gravar, sorted(pedidos, key=lambda p: -p["quadros"])))
     (pasta / "lista.txt").write_text("".join(f"file 'c{n:04d}.mp4'\n" for n in range(len(cenas))), encoding="utf-8")
     trilha(pasta / "trilha.wav", combo["ritmo"])
+    efeitos = sons(pasta / "efeitos.wav", cenas, fps, voz["duracao"])
     ffmpeg(["-f", "concat", "-safe", "0", "-i", f"cenas_{nome}/lista.txt", "-i", voz["arquivo"],
-            "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-filter_complex",
-            "[2:a]volume=0.07[m];[1:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
+            "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", "-filter_complex",
+            f"[1:a]aresample=48000,aformat=channel_layouts=mono,asplit[f1][f2];[f1]atrim=0:{max(entra, .001):.3f},apad=pad_dur={espera}[fa];"
+            f"[f2]atrim={entra:.3f},asetpts=PTS-STARTPTS[fb];[fa][fb]concat=n=2:v=0:a=1[f];"
+            f"[2:a]aresample=48000,volume='0.07+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia só na abertura
+            "[3:a]aresample=48000[e];"
+            "[f][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
             "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
-    return {"arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "creditos": creditos}
+    return {"arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
+            "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1), "creditos": creditos}
 
 
 def executar(ctx, entrada):
     r, voz, v = entrada["roteiro"], entrada["voz"]["longo"], ctx.cfg["video"]
-    capa = {"tipo": "cartao", "titulo": r["gancho"], "texto": "", "unidade": "", "rotulos": [], "series": [], "eventos": [], "fatos": [], "broll": ""}
-    blocos = [{**b, "visuais": ([capa] if n == 0 else []) + b["visuais"]} for n, b in enumerate(r["blocos"])]
-    saida = montar(ctx, "longo", blocos, voz, entrada["combo"], entrada["dossie"], (v["largura"], v["altura"]))
-    inicio = {}
-    for f in voz["frases"]:
+    saida = montar(ctx, "longo", r["blocos"], voz, entrada["combo"], entrada["dossie"], (v["largura"], v["altura"]), entrada["titulo"]["escolhido"])
+    inicio, (entra, espera) = {}, saida["abertura"]
+    for f in adiar(voz, espera, entra - .4)["frases"]:
         inicio.setdefault(f["bloco"], f["ini"])
     saida["capitulos"] = [{"t": 0 if n == 0 else inicio[n], "titulo": b["titulo"]} for n, b in enumerate(r["blocos"])]
     return saida

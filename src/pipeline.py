@@ -2,15 +2,14 @@
 import json
 import os
 import re
-import sys
 import time
 import unicodedata
 from datetime import datetime
 
-from . import gates, relatorio, variacao
+from . import direcao, gates, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador)
-from .core import ff, memoria, youtube
+from .core import demos, ff, fotos, memoria, youtube
 from .core.config import RAIZ, carregar, env
 from .core.contexto import Contexto
 from .core.db import Banco
@@ -18,24 +17,28 @@ from .core.erros import ErroModulo, FaltaCredencial, GateReprovado, TetoCusto
 
 
 class Trava:
-    """Impede dois ciclos ao mesmo tempo."""
+    """Impede dois ciclos ao mesmo tempo. Quem segura é o sistema operacional: se o programa cair, ela se solta."""
 
     def __init__(self, caminho):
         self.caminho = caminho
 
     def __enter__(self):
         self.caminho.parent.mkdir(parents=True, exist_ok=True)
-        if self.caminho.exists() and time.time() - self.caminho.stat().st_mtime > 6 * 3600:
-            self.caminho.unlink()
+        self.arq = open(self.caminho, "a+")
         try:
-            fd = os.open(self.caminho, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-        except FileExistsError:
+            if os.name == "nt":
+                import msvcrt
+                self.arq.seek(0)
+                msvcrt.locking(self.arq.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(self.arq, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            self.arq.close()
             raise ErroModulo("Já existe um ciclo em andamento") from None
-        os.write(fd, str(os.getpid()).encode())
-        os.close(fd)
 
     def __exit__(self, *_):
-        self.caminho.unlink(missing_ok=True)
+        self.arq.close()
 
 
 def apelido(t):
@@ -78,6 +81,7 @@ def _checar(ctx, d):
     resultado = {
         "fatos": gates.fatos(r, d["04_dossie"]),
         "linguagem": gates.linguagem(r),
+        "historia": gates.historia(r, titulo["escolhido"]),
         "variacao": gates.variacao(ctx.cfg, d["03_combo"], anteriores),
         "similaridade": gates.similaridade(ctx.cfg, titulo["escolhido"], texto,
                                            [v["titulo"] for v in radar.get("youtube") or []] + [v["titulo"] for v in anteriores],
@@ -114,8 +118,8 @@ def ciclo(dry_run=True, retomar=None):
 
 def preparar(ctx):
     """Confere o que falta antes de gastar com IA e lembra o que o canal já tem."""
-    if sys.platform != "win32" and not env("GOOGLE_TTS_API_KEY") and ctx.ler("07_voz") is None:
-        raise FaltaCredencial("GOOGLE_TTS_API_KEY ausente: fora do Windows a narração depende da voz do Google")
+    if ctx.cfg["voz"]["provedor"] == "google" and not env("GOOGLE_TTS_API_KEY") and ctx.ler("07_voz") is None:
+        raise FaltaCredencial("GOOGLE_TTS_API_KEY ausente: crie a chave ou use voz.provedor: local no config.yaml")
     if not ctx.dry_run and not env("YOUTUBE_API_KEY"):
         raise FaltaCredencial("YOUTUBE_API_KEY ausente: sem ela o vídeo não passa na checagem de similaridade")
     if not ctx.dry_run or youtube.TOKEN.exists():
@@ -144,15 +148,21 @@ def _executar(ctx, d):
     dossie = et("04_dossie", lambda: a04_pesquisador.checar(ctx, bruto))
     if len(dossie["fatos"]) < 8:
         raise GateReprovado([f"dossiê com só {len(dossie['fatos'])} fatos confirmados; precisa de 8"])
-    base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng}
+    if pauta.get("demo"):
+        demos.gravar_telas(ctx, pauta["demo"])
+    base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"])
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"]) + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"])
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)
     ctx.salvar("06_titulo", base["titulo"])
+    if falhas := gates.historia(base["roteiro"], base["titulo"]["escolhido"]):  # antes de gastar com voz e imagem
+        raise GateReprovado(falhas)
     ctx.db.salvar_video(ctx.video_id, titulo=base["titulo"]["escolhido"], tese=base["roteiro"]["tese"],
                         texto=" ".join(b["narracao"] for b in base["roteiro"]["blocos"]))
+    if env("ANTHROPIC_API_KEY"):  # olhar as fotos antes de usar evita imagem fora do assunto
+        fotos.curar(ctx, [t.strip() for x in (*base["roteiro"]["blocos"], *base["roteiro"]["shorts"]) for v in x["visuais"] for t in v.get("broll", "").split("|") if t.strip()])
     base["voz"] = et("07_voz", lambda: a07_voz.executar(ctx, base["roteiro"]))
     base["edicao"] = et("08_edicao", lambda: a08_editor.executar(ctx, base))
     base["shorts"] = et("08_shorts", lambda: a11_reaproveitador.executar(ctx, base))["shorts"]

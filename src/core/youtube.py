@@ -17,6 +17,11 @@ def leitura():
     return build("youtube", "v3", developerKey=chave, cache_discovery=False)
 
 
+def consulta():
+    """Leitura pela chave; sem ela, pelo login do canal."""
+    return leitura() if env("YOUTUBE_API_KEY") else canal()
+
+
 def credenciais(interativo=False):
     from google.auth.exceptions import RefreshError
     from google.auth.transport.requests import Request

@@ -1,21 +1,53 @@
 """Agente 5: roteiro com tese própria, preso aos fatos do dossiê."""
-from .. import gates
+from .. import direcao, gates
+from ..animacao import ACOES, BRASIL, CATALOGO
 from ..core import llm
 from ..core.erros import GateReprovado
 from ..ganchos import GANCHOS
+from ..variacao import RITMOS
 
 VISUAL = llm.obj(
-    tipo={"type": "string", "enum": ["cartao", "numero", "barras", "barras_h", "linha", "linha_tempo"]},
-    titulo=llm.TXT, texto=llm.TXT, unidade=llm.TXT, rotulos=llm.lista(llm.TXT),
+    trecho=llm.TXT, tipo={"type": "string", "enum": direcao.TIPOS}, acao={"type": "string", "enum": ["", *ACOES]},
+    titulo=llm.TXT, texto=llm.TXT, icones=llm.lista(llm.TXT), unidade=llm.TXT, rotulos=llm.lista(llm.TXT),
     series=llm.lista(llm.obj(nome=llm.TXT, valores=llm.lista(llm.NUM))),
-    eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT)
-BLOCO = llm.obj(titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
+    eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
+BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
                 fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
-SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT), visual=VISUAL)
-ESQUEMA = llm.obj(tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), cta=llm.TXT, shorts=llm.lista(SHORT))
+SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
+HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
+REVISAO = llm.obj(desvios=llm.lista(llm.TXT))
+REVISOR = """Você é um espectador brasileiro impaciente e revisa o roteiro de um vídeo. O vídeo tem um assunto e uma pergunta.
+Liste em "desvios", com o bloco e o motivo, só problemas reais:
+- trecho que conta outra história ou caso que não ajuda a responder à pergunta;
+- começo que não apresenta a notícia nem faz a pergunta em até 30 segundos;
+- resposta completa entregue antes do último bloco, ou último bloco que não responde;
+- título de bloco ou Short sobre outro assunto;
+- assunto que não afeta nem desperta curiosidade em quem não trabalha na área.
+Se o vídeo se sustenta do começo ao fim, devolva a lista vazia."""
+ESQUEMA = llm.obj(historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), cta=llm.TXT, shorts=llm.lista(SHORT))
 
-SISTEMA = """Você escreve documentários curtos de negócios em português brasileiro, para adultos
-de 25 a 44 anos. Tom de narrador curioso e preciso: nunca guru, nunca especialista financeiro.
+SISTEMA = f"""Você escreve vídeos em português brasileiro sobre empresas, tecnologia e inteligência artificial aplicada,
+para adultos de 25 a 44 anos. O canal mostra como as empresas funcionam por dentro, que sistemas usam e o que a IA já
+faz de verdade nelas. Tom de narrador curioso e preciso: nunca guru, nunca especialista financeiro, nunca "a IA vai mudar tudo".
+
+Por pilar:
+- IA na prática: um sistema construído e testado por nós. Ordem: o problema de uma empresa comum, o pedido feito à IA, a
+  construção, o erro que apareceu, a medição contra o gabarito, os limites e quem pode usar. Diga que os dados são fictícios
+  e que o sistema foi feito com o Claude, da Anthropic, a mesma ferramenta que ajuda a produzir o canal.
+- Por dentro do sistema: parta do que o cliente vê e revele o sistema por trás: o que ele faz, quanto custa ou rende, o que
+  deu errado. Separe o que a empresa declara do que terceiros mediram.
+- Ascensão e queda, Como ganha dinheiro, A decisão, Guerra de empresas: conte o negócio e reserve um bloco para o papel da
+  tecnologia, quando houver fato que o sustente.
+Ao comparar IAs de empresas diferentes, use só números de terceiros. Explique cada termo técnico na primeira vez, com um exemplo.
+
+Um vídeo, um assunto. Antes de escrever, preencha "historia":
+- "assunto": a notícia, o projeto ou a tecnologia do vídeo, em uma frase. "termos": de 1 a 4 nomes pelos quais ele é chamado.
+- "pergunta": a única pergunta do vídeo, que alguém de fora da área faria numa conversa. "resposta": a resposta, em uma frase.
+- Começo ("parte": comeco, 1 bloco): a notícia, por que ela mexe com a vida de quem assiste, e a pergunta.
+- Meio ("parte": meio, 2 ou mais blocos): cada bloco dá um passo para a resposta e nasce do anterior. Caso, empresa ou número que
+  não ajuda a responder fica de fora, mesmo que seja interessante.
+- Fim ("parte": fim, 1 bloco): responde à pergunta com clareza, volta à cena do começo e diz o que acontece agora.
+- O assunto é citado pelo nome em todos os blocos e em cada Short. Os Shorts são três momentos desta mesma história.
 
 Regras de conteúdo:
 - Defenda uma tese própria, em uma frase, sustentada só pelos fatos fornecidos.
@@ -24,35 +56,89 @@ Regras de conteúdo:
 - Ao comparar reais de anos diferentes, diga que os valores não descontam a inflação ou use o IPCA do dossiê.
 - Opinião e interpretação aparecem como tal; não crie contexto que os fatos não sustentem.
 - Empresa em recuperação judicial não faliu: use o termo exato.
-- Liste os visuais de cada bloco na ordem em que a narração trata deles.
 - Acusação só com a situação processual exata. Nada de recomendação de compra ou venda.
 - Texto original: não reproduza frases das fontes.
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.
 - Frases de até 25 palavras, ritmo de fala. "mini_gancho" repete a última frase da narração.
-- De 3 a 5 visuais por bloco. Gráfico usa "rotulos" e "series" com valores na "unidade" informada
-  (ex.: "R$ bilhões", "%"). "linha_tempo" usa "rotulos" (datas) e "eventos". "numero" traz o número em "texto".
-- "broll" é um termo de busca em inglês para imagem genérica, sem marcas; vazio se não couber.
-- Campo que não se aplica fica vazio."""
+- Campo que não se aplica fica vazio.
+
+- O gancho e o primeiro bloco contam a promessa em até 30 segundos; a vinheta do canal entra logo depois, sozinha.
+
+Direção visual. A base do vídeo é imagem REAL: foto, vídeo filmado e tela de sistema funcionando. Gráficos, mapas e logos explicam.
+Ícone é apoio: no máximo {round(direcao.MAX_ICONES * 100)}% do vídeo. Ao menos 60% da narração corre sobre imagem real.
+A voz explica; a tela mostra. Texto na tela é rótulo, nunca frase.
+- Cada item de "visuais" é uma cena animada. "trecho" traz as 3 a 6 palavras exatas da narração em que ela entra,
+  em ordem. A primeira cena do vídeo usa as primeiras palavras do gancho; a de cada bloco, as da primeira frase.
+  No último bloco, inclua cenas para o CTA. Em Shorts, conte gancho e narração juntos.
+- Troque de cena quando muda a ideia: de {direcao.MIN_PALAVRAS} a {direcao.MAX_PALAVRAS} palavras por cena; gráfico pode ficar até {direcao.MAX_GRAFICO}.
+- Nunca repita o mesmo par tipo e ação em cenas seguidas. "titulo" tem até 7 palavras e pode ficar vazio.
+- Os primeiros 30 segundos mostram, nesta ordem: o número ou objeto do choque, o que está em jogo, para onde a história vai.
+- "broll" descreve em inglês o que a câmera veria, com 1 a 3 palavras concretas e alternativas separadas por "|"
+  ("warehouse shelves|warehouse"). Vale em qualquer tipo: atrás de número, gráfico e documento a foto aparece escurecida.
+  Não peça pessoa famosa, político, criança nem marca que não esteja na história.
+- Quando a fala trata de crime, acusação ou investigação, "broll" mostra prédio, objeto ou tela, nunca gente: o rosto de um
+  desconhecido ao lado de uma acusação o associa ao caso.
+- Mostre o objeto concreto do setor da empresa (avião, máquina de cartão, lavoura, aplicativo), não símbolos genéricos.
+- Número importante merece "numero", "grade" ou gráfico, com os fatos em "fatos". Sem dado, use metáfora com "cena";
+  "sobe" e "cai" em cena são ilustrativas, sem escala: só use quando um fato sustentar o sentido do movimento.
+
+Tipos:
+- "foto": a imagem de "broll" em tela cheia, até {direcao.MAX_FOTO} palavras no ar. "texto" é uma chamada de 1 a 3 palavras em letra
+  gigante e "titulo", uma linha menor; use os dois vazios na maioria das fotos.
+- "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
+  de 0 a 1, aproxima uma parte; vazio mostra a tela inteira.
+- "documento": folha com texto curto escrito por você; "titulo" diz de onde vem e *asteriscos* marcam o trecho principal.
+- "cena" com "acao" e "icones":
+  destaque (1 objeto principal e até 4 em volta), fluxo (2 a 4 em cadeia, dinheiro correndo), ciclo (3 a 4 em roda),
+  comparacao (2 lados; "eventos" dá uma linha a cada lado), balanca (2; o segundo pesa mais), sobe, cai (1 a 3),
+  caminha (quem anda e o cenário), entra e sai (centro e o que entra ou sai), cresce (multidão em 3D), encolhe (1),
+  quebra (1 que racha), aperta (centro e os 2 que pressionam), lista (2 a 5 "rotulos", um ícone para cada).
+- "numero": número em "texto", legenda em "titulo", 1 ícone; "acao" sobe, cai ou vazia.
+  Parte de um todo em "%" fica com "acao" vazia e vira anel que se enche; variação em "%" usa sobe ou cai.
+- "barras" (3D; "acao": "entra" vira pilhas de moedas), "barras_h", "linha": "rotulos", "series" e "unidade" (ex.: "R$ bilhões", "%").
+- "grade": parte de um total. Uma série [parte, total], dois rótulos ("lojas fechadas", "que existiam em junho"), 1 ícone,
+  "unidade" no plural; "acao" cai apaga a parte.
+- "linha_tempo": "rotulos" (datas), "eventos" e 1 ícone para cada; de 2 a 5 pontos.
+- "mapa": Brasil em relevo; "rotulos" com siglas ({", ".join(sorted(BRASIL))}), "eventos" com o nome do lugar.
+- "logo": marcas em "rotulos"; "acao" une (duas), troca (a primeira vira a segunda), cai ou vazia. Só empresas citadas na fala.
+Ícones disponíveis (use só estes nomes): {", ".join(CATALOGO)}."""
+
+
+def _noticia(p):
+    n = p.get("noticia") or {}
+    return f"{n.get('titulo', p['empresa'])} ({str(n.get('data', ''))[:10]}, {n.get('url', '')})"
+
+
+def revisar(ctx, r):
+    """Leitura de quem assiste: aponta onde o vídeo sai do assunto."""
+    texto = f"Assunto: {r['historia']['assunto']}\nPergunta: {r['historia']['pergunta']}\nGancho: {r['gancho']}\n\n" + "\n\n".join(
+        f"[{b['parte']}] {b['titulo']}\n{b['narracao']}" for b in r["blocos"]) + "\n\n" + "\n\n".join(
+        f"[short] {s['titulo']}\n{s['gancho']} {s['narracao']}" for s in r["shorts"])
+    return llm.gerar_json(ctx, REVISOR, texto, REVISAO, rotulo="a05_revisor")["desvios"]
 
 
 def executar(ctx, entrada):
     p, dossie, combo = entrada["pauta"], entrada["dossie"], entrada["combo"]
     v = ctx.cfg["video"]
     alvo = round((v["duracao_min_s"] + v["duracao_max_s"]) / 120 * v["palavras_por_minuto"])
-    base = (f"Empresa: {p['empresa']}. Pilar: {p['pilar_nome']}.\nEstrutura dos blocos: {combo['ordem']}.\n"
+    base = (f"Empresa: {p['empresa']}. Pilar: {p['pilar_nome']}.\nNotícia do vídeo, a única: {_noticia(p)}\n"
+            f"Caminho do meio da história: {combo['ordem']}.\n"
             f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\nGráfico principal: {combo['grafico']}.\n"
+            f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
             f"Tamanho: cerca de {alvo} palavras de narração, somando todos os blocos.\n"
             f"Shorts: {ctx.cfg['shorts']['por_video']}, de 70 a 110 palavras, cada um com gancho próprio.\n"
+            + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in entrada["telas"].items()) + "\n" if entrada.get("telas") else "Não há gravação de tela: não use o tipo \"tela\".\n") +
             "Aprendizados de vídeos anteriores:\n" + ("\n".join(f"- {a}" for a in ctx.db.aprendizados()) or "- nenhum") +
             "\n\nFatos verificados:\n" + "\n".join(f"[{f['id']}] {f['texto']} ({f['fonte']})" for f in dossie["fatos"]))
     pedido, motivos = base, []
     for _ in range(3):
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r) + gates.tamanho(ctx.cfg, r)
+        motivos = gates.fatos(r, dossie) + gates.linguagem(r) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r)
+        motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
         if not motivos:
             return r
         ctx.log("a05_roteirista").info("reprovado: %s", motivos)
-        pedido = base + "\n\nA versão anterior foi reprovada. Escreva de novo corrigindo:\n- " + "\n- ".join(motivos[:25])
+        pedido = base + "\n\nA versão anterior foi reprovada. Escreva de novo corrigindo:\n- " + "\n- ".join(motivos[:40])
     raise GateReprovado(motivos)

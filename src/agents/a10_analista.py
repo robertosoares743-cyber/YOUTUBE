@@ -1,4 +1,5 @@
 """Agente 10: mede 24h, 72h e 7 dias e grava aprendizados para o próximo ciclo."""
+import json
 from datetime import datetime, timezone
 from statistics import mean
 
@@ -40,6 +41,39 @@ def aprender(db):
     return novos
 
 
+def cenas_que_seguram(curva, plano, minimo=3):
+    """Cruza a curva de retenção [(fração do vídeo, parcela assistindo)] com as cenas: quem perde menos público por segundo."""
+    dur, cenas = plano["duracao"], plano["cenas"]
+    pontos = sorted((f * dur, r) for f, r in curva)
+    def em(t):
+        antes = [p for p in pontos if p[0] <= t] or pontos[:1]
+        depois = [p for p in pontos if p[0] > t] or pontos[-1:]
+        (t0, r0), (t1, r1) = antes[-1], depois[0]
+        return r0 if t1 <= t0 else r0 + (r1 - r0) * (t - t0) / (t1 - t0)
+    grupos = {}
+    for (ini, tipo, acao), fim in zip(cenas, [c[0] for c in cenas[1:]] + [dur]):
+        if ini < 30 or fim <= ini:  # no começo todo vídeo perde gente, seja qual for a cena
+            continue
+        grupos.setdefault(f"{tipo} {acao}".strip(), []).append((em(fim) - em(ini)) / (fim - ini) * 6000)
+    medias = {k: mean(v) for k, v in grupos.items() if len(v) >= minimo}
+    if len(medias) < 3:
+        return None
+    ordem = sorted(medias, key=medias.get, reverse=True)
+    n = min(3, len(ordem) // 2) or 1
+    texto = lambda ks: ", ".join(f"{k} ({medias[k]:+.1f} ponto por minuto)" for k in ks)
+    return f"Cenas que mais seguraram o público: {texto(ordem[:n])}. As que mais perderam: {texto(ordem[:-n - 1:-1])}."
+
+
+def _curva(ctx, an, v):
+    arq = ctx.pasta.parent / v["id"] / "05_cenas.json"
+    if not arq.exists():
+        return None
+    r = an.reports().query(ids="channel==MINE", startDate=v["publicado"][:10], endDate=agora()[:10], metrics="audienceWatchRatio",
+                           dimensions="elapsedVideoTimeRatio", filters=f"video=={v['youtube_id']}").execute()
+    linhas = r.get("rows") or []
+    return cenas_que_seguram(linhas, json.loads(arq.read_text(encoding="utf-8"))) if len(linhas) > 20 else None
+
+
 def executar(ctx, _=None):
     fila = pendentes(ctx.db)
     if not fila:
@@ -74,5 +108,13 @@ def executar(ctx, _=None):
         if ctr is None:
             ctx.aviso("CTR ainda indisponível na API; confira no YouTube Studio")
         ctx.db.exe("INSERT OR REPLACE INTO metricas VALUES(?,?,?,?,?,?,?)", (v["id"], janela, agora(), base[0], base[1], base[2], ctr))
+        if janela == "7d":
+            try:
+                licao = _curva(ctx, an, v)
+            except HttpError as e:
+                licao = None
+                ctx.aviso(f"Analista: curva de retenção de {v['titulo']} indisponível ({e.reason})")
+            if licao:
+                ctx.db.exe("INSERT INTO aprendizados VALUES(?,?)", (agora(), f"{v['titulo']}: {licao}"))
         medidos.append({"titulo": v["titulo"], "janela": janela, "views": base[0], "minutos": base[1], "retencao": base[2], "ctr": ctr})
     return {"medidos": medidos, "aprendizados": aprender(ctx.db) if medidos else ctx.db.aprendizados()}

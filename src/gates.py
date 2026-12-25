@@ -1,5 +1,6 @@
 """Checagens obrigatórias. Cada função devolve a lista de motivos de reprovação."""
 import re
+import unicodedata
 
 from PIL import Image
 
@@ -26,7 +27,7 @@ def _trechos(r):
         yield f"bloco {n}", f"{b['narracao']} {b['mini_gancho']}", b["fatos"], b["visuais"]
     yield "CTA", r["cta"], None, []
     for n, s in enumerate(r["shorts"], 1):
-        yield f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}", s["fatos"], [s["visual"]]
+        yield f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}", s["fatos"], s["visuais"]
 
 
 def fatos(r, dossie):
@@ -53,18 +54,44 @@ def fatos(r, dossie):
                 for x in s["valores"]:
                     if not any(abs(x * fator - b["valor"]) <= max(abs(b["valor"]) * .01, .051 * fator) for b in bv):
                         erros.append(f"{onde}: valor de gráfico sem fonte: {x} {v['unidade']}")
-            if v["tipo"] in ("barras", "barras_h", "linha") and not v["series"]:
+            if v["tipo"] in ("barras", "barras_h", "linha", "grade") and not v["series"]:
                 erros.append(f"{onde}: gráfico '{v['titulo']}' sem dados")
             if v["tipo"] == "linha_tempo" and (len(v["eventos"]) != len(v["rotulos"]) or not v["rotulos"]):
                 erros.append(f"{onde}: linha do tempo '{v['titulo']}' incompleta")
             if len(v["series"]) > 3:
                 erros.append(f"{onde}: gráfico '{v['titulo']}' com mais de 3 séries")
-            for n in extrair(" ".join([v["titulo"], v["texto"], *v["eventos"]])):
+            for n in extrair(" ".join([v["titulo"], v["texto"], *v["eventos"], *(v["rotulos"] if v["tipo"] == "cena" else [])])):
                 if not dispensado(n) and not casa(n, bv):
                     erros.append(f"{onde}: número sem fonte no visual: {n['texto']}")
         if re.search(CRIME, texto, re.I) and not any(por_id[i]["acusacao"] for i in citados if i in por_id):
             erros.append(f"{onde}: termo criminal sem fato que documente a situação processual")
     return list(dict.fromkeys(erros))
+
+
+def _tem(termos, texto):
+    limpo = lambda t: "".join(c for c in unicodedata.normalize("NFKD", t.lower()) if not unicodedata.combining(c))
+    return any(re.search(r"(?<!\w)" + re.escape(limpo(t)) + r"(?!\w)", limpo(texto)) for t in termos)
+
+
+def historia(r, titulo=None):
+    """Um vídeo, um assunto: título, começo, meio, fim e Shorts falam da mesma coisa e respondem à mesma pergunta."""
+    h, blocos = r.get("historia"), r["blocos"]
+    if not h or not all(h.get(k) for k in ("assunto", "termos", "pergunta", "resposta")):
+        return ["roteiro sem história definida: assunto, termos, pergunta e resposta"]
+    termos, erros = h["termos"], []
+    if len(termos) > 4 or any(len(t.strip()) < 3 for t in termos) or not _tem(termos, h["assunto"]):
+        erros.append("os termos do assunto precisam ser de 1 a 4 nomes que aparecem no próprio assunto")
+    if not h["pergunta"].strip().endswith("?"):
+        erros.append("a pergunta central do vídeo precisa ser uma pergunta")
+    partes = [b.get("parte") for b in blocos]
+    if partes[0] != "comeco" or partes[-1] != "fim" or set(partes[1:-1]) != {"meio"}:
+        erros.append("os blocos precisam seguir começo, meio e fim, nesta ordem")
+    onde = [("gancho e primeiro bloco", r["gancho"] + " " + blocos[0]["narracao"])]
+    onde += [(f"bloco {n} ({b['titulo']})", b["narracao"]) for n, b in enumerate(blocos[1:], 2)]
+    onde += [(f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}") for n, s in enumerate(r["shorts"], 1)]
+    if titulo is not None:
+        onde.append(("título", titulo))
+    return erros + [f"{o}: não fala do assunto do vídeo ({h['assunto']})" for o, t in onde if not _tem(termos, t)]
 
 
 def linguagem(r):
@@ -131,6 +158,18 @@ def tecnico(cfg, longo, volume, shorts, thumb, texto_thumb, meta):
         erros.append("thumbnail precisa ter de 1 a 4 palavras")
     if not 0 < len(meta["titulo"]) <= 100 or len(meta["descricao"].encode("utf-8")) > 5000 or sum(len(t) + 2 for t in meta["tags"]) > 480:
         erros.append("metadados fora dos limites do YouTube")
+    d = meta["descricao"]
+    caps = re.findall(r"^(\d+):(\d\d) \S", d, re.M)
+    seg = [int(m) * 60 + int(x) for m, x in caps]
+    if len(seg) < 3 or seg[0] or any(b - a < 10 for a, b in zip(seg, seg[1:])):
+        erros.append("capítulos fora da regra do YouTube: três ou mais, o primeiro em 0:00 e 10 segundos cada")
+    for parte in ("Fontes", "Créditos"):
+        if f"\n{parte}\n" not in d:
+            erros.append(f"descrição sem a parte {parte}")
+    if len(d.split("\n")[0]) < 40:
+        erros.append("a primeira linha da descrição precisa contar a história")
+    if len(re.findall(r"(?<!\S)#\w+", d)) > 5:
+        erros.append("hashtags demais na descrição")
     if cfg["canal"]["aviso"] not in meta["descricao"]:
         erros.append("falta o aviso educativo na descrição")
     return erros

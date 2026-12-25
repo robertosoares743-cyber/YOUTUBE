@@ -2,7 +2,7 @@
 from .config import RAIZ
 
 CHAVES = {"YOUTUBE_API_KEY": "YouTube (chave de leitura)", "ANTHROPIC_API_KEY": "Claude (começa com sk-ant-)",
-          "GOOGLE_TTS_API_KEY": "Voz do Google", "PEXELS_API_KEY": "Pexels (opcional)"}
+          "GOOGLE_TTS_API_KEY": "Voz do Google (opcional)", "PEXELS_API_KEY": "Pexels (opcional)"}
 
 
 def valida(nome, v):

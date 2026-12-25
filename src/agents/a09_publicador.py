@@ -1,4 +1,5 @@
 """Agente 9: metadados e envio pela API oficial. Só declara publicado o que a API confirmar."""
+import html
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -8,30 +9,87 @@ from ..core.erros import ErroModulo
 from .a03_estrategista import PILARES, calendario
 
 
+AVISO_IA = "Voz gerada por computador. Pesquisa, roteiro, edição e animações feitos com ajuda do Claude, da Anthropic."
+ILUSTRACOES = "Ilustrações: Fluent Emoji, Microsoft (MIT), e desenhos próprios"
+MARCAS = "Marcas e logos pertencem aos seus donos e aparecem só para identificar as empresas. Sem vínculo com elas."
+
+
 def _marca(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 
 
+def _pessoa(nome):
+    """"Bram Naus bramnaus" vira "Bram Naus"; endereço de perfil vira só o nome de usuário."""
+    nome = re.sub(r"^https?://\S*?/(?:users/)?([^/\s]+?)(?:-\d+)?/?$", r"\1", nome.split("(")[0].strip())
+    partes = nome.split()
+    return " ".join(partes[:-1]) if len(partes) > 1 and re.fullmatch(r"[a-z0-9_.]+", partes[-1]) else nome
+
+
+def _agrupados(itens):
+    """Fotos do Commons por licença e autor; o número abre a página da obra, com título e original."""
+    grupos = {}
+    for c in itens:
+        autor = re.split(r" from | - ", html.unescape(c["autor"]))[0].strip(" ,")
+        grupos.setdefault(c["licenca"], {}).setdefault(autor, []).append(c["url"].rpartition("=")[2])
+    linhas = ["Fotos do Wikimedia Commons, ajustadas para a tela. Para ver a obra, ponha o número no fim de https://commons.wikimedia.org/?curid="]
+    for lic, autores in sorted(grupos.items()):
+        partes = re.fullmatch(r"CC BY (\d\.\d)(?: (\w\w))?", lic, re.I)
+        link = f" (https://creativecommons.org/licenses/by/{partes[1]}/{partes[2] + '/' if partes[2] else ''})" if partes else ""
+        linhas.append(f"{lic}{link}: " + "; ".join(f"{a} {', '.join(n)}" for a, n in autores.items()))
+    return linhas
+
+
+def creditos(itens, curto=False):
+    """Uma linha por obra que exige autoria; as de domínio público saem juntas, com os nomes de quem fez."""
+    unicos = {c["url"]: c for c in itens}.values()
+    livre = [c for c in unicos if re.match(r"(cc0|public domain|pd\b|pexels)", c["licenca"], re.I)]
+    junta = [c for c in unicos if curto and c not in livre and c["url"].startswith("https://commons.wikimedia.org/?curid=")]
+    linhas = (_agrupados(junta) if junta else []) + [f"{c['obra']}: {c['autor']} ({c['licenca']}) {c['url']}" for c in unicos if c not in livre and c not in junta]
+    nomes = sorted({_pessoa(c["autor"]) for c in livre if c["obra"].startswith(("Foto", "Vídeo"))}, key=str.lower)
+    outros = [f"{c['obra']}: {c['autor']} ({c['licenca']})" for c in livre if not c["obra"].startswith(("Foto", "Vídeo"))]
+    if curto:  # domínio público dispensa a lista de nomes
+        outros = [f"{c['obra']} ({c['licenca']})" for c in livre if not c["obra"].startswith(("Foto", "Vídeo"))]
+        outros += ["Demais fotos e vídeos: CC0, domínio público ou Pexels"] if nomes else []
+    elif nomes:
+        junto = ", ".join(nomes)
+        if len(junto) > 700:
+            junto = junto[:700].rsplit(",", 1)[0] + " e outros"
+        outros.append(f"Fotos e vídeos de uso livre (CC0, domínio público ou Pexels): {junto}")
+    return linhas + outros
+
+
 def metadados(ctx, entrada):
-    r, p, canal = entrada["roteiro"], entrada["pauta"], ctx.cfg["canal"]
-    usados = {i for b in r["blocos"] for i in b["fatos"]} | {i for b in r["blocos"] for v in b["visuais"] for i in v["fatos"]}
-    fontes = list(dict.fromkeys(f"{f['fonte']}: {f['url']}" for f in entrada["dossie"]["fatos"] if f["id"] in usados))
+    r, p, canal, tit = entrada["roteiro"], entrada["pauta"], ctx.cfg["canal"], entrada["titulo"]
+    usados = {i for b in r["blocos"] for i in b["fatos"]} | {i for b in r["blocos"] for v in b["visuais"] for i in v.get("fatos", [])}
+    fontes = list(dict.fromkeys(f"{f['fonte']}: {f['url']}" if f["url"] else f["fonte"] for f in entrada["dossie"]["fatos"] if f["id"] in usados))
     caps = [f"{_marca(c['t'])} {c['titulo']}" for c in entrada["edicao"]["capitulos"]]
-    cred = [f"{c['autor']} (Pexels): {c['url']}" for c in entrada["edicao"]["creditos"]]
-    tag = lambda t: "#" + re.sub(r"\W", "", t.title())
-    fim = ["", canal["aviso"], "Narração e imagens produzidas com auxílio de inteligência artificial.",
-           "", f"{tag(p['empresa'])} {tag(p['setor'])} #negocios"]
-    corpo = [r["tese"], "", "Capítulos", *caps, "", "Fontes"]
-    texto = lambda n: "\n".join(corpo + fontes[:n] + (["", "Créditos", *cred] if cred else []) + fim)
+    tudo = ([tit["credito_capa"]] if tit.get("credito_capa") else []) + entrada["edicao"]["creditos"]  # cada Short leva os seus
+    tag = lambda t: "#" + re.sub(r"\W", "", "".join(x[:1].upper() + x[1:] for x in t.split()))
+    marcas = [tag(h) for h in tit.get("hashtags") or [p["empresa"], p["setor"], "negócios"]][:3]
+    corpo = [tit.get("abertura_descricao") or r["tese"], ""]
+    if p["pilar"] == "E":
+        corpo += ["IA na prática: sistema construído e testado de verdade, com empresas e valores fictícios.", ""]
+    corpo += [r["cta"], "", "Capítulos", *caps, "", "Fontes"]
+    fim = ["", canal["aviso"], AVISO_IA, MARCAS, "", " ".join(marcas)]
+    texto = lambda n, curto: "\n".join(corpo + fontes[:n] + ["", "Créditos", *creditos(tudo, curto), ILUSTRACOES] + fim)
     n = len(fontes)
-    while len(texto(n).encode("utf-8")) > 4900 and n:
+    curto = len(texto(n, False).encode("utf-8")) > 4900  # as fontes vêm antes: primeiro encurta os créditos, só depois tira fonte
+    while len(texto(n, curto).encode("utf-8")) > 4980 and n:
         n -= 1
     falado = " ".join(b["narracao"] for b in r["blocos"]).lower()
     citados = [x for x in p["rivais"] if x.lower() in falado]  # tag só do que o vídeo trata
-    tags = [p["empresa"], p["setor"], PILARES[p["pilar"]], *citados, "negócios", "empresas brasileiras",
-            "documentário de negócios", canal["nome"]]
-    return {"titulo": entrada["titulo"]["escolhido"][:100], "descricao": re.sub(r"[<>]", "", texto(n)),
-            "tags": list(dict.fromkeys(tags)), "fontes_omitidas": len(fontes) - n}
+    tags, soma = [], 0
+    for t in dict.fromkeys(x[:1].upper() + x[1:] for x in [PILARES[p["pilar"]], *([] if p["pilar"] == "E" else [p["empresa"], p["setor"]]), *citados, *tit.get("tags", []), "empresas", canal["nome"]]):
+        if soma + len(t) + 2 <= 470:
+            tags.append(t)
+            soma += len(t) + 2
+    return {"titulo": tit["escolhido"][:100], "descricao": re.sub(r"[<>]", "", texto(n, curto)), "tags": tags, "fontes_omitidas": len(fontes) - n}
+
+
+def descricao_short(ctx, s, titulo, link):
+    """Os créditos do próprio Short vão nele, não só no vídeo longo."""
+    return "\n".join([s.get("gancho") or titulo, "", f"Vídeo completo: {link}", "", *creditos(s.get("creditos", [])), ILUSTRACOES,
+                      ctx.cfg["canal"]["aviso"], AVISO_IA, MARCAS])[:4900]
 
 
 def privacidade(ctx, enviados):
@@ -108,9 +166,11 @@ def executar(ctx, entrada):
             continue
         st = dict(status)
         if vaga:
-            st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=n)).astimezone(timezone.utc).isoformat()
+            horas = ctx.cfg["publicacao"]["horas_shorts"]
+            h, m = map(int, horas[(n - 1) % len(horas)].split(":"))
+            st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=1)).replace(hour=h, minute=m).astimezone(timezone.utc).isoformat()
         sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts",
-                      f"Vídeo completo: https://youtu.be/{vid}\n\n{ctx.cfg['canal']['aviso']}", meta["tags"], {**st, **fixo})
+                      descricao_short(ctx, s, meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo})
         shorts.append({"n": n, "id": sid, "link": f"https://youtu.be/{sid}"})
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])

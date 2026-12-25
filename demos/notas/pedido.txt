@@ -1,0 +1,5 @@
+Tenho uma pasta com três planilhas: as notas que os fornecedores mandaram este ano, os pedidos de compra e os preços combinados em contrato.
+
+Desconfio que estamos pagando coisa errada, mas ninguém tem tempo de conferir mil notas na mão.
+
+Crie um sistema que leia as três planilhas, encontre as cobranças erradas, explique o motivo de cada uma em português simples e mostre quanto dinheiro está em jogo. Quero uma tela que eu abra no navegador, carregue os arquivos e veja o resultado. Nada pode sair do meu computador.

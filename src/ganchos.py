@@ -1,4 +1,4 @@
-"""As 21 fórmulas de gancho para os 5 primeiros segundos."""
+"""As 25 fórmulas de gancho para os 5 primeiros segundos."""
 GANCHOS = {
     "numero_choque": "Abra com o número mais surpreendente do dossiê, sem explicar ainda.",
     "contraste_datas": "Compare dois momentos: como estava antes e como ficou.",
@@ -20,5 +20,9 @@ GANCHOS = {
     "documento": "Parta de uma linha do balanço oficial.",
     "promessa_direta": "Diga em uma frase o que o espectador vai entender ao final.",
     "consequencia": "Comece pelo efeito no bolso ou na rotina do brasileiro.",
+    "desafio": "Diga a tarefa chata e enorme que a IA vai receber e o que está em jogo se ela errar.",
+    "resultado_primeiro": "Mostre o sistema pronto achando algo que ninguém tinha visto; depois volte ao começo.",
+    "erro_escondido": "Conte que há erros plantados de propósito e pergunte quantos a IA vai encontrar.",
+    "bastidor": "Parta do que o cliente vê na tela e revele o sistema que trabalha por trás.",
     "linha_que_cruza": "Mostre duas curvas que se cruzaram e pergunte por quê.",
 }
