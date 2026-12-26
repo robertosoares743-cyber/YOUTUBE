@@ -501,7 +501,7 @@ cabem juntos sem licença escrita.
 
 - **Origem:** carrossel do Instagram que o Matheus mandou para o Mestre em 26/12/2026 pedindo para incluir neste repo: https://www.instagram.com/p/DgsyiUVn5n1/ (@thiagofernandes.ia, 08/12/2026). O post vende um sistema com Claude que automatizaria um canal inteiro com 8 agentes e mostra receita crescendo de R$ 0 a R$ 61.227 em quatro meses. **Esse número é declarado, sem prova** — os próprios comentários do post são majoritariamente céticos (custos escondidos, história repetida). O que vale é a arquitetura, não a promessa. Nada aqui autoriza promessa de receita, canal em massa nem qualquer coisa contra o `MONETIZACAO.md`, que continua prevalecendo.
 - **Prioridade:** média
-- **Status:** executar
+- **Status:** feito (26/12/2026, commit `0e12be5`)
 
 **Os 8 agentes do post, traduzidos para este projeto (análise do Mestre):**
 
@@ -523,12 +523,14 @@ cabem juntos sem licença escrita.
 
 **Critérios de aceite:**
 
-- [ ] Mapa 8 agentes × existente salvo em relatório, sem módulo duplicado
-- [ ] SEO implementado no padrão do projeto (módulo, entrada/saída JSON, logs, teste) ou prova de que já existia
-- [ ] Loop de analytics: métricas reais por vídeo registradas e lidas por a13/a06/a14, ou entrada manual estruturada documentada se não houver acesso automático
-- [ ] Nenhum número de receita/views inventado; dado sem fonte marcado como não verificado
-- [ ] Suíte de testes rodada e resultado mostrado
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Mapa 8 agentes × existente salvo em relatório, sem módulo duplicado: `docs/mapa-8-agentes.md`
+- [x] SEO implementado no padrão do projeto (módulo, entrada/saída JSON, logs, teste): `a16_busca`, com saída em `06_busca.json`
+- [x] Loop de analytics: métricas registradas por a10 e lidas por a13 (nota), a06 (título) e pelo rodízio de moldes do a14; entrada manual em `data/metricas_manuais.csv`, explicada no README
+- [x] Nenhum número de receita/views inventado; termo sem medição sai como "não verificado"
+- [x] Suíte de testes rodada e resultado mostrado: lógica 102, método 55, voz 1 pulado, vídeo 3
+- [x] Status desta entrada atualizado aqui, com commit/PR
+
+**Nota do Claude Code (26/12/2026):** só a busca faltava de verdade; métricas existiam em parte e as 25 fórmulas de gancho já estavam em `src/ganchos.py`. A leitura da origem do público foi testada com resposta simulada e falta conferir com vídeo do canal que tenha público. A retenção só muda nota e rodízio com dois vídeos medidos em cada grupo, e o canal ainda não tem isso. As métricas de cada Short ainda não são guardadas em separado.
 
 ---
 
@@ -537,7 +539,7 @@ cabem juntos sem licença escrita.
 
 - **Origem:** o Matheus relatou em 26/12/2026 que vê muita falha de contexto nos vídeos e pediu ao Mestre para verificar se há um roteiro real no repositório. Auditoria do Mestre no código atual (commit `96377bc`): o roteirista existe e é bem montado (`src/agents/a05_roteirista.py`, schema com história/tese/gancho/blocos/loops/CTA/Shorts, fatos citados por ID, revisor de desvio de assunto), mas os roteiros gerados **não estão no GitHub** — o `.gitignore` exclui `output/`, `reports/`, `logs/` e `*.db`, então roteiro, dossiê e relatório de gates de cada vídeo vivem só na máquina do Matheus e ninguém audita o que foi ao ar.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito em parte (26/12/2026, commit `1e9b85a`); falta só a prova pelo roteirista automático, que precisa da ANTHROPIC_API_KEY
 
 **Diagnóstico do Mestre (causas da falha de contexto, na ordem de impacto):**
 
@@ -556,14 +558,21 @@ cabem juntos sem licença escrita.
 
 **Critérios de aceite:**
 
-- [ ] Pacote de roteiro versionado por vídeo publicado/pronto (roteiro, dossiê, gates, `roteiro.md`), sem mídia, banco, log ou segredo
-- [ ] Pedido do a05 inclui resumo do dossiê, manchetes, o que aconteceu e linha do tempo; teste cobrindo a montagem desse contexto
-- [ ] Narração e direção visual em duas passadas, com gate/teste provando que a passada visual não altera a narração
-- [ ] Desvio do revisor gera reescrita só do bloco/Short afetado, com desvio e correção registrados
-- [ ] Checagem semântica fato → frase rodando antes de voz/imagem, com motivo de reprovação legível
-- [ ] Um vídeo de prova gerado pelo caminho novo, com o pacote completo no repo para o Matheus e o Mestre auditarem
-- [ ] Suíte de testes rodada e resultado mostrado
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Pacote de roteiro versionado por vídeo publicado/pronto (roteiro, dossiê, gates, `roteiro.md`), sem mídia, banco, log ou segredo: pasta `roteiros/`
+- [x] Pedido do a05 inclui resumo do dossiê, manchetes, o que aconteceu e linha do tempo; teste cobrindo a montagem desse contexto
+- [x] Narração e direção visual em duas passadas, com gate/teste provando que a passada visual não altera a narração
+- [x] Desvio do revisor gera reescrita só do bloco/Short afetado, com desvio e correção registrados
+- [x] Checagem semântica fato → frase rodando antes de voz/imagem, com motivo de reprovação legível
+- [ ] Um vídeo de prova gerado pelo caminho novo, com o pacote completo no repo para o Matheus e o Mestre auditarem (o pacote do vídeo `20261226-1000` está no repo, mas o roteiro foi escrito e revisado pelo Claude na sessão, não pelo a05)
+- [x] Suíte de testes rodada e resultado mostrado: lógica 102, método 49, voz 1 pulado, vídeo 3
+- [x] Status desta entrada atualizado aqui, com commit/PR
+
+**Nota do Claude Code (26/12/2026):**
+
+- Os roteiros existiam, mas só no notebook. Sem a chave da Claude, quem escreve é o Claude na sessão, e o a05 é pulado.
+- Leitura dos cinco vídeos prontos: o dos carros (`1000`) era uma lista de lugares sem história e foi reescrito; o do portal (`0900`) teve os nove blocos ajustados; Claude (`1100`), Pix (`1200`) e GTA negócios (`1300`) tiveram correções pontuais. O motivo, o antes e o depois ficam em `revisao`, dentro do roteiro.
+- O a05 novo foi testado com respostas simuladas. Falta rodar com a chave para gerar o vídeo de prova.
+- A rotina da nuvem, que está desligada, grava o pacote mas ainda não o envia ao GitHub.
 
 ---
 
