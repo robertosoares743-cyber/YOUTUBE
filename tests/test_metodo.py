@@ -143,12 +143,12 @@ def test_ideia_sem_evidencia_ou_repetida_fica_fora(ctx):
     assert boas[0]["evidencias"][0]["url"].startswith("https://") and sum(boas[0]["parcelas"].values()) == pytest.approx(boas[0]["nota"], abs=1)
 
 
-def test_jogo_da_rockstar_so_entra_como_negocio(ctx):
-    for titulo in ("GTA 6 tem easter egg escondido", "All Unreleased GTA VI Vehicles List Revealed", "Jogador de GTA 6 descobre grande falha", "Missão de Red Dead 2 surpreende"):
+def test_jogo_da_rockstar_libera_segredo_e_barra_vazamento(ctx):
+    for titulo in ("All Unreleased GTA VI Vehicles List Revealed", "Jogador de GTA 6 descobre grande falha", "O final de GTA 6 explicado", "Mod de Red Dead 2 surpreende", "Música de GTA 6 ganha clipe"):
         assert a03_estrategista.barrada(ctx.cfg, "GTA VI", titulo), titulo
-    for empresa, titulo in (("GTA VI", "GTA 6 bate recorde de vendas"), ("GTA VI", "Rockstar Trademarks GTA VI Online Launcher"), ("Elden Ring", "Elden Ring tem easter egg escondido")):
+    for empresa, titulo in (("GTA VI", "GTA 6 bate recorde de vendas"), ("GTA VI", "GTA 6 tem easter egg escondido"), ("Red Dead", "Missão de Red Dead 2 surpreende"), ("GTA VI", "Rockstar Trademarks GTA VI Online Launcher"), ("Elden Ring", "Elden Ring tem easter egg escondido")):
         assert not a03_estrategista.barrada(ctx.cfg, empresa, titulo), titulo
-    assert a03_estrategista.noticia(ctx, {"empresa": "GTA VI", "noticias": [{"titulo": "GTA 6 tem segredo novo", "url": "https://x"}]}, "G") is None
+    assert a03_estrategista.noticia(ctx, {"empresa": "GTA VI", "noticias": [{"titulo": "GTA 6 tem segredo vazado", "url": "https://x"}]}, "G") is None
 
 
 def test_nota_sobe_com_publico_e_prova_do_nicho(ctx):
@@ -420,7 +420,7 @@ def _sugestao(assunto, titulo, n=2, **k):
 def test_titulo_sugerido_passa_pelas_mesmas_barreiras(ctx, monkeypatch):
     import yaml
     lista = [_sugestao("Zelda", "Por que Zelda voltou ao topo?"), _sugestao("Roblox", "Se o Roblox é grátis, quem paga a conta?"), _sugestao("Mario", "Testei o novo Mario"),
-             _sugestao("GTA VI", "O segredo escondido de GTA 6"), _sugestao("Pong", "Por que Pong ainda vende?", n=60), _sugestao("Doom", "Por que Doom roda em tudo?", setor="tecnologia"),
+             _sugestao("GTA VI", "O final de GTA 6 explicado"), _sugestao("Pong", "Por que Pong ainda vende?", n=60), _sugestao("Doom", "Por que Doom roda em tudo?", setor="tecnologia"),
              {"origem": "Lista de truques", "fora": "sem assunto único"}]
     (ctx.raiz / "pautas.yaml").write_text(yaml.safe_dump(lista, allow_unicode=True), encoding="utf-8")
 
@@ -434,7 +434,7 @@ def test_titulo_sugerido_passa_pelas_mesmas_barreiras(ctx, monkeypatch):
     assert [i["formulacao"]["titulo"] for i in boas] == ["Por que Zelda voltou ao topo?"] and boas[0]["nota"] > 0 and boas[0]["evidencias"]
     motivos = {f["pauta"]: f["motivo"] for f in fora}
     assert "falta medir" in motivos["Se o Roblox é grátis, quem paga a conta?"] and "bastidor" in motivos["Testei o novo Mario"]
-    assert "Rockstar" in motivos["O segredo escondido de GTA 6"] and "30 dias" in motivos["Por que Pong ainda vende?"]
+    assert "Rockstar" in motivos["O final de GTA 6 explicado"] and "30 dias" in motivos["Por que Pong ainda vende?"]
     assert "pouco tempo" in motivos["Por que Doom roda em tudo?"] and motivos["Lista de truques"] == "sem assunto único"
 
 

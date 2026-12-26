@@ -296,6 +296,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+**Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` da `main` ainda traz a proibição antiga e precisa ser ajustado. O status da entrada não mudou.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

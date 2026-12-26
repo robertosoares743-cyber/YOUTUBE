@@ -115,10 +115,10 @@ ideias:
     - quem: "."
       o_que: "(como ganhar|ganhe) dinheiro|renda extra|fique rico|ficar rico|gameplay completo|full game|filme completo|baixar gr[áa]tis|(jogo|vers[ãa]o) pirata"
       motivo: "promessa de ganho, conteúdo de terceiros ou enganoso: ameaça a monetização"
-    # a Rockstar só tolera vídeo de fã sem fins comerciais: dos jogos dela, só entra negócio, checagem de boato e impacto no Brasil
+    # jogos da Rockstar: segredos, easter eggs e missões liberados pelo dono em 26/12/2026; o resto daqui segue fora
     - quem: "GTA|Rockstar|Red Dead"
-      o_que: "easter egg|segredo|secret|escond|hidden|localiza|location|\\bloot\\b|\\bguia|guide|como (pegar|achar|fazer|conseguir)|onde (achar|encontrar|fica)|miss[ãa]o|miss[õo]es|mission|assalto|heist|final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|ve[íi]culo|vehicle|tela de morte|m[úu]sica|music"
-      motivo: "jogo da Rockstar: segredo, missão, falha, vazamento e música ameaçam a monetização"
+      o_que: "final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|m[úu]sica|music"
+      motivo: "jogo da Rockstar: vazamento, trapaça, mod, música e final ameaçam a monetização"
 
 anatomia:
   referencias: 5              # quantos vídeos virais o módulo pede para dissecar

@@ -42,7 +42,7 @@ Por pilar:
   onde fica; mostre o caminho em ordem, cada ponto marcado no mapa ou descrito pelo lugar; avise de spoiler antes dele. Separe o
   que o estúdio confirmou, o que jogadores já mostraram e o que é boato. Não invente comando, código, lugar nem recompensa.
   Não descreva cena do jogo como se ela estivesse na tela: as imagens são fotos reais, mapas e desenhos próprios.
-  Em GTA e outros jogos da Rockstar, só negócio, checagem de boato e impacto no Brasil: nada de guia, segredo, falha ou final.
+  Em GTA e outros jogos da Rockstar, segredo, easter egg e missão podem entrar, sempre com explicação própria: nada de vazamento, trapaça, mod ou final da história.
 - Ascensão e queda, Como ganha dinheiro, A decisão, Guerra de empresas: conte o negócio e reserve um bloco para o papel da
   tecnologia, quando houver fato que o sustente.
 Ao comparar IAs de empresas diferentes, use só números de terceiros. Explique cada termo técnico na primeira vez, com um exemplo.
