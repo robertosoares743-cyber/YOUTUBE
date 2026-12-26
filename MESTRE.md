@@ -229,6 +229,34 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Primeiro vídeo do calendário em dry-run aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+
+### 2026-12-26 — CORREÇÃO DE ROTA: GTA VI (executar antes de qualquer vídeo novo)
+
+- **Origem:** decisão do Matheus em 26/12/2026, após a pesquisa aprofundada de temas. O sistema está postando GTA VI; a correção abaixo substitui o formato atual. Vale a trava de monetização.
+- **Prioridade:** máxima
+- **Status:** executar
+
+**O erro a corrigir:** postar GTA VI no formato gameplay/guia (loot, segredo, easter egg, localização) é o formato mais saturado e o mais arriscado do tema. A política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers — monetizar footage de GTA não é autorizado por escrito e pode ser derrubado a qualquer momento. Música do jogo cai em Content ID e gameplay cru é conteúdo reutilizado no YouTube. Cada vídeo novo nesse molde é risco acumulado, não ativo.
+
+**Lista de correções, nesta ordem:**
+
+1. **Pausar o formato errado:** nenhum vídeo/Short novo de gameplay, guia de loot/segredo/easter egg/localização, reação a trailer/cutscene ou compilação de momentos. Se houver fila/agendamento nesse formato, cancelar ou converter para o ângulo corrigido antes de publicar.
+2. **Auditar o já publicado:** listar os vídeos de GTA VI já postados e classificar cada um por risco (footage de terceiros, música licenciada, cutscene/final, cheat/glitch, gameplay cru sem comentário, violência gráfica na abertura, nudez). Registrar a lista aqui com link e risco. Não apagar nada sem ordem do Matheus; a decisão de remover/privar é dele, com a lista na mão.
+3. **Instalar o gate de copyright no pipeline:** regra automática que bloqueia publicação se o vídeo contiver footage de terceiros, música licenciada, cutscene isolada/final, cheat/glitch de dinheiro, mod/port não oficial ou gameplay como base visual. O gate já está escrito no `CLAUDE.md` (Gate GTA/Rockstar); falta virar código/teste.
+4. **Trocar o ângulo de GTA VI:** só negócio (recordes, Take-Two, preço), fact-check de boatos (orçamento, Online, PC, DLC) e ângulo Brasil (preço em salários mínimos, caixa sem disco, 212 GB, nuvem sem console), com narração/análise e visual próprios.
+5. **Adotar ranking e calendário da pesquisa:** temas, 10 títulos longos, 10 ganchos de Shorts e calendário de 4 semanas (~50% GTA VI corrigido, 50% IA/tecnologia/negócios) já estão na entrada "Pesquisa aprofundada: GTA VI e temas do canal". O a03 estrategista pontua e ajusta com dados do canal, sem reabrir o formato proibido.
+6. **Verificar antes de roteirizar:** cada número (vendas, orçamento, preço, datas) confirmado em fonte primária/jornalismo; boato só como pauta de fact-check, enquadrado como boato.
+7. **Provar com dry-run:** primeiro vídeo no ângulo corrigido + Shorts derivados em dry-run aprovado nos gates (incluindo o gate de copyright) antes de publicar pelo fluxo normal. Testes rodados e resultado mostrado.
+8. **Reportar aqui:** status atualizado com commit/PR, lista da auditoria do item 2 e o que foi pausado/convertido. Se algo travar, marcar `bloqueado` dizendo exatamente o que falta.
+
+**Critérios de aceite:**
+- [ ] Formato gameplay/guia pausado, fila revisada
+- [ ] Auditoria dos vídeos já postados registrada aqui, com risco por vídeo
+- [ ] Gate de copyright implementado e testado no pipeline
+- [ ] Calendário corrigido registrado como artefato dos agentes
+- [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
