@@ -1,0 +1,89 @@
+{
+  "em": "2026-12-26T13:25:51+00:00",
+  "itens": [
+    {
+      "id": 18,
+      "data": "2026-12-26T19:00:00-03:00",
+      "tema": "jogos",
+      "pilar": "G",
+      "pauta": "O que protege sua conta da PSN de um golpe?",
+      "gancho": "promessa_direta",
+      "molde": "promessa_direta-8b-f7pnQl1baIk",
+      "combinacao": {
+        "titulo": "Sua conta da PSN está segura? O alerta da Sony",
+        "texto_thumbnail": "Olhe sua conta",
+        "gatilho": "curiosidade",
+        "hipotese": "quem joga no PlayStation clica porque o aviso fala da própria conta"
+      },
+      "nota": 70,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "PlayStation",
+      "noticia": "https://www.comboinfinito.com.br/principal/ps5-sony-alerta-seguranca-contas-psn/"
+    },
+    {
+      "id": 19,
+      "data": "2026-12-27T19:00:00-03:00",
+      "tema": "negocios",
+      "pilar": "B",
+      "pauta": "Para onde vai o dinheiro de quem paga o ChatGPT?",
+      "gancho": "pergunta_dinheiro",
+      "molde": "paradoxo-8b-2zsPXbWKMwE",
+      "combinacao": {
+        "titulo": "Por que o ChatGPT fatura tanto e dá prejuízo?",
+        "texto_thumbnail": "Conta não fecha",
+        "gatilho": "contraste",
+        "hipotese": "quem paga ou pensa em pagar o ChatGPT estranha que ele ainda perca dinheiro"
+      },
+      "nota": 58,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "OpenAI",
+      "noticia": "https://olhardigital.com.br/2026/12/25/inteligencia-artificial/oracle-depende-da-openai-para-recuperar-bilhoes-investidos-em-ia/"
+    },
+    {
+      "id": 20,
+      "data": "2026-12-28T19:00:00-03:00",
+      "tema": "jogos",
+      "pilar": "G",
+      "pauta": "De onde saiu a maior estreia do entretenimento?",
+      "gancho": "mito_quebrado",
+      "molde": "numero_choque-6b-PptRrzYY61w",
+      "combinacao": {
+        "titulo": "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?",
+        "texto_thumbnail": "Em 24 horas",
+        "gatilho": "numero",
+        "hipotese": "quem viu o jogo em todo lugar quer entender o tamanho do recorde"
+      },
+      "nota": 62,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "GTA VI",
+      "noticia": "https://www.mixvale.com.br/2026/12/16/gta-vi-vende-us-379-bi-no-varejo-em-24-horas-diz-take-two/amp/"
+    },
+    {
+      "id": 21,
+      "data": "2027-01-01T19:00:00-03:00",
+      "tema": "jogos",
+      "pilar": "G",
+      "pauta": "O registro da marca SixM prova que GTA 6 Online vem aí?",
+      "gancho": "contraste_datas",
+      "molde": "resultado_primeiro-6b-wajoP_5Cpw8",
+      "combinacao": {
+        "titulo": "GTA 6 Online: o que a marca SixM prova de verdade",
+        "texto_thumbnail": "Prova ou boato?",
+        "gatilho": "conflito",
+        "hipotese": "quem espera o modo online quer saber se a notícia é real"
+      },
+      "nota": 58,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "GTA VI",
+      "noticia": "https://rockstarintel.com/rockstar-trademarks-gta-vi-online-launcher-sixm/"
+    }
+  ]
+}

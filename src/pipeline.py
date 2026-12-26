@@ -1,14 +1,15 @@
-"""Encadeia os 11 agentes. Cada etapa grava seu JSON e pode ser retomada."""
+"""Encadeia os 15 agentes. Cada etapa grava seu JSON e pode ser retomada."""
 import json
 import os
 import re
 import time
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from . import direcao, gates, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
-                     a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador)
+                     a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
+                     a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
 from .core import demos, ff, fotos, memoria, youtube
 from .core.config import RAIZ, carregar, env
 from .core.contexto import Contexto
@@ -66,6 +67,24 @@ def _etapa(ctx, feitos, nome, fn):
     return pronto
 
 
+def _opcional(ctx, d, nome, fn):
+    """Módulo que ajuda, mas não segura o ciclo: sem credencial, cota ou resposta, ele para, registra e o resto segue."""
+    try:
+        return _etapa(ctx, d, nome, fn)
+    except (FaltaCredencial, ErroModulo, TetoCusto) as e:
+        print(f"  {nome} parou: {e}", flush=True)
+        ctx.log(nome).warning("parado: %s", e)
+        ctx.aviso(f"{nome} parou: {e}")
+        return None
+
+
+def _legenda_de_referencia(ctx, plano):
+    """A legenda que gerou o molde, se ainda estiver na máquina, para conferir que nada foi copiado."""
+    pasta, vid = ctx.raiz / "data" / "legendas", (plano or {}).get("referencia", "").rsplit("/", 1)[-1]
+    arq = next((a for e in ("srt", "vtt", "json", "txt") if vid and (a := pasta / f"{vid}.{e}").exists()), None)
+    return a14_anatomia.ler_legenda(arq) if arq else []
+
+
 def _checar(ctx, d):
     r, radar = d["05_roteiro"], d["01_radar"]
     fora = {ctx.video_id, *((ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("substitui") or [])}  # vídeo refeito não concorre com o antigo
@@ -83,7 +102,9 @@ def _checar(ctx, d):
         "fatos": gates.fatos(r, d["04_dossie"]),
         "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),
         "historia": gates.historia(r, titulo["escolhido"]),
-        "variacao": gates.variacao(ctx.cfg, d["03_combo"], anteriores),
+        "variacao": gates.variacao(ctx.cfg, {**d["03_combo"], "pilar": d["03_estrategia"]["escolhida"]["pilar"]}, anteriores),
+        "molde": gates.molde(r, d.get("03_molde")) + gates.copia(r, _legenda_de_referencia(ctx, d.get("03_molde"))),
+        "combinacoes": gates.combinacoes(titulo, r, d["04_dossie"]) if titulo.get("combinacoes") else [],
         "similaridade": gates.similaridade(ctx.cfg, titulo["escolhido"], texto,
                                            [v["titulo"] for v in radar.get("youtube") or []] + [v["titulo"] for v in anteriores],
                                            [v["texto"] or "" for v in anteriores]),
@@ -100,11 +121,11 @@ def ciclo(dry_run=True, retomar=None):
     try:
         with Trava(RAIZ / "data" / "ciclo.trava"):
             _executar(ctx, d)
-    except FaltaCredencial as e:
-        fim = {"status": "parado", "motivo": str(e)}
+    except (FaltaCredencial, TetoCusto) as e:  # não é culpa da pauta: ela guarda o lugar na fila
+        fim = {"status": "parado", "motivo": str(e), "externo": True}
     except GateReprovado as e:
         fim = {"status": "rascunho", "motivo": "; ".join(e.motivos)}
-    except (TetoCusto, ErroModulo) as e:
+    except ErroModulo as e:
         fim = {"status": "parado", "motivo": str(e)}
     except Exception as e:
         ctx.log("pipeline").exception("falha inesperada")
@@ -113,6 +134,7 @@ def ciclo(dry_run=True, retomar=None):
         linha = ctx.db.todos("SELECT youtube_id FROM videos WHERE id=?", (ctx.video_id,))
         if not (linha and linha[0]["youtube_id"]):
             ctx.db.salvar_video(ctx.video_id, status=fim["status"])
+            a15_calendario.marcar(ctx, "ideia", motivo=None if fim.get("externo") else fim["motivo"])
     arq = relatorio.escrever(ctx, d, fim)
     return ctx, d, fim, arq
 
@@ -140,20 +162,31 @@ def _executar(ctx, d):
     if antigo and antigo.get("youtube") is None and env("YOUTUBE_API_KEY"):
         (ctx.pasta / "01_radar.json").unlink()  # a chave chegou depois: refaz a comparação
     radar = et("01_radar", lambda: a01_radar.executar(ctx))
+    item, ideias = None, None
+    if ctx.ler("03_estrategia") is None:  # execução com pauta já escolhida segue direto
+        espionagem = _opcional(ctx, d, "12_espionagem", lambda: a12_espiao.executar(ctx))
     eng = et("02_engenharia", lambda: a02_engenharia.executar(ctx, radar))
-    estr = et("03_estrategia", lambda: a03_estrategista.executar(ctx, radar))
+    if ctx.ler("03_estrategia") is None:
+        ideias = _opcional(ctx, d, "13_ideias", lambda: a13_ideias.executar(ctx, radar, espionagem))
+        _opcional(ctx, d, "14_anatomia", lambda: a14_anatomia.executar(ctx, espionagem, ideias))
+        if ideias and ideias["ranking"]:
+            _opcional(ctx, d, "15_calendario", lambda: a15_calendario.executar(ctx, ideias))
+        item = a15_calendario.proximo(ctx)
+    estr = et("03_estrategia", lambda: {**a03_estrategista.executar(ctx, radar, ideias, item), "item_calendario": item and item["id"]})
     pauta = estr["escolhida"]
-    combo = et("03_combo", lambda: variacao.sortear(pauta["pilar"], ctx.db.enviados()))
+    combo = et("03_combo", lambda: a15_calendario.combo(ctx, pauta, item))
+    plano = et("03_molde", lambda: a14_anatomia.plano(ctx, combo) or {})
     ctx.db.salvar_video(ctx.video_id, empresa=pauta["empresa"], pilar=pauta["pilar"], status="em produção", **combo)
+    a15_calendario.marcar(ctx, "em produção", estr.get("item_calendario"))
     bruto = et("04_bruto", lambda: a04_pesquisador.executar(ctx, estr))
     dossie = et("04_dossie", lambda: a04_pesquisador.checar(ctx, bruto))
     if len(dossie["fatos"]) < 8:
         raise GateReprovado([f"dossiê com só {len(dossie['fatos'])} fatos confirmados; precisa de 8"])
     if pauta.get("demo"):
         demos.gravar_telas(ctx, pauta["demo"])
-    base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}}
+    base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}, "molde": plano}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0))
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0))
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)
@@ -178,6 +211,46 @@ def _executar(ctx, d):
         return
     pub = et("11_publicacao", lambda: a09_publicador.executar(ctx, base))
     ctx.db.salvar_video(ctx.video_id, status=pub["privacidade"])
+    a06_titulo_thumb.publicada(ctx, base["titulo"]["escolhido"])
+    a15_calendario.marcar(ctx, "publicado")
+
+
+PASSOS = ("espionar", "ideias", "anatomia", "calendario")
+
+
+def recente(ctx, nome, horas):
+    """Resultado de uma execução das últimas horas, para não gastar cota de novo com a mesma pergunta."""
+    if (pronto := ctx.ler(nome)) is not None:
+        return pronto
+    limite = (datetime.now() - timedelta(hours=horas)).timestamp()
+    achados = [p for p in (ctx.raiz / "output").glob(f"*/{nome}.json") if p.stat().st_mtime >= limite]
+    if not achados:
+        return None
+    ctx.salvar(nome, json.loads(max(achados, key=lambda p: p.stat().st_mtime).read_text(encoding="utf-8")))
+    return ctx.ler(nome)
+
+
+def metodo(passo, video_id=None, videos=()):
+    """Roda os passos de planejamento até o pedido, sem produzir vídeo. Cada um grava o seu JSON; o relatório junta tudo."""
+    ctx, d = contexto(True, video_id), {}
+    def rodar(nome, fn, horas=12):
+        d[nome] = (recente(ctx, nome, horas) if horas else None) or fn()
+        ctx.salvar(nome, d[nome])
+        return d[nome]
+    fim = PASSOS.index(passo)
+    esp = rodar("12_espionagem", lambda: a12_espiao.executar(ctx), 0 if fim == 0 else 24 * ctx.cfg["espionagem"]["intervalo_dias"])
+    ideias = None
+    if fim >= 1 and not videos:
+        radar = recente(ctx, "01_radar", 12)
+        if not radar or radar.get("youtube") is None:
+            ctx.salvar("01_radar", radar := a01_radar.executar(ctx))
+        d["01_radar"] = radar
+        ideias = rodar("13_ideias", lambda: a13_ideias.executar(ctx, radar, esp), 0 if fim == 1 else 12)
+    if fim >= 2:
+        rodar("14_anatomia", lambda: a14_anatomia.executar(ctx, esp, ideias, videos), 0)
+    if fim >= 3:
+        rodar("15_calendario", lambda: a15_calendario.executar(ctx, ideias), 0)
+    return ctx, d, relatorio.metodo(ctx, d)
 
 
 def radar_apenas():

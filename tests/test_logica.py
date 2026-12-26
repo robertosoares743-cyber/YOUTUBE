@@ -94,12 +94,16 @@ def test_rotacao_de_pilar(ctx, monkeypatch):
     monkeypatch.setattr(demos, "livres", lambda db: [])
     man = [{"titulo": "Empresa usa IA", "url": "https://x"}, {"titulo": "Lucro em queda após compra", "url": "https://x"}]
     pauta = {"empresa": "Y", "pilares": ["F", "A", "D", "B", "C"], "rivais": [], "sinais_tecnologia": 2, "noticias": man}
+    jogo = {"setor": "jogos", "pilares": ["G"], "rivais": [], "sinais_tecnologia": 0, "noticias": [{"titulo": "Easter egg novo", "url": "https://x"}]}
     vistos = []
-    for n in range(9):
-        p = a03_estrategista.escolher(ctx, [{**pauta, "empresa": f"E{n}"}])["pilar"]
+    for n in range(10):  # de cada cinco: dois de tecnologia ou IA, dois de jogos e um de negócios
+        p = a03_estrategista.escolher(ctx, [{**pauta, "empresa": f"E{n}"}, {**jogo, "empresa": f"J{n}"}])["pilar"]
         vistos.append(p)
         ctx.db.salvar_video(f"v{n}", criado=f"2026-12-{n + 1:02d}T10:00:00-03:00", empresa=f"E{n}", pilar=p, youtube_id=f"yt{n}")
-    assert sum(p in a03_estrategista.TECNOLOGIA for p in vistos) == 6 and vistos[2] == "A" and vistos[2] == vistos[5] == vistos[8]
+    temas = [a03_estrategista.GRUPOS[p] for p in vistos]
+    assert [temas.count(t) for t in ("tecnologia", "jogos", "negocios")] == [4, 4, 2]
+    ctx.db.exe("DELETE FROM videos")
+    assert a03_estrategista.escolher(ctx, [{**pauta, "pilares": ["A"], "empresa": "Z"}])["pilar"] == "A"  # sem jogo nem tecnologia nas notícias, negócio entra
 
 
 def test_demonstracao_pronta_vira_video_uma_vez(ctx, monkeypatch):

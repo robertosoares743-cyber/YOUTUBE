@@ -16,7 +16,22 @@ CREATE TABLE IF NOT EXISTS aprendizados(em TEXT, texto TEXT);
 CREATE TABLE IF NOT EXISTS noticias(url TEXT PRIMARY KEY, fonte TEXT, titulo TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS radar_videos(
   youtube_id TEXT, em TEXT, titulo TEXT, views INTEGER, PRIMARY KEY(youtube_id, em));
+CREATE TABLE IF NOT EXISTS cota(em TEXT, dia TEXT, metodo TEXT, unidades INTEGER);
+CREATE TABLE IF NOT EXISTS espiao_canais(
+  canal_id TEXT, em TEXT, nome TEXT, tema TEXT, inscritos INTEGER, resumo TEXT, PRIMARY KEY(canal_id, em));
+CREATE TABLE IF NOT EXISTS espiao_videos(
+  youtube_id TEXT, em TEXT, canal_id TEXT, titulo TEXT, publicado TEXT, duracao_s INTEGER, views INTEGER,
+  PRIMARY KEY(youtube_id, em));
+CREATE TABLE IF NOT EXISTS moldes(
+  id TEXT PRIMARY KEY, criado TEXT, tema TEXT, video_ref TEXT, canal_ref TEXT, dados TEXT);
+CREATE TABLE IF NOT EXISTS combinacoes(
+  video_id TEXT, letra TEXT, titulo TEXT, texto TEXT, destaque TEXT, foto TEXT, gatilho TEXT, hipotese TEXT,
+  escolhida INTEGER, publicada INTEGER DEFAULT 0, PRIMARY KEY(video_id, letra));
+CREATE TABLE IF NOT EXISTS calendario(
+  id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT, tema TEXT, pilar TEXT, pauta TEXT, gancho TEXT, molde TEXT,
+  combinacao TEXT, nota INTEGER, status TEXT, video_id TEXT, motivo TEXT, atualizado TEXT, dados TEXT);
 """
+COLUNAS = {"videos": {"molde": "TEXT"}}  # entram em banco criado por versão anterior
 
 
 def agora():
@@ -30,6 +45,11 @@ class Banco:
         self.con = sqlite3.connect(caminho)
         self.con.row_factory = sqlite3.Row
         self.con.executescript(ESQUEMA)
+        for tabela, novas in COLUNAS.items():
+            existentes = {r["name"] for r in self.con.execute(f"PRAGMA table_info({tabela})")}
+            for nome, tipo in novas.items():
+                if nome not in existentes:
+                    self.exe(f"ALTER TABLE {tabela} ADD COLUMN {nome} {tipo}")
 
     def exe(self, sql, args=()):
         with self.con:

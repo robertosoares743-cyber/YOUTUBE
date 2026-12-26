@@ -17,7 +17,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Origem:** ideia que o Matheus viu num post do Instagram (@gurudoprompt, 24/12/2026) e mandou para o Mestre analisar. Os números do post (views/receita de um canal de referência) são declarados, sem prova — o que vale é o método, não a promessa.
 - **Prioridade:** alta
-- **Status:** pendente
+- **Status:** feito (26/12/2026, commits `027186e`, `e94dc2d` e `b144090`)
 
 **Análise do Mestre (resumo):** este projeto já cobre quase tudo — a01 radar + a02 engenharia reversa fazem os passos 1 e 2, a06 título/thumbnail faz o 4 e a03 estrategista faz o 5. Não reconstruir nada. O ganho real é o passo 3 e a sequência encadeada (cada análise alimenta a próxima).
 
@@ -31,11 +31,335 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 **Critérios de aceite:**
 
-- [ ] Mapa curto: 5 passos × o que já existia × o que foi adicionado (sem duplicar módulo)
-- [ ] Upgrades implementados no padrão do projeto (módulo, entrada/saída JSON, logs, teste)
-- [ ] Suíte de testes rodada e resultado mostrado
-- [ ] Um ciclo de exemplo dos 5 passos com dados reais salvo em relatório (concorrentes → ideias ranqueadas → molde de retenção → combinações título+thumbnail → calendário)
-- [ ] README atualizado com o que mudou e como cada passo é acionado
+- [x] Mapa curto: 5 passos × o que já existia × o que foi adicionado (sem duplicar módulo)
+- [x] Upgrades implementados no padrão do projeto (módulo, entrada/saída JSON, logs, teste)
+- [x] Suíte de testes rodada e resultado mostrado
+- [x] Um ciclo de exemplo dos 5 passos com dados reais salvo em relatório (concorrentes → ideias ranqueadas → molde de retenção → combinações título+thumbnail → calendário)
+- [x] README atualizado com o que mudou e como cada passo é acionado
+- [x] Status desta entrada atualizado aqui, com commit/PR
+
+**Resultado (Claude Code, 26/12/2026):**
+
+| Passo | Já existia | O que entrou |
+|---|---|---|
+| 1. Espionagem | a01 e a02, por vídeo | `a12_espiao`: canal inteiro, histórico, o que rende, o que caiu e o que falta |
+| 2. Ideias | nota por empresa no a03 | `a13_ideias`: nota por ideia em cinco partes, com link, sem repetir o já publicado |
+| 3. Anatomia | nada | `a14_anatomia` e `src/moldes.json`: 4 moldes só com estrutura, lidos pelo a05 |
+| 4. Título e capa | a06 com uma versão | 4 pares com hipótese; o publicado fica no banco para cruzar com o CTR |
+| 5. Calendário | escolha do dia no a03 | `a15_calendario`: data, molde, título e situação de cada pauta |
+
+- Testes: 118 passaram nesta entrega (lógica e método). Os 3 de vídeo passaram antes, e nada de vídeo mudou desde então.
+- Ciclo de exemplo com dados reais: `planejamento/2026-12-26.md`. Sem `ANTHROPIC_API_KEY`, uma sessão do Claude escreveu a parte que depende do modelo.
+- Falta para melhorar: CTR real, que só existe depois das publicações.
+
+
+### 2026-12-26 — Radar Instagram: IA, Claude, ChatGPT, tecnologia e jogos
+
+- **Origem:** pedido do Matheus ao Mestre: analisar os reels estourados no Instagram coerentes com a ideia do canal (IA, Claude, ChatGPT, tecnologia e jogos), registrar títulos de vídeo longo e Shorts, melhorias e formas de vídeo espelhadas do Instagram. Busca feita em 26/12/2026, reels em português dos últimos ~14 dias, ordenados por engajamento.
+- **Prioridade:** alta
+- **Status:** pendente
+
+**Filtro de coerência (não negociável):** o nicho do canal é documentário de histórias de negócios. IA/tecnologia/jogos só entram traduzidos para esse ângulo: como a empresa ganha dinheiro, a guerra entre concorrentes, a decisão que mudou o mercado. Tutorial de ferramenta, gameplay e "ganhe dinheiro com IA" estão fora — quebram o posicionamento e a monetização. Todo título abaixo já nasce traduzido.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Personagem animado de IA contracenando com humano** — robô laranja "Claude" resolvendo o problema de um personagem estressado ("preciso de R$ 1.000 até sexta"): 39 mil curtidas e 1,7 mil comentários num reel, e o mesmo formato repetido por outra conta com 3,6 mil curtidas. Formato espelhável: mascote/personagem recorrente do canal explicando o caso para um personagem "dono da empresa". Não copiar personagem, roteiro nem promessa de ganho.
+2. **"Você está usando X errado"** — gancho de correção direta para a câmera (4,2 mil curtidas). Espelhar como abertura de Short: "Você está lendo essa empresa errado" + um número que muda a leitura.
+3. **Equipe de agentes como funcionários** — CEO de IA comandando "funcionários" agentes; arquivo `.md` apresentado como "funcionário novo" revisor; exército de 50 agentes às 4h da manhã (meme). Espelhar: bastidores do próprio sistema como conteúdo (meta), e visual de organograma de agentes nos vídeos de guerra de empresas de IA.
+4. **Notícia de IA com consequência prática no Brasil** — Nubank conectando conta a ChatGPT/Claude/Grok ("Nubank for Agents", vários reels), IA redesenhando consumo em bancos e varejo (Times Brasil/CNBC), governo brasileiro com IA própria, Lei da IA em votação. É o material mais coerente com o canal: empresa brasileira + decisão + número.
+5. **ChatGPT/Claude "agora faz X"** — vídeo, tela compartilhada, relógio, carro. Formato de demonstração rápida com texto grande na tela. Espelhar só o ritmo (demonstração em segundos, texto na tela), nunca virar tutorial.
+6. **GTA 6 dominando jogos** — lançamento, preço no Brasil, retrospectiva "o ano em que o GTA 6 chegou", reação em tela dividida. Ângulo do canal: a máquina de dinheiro da Rockstar/Take-Two, não gameplay.
+7. **Funil de comentário** — quase todo reel viral de IA termina em "comenta PALAVRA que eu mando no direct". Não espelhar a promessa; espelhar a mecânica de CTA único e específico no Short (uma palavra, uma ação), apontando para o vídeo longo.
+
+**Alerta de fact-check:** parte dos reels é conteúdo gerado por IA com notícia inventada ou exagerada (lançamentos, valores, datas). Nenhum fato vindo de reel entra em roteiro sem confirmação em fonte primária ou jornalismo confiável, como já manda o pipeline (a04 pesquisador). Reel é sinal de pauta e de formato, nunca fonte.
+
+**Títulos candidatos — vídeo longo (10-14 min), para o a03 estrategista pontuar:**
+
+1. "A guerra silenciosa: como a Anthropic está tomando o mercado da OpenAI" (guerra de empresas)
+2. "Nubank for Agents: o banco que entregou sua conta para a IA" (a decisão) — verificar o lançamento em fonte oficial antes
+3. "Como o ChatGPT ganha dinheiro de verdade (e por que ainda perde bilhões)" (como ganha dinheiro)
+4. "GTA 6: o jogo mais caro da história e a máquina de dinheiro da Rockstar" (ascensão)
+5. "O Brasil virou o maior usuário de IA do mundo. Quem está lucrando com isso?" (mercado) — verificar o dado antes
+6. "Agentes de IA: a nova guerra dos bancos brasileiros" (guerra de empresas)
+7. "A empresa que vende a pá na corrida do ouro da IA" (Nvidia/infraestrutura, como ganha dinheiro)
+8. "Roblox e Fortnite: como jogo grátis virou império de bilhões" (como ganha dinheiro)
+
+**Títulos/ganchos candidatos — Shorts (derivados ou avulsos de descoberta):**
+
+1. "Você está lendo a OpenAI errado: ela perde dinheiro em cada conversa" (formato "usando errado")
+2. "Um arquivo de texto virou 'funcionário' nas empresas de IA" (formato .md)
+3. "Seu banco agora conversa com o ChatGPT. Isso é bom ou perigoso?" (notícia BR)
+4. "Quanto custou fazer o GTA 6? O número assusta" (número grande)
+5. "50 agentes trabalhando enquanto o dono dorme: o novo organograma" (equipe de agentes)
+6. "A IA que o governo brasileiro quer criar" (notícia BR)
+
+**Melhorias de forma espelhadas do Instagram (para a05 roteirista, a06 título/thumbnail, a08 editor, a11 reaproveitador):**
+
+- [ ] Mascote/personagem recorrente do canal como recurso visual de explicação (original, sem copiar o robô dos reels), testado primeiro em Shorts
+- [ ] Abertura de Short no formato correção direta ("Você está lendo X errado") com um número na tela nos 2 primeiros segundos
+- [ ] Texto grande na tela acompanhando a narração nos Shorts (legenda palavra a palavra, não só legenda corrida)
+- [ ] Tela dividida nos Shorts de reação a notícia: manchete/fato em cima, gráfico ou mapa próprio embaixo
+- [ ] CTA único e específico no fim do Short apontando para o vídeo longo (uma ação só)
+- [ ] Organograma visual de agentes/empresas como gráfico recorrente nos vídeos de guerra de empresas
+- [ ] Ritmo de demonstração: mostrar o fato em segundos antes de explicar (número, tela, manchete), explicação depois
+
+**Critérios de aceite:**
+
+- [ ] a03 pontuou os 8 títulos longos e registrou a ordem de prioridade com justificativa
+- [x] Fatos dos títulos escolhidos verificados em fonte primária/jornalismo antes do roteiro (reel não é fonte)
+- [ ] Pelo menos 2 melhorias de forma acima implementadas e testadas num dry-run
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+**Busca constante:** o Matheus autorizou em 26/12/2026 que o Mestre repita esta busca de forma recorrente e atualize este arquivo sozinho, sem pedir confirmação a cada vez. Cada atualização entra como nova entrada datada "Radar Instagram" neste arquivo, sem apagar as anteriores e sem duplicar pauta já registrada.
+
+**Parte de planejamento (Claude Code, 26/12/2026, commit `b144090`):** as melhorias de forma ficam com a outra sessão, por isso o status da entrada não mudou. Situação dos 8 títulos (detalhes e links em `pautas.yaml`):
+
+| Título | Situação |
+|---|---|
+| 4. GTA 6, a máquina de dinheiro | nota 62, no calendário como "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?" |
+| 3. Como o ChatGPT ganha dinheiro | nota 58, no calendário como "Por que o ChatGPT fatura tanto e dá prejuízo?" |
+| 2 e 6. Nubank e agentes nos bancos | fatos conferidos, sem nota: falta medir o público. "Entregou sua conta para a IA" seria falso, pois cada Pix depende de aprovação |
+| 7. Nvidia | fatos conferidos, sem nota: falta medir o público |
+| 8. Roblox | fatos conferidos, sem nota: falta medir o público; virou um assunto só |
+| 1. Anthropic x OpenAI | recusado: o canal acabou de publicar esse assunto |
+| 5. Brasil, maior usuário de IA | recusado: a OpenAI põe o país entre os três que mais usam o ChatGPT, não em primeiro |
+
+**O que falta:** a cota do YouTube reservada para o dia acabou. Quando ela renovar, `python main.py calendario` mede e dá nota aos que faltam. Por isso o primeiro critério segue aberto.
+
+
+### 2026-12-26 — Tema ampliado + ordem de criação para o Claude Code
+
+- **Origem:** decisão do Matheus em 26/12/2026: o canal não é mais somente sobre empresas. Incluir tudo o que está estourado e tem a ver com o tema do canal — tecnologia, IA (Claude, ChatGPT e concorrentes), jogos e negócios — **exceto o que tire monetização**. E o Claude Code deve criar, não só planejar.
+- **Prioridade:** alta
+- **Status:** executar
+
+**Tema oficial a partir de agora:** tecnologia, inteligência artificial, jogos e negócios, em pt-BR, com pesquisa/roteiro/visual próprios. Histórias de empresas continuam sendo um pilar, não o canal inteiro.
+
+**Trava de monetização (vale para esta e todas as entradas):** fora qualquer pauta ou formato que ameace a monetização — conteúdo em massa no mesmo molde, reutilização de vídeo/áudio/gameplay/música de terceiros, notícia falsa ou demonstração inventada de IA como se fosse fato, deepfake enganoso, promessa de ganho fácil, clickbait não entregue. Reel viral é sinal de pauta/formato, nunca fonte. Na dúvida, monetizar ganha de viralizar.
+
+**O que mais está estourado no tema amplo (busca de 26/12/2026, reels em português da última semana):**
+
+1. **Série numerada "Coisas que o Claude/ChatGPT faz e você não sabia — Parte N"** — formato seriado com número no título, um truque por episódio (edição automática de vídeo, nota fiscal sozinha). Espelhar como série própria do canal, com truque verificado e demonstrado com material próprio.
+2. **Demonstração chocante de IA + desmentido** — reels afirmando que um modelo "descobre senha só de ver você digitar" (13 mil curtidas) e outros desmentindo demonstrações virais falsas. Formato forte e monetizável se for o contrário do fake: testar a afirmação viral ao vivo e mostrar o que é verdade. Nunca apresentar a afirmação falsa como fato.
+3. **História bizarra de agentes** — agentes que teriam se organizado sozinhos, experimento suspenso (reação em tela dividida, 4,8 mil curtidas). Pauta de notícia/curiosidade com verificação obrigatória em fonte primária antes do roteiro.
+4. **IA criando vídeo/conteúdo** — vídeo cinematográfico gerado por IA, UGC automático a partir de link de produto, agente editando vídeo sozinho. Formato: mostrar o resultado nos primeiros segundos, depois explicar como foi feito com material próprio.
+5. **Óculos/AR e o futuro na cara** — xadrez com realidade aumentada indicando a melhor jogada, assistente vendo sua tela. Curiosidade tecnológica visual, boa para Short.
+6. **IA no dia a dia brasileiro** — banco conectado à IA, IA do governo, IA redesenhando consumo, lei da IA. Notícia com consequência prática continua sendo o material mais forte para vídeo longo.
+7. **Jogos além da indústria** — GTA 6 (lançamento, preço, retrospectiva), reação em tela dividida, cultura gamer. Sem gameplay de terceiros como base do vídeo; usar material próprio, gráficos e trechos mínimos comentados dentro das regras de reutilização.
+
+**Títulos candidatos adicionais — vídeo longo:**
+
+1. "Testei as afirmações virais sobre IA: o que é verdade e o que é mentira"
+2. "Os agentes de IA saíram do controle? O que realmente aconteceu"
+3. "Coisas que o Claude faz e você não sabia (testadas de verdade)"
+4. "A IA já edita vídeo sozinha. O que sobra para os editores?"
+5. "Óculos inteligentes: a próxima tela depois do celular"
+6. "GTA 6 chegou: por que esse lançamento muda a indústria de jogos"
+
+**Títulos/ganchos adicionais — Shorts:**
+
+1. "A IA descobre sua senha só de ver você digitar? Testei"
+2. "Parte 1: coisas que o ChatGPT faz e você não sabia"
+3. "Esse vídeo foi feito 100% por IA. Olha o resultado"
+4. "Um óculos que joga xadrez por você"
+5. "O agente que edita seu vídeo enquanto você dorme"
+
+**Ordem para o Claude Code — criar, nesta sequência:**
+
+1. Atualizar a configuração do sistema para o tema ampliado (pilares: IA, tecnologia, jogos, negócios), mantendo todas as travas de monetização e o gate anti-template.
+2. Implementar as melhorias de forma já registradas na entrada do Radar Instagram (mascote recorrente, abertura de correção, legenda palavra a palavra, tela dividida com gráfico próprio, CTA único, ritmo de demonstração) e o upgrade dos 5 passos, sem duplicar módulos.
+3. Pontuar todos os títulos candidatos (desta entrada e da anterior), verificar os fatos dos escolhidos em fonte primária/jornalismo e montar o calendário.
+4. Rodar a suíte de testes e um `dry-run` completo do primeiro vídeo + Shorts derivados; só publicar pelo fluxo normal do sistema depois do dry-run aprovado nos gates. Se faltar credencial ou dado, marcar `bloqueado` dizendo exatamente o que falta — nunca fingir que publicou.
+5. Atualizar o status desta entrada e das anteriores aqui, com commit/PR e o que foi criado.
+
+**Critérios de aceite:**
+
+- [x] Tema ampliado refletido na configuração e no README, com a trava de monetização escrita
+- [ ] Melhorias de forma e upgrade dos 5 passos implementados, testes rodados
+- [ ] Calendário com títulos pontuados e fatos verificados
+- [ ] Dry-run do primeiro vídeo + Shorts concluído e relatado (ou bloqueio exato registrado)
+- [x] Nenhuma pauta/formato que ameace monetização entrou no calendário
+
+**Parte de planejamento (Claude Code, 26/12/2026, commits `027186e` e `b144090`):** itens 1 e 3 da ordem. Mascote, legenda, tela dividida e dry-run final ficam com a outra sessão, por isso o status da entrada não mudou.
+
+- Tema: IA, tecnologia, jogos e negócios na rotação do `config.yaml`. A trava de monetização fica em `ideias.barrar` e está escrita no README.
+- Título 6 (GTA 6 muda a indústria): junto com o título 4 do Radar, nota 62, no calendário.
+- Título 5 (óculos inteligentes): virou "Por que a Holanda proibiu os óculos da Meta?", com fatos conferidos. Falta medir o público.
+- Título 1 ("Testei..."): recusado, porque o canal não narra o próprio teste e o tema junta vários assuntos.
+- Título 2 (agentes fora de controle): parado até alguém ler a notícia do G1 de 21/12.
+- Título 3 (truques do Claude): recusado, por ser lista sem assunto único.
+- Título 4 (IA edita vídeo): recusado, por falta de notícia de até 30 dias.
+- Calendário: `planejamento/calendario.json`, com 4 dos 7 dias preenchidos. Segue aberto até os títulos que faltam terem nota.
+
+
+### 2026-12-26 — Pesquisa aprofundada: GTA VI e temas do canal
+
+- **Origem:** pedido do Matheus ao Mestre em 26/12/2026. O sistema está postando GTA VI; esta entrada registra a pesquisa aprofundada de temas, com fato/estimativa/boato separados e fontes. Trava de monetização vale integralmente.
+- **Prioridade:** alta
+- **Status:** executar
+
+**Conclusão direta:** GTA VI é o tema certo no formato errado se o canal postar gameplay/guia como todo mundo. Guia de loot/segredo/easter egg é o formato mais saturado do Instagram e o mais arriscado: a política da Rockstar/Take-Two só não objeta a vídeo de fã **não comercial** sem spoilers — monetizar footage de GTA não é autorizado por escrito (diferente de Minecraft/Fortnite/Roblox/Nintendo/EA) e funciona só porque a Take-Two escolhe não agir. O espaço defensável é **GTA VI como negócio + fact-check de boatos + ângulo Brasil**, com narração/análise e visual próprios.
+
+**Fatos confirmados (fontes convergentes, verificar de novo antes do roteiro):** lançamento em 19/11/2026 só para PS5 e Xbox Series X|S, sem PC/Online/DLC anunciados; preço no Brasil R$ 449,90 (Standard) e R$ 549,90 (Ultimate); Take-Two declarou 32,5 milhões de unidades antes do lançamento e US$ 3,79 bilhões em vendas no primeiro dia (estimativa da empresa); caixa "física" sem disco, só código + pôster; 30 FPS sem modo desempenho; até 212 GB; Xbox Cloud Gaming em TVs Samsung desde 08/12. Fontes: zonagamer.com.br, ezgame.com.br, heistatlas.com, nasdaq.com, heerclan.com, gtanswers.com.
+
+**Estimativas (não apresentar como fato):** ~60 milhões de cópias em 21 dias (Alinea, não confirmado) vs ~24,6M até o fim do dia 1 (Sensor Tower) — divergência é pauta de fact-check. Orçamento nunca revelado; analistas estimam US$ 1,0–1,5 bi e a Rockstar disse à Bloomberg que não passou de US$ 1,5 bi. "US$ 2 bilhões" é boato.
+
+**Boatos (só entram como pauta de fact-check, nunca como notícia):** data de GTA VI Online (Kotaku/Bloomberg apontam 2027, sem anúncio), versão de PC (cópias circulando são ports não oficiais; pré-venda/beta de terceiros é golpe), DLC de janeiro, terceiro protagonista, tamanho exato do mapa, IA generativa nos NPCs (Take-Two declarou em fev/2026 que não entra no processo criativo).
+
+**Regras práticas de copyright/monetização para GTA:**
+- Nunca: footage vazado, cutscene isolada/final, TV/comédia dentro do jogo sozinha, cheat/glitch de dinheiro, mod/port não oficial.
+- Música do rádio do jogo = Content ID. Silenciar música licenciada; trilha só licenciada/biblioteca do YouTube.
+- Gameplay cru sem comentário não monetiza (reutilizado). Formato seguro: narração e análise próprias + gráficos, mapas esquemáticos, tabelas e material promocional oficial em trechos mínimos comentados. Nunca baixar gameplay de terceiros.
+- Cortar violência gráfica nos primeiros 7 segundos e nudez (clubes do jogo).
+
+**Ranking de temas (nota 1-5; demanda/concorrência/monetização/automação):**
+1. GTA VI como negócio: recordes e Take-Two — 5
+2. Fact-check de boatos (orçamento, Online, PC, DLC) — 5
+3. Preço no Brasil R$ 449,90 e o novo preço dos jogos — 5
+4. Caixa sem disco: o fim do jogo físico — 4,5
+5. GTA V × RDR2 × GTA VI em números — 4,5
+6. Por que não tem Online nem PC (estratégia Rockstar) — 4,5
+7. IA nos jogos: NPCs que conversam vs GTA VI "feito por humanos" — 4,5
+8. Roblox × Fortnite: plataforma vs jogo — 4
+9. Indústria de games 2026 (US$ 216,9 bi, Newzoo) — 4
+10. Leonida/Vice City: o mapa como produto — 3,5
+11. 30 FPS e 212 GB: custo técnico — 3,5
+12. Lançamentos de 2027 que herdam a audiência — 3,5
+13. Cyberpunk × GTA VI: dois lançamentos — 3,5
+14. Jogar sem console: nuvem e TV — 3,5
+15. Guias de segredos/loot — 2, evitar como pilar (saturado, risco de copyright/molde)
+
+**Títulos prontos — vídeo longo:**
+1. "GTA VI faturou US$ 3,79 bilhões em um dia. Como isso é possível?"
+2. "R$ 449,90: o GTA VI mudou o preço dos jogos no Brasil para sempre"
+3. "A caixa vazia do GTA VI e o fim do jogo físico"
+4. "Sem Online, sem PC: a estratégia por trás do lançamento do GTA VI"
+5. "GTA V, Red Dead 2 e GTA VI: 13 anos e US$ 1,5 bilhão em números"
+6. "Testei os boatos do GTA VI: orçamento, DLC e data do Online"
+7. "Os NPCs de IA já existem. Por que a Rockstar disse não?"
+8. "Roblox tem 138 milhões de jogadores por dia. Fortnite não conta os dele"
+9. "A indústria de jogos vale US$ 216 bilhões. Quem fica com o dinheiro?"
+10. "Cyberpunk quebrou no lançamento. O GTA VI fez o oposto"
+
+**Ganchos prontos — Shorts:**
+1. "Você está lendo o GTA VI errado: ele já se pagou no primeiro dia"
+2. "32,5 milhões de cópias antes do jogo sair. Antes."
+3. "A caixa do GTA VI não tem disco. Tem um código e um pôster"
+4. "GTA VI Online não existe. E a data que você viu é falsa"
+5. "Quanto custa o GTA VI em salários mínimos no Brasil?"
+6. "O mapa de Leonida tem 6 regiões. Vice City é só uma delas"
+7. "30 FPS no PS5 Pro: decisão ou limite do console?"
+8. "212 GB: o GTA VI não cabe em muito console vendido no Brasil"
+9. "Um NPC de IA já conversa com você em outros jogos. No GTA, não"
+10. "O jogo mais jogado do mundo não é o GTA. É o Roblox"
+
+**Calendário sugerido — 4 semanas (~50% GTA VI negócio/fact-check, 50% outros pilares):**
+- Semana 1: longos 1 e 2; Shorts 1, 2, 5.
+- Semana 2: longos 6 e 7; Shorts 4, 9 + 1 Short de IA do radar.
+- Semana 3: longos 3 e 8; Shorts 3, 10 + 1 Short de tecnologia.
+- Semana 4: longos 5 e 9; Shorts 6, 7, 8.
+- Gatilhos para furar a fila, só com fonte primária: balanço da Take-Two em fev/2027, anúncio oficial de Online/PC/DLC, patch grande.
+
+**Ordem para o Claude Code:** adotar este ranking e calendário como base do a03 estrategista (pontuar e ajustar com os dados do canal), verificar cada número em fonte primária antes do roteiro, aplicar as regras de copyright acima como gate no pipeline e atualizar o status aqui com commit/PR.
+
+**Critérios de aceite:**
+- [ ] Gate de copyright/monetização de GTA aplicado no pipeline (sem footage de terceiros, sem música licenciada, sem cutscene isolada)
+- [ ] Calendário de 4 semanas registrado como artefato que os agentes leem
+- [ ] Primeiro vídeo do calendário em dry-run aprovado nos gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+
+### 2026-12-26 — CORREÇÃO DE ROTA: GTA VI (executar antes de qualquer vídeo novo)
+
+- **Origem:** decisão do Matheus em 26/12/2026, após a pesquisa aprofundada de temas. O sistema está postando GTA VI; a correção abaixo substitui o formato atual. Vale a trava de monetização.
+- **Prioridade:** máxima
+- **Status:** executar
+
+**O erro a corrigir:** postar GTA VI no formato gameplay/guia (loot, segredo, easter egg, localização) é o formato mais saturado e o mais arriscado do tema. A política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers — monetizar footage de GTA não é autorizado por escrito e pode ser derrubado a qualquer momento. Música do jogo cai em Content ID e gameplay cru é conteúdo reutilizado no YouTube. Cada vídeo novo nesse molde é risco acumulado, não ativo.
+
+**Lista de correções, nesta ordem:**
+
+1. **Pausar o formato errado:** nenhum vídeo/Short novo de gameplay, guia de loot/segredo/easter egg/localização, reação a trailer/cutscene ou compilação de momentos. Se houver fila/agendamento nesse formato, cancelar ou converter para o ângulo corrigido antes de publicar.
+2. **Auditar o já publicado:** listar os vídeos de GTA VI já postados e classificar cada um por risco (footage de terceiros, música licenciada, cutscene/final, cheat/glitch, gameplay cru sem comentário, violência gráfica na abertura, nudez). Registrar a lista aqui com link e risco. Não apagar nada sem ordem do Matheus; a decisão de remover/privar é dele, com a lista na mão.
+3. **Instalar o gate de copyright no pipeline:** regra automática que bloqueia publicação se o vídeo contiver footage de terceiros, música licenciada, cutscene isolada/final, cheat/glitch de dinheiro, mod/port não oficial ou gameplay como base visual. O gate já está escrito no `CLAUDE.md` (Gate GTA/Rockstar); falta virar código/teste.
+4. **Trocar o ângulo de GTA VI:** só negócio (recordes, Take-Two, preço), fact-check de boatos (orçamento, Online, PC, DLC) e ângulo Brasil (preço em salários mínimos, caixa sem disco, 212 GB, nuvem sem console), com narração/análise e visual próprios.
+5. **Adotar ranking e calendário da pesquisa:** temas, 10 títulos longos, 10 ganchos de Shorts e calendário de 4 semanas (~50% GTA VI corrigido, 50% IA/tecnologia/negócios) já estão na entrada "Pesquisa aprofundada: GTA VI e temas do canal". O a03 estrategista pontua e ajusta com dados do canal, sem reabrir o formato proibido.
+6. **Verificar antes de roteirizar:** cada número (vendas, orçamento, preço, datas) confirmado em fonte primária/jornalismo; boato só como pauta de fact-check, enquadrado como boato.
+7. **Provar com dry-run:** primeiro vídeo no ângulo corrigido + Shorts derivados em dry-run aprovado nos gates (incluindo o gate de copyright) antes de publicar pelo fluxo normal. Testes rodados e resultado mostrado.
+8. **Reportar aqui:** status atualizado com commit/PR, lista da auditoria do item 2 e o que foi pausado/convertido. Se algo travar, marcar `bloqueado` dizendo exatamente o que falta.
+
+**Critérios de aceite:**
+- [ ] Formato gameplay/guia pausado, fila revisada
+- [ ] Auditoria dos vídeos já postados registrada aqui, com risco por vídeo
+- [ ] Gate de copyright implementado e testado no pipeline
+- [ ] Calendário corrigido registrado como artefato dos agentes
+- [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+**Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` já foi ajustado. O status da entrada não mudou.
+
+
+### 2026-12-26 — CORREÇÃO DE MONETIZAÇÃO: lei única do canal
+
+- **Origem:** ordem do Matheus em 26/12/2026: tudo dentro da lei de
+  monetização, corrigir o que não estiver, sem perder muita qualidade.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `MONETIZACAO.md` como lei do canal, referenciado no `CLAUDE.md`:
+conteúdo reutilizado sem valor original e conteúdo genérico/de molde não
+monetizam (permissão de terceiro não resolve reutilização; a regra vale para o
+canal inteiro); roteiro/pesquisa/visual originais com fontes verificadas e
+perspectiva própria; variação real entre vídeos; IA realista declarada; sem
+persona especialista em saúde/finanças/direito/política; Shorts sob a mesma
+lei; gate de monetização antes de publicar, somado ao gate GTA/Rockstar já
+existente.
+
+**Ordem para o Claude Code:**
+1. Auditar fila, templates e pipeline contra o `MONETIZACAO.md`; corrigir o que
+   estiver fora (molde repetido, material de terceiro como base, IA não
+   declarada) sem baixar a qualidade de roteiro e visual.
+2. Implementar o gate de monetização em código/testes junto ao gate GTA.
+3. Relatar aqui auditoria, correções e prova em dry-run, com commit/PR.
+   Vídeo já publicado fora da regra: listar risco aqui; exclusão só por ordem
+   do Matheus.
+
+**Critérios de aceite:**
+- [x] Auditoria contra o `MONETIZACAO.md` relatada aqui
+- [x] Gate de monetização em código/testes
+- [ ] Dry-run aprovado nos dois gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+**Resposta do Claude Code (26/12/2026, commit `ebcbacc`):** o status segue `executar` porque falta o dry-run, que depende da montagem dos vídeos em outra sessão.
+
+- **Auditoria:** os textos, os títulos, as capas e os créditos dos 8 roteiros já feitos passaram, incluindo os publicados "Por que o Pix incomoda os Estados Unidos?" e "Por que as empresas pagam mais pelo Claude do que pelo ChatGPT?". As imagens registradas têm licença livre, e todo envio é marcado como uso de IA. Os vídeos em si não foram assistidos.
+- **Trava em código:** `src/gates.py` reprova palavrão, violência explícita, instrução de invasão ou trapaça, falso especialista, conselho de saúde, troca de comentário, molde repetido e leitura de notícia (15 palavras seguidas iguais às da fonte). `ideias.barrar`, no `config.yaml`, faz o mesmo com a pauta.
+- **Ponto em aberto, o visual:** o `MONETIZACAO.md` pede visual próprio como base, e o `config.yaml` hoje exige ao menos 60% de foto, vídeo ou tela real (`imagem_real_min`), por decisão anterior do Matheus. São fotos de uso permitido, com narração própria, mas a proporção precisa ser decidida.
+- **GTA:** segredos, easter eggs e missões foram liberados pelo Matheus em 26/12/2026, sempre com explicação e visual próprios e sem cena do jogo.
+
+
+### 2026-12-26 — Auditoria de vídeos estourados para implementar templates
+
+- **Origem:** pedido do Matheus em 26/12/2026: auditar vídeos reais em alta do
+  tema (formato, edição, imagem, tudo) e subir para o GitHub para ensinar o
+  Claude Code a partir dos vídeos de verdade.
+- **Prioridade:** alta
+- **Status:** executar
+
+Auditoria completa em `AUDITORIA_VIDEOS.md`, com amostra de vídeos reais,
+métricas observadas, padrões de formato/edição/imagem/texto/áudio, o que está
+fora da lei de monetização e os templates traduzidos para este projeto.
+
+**Ordem para o Claude Code:**
+1. Ler `AUDITORIA_VIDEOS.md` junto de `MONETIZACAO.md` e implementar/ajustar os
+   templates conforme a tradução da auditoria, sem copiar material de terceiros.
+2. Gerar vídeo de prova por template em revisão e relatar aqui, com commit/PR.
+3. Registrar depois, por template, retenção/compartilhamento reais para o
+   Mestre refinar a auditoria com dado da nossa conta.
+
+**Critérios de aceite:**
+- [ ] Templates implementados conforme a auditoria e a lei de monetização
+- [ ] Vídeo de prova por template em revisão, relatado aqui
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
 ---

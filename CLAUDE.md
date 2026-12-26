@@ -1,6 +1,6 @@
 # CLAUDE.md — Império em Jogo
 
-Sistema automático de canal de YouTube em pt-BR: documentários curtos e originais sobre como empresas que atuam no Brasil ganham dinheiro, cresceram, quase quebraram ou mudaram um mercado. Pipeline de agentes em `src/agents/` (a01 radar → a11 reaproveitador), entrada por `python main.py` (`radar`, `dry-run`, `run`, `analisar`, `status`), configuração em `config.yaml`, segredos só em `.env` (nunca no Git).
+Sistema automático de canal de YouTube em pt-BR sobre **tecnologia, inteligência artificial (Claude, ChatGPT e concorrentes), jogos e negócios** — não é mais só sobre empresas. Formatos: documentários e histórias (empresas, guerras de mercado, como ganha dinheiro), notícias e novidades de IA/tecnologia com consequência prática, demonstrações e curiosidades verificadas, bastidores de agentes/automação e cultura/indústria de jogos. Tudo com pesquisa, roteiro e visual próprios. Pipeline de agentes em `src/agents/` (a01 radar → a11 reaproveitador), entrada por `python main.py` (`radar`, `dry-run`, `run`, `analisar`, `status`), configuração em `config.yaml`, segredos só em `.env` (nunca no Git).
 
 ## Ponte com o Mestre — LEIA EM TODA SESSÃO
 
@@ -17,9 +17,20 @@ Protocolo obrigatório no início de **toda** sessão do Claude Code neste proje
 
 ## Regras do projeto (não negociáveis)
 
-- **Preserve a base.** Melhorias entram como upgrade sobre o pipeline existente. Não reconstrua, não troque o nicho, não duplique módulo que já existe sem justificar.
+- **Separação de projetos:** este repositório é só o canal do YouTube (tecnologia, IA, jogos e negócios, vídeo longo + Shorts). O projeto TikTok (podcast, jogos e cortes de streamers) vive no repositório `TIKTOK`, com ponte e radar próprios. Pauta de corte de streamer/podcast não entra aqui; pauta deste canal não entra lá. Não misturar conteúdo, calendário nem métricas entre os dois.
+- **Preserve a base.** Melhorias entram como upgrade sobre o pipeline existente. Não reconstrua e não duplique módulo que já existe sem justificar. O tema do canal é amplo (tecnologia, IA, jogos e negócios); o que não muda são as travas de monetização abaixo.
+- **Monetização é trava, não preferência.** Nunca produzir conteúdo que tire ou ameace a monetização: nada de conteúdo em massa no mesmo molde (política de conteúdo inautêntico), nada de reutilizar vídeo/áudio/gameplay/música de terceiros como base, nada de notícia falsa ou demonstração inventada de IA apresentada como fato, nada de deepfake enganoso, nada de promessa de ganho fácil, nada de clickbait que o vídeo não entrega. Tendência do Instagram é sinal de pauta e formato, nunca fonte nem material para copiar. Na dúvida entre viralizar e monetizar, monetizar ganha.
 - **Originalidade e monetização:** tendência e estrutura de vídeos de referência inspiram pauta e molde; tese, roteiro, pesquisa e visual são criação própria. Nada de copiar, traduzir ou parafrasear de perto conteúdo alheio, e nada de conteúdo em massa no mesmo molde (gate anti-template em `src/gates.py`).
+- **Gate GTA/Rockstar:** a política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers; monetizar footage de GTA não é autorizado por escrito. Portanto: proibido gameplay cru, footage vazado ou de terceiros, cutscene isolada/final, TV/comédia dentro do jogo sozinha, cheat/glitch de dinheiro, mod/port não oficial e música licenciada do jogo (Content ID). GTA entra como negócio, fact-check de boatos, ângulo Brasil e também segredos, easter eggs e missões (liberados pelo Matheus em 26/12/2026), sempre com narração/análise e visual próprios (gráficos, mapas esquemáticos, tabelas) e material promocional oficial em trechos mínimos comentados. Cortar violência gráfica nos primeiros 7 segundos e nudez.
 - **Fact-check:** cada número do roteiro aponta para uma fonte no dossiê. Sem fonte, fora do roteiro. Não é recomendação de investimento.
 - **Sem inventar dado:** decisão sem número e link não vale. Se faltar credencial ou a API falhar, pare o módulo, registre e diga exatamente o que falta — nunca finja que publicou.
 - **Segredos:** chaves só em `.env`/Secrets do GitHub. Custos registrados, respeitar o teto em `config.yaml` e as cotas das APIs oficiais.
 - **Testes:** rode a suíte em `tests/` após mudanças e mostre o resultado. Mudança sem teste rodado não está pronta.
+
+## Monetização: lei do canal (prevalece sobre tudo)
+
+Leia e siga o `MONETIZACAO.md` deste repositório antes de produzir ou publicar qualquer vídeo. Resumo: nada de conteúdo reutilizado sem valor original significativo, nada de molde genérico/produzido em massa, roteiro e visual originais com fontes verificadas, IA realista declarada, sem persona especialista em tema sensível. Instrução anterior em conflito com isso está revogada.
+
+## Auditoria de vídeos estourados (referência de forma)
+
+Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de vídeos reais em alta do tema (formato, edição, imagem, texto, áudio), o que copiar da forma, o que está fora da lei de monetização e os templates traduzidos para o canal. Copiar forma, nunca material de terceiros.

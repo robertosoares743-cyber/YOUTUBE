@@ -49,6 +49,30 @@ empresas:
   - {nome: Google, termos: [Google, Alphabet, Gemini], busca: Gemini IA, cvm: null, setor: inteligência artificial}
   - {nome: Microsoft, termos: [Microsoft, Copilot], cvm: null, setor: inteligência artificial}
   - {nome: Nvidia, termos: [Nvidia], cvm: null, setor: chips}
-  - {nome: Meta, termos: [Meta AI, WhatsApp, Instagram], cvm: null, setor: tecnologia}
+  - {nome: Meta, termos: [Meta AI, WhatsApp, Instagram], busca: WhatsApp novidade, cvm: null, setor: tecnologia}
   - {nome: Amazon, termos: [Amazon, AWS], busca: Amazon empresa, cvm: null, setor: tecnologia}
   - {nome: Totvs, termos: [Totvs], cvm: TOTVS, setor: tecnologia}
+  - {nome: Apple, termos: [iPhone, Apple], busca: iPhone novo, cvm: null, setor: tecnologia}
+  - {nome: Samsung, termos: [Samsung, Galaxy], busca: Samsung Galaxy novo, cvm: null, setor: tecnologia}
+  - {nome: Tesla e SpaceX, termos: [Tesla, SpaceX, Starlink], busca: Starlink Brasil, cvm: null, setor: tecnologia}
+  - {nome: Robôs humanoides, termos: [robô humanoide, robôs humanoides, robô, robôs], busca: robô humanoide, cvm: null, setor: tecnologia}
+  - {nome: DeepSeek, termos: [DeepSeek], cvm: null, setor: inteligência artificial}
+  # jogos: o setor "jogos" leva o vídeo para o pilar G e para a categoria 20 do YouTube
+  - {nome: GTA VI, termos: [GTA VI, GTA 6, GTA6, GTA Online, Rockstar], busca: GTA 6 Rockstar, cvm: null, setor: jogos}
+  - {nome: Minecraft, termos: [Minecraft], cvm: null, setor: jogos}
+  - {nome: Roblox, termos: [Roblox], cvm: null, setor: jogos}
+  - {nome: Fortnite, termos: [Fortnite], cvm: null, setor: jogos}
+  - {nome: Free Fire, termos: [Free Fire], cvm: null, setor: jogos}
+  - {nome: EA Sports FC, termos: [EA Sports FC, EA FC, FC 27], busca: EA FC 27, cvm: null, setor: jogos}
+  - {nome: Call of Duty, termos: [Call of Duty, Warzone], cvm: null, setor: jogos}
+  - {nome: Pokémon, termos: [Pokémon, Pokemon], busca: Pokémon jogo novo, cvm: null, setor: jogos}
+  - {nome: Zelda, termos: [Zelda], busca: Zelda jogo, cvm: null, setor: jogos}
+  - {nome: Resident Evil, termos: [Resident Evil], cvm: null, setor: jogos}
+  - {nome: God of War, termos: [God of War], cvm: null, setor: jogos}
+  - {nome: Elden Ring, termos: [Elden Ring], cvm: null, setor: jogos}
+  - {nome: Red Dead Redemption, termos: [Red Dead], busca: Red Dead Redemption, cvm: null, setor: jogos}
+  - {nome: The Witcher, termos: [The Witcher], busca: The Witcher 4, cvm: null, setor: jogos}
+  - {nome: Nintendo, termos: [Nintendo, Switch 2], busca: Nintendo Switch 2, cvm: null, setor: jogos}
+  - {nome: PlayStation, termos: [PlayStation, PS5, PS6], busca: PlayStation 5 novidade, cvm: null, setor: jogos}
+  - {nome: Xbox, termos: [Xbox, Game Pass], busca: Xbox novidade, cvm: null, setor: jogos}
+  - {nome: Steam, termos: [Steam, Valve], busca: Steam Valve, cvm: null, setor: jogos}

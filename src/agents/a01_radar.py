@@ -1,4 +1,4 @@
-"""Agente 1: o que está em alta no noticiário de negócios e no YouTube brasileiro."""
+"""Agente 1: o que está em alta em IA, jogos, tecnologia e negócios, nas notícias e no YouTube brasileiro."""
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -9,7 +9,7 @@ import requests
 
 from ..core import config, youtube
 from ..core.db import agora
-from ..core.erros import FaltaCredencial
+from ..core.erros import ErroModulo, FaltaCredencial
 
 UA = {"User-Agent": "Mozilla/5.0 (compatible; RSSReader/1.0)"}
 
@@ -95,6 +95,7 @@ def videos_youtube(ctx):
     desde = (datetime.now(timezone.utc) - timedelta(days=cfg["janela_dias"])).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids = []
     for q in cfg["buscas_youtube"]:
+        youtube.gastar(ctx, "search", youtube.BUSCA)
         r = yt.search().list(part="id", q=q, type="video", order="viewCount", maxResults=50,
                              regionCode=ctx.cfg["canal"]["regiao"], relevanceLanguage="pt",
                              publishedAfter=desde).execute()
@@ -102,10 +103,12 @@ def videos_youtube(ctx):
     ids = list(dict.fromkeys(ids))
     videos = []
     for n in range(0, len(ids), 50):
+        youtube.gastar(ctx, "videos")
         videos += yt.videos().list(part="snippet,statistics,contentDetails",
                                    id=",".join(ids[n:n + 50])).execute().get("items", [])
     canais, cids = {}, list({v["snippet"]["channelId"] for v in videos})
     for n in range(0, len(cids), 50):
+        youtube.gastar(ctx, "channels")
         for c in yt.channels().list(part="statistics", id=",".join(cids[n:n + 50])).execute().get("items", []):
             canais[c["id"]] = int(c["statistics"].get("subscriberCount", 0))
     saida, ref = [], datetime.now(timezone.utc)
@@ -118,7 +121,7 @@ def videos_youtube(ctx):
         insc = canais.get(s["channelId"], 0)
         saida.append({"id": v["id"], "titulo": s["title"], "canal": s["channelTitle"],
                       "publicado": pub.isoformat(), "duracao_s": segundos(v["contentDetails"].get("duration")),
-                      "views": views, "views_hora": round(views / horas, 1),
+                      "idioma": s.get("defaultAudioLanguage") or s.get("defaultLanguage"), "views": views, "views_hora": round(views / horas, 1),
                       "janela": "24h" if horas <= 24 else "72h" if horas <= 72 else "7d",
                       "outlier": round(views / insc, 2) if insc else None,
                       "crescimento": views - ant[0]["views"] if ant else None,
@@ -130,9 +133,12 @@ def videos_youtube(ctx):
 def publico(ctx, termos, busca=None, yt=None):
     """Quanta gente assiste a vídeos sobre isso: mediana dos longos mais vistos em 30 dias com o assunto no título."""
     yt = yt or youtube.consulta()
+    youtube.gastar(ctx, "search", youtube.BUSCA)
+    youtube.gastar(ctx, "videos")
     desde = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids = [i["id"]["videoId"] for i in yt.search().list(
         part="id", q=busca or termos[0], type="video", order="viewCount", maxResults=50, regionCode=ctx.cfg["canal"]["regiao"],
+        videoDuration="medium",  # de 4 a 20 minutos, o formato do canal; sem isso, Shorts tomam a lista
         relevanceLanguage="pt", publishedAfter=desde).execute().get("items", [])]
     achados = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute().get("items", []) if ids else []
     pads, longos = [re.compile(padrao(t).pattern, re.I) for t in termos], []
@@ -140,12 +146,15 @@ def publico(ctx, termos, busca=None, yt=None):
         s = v["snippet"]
         lingua = s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "pt"
         dura = segundos(v["contentDetails"].get("duration"))
-        # transmissão de horas é jogo ou evento, não vídeo sobre o assunto
+        # transmissão de horas é partida ou evento ao vivo, não vídeo sobre o assunto
         if lingua.startswith("pt") and 180 < dura <= 5400 and any(p.search(s["title"]) for p in pads):
-            longos.append((int(v["statistics"].get("viewCount", 0)), s["title"]))
-    longos.sort(reverse=True)
-    return {"videos": len(longos), "mediana": round(median(x for x, _ in longos)) if longos else 0,
-            "exemplos": [{"titulo": t, "views": x} for x, t in longos[:3]]}
+            longos.append({"titulo": s["title"], "views": int(v["statistics"].get("viewCount", 0)), "url": f"https://youtu.be/{v['id']}"})
+    return {**resumo_publico(longos), "achados": longos}
+
+
+def resumo_publico(videos):
+    videos = sorted(videos, key=lambda v: -v["views"])
+    return {"videos": len(videos), "mediana": round(median(v["views"] for v in videos)) if videos else 0, "exemplos": videos[:3]}
 
 
 def executar(ctx, _=None):
@@ -155,7 +164,7 @@ def executar(ctx, _=None):
         ctx.aviso(f"Radar: feed {nome} não respondeu ({erro})")
     try:
         videos, falta = videos_youtube(ctx), None
-    except FaltaCredencial as e:
+    except (FaltaCredencial, ErroModulo) as e:
         videos, falta = None, str(e)
         ctx.aviso(f"Radar sem YouTube: {e}")
     log.info("noticias=%s videos=%s falhas=%s", len(itens), len(videos or []), falhas)

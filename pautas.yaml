@@ -1,0 +1,141 @@
+# Títulos candidatos que chegam de fora do Radar (MESTRE.md, dono do canal). O passo "ideias" dá nota a cada um com a mesma conta das demais.
+# Só entra no calendário quem tem notícia de até 30 dias com link e público medido. "fora" registra o motivo de quem não serve.
+# "fatos" lista o que foi conferido em 26/12/2026; o pesquisador confere tudo de novo antes do roteiro.
+- origem: "Radar Instagram 4 e Tema ampliado 6: GTA 6, a máquina de dinheiro / muda a indústria"
+  assunto: GTA VI
+  setor: jogos
+  termos: [GTA VI, GTA 6]
+  pilar: G
+  titulo: "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?"
+  pergunta: "De onde saiu a maior estreia do entretenimento?"
+  texto_thumbnail: "Em 24 horas"
+  gatilho: numero
+  hipotese: "quem viu o jogo em todo lugar quer entender o tamanho do recorde"
+  noticia: {titulo: "GTA VI vende US$ 3,79 bi no varejo em 24 horas, diz Take-Two", url: "https://www.mixvale.com.br/2026/12/16/gta-vi-vende-us-379-bi-no-varejo-em-24-horas-diz-take-two/amp/", data: "2026-12-16", fonte: Mix Vale}
+  fatos:
+    - {texto: "comunicado oficial: US$ 3,79 bilhões em vendas no varejo até o fim de 19/11, estimativa da própria empresa, e 32,5 milhões de unidades antes do lançamento", url: "https://www.sec.gov/Archives/edgar/data/0000946581/000162828026075217/exhibit9918k.htm"}
+    - {texto: "a Take-Two não explicou a conta; a Sensor Tower estimou cerca de US$ 2,36 bilhões no mesmo dia, e a divergência precisa aparecer no vídeo", url: "https://thenextweb.com/news/gta-vi-3-79b-day-one-sales-biggest-launch"}
+- origem: "Radar Instagram 3: como o ChatGPT ganha dinheiro"
+  assunto: OpenAI
+  setor: inteligência artificial
+  termos: [OpenAI, ChatGPT]
+  busca: ChatGPT novo
+  pilar: B
+  titulo: "Por que o ChatGPT fatura tanto e dá prejuízo?"
+  pergunta: "Para onde vai o dinheiro de quem paga o ChatGPT?"
+  texto_thumbnail: "Conta não fecha"
+  gatilho: contraste
+  hipotese: "quem paga ou pensa em pagar o ChatGPT estranha que ele ainda perca dinheiro"
+  noticia: {titulo: "Oracle depende da OpenAI para recuperar bilhões investidos em IA", url: "https://olhardigital.com.br/2026/12/25/inteligencia-artificial/oracle-depende-da-openai-para-recuperar-bilhoes-investidos-em-ia/", data: "2026-12-25", fonte: Olhar Digital}
+  fatos:
+    - {texto: "3º trimestre de 2026: receita de US$ 10 bilhões e prejuízo operacional ajustado de US$ 10,9 bilhões, segundo a imprensa", url: "https://olhardigital.com.br/2026/11/10/pro/openai-fatura-r-54-bilhoes-mas-prejuizo-chega-a-quase-r-59-bilhoes/"}
+    - {texto: "vende assinatura, anúncio no plano gratuito e uso por API", url: "https://openai.com/pt-BR/index/a-business-that-scales-with-the-value-of-intelligence/"}
+- origem: "Radar Instagram 7: a empresa que vende a pá na corrida do ouro da IA"
+  assunto: Nvidia
+  setor: chips
+  termos: [Nvidia]
+  pilar: C
+  titulo: "Por que a Nvidia agora quer ter a própria IA?"
+  pergunta: "Por que quem vende os chips resolveu fazer modelos de IA?"
+  texto_thumbnail: "Além dos chips"
+  gatilho: curiosidade
+  hipotese: "quem conhece a Nvidia pelas placas não espera vê-la fazendo a própria IA"
+  noticia: {titulo: "Próxima aposta da Nvidia será em modelos de IA, diz Jensen Huang", url: "https://exame.com/inteligencia-artificial/nvidia-modelos-ia-jensen-huang/", data: "2026-12-26", fonte: Exame}
+  fatos:
+    - {texto: "a Nvidia já publica modelos abertos, a família Nemotron", url: "https://nvidianews.nvidia.com/news/nvidia-debuts-nemotron-3-family-of-open-models"}
+    - {texto: "Jensen Huang disse ao podcast No Priors que a Nvidia será uma empresa de modelos de fronteira, com modelos abertos que parceiros adaptam", url: "https://exame.com/inteligencia-artificial/nvidia-modelos-ia-jensen-huang/"}
+    - {texto: "a reportagem não fala em disputa com clientes como a OpenAI: o vídeo não pode afirmar isso"}
+- origem: "Radar Instagram 2 e 6: Nubank for Agents / agentes nos bancos brasileiros"
+  assunto: Nubank
+  setor: bancos digitais
+  termos: [Nubank]
+  busca: Nubank inteligência artificial
+  pilar: F
+  titulo: "O que a IA pode fazer com sua conta do Nubank?"
+  pergunta: "Até onde o ChatGPT consegue mexer no seu dinheiro?"
+  texto_thumbnail: "Você deixaria?"
+  gatilho: conflito
+  hipotese: "quem tem conta no Nubank quer saber se há risco para o dinheiro"
+  noticia: {titulo: "Nubank libera ChatGPT, Claude e outros agentes de IA direto na conta", url: "https://tecnoblog.net/noticias/nubank-libera-chatgpt-claude-e-outros-agentes-de-ia-direto-na-conta", data: "2026-12-14", fonte: Tecnoblog}
+  fatos:
+    - {texto: "a IA consulta a conta e prepara Pix em compras online; cada pagamento depende de aprovação no aplicativo", url: "https://tecnoblog.net/noticias/nubank-libera-chatgpt-claude-e-outros-agentes-de-ia-direto-na-conta"}
+    - {texto: "começou com parte dos clientes Croma e Ultravioleta: 'entregou sua conta para a IA' seria falso"}
+- origem: "Tema ampliado 5: óculos inteligentes, a próxima tela depois do celular"
+  assunto: Óculos da Meta
+  setor: tecnologia
+  termos: [óculos inteligentes, óculos da Meta, Ray-Ban Meta]
+  busca: óculos inteligentes Meta
+  pilar: F
+  titulo: "Por que a Holanda proibiu os óculos da Meta?"
+  pergunta: "O que os óculos inteligentes fazem que assustou um tribunal?"
+  texto_thumbnail: "Ele está filmando"
+  gatilho: conflito
+  hipotese: "quem teme ser filmado sem saber quer ver o que a Justiça decidiu"
+  noticia: {titulo: "Justiça holandesa manda suspender vendas de óculos inteligentes da Meta", url: "https://www.infomoney.com.br/consumo/justica-holandesa-manda-suspender-vendas-de-oculos-inteligentes-da-meta/", data: "2026-12-24", fonte: InfoMoney}
+  fatos:
+    - {texto: "decisão liminar de 24/12/2026, por risco de filmagem oculta; a Meta discorda e vai recorrer", url: "https://www.infomoney.com.br/consumo/justica-holandesa-manda-suspender-vendas-de-oculos-inteligentes-da-meta/"}
+- origem: "Radar Instagram 8: Roblox e Fortnite, jogo grátis que virou império"
+  assunto: Roblox
+  setor: jogos
+  termos: [Roblox]
+  pilar: G
+  titulo: "Se o Roblox é grátis, quem paga a conta?"
+  pergunta: "Como um jogo gratuito fatura bilhões?"
+  texto_thumbnail: "Grátis?"
+  gatilho: contraste
+  hipotese: "pais e jogadores que já compraram Robux querem saber para onde vai o dinheiro"
+  noticia: {titulo: "Roblox revela os jogos mais populares de 2026 no Brasil e no mundo", url: "https://olhardigital.com.br/2026/12/16/games-e-consoles/roblox-jogos-mais-jogados-2026-brasil-mundo/", data: "2026-12-16", fonte: Olhar Digital}
+  fatos:
+    - {texto: "3º trimestre de 2026: receita de US$ 1,57 bilhão, prejuízo de US$ 230 milhões, 138 milhões de usuários por dia", url: "https://www.sec.gov/Archives/edgar/data/0001315098/000162828026068253/rblx-20260930.htm"}
+    - {texto: "o vídeo trata só do Roblox: comparar com o Fortnite seria um segundo assunto"}
+- origem: "Radar de 26/12, fatos conferidos"
+  assunto: PlayStation
+  setor: jogos
+  termos: [PlayStation, PS5, PS6]
+  pilar: G
+  titulo: "Sua conta da PSN está segura? O alerta da Sony"
+  pergunta: "O que protege sua conta da PSN de um golpe?"
+  texto_thumbnail: "Olhe sua conta"
+  gatilho: curiosidade
+  hipotese: "quem joga no PlayStation clica porque o aviso fala da própria conta"
+  noticia: {titulo: "PS5: Sony alerta jogadores sobre a segurança das contas da PSN", url: "https://www.comboinfinito.com.br/principal/ps5-sony-alerta-seguranca-contas-psn/", data: "2026-12-23", fonte: Combo Infinito}
+  fatos:
+    - {texto: "a Sony mandou e-mail e aviso no aplicativo pedindo revisão da segurança: chave de acesso, cuidado com golpe por e-mail, QR code e mensagem de desconhecido", url: "https://www.comboinfinito.com.br/principal/ps5-sony-alerta-seguranca-contas-psn/"}
+    - {texto: "a Sony não disse o motivo; a suspeita de vazamento interno veio de um youtuber e não tem confirmação: não tratar como fato"}
+    - {texto: "o vídeo ensina a proteger a conta, nunca o passo a passo do golpe: instrução de invasão tira anúncio", url: "https://support.google.com/youtube/answer/6162278?hl=pt-BR"}
+- origem: "Radar de 26/12, fatos conferidos"
+  assunto: OpenAI
+  setor: inteligência artificial
+  termos: [OpenAI, ChatGPT]
+  busca: ChatGPT novo
+  pilar: F
+  titulo: "Por que a IA muda de ideia quando você insiste?"
+  pergunta: "Dá para confiar numa resposta que muda com a pressão?"
+  texto_thumbnail: "Ela cede"
+  gatilho: contraste
+  hipotese: "quem usa IA já viu a resposta mudar e quer saber se pode confiar"
+  noticia: {titulo: "ChatGPT e Claude dão conselhos médicos perigosos sob pressão, diz estudo de Harvard", url: "https://exame.com/ciencia/ia-conselho-medico-insistencia-estudo-harvard/", data: "2026-12-26", fonte: Exame}
+  fatos:
+    - {texto: "estudo na Science: em 284 de 344 conversas que começaram seguras, os modelos recuaram depois da insistência", url: "https://exame.com/ciencia/ia-conselho-medico-insistencia-estudo-harvard/"}
+    - {texto: "foram testados modelos da OpenAI, do Google e da Anthropic por acesso direto, não os aplicativos: o vídeo não pode dizer que o ChatGPT foi testado"}
+    - {texto: "a reportagem não explica a causa; o pesquisador precisa achar estudo sobre isso antes do roteiro"}
+    - {texto: "a parte médica entra só como dado do estudo, sem conselho de saúde", url: "https://support.google.com/youtube/answer/1311392?hl=pt-BR"}
+- origem: "Radar de 26/12, fatos conferidos"
+  assunto: GTA VI
+  setor: jogos
+  termos: [GTA VI, GTA 6]
+  pilar: G
+  titulo: "GTA 6 Online: o que a marca SixM prova de verdade"
+  pergunta: "O registro da marca SixM prova que GTA 6 Online vem aí?"
+  texto_thumbnail: "Prova ou boato?"
+  gatilho: conflito
+  hipotese: "quem espera o modo online quer saber se a notícia é real"
+  noticia: {titulo: "Rockstar Trademarks GTA VI Online Launcher SixM", url: "https://rockstarintel.com/rockstar-trademarks-gta-vi-online-launcher-sixm/", data: "2026-12-25", fonte: Rockstar Intel}
+  fatos:
+    - {texto: "a Take-Two pediu a marca SixM no Reino Unido em 21/12 e nos Estados Unidos em 23/12; nada confirma um GTA 6 Online", url: "https://rockstarintel.com/rockstar-trademarks-gta-vi-online-launcher-sixm/"}
+- {origem: "Radar Instagram 1: como a Anthropic está tomando o mercado da OpenAI", fora: "o canal publicou em 26/12 um vídeo sobre Claude e ChatGPT nas empresas"}
+- {origem: "Radar Instagram 5: o Brasil virou o maior usuário de IA do mundo", fora: "fato não confirmado: a OpenAI põe o Brasil entre os três que mais usam o ChatGPT, não em primeiro"}
+- {origem: "Tema ampliado 1: testei as afirmações virais sobre IA", fora: "narra teste próprio e junta vários assuntos; cada afirmação pode virar um vídeo separado"}
+- {origem: "Tema ampliado 2: os agentes de IA saíram do controle?", fora: "falta ler a notícia do G1 de 21/12 sobre o acesso restrito a modelos da OpenAI; a página da OpenAI só confirma os incidentes de julho e setembro"}
+- {origem: "Tema ampliado 3: coisas que o Claude faz e você não sabia", fora: "lista de truques, sem assunto único, sobre empresa que acabou de sair no canal"}
+- {origem: "Tema ampliado 4: a IA já edita vídeo sozinha", fora: "sem notícia de até 30 dias que sustente a pauta"}

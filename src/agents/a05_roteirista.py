@@ -3,6 +3,7 @@ from .. import cenas_proprias, direcao, gates
 from ..animacao import ACOES, BRASIL, CATALOGO
 from ..core import llm
 from ..core.erros import GateReprovado
+from .a14_anatomia import instrucoes
 from ..ganchos import GANCHOS
 from ..variacao import RITMOS
 
@@ -15,6 +16,7 @@ BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, tit
                 fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
 SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
 HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
+LOOP = llm.obj(pergunta=llm.TXT, abre_bloco={"type": "integer"}, fecha_bloco={"type": "integer"})
 REVISAO = llm.obj(desvios=llm.lista(llm.TXT))
 REVISOR = """Você é um espectador brasileiro impaciente e revisa o roteiro de um vídeo. O vídeo tem um assunto e uma pergunta.
 Liste em "desvios", com o bloco e o motivo, só problemas reais:
@@ -24,11 +26,11 @@ Liste em "desvios", com o bloco e o motivo, só problemas reais:
 - título de bloco ou Short sobre outro assunto;
 - assunto que não afeta nem desperta curiosidade em quem não trabalha na área.
 Se o vídeo se sustenta do começo ao fim, devolva a lista vazia."""
-ESQUEMA = llm.obj(historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), cta=llm.TXT, shorts=llm.lista(SHORT))
+ESQUEMA = llm.obj(historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), loops=llm.lista(LOOP), cta=llm.TXT, shorts=llm.lista(SHORT))
 
-SISTEMA = f"""Você escreve vídeos em português brasileiro sobre empresas, tecnologia e inteligência artificial aplicada,
-para adultos de 25 a 44 anos. O canal mostra como as empresas funcionam por dentro, que sistemas usam e o que a IA já
-faz de verdade nelas. Tom de narrador curioso e preciso: nunca guru, nunca especialista financeiro, nunca "a IA vai mudar tudo".
+SISTEMA = f"""Você escreve vídeos em português brasileiro sobre o que está em alta em inteligência artificial, jogos, tecnologia e empresas,
+para adultos de 18 a 44 anos. O canal mostra o que a IA já faz de verdade, os segredos e as novidades dos jogos e como as
+empresas funcionam por dentro. Tom de narrador curioso e preciso: nunca guru, nunca especialista financeiro, nunca "a IA vai mudar tudo".
 
 Por pilar:
 - IA na prática: um sistema construído e testado por nós. Ordem: o problema de uma empresa comum, o pedido feito à IA, a
@@ -36,6 +38,11 @@ Por pilar:
   dados são fictícios. O foco é o que o sistema resolve para a empresa, não os passos de quem o construiu.
 - Por dentro do sistema: parta do que o cliente vê e revele o sistema por trás: o que ele faz, quanto custa ou rende, o que
   deu errado. Separe o que a empresa declara do que terceiros mediram.
+- Jogos em alta: um segredo, uma missão, uma novidade ou uma mudança do jogo. Diga cedo o que o jogador vai ver ou conseguir e
+  onde fica; mostre o caminho em ordem, cada ponto marcado no mapa ou descrito pelo lugar; avise de spoiler antes dele. Separe o
+  que o estúdio confirmou, o que jogadores já mostraram e o que é boato. Não invente comando, código, lugar nem recompensa.
+  Não descreva cena do jogo como se ela estivesse na tela: as imagens são fotos reais, mapas e desenhos próprios.
+  Em GTA e outros jogos da Rockstar, segredo, easter egg e missão podem entrar, sempre com explicação própria: nada de vazamento, trapaça, mod ou final da história.
 - Ascensão e queda, Como ganha dinheiro, A decisão, Guerra de empresas: conte o negócio e reserve um bloco para o papel da
   tecnologia, quando houver fato que o sustente.
 Ao comparar IAs de empresas diferentes, use só números de terceiros. Explique cada termo técnico na primeira vez, com um exemplo.
@@ -63,7 +70,11 @@ Regras de conteúdo:
 - Opinião e interpretação aparecem como tal; não crie contexto que os fatos não sustentem.
 - Empresa em recuperação judicial não faliu: use o termo exato.
 - Acusação só com a situação processual exata. Nada de recomendação de compra ou venda.
-- Texto original: não reproduza frases das fontes.
+- Texto original: não reproduza frases das fontes. Resumir uma notícia não basta: explique a causa, compare e diga o que muda
+  para quem assiste.
+- O vídeo precisa poder ter anúncio: nada de palavrão, violência descrita em detalhe, instrução para invadir conta, trapacear em
+  jogo ou piratear, nem conselho de saúde, jurídico ou de investimento. Golpe e falha de segurança entram pelo lado da proteção.
+- O CTA nunca oferece algo em troca de comentário ou inscrição.
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.
@@ -133,10 +144,12 @@ def executar(ctx, entrada):
     p, dossie, combo = entrada["pauta"], entrada["dossie"], entrada["combo"]
     v = ctx.cfg["video"]
     alvo = round((v["duracao_min_s"] + v["duracao_max_s"]) / 120 * v["palavras_por_minuto"])
-    base = (f"Empresa: {p['empresa']}. Pilar: {p['pilar_nome']}.\nNotícia do vídeo, a única: {_noticia(p)}\n"
+    plano = entrada.get("molde")
+    base = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\nNotícia do vídeo, a única: {_noticia(p)}\n"
             f"Caminho do meio da história: {combo['ordem']}.\n"
             f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\nGráfico principal: {combo['grafico']}.\n"
             f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
+            + (instrucoes(plano) + "\nO caminho do meio diz o conteúdo; o molde diz o tempo. Una partes do caminho se o molde tiver menos blocos.\n" if plano else "Não há molde de retenção: devolva \"loops\" vazio.\n") +
             f"Tamanho: cerca de {alvo} palavras de narração, somando todos os blocos.\n"
             f"Shorts: {ctx.cfg['shorts']['por_video']}, de 70 a 110 palavras, cada um com gancho próprio.\n"
             + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in entrada["telas"].items()) + "\n" if entrada.get("telas") else "Não há gravação de tela: não use o tipo \"tela\".\n") +
@@ -145,7 +158,7 @@ def executar(ctx, entrada):
     pedido, motivos = base, []
     for _ in range(3):
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + direcao.autoria(r, v.get("imagem_propria_min", 0))
+        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + gates.molde(r, plano) + direcao.autoria(r, v.get("imagem_propria_min", 0))
         motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
         if not motivos:
             return r
