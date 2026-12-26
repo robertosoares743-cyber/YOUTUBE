@@ -375,8 +375,45 @@ def escudo(c, W, H, t):
     q = E((t - 1.0) / .3); q and visto(c, cx, cy, z * .5 * (.6 + .4 * q), q, "#19c39c")
 
 
+def van(c, x, y, z, cor="#f08a2c"):
+    bloco(c, x - z * .5, y - z * .46, z * .84, z * .38, z * .06, P(cor)); k = skia.Path(); k.moveTo(x + z * .24, y - z * .46); k.lineTo(x + z * .32, y - z * .46); k.quadTo(x + z * .40, y - z * .44, x + z * .44, y - z * .26); k.quadTo(x + z * .52, y - z * .24, x + z * .52, y - z * .16); k.lineTo(x + z * .52, y - z * .08); k.lineTo(x + z * .24, y - z * .08); k.close(); c.drawPath(k, P(cor))
+    c.drawRect(skia.Rect.MakeXYWH(x - z * .5, y - z * .22, z * 1.02, z * .035), P("#fff0d0")); quad(c, [(x + z * .22, y - z * .41), (x + z * .32, y - z * .41), (x + z * .39, y - z * .26), (x + z * .22, y - z * .26)], P("#bfe9f5"))
+    for n in (-.43, -.20): bloco(c, x + n * z, y - z * .41, z * .19, z * .14, z * .025, P("#bfe9f5"))
+    bloco(c, x + z * .475, y - z * .19, z * .045, z * .05, z * .01, P("#fff4c0")); bloco(c, x - z * .5, y - z * .20, z * .03, z * .06, z * .008, P("#ff3040"))
+    for n in (-.28, .28): c.drawCircle(x + n * z, y - z * .07, z * .095, P("#15101f")); c.drawCircle(x + n * z, y - z * .07, z * .05, P("#d5d5e2"))
+
+
+def acampamento(c, W, H, t, queda=None):
+    """Van parada no ar sobre o acampamento; com `queda`, o clarão vem nesse segundo e ela cai."""
+    u, hz = ceu(c, W, H, ["#070420", "#1a1550", "#4a2f7a"], None, H * (.80 if W > H else .62)); caiu = queda is not None and t >= queda
+    for n in range(70): c.drawCircle((n * 137.5) % W, (n * 91.7) % (hz * .9), u * .002 * (1 + n % 3), P("#ffffff", .4 + .4 * math.sin(t * 3 + n)))
+    rn = random.Random(9)
+    for n in range(24):
+        px = W * n / 23 + rn.random() * u * .05; h = u * (.14 + .18 * rn.random()); quad(c, [(px - h * .28, hz + 2), (px + h * .28, hz + 2), (px, hz - h)], P("#0d1230"))
+    c.drawRect(skia.Rect.MakeLTRB(0, hz, W, H), P("#141a30")); tx = W * (.20 if W > H else .22); y0 = hz + u * .07
+    quad(c, [(tx - u * .15, y0), (tx + u * .15, y0), (tx, y0 - u * .19)], P("#d8433b")); quad(c, [(tx - u * .035, y0), (tx + u * .035, y0), (tx, y0 - u * .13)], P("#5a1420")); x = W * (.56 if W > H else .55); z = u * (.52 if W > H else .56)
+    ar = hz - u * (.24 if W > H else .34) + math.sin(t * 1.6) * u * .012; chao = hz + u * .12; q = min(1, ((t - queda) / .38) ** 2) if caiu else 0; y = ar + (chao - ar) * q; c.drawOval(skia.Rect.MakeXYWH(x - z * .5, chao - u * .02, z, u * .05), P("#000000", .25 + .3 * q))
+    if not caiu: c.drawOval(skia.Rect.MakeXYWH(x - z * .55, y - u * .01, z * 1.1, u * .07), brilho("#7fe8ff", .55, u * .03))
+    c.save(); c.translate(x, y); c.rotate((math.sin(t * 1.1) * 3) * (1 - q)); van(c, 0, 0, z); c.restore()
+    if caiu:
+        d = S((t - queda - .38) / .9)
+        if 0 < d < 1: [c.drawCircle(x + (n - 3.5) * z * .17 * (1 + d), chao - u * .02 * d, u * .05 * (.5 + d), P("#b9a98c", .55 * (1 - d))) for n in range(8)]
+        f = 1 - S((t - queda) / .7); f and c.drawRect(skia.Rect.MakeWH(W, H), P("#ffffff", f))
+
+
+def vanflutua(c, W, H, t): acampamento(c, W, H, t)
+def vancai(c, W, H, t): acampamento(c, W, H, t, 3.6)
+
+
+def placa(c, W, H, t):
+    fundo(c, W, H, "#0f3a2a", "#1f7a4a"); u = min(W, H); cx, cy = W / 2, H * (.47 if W > H else .38); k = .8 + .2 * E(t / .5); w, h = u * .86 * k, u * .42 * k
+    bloco(c, cx - w / 2 + u * .012, cy - h / 2 + u * .018, w, h, u * .035, P("#000000", .35)); bloco(c, cx - w / 2, cy - h / 2, w, h, u * .035, P("#ffffff")); c.drawRoundRect(skia.Rect.MakeXYWH(cx - w / 2 + u * .015, cy - h / 2 + u * .015, w - u * .03, h - u * .03), u * .025, u * .025, traco("#1d3f8a", u * .008))
+    for a in (-.4, .4): c.drawCircle(cx + a * w, cy - h * .39, u * .012, P("#8a94a8"))
+    n = int(S((t - .5) / 1.1) * 7 + .01); txt(c, "HAD YOU"[:n], cx, cy + u * .075, u * .2, "#1d3f8a", f=mono); e = E((t - 2.2) / .4); e and txt(c, "“te peguei”", cx, cy + h / 2 + u * .13, u * .075, "#ffd34d", e)
+
+
 CENAS={"noite":(8,lambda c,W,H,t:cidade(c,W,H,t,"noite")),"sol":(8,lambda c,W,H,t:cidade(c,W,H,t,"sol")),"retro":(8,lambda c,W,H,t:cidade(c,W,H,t,"retro")),"retron":(8,lambda c,W,H,t:cidade(c,W,H,t,"retron")),"zera":(8,zera),"painel":(8,painel),"botoes":(8,botoes),"codigo":(8,codigo),"garagem":(8,garagem),
-    **{f.__name__:(8,f) for f in (terminal,estoque,tokens,contrato,medidor,cartao,cobranca,pagou,nuvem,confere,rede,torneira,moedas,praia,predios,helicoptero,ovni,registro,destranca,relogio,escudo)}}
+    **{f.__name__:(8,f) for f in (terminal,estoque,tokens,contrato,medidor,cartao,cobranca,pagou,nuvem,confere,rede,torneira,moedas,praia,predios,helicoptero,ovni,registro,destranca,relogio,escudo,vanflutua,vancai,placa)}}
 def quadro(nome,W,H,t):
     s,fn=CENAS[nome]
     if nome.startswith("retro"):
