@@ -102,14 +102,20 @@ def _alternar(pautas):
     return [f[n] for n in range(max(map(len, filas.values()), default=0)) for f in filas.values() if n < len(f)]
 
 
+PORTUGUES = r"\b(n[ãa]o|que|para|uma?|com|voc[êe]|como|é|mais|d[oa]s?|por|em|seu|sua)\b"
+
+
 def conhecidos(ctx, radar, termos):
     """Vídeos longos em português dos últimos 30 dias que o Radar e o espião já leram: somam à busca sem gastar cota."""
     pads, limite = [re.compile(padrao(t).pattern, re.I) for t in termos], (datetime.now().astimezone() - timedelta(days=30))
     vs = [{"titulo": v["titulo"], "views": v["views"], "url": f"https://youtu.be/{v['id']}", "publicado": v["publicado"], "duracao_s": v["duracao_s"]}
           for v in radar.get("youtube") or [] if (v.get("idioma") or "").startswith("pt")]
-    vs += [{"titulo": v["titulo"], "views": v["views"], "url": f"https://youtu.be/{v['youtube_id']}", "publicado": v["publicado"], "duracao_s": v["duracao_s"]}
-           for v in ctx.db.todos("""SELECT v.* FROM espiao_videos v JOIN espiao_canais c ON c.canal_id=v.canal_id AND c.em=v.em
-                                    WHERE json_extract(c.resumo,'$.pais')=? ORDER BY v.em""", (ctx.cfg["canal"]["regiao"],))]
+    por_canal = {}
+    for v in ctx.db.todos("""SELECT v.*, json_extract(c.resumo,'$.pais') pais FROM espiao_videos v JOIN espiao_canais c ON c.canal_id=v.canal_id AND c.em=v.em ORDER BY v.em"""):
+        por_canal.setdefault(v["canal_id"], []).append(v)
+    for g in por_canal.values():  # muito canal brasileiro não informa o país: aí vale a língua dos títulos
+        if g[0]["pais"] == ctx.cfg["canal"]["regiao"] or (not g[0]["pais"] and sum(bool(re.search(PORTUGUES, v["titulo"], re.I)) for v in g) >= len(g) * .35):
+            vs += [{"titulo": v["titulo"], "views": v["views"], "url": f"https://youtu.be/{v['youtube_id']}", "publicado": v["publicado"], "duracao_s": v["duracao_s"]} for v in g]
     return [{k: v[k] for k in ("titulo", "views", "url")} for v in vs if 180 < v["duracao_s"] <= 5400 and datetime.fromisoformat(v["publicado"]) >= limite
             and any(p.search(v["titulo"]) for p in pads)]
 

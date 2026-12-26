@@ -405,3 +405,57 @@ def test_relatorio_do_planejamento(ctx, monkeypatch):
     d = {"12_espionagem": esp, "13_ideias": ideias, "14_anatomia": a14_anatomia.executar(ctx), "15_calendario": a15_calendario.executar(ctx, ideias)}
     texto = relatorio.metodo(ctx, d).read_text(encoding="utf-8")
     assert all(t in texto for t in ("## 1. Canais", "## 2. Ideias", "## 3. Moldes", "## 4. Título", "## 5. Calendário", "`m1`"))
+    publico = (ctx.raiz / "planejamento" / f"{datetime.now():%Y-%m-%d}.md").read_text(encoding="utf-8")
+    assert "## 5. Calendário" in publico and "Canais: X, Y, Z." in publico and "Inscritos" not in publico
+    assert "views" not in (ctx.raiz / "planejamento" / "calendario.json").read_text(encoding="utf-8")
+
+
+# ---------- títulos sugeridos de fora (pautas.yaml)
+
+def _sugestao(assunto, titulo, n=2, **k):
+    return {"origem": "MESTRE", "assunto": assunto, "setor": "jogos", "termos": [assunto], "pilar": "G", "titulo": titulo, "pergunta": "O quê?", "texto_thumbnail": "Capa",
+            "gatilho": "curiosidade", "hipotese": "h", "noticia": {"titulo": f"{assunto} em alta", "url": f"https://x/{assunto}", "data": dias(n)[:10], "fonte": "A"}} | k
+
+
+def test_titulo_sugerido_passa_pelas_mesmas_barreiras(ctx, monkeypatch):
+    import yaml
+    lista = [_sugestao("Zelda", "Por que Zelda voltou ao topo?"), _sugestao("Roblox", "Se o Roblox é grátis, quem paga a conta?"), _sugestao("Mario", "Testei o novo Mario"),
+             _sugestao("GTA VI", "O segredo escondido de GTA 6"), _sugestao("Pong", "Por que Pong ainda vende?", n=60), _sugestao("Doom", "Por que Doom roda em tudo?", setor="tecnologia"),
+             {"origem": "Lista de truques", "fora": "sem assunto único"}]
+    (ctx.raiz / "pautas.yaml").write_text(yaml.safe_dump(lista, allow_unicode=True), encoding="utf-8")
+
+    def medir(ctx, ps, **k):
+        if ps[0]["empresa"] == "Roblox":
+            raise ErroModulo("youtube", "teto")
+        return [{**ps[0], "publico": {"videos": 9, "mediana": 50000, "exemplos": []}}]
+    monkeypatch.setattr(a03_estrategista, "medir_publico", medir)
+    feitos = [{"empresa": "Doom", "titulo": "Doom em tudo", "criado": dias(2), "pilar": "G"}]
+    boas, fora = a13_ideias.candidatas(ctx, {"youtube": None}, None, feitos)
+    assert [i["formulacao"]["titulo"] for i in boas] == ["Por que Zelda voltou ao topo?"] and boas[0]["nota"] > 0 and boas[0]["evidencias"]
+    motivos = {f["pauta"]: f["motivo"] for f in fora}
+    assert "falta medir" in motivos["Se o Roblox é grátis, quem paga a conta?"] and "bastidor" in motivos["Testei o novo Mario"]
+    assert "Rockstar" in motivos["O segredo escondido de GTA 6"] and "30 dias" in motivos["Por que Pong ainda vende?"]
+    assert "pouco tempo" in motivos["Por que Doom roda em tudo?"] and motivos["Lista de truques"] == "sem assunto único"
+
+
+def test_pautas_do_projeto_tem_tudo_que_o_agente_le():
+    import yaml
+    from src.core.config import RAIZ
+    for c in yaml.safe_load((RAIZ / "pautas.yaml").read_text(encoding="utf-8")):
+        if not c.get("fora"):
+            assert {"assunto", "setor", "termos", "pilar", "titulo", "pergunta", "texto_thumbnail", "gatilho", "hipotese", "noticia", "fatos"} <= set(c)
+            assert len(c["titulo"]) <= 60 and c["noticia"]["url"].startswith("https://") and all(f.get("url") or f["texto"] for f in c["fatos"])
+
+
+def test_trava_de_monetizacao_vale_para_qualquer_assunto(ctx):
+    barra = lambda t: a03_estrategista.barrada(ctx.cfg, "Roblox", t)
+    assert barra("Como ganhar dinheiro no Roblox dormindo") and barra("Roblox: gameplay completo sem comentários")
+    assert not barra("Roblox quer ganhar dinheiro com anúncios") and not barra("Jogo de pirata bate recorde no Roblox")
+
+
+def test_canal_brasileiro_sem_pais_conta_pela_lingua(ctx):
+    base = a12_espiao.enriquecer(_canal(titulo=lambda i: f"Por que o Roblox não para de crescer {i}", views=lambda i: 30000), AGORA)
+    a12_espiao._guardar(ctx, {**base, "pais": None}, "tecnologia", dias(0))
+    a12_espiao._guardar(ctx, {**base, "id": "EN", "pais": None, "videos": [{**v, "id": "en" + v["id"], "titulo": "Why Roblox keeps growing"} for v in base["videos"]]}, "tecnologia", dias(0))
+    achados = a03_estrategista.conhecidos(ctx, {"youtube": None}, ["Roblox"])
+    assert achados and all("Por que" in v["titulo"] for v in achados)

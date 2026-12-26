@@ -6,10 +6,12 @@ from collections import Counter
 from datetime import datetime, timedelta
 from statistics import median
 
+import yaml
+
 from .. import gates
 from ..core import llm
 from ..core.db import agora
-from ..core.erros import FaltaCredencial
+from ..core.erros import ErroModulo, FaltaCredencial
 from . import a03_estrategista as estrategista
 from .a01_radar import padrao
 
@@ -73,6 +75,15 @@ def _repete(titulo, publicados):
     return next((v["titulo"] for v in publicados if v["titulo"] and gates.parecidos(titulo, v["titulo"]) >= .5), None)
 
 
+def _ideia(p, pilar, m, nota, parcelas, porque, parecidas, provas):
+    return {**p, "ideia": True, "pilar": pilar, "pilar_nome": estrategista.PILARES[pilar], "tema": estrategista.GRUPOS[pilar], "noticia": m,
+            "nota": nota, "parcelas": parcelas, "justificativa": porque, "manchetes": [x["titulo"] for x in parecidas[:3]],
+            "links": [x["url"] for x in parecidas[:3]],
+            "evidencias": [{"tipo": "notícia", "titulo": x["titulo"], "url": x["url"]} for x in parecidas[:3]]
+            + [{"tipo": "vídeo do nicho", "titulo": v["titulo"], "url": v["url"], "views": v["views"], "relativo": v["relativo"]} for v in provas[:2]]
+            + [{"tipo": "público", "titulo": x["titulo"], "url": x["url"], "views": x["views"]} for x in (p.get("publico") or {}).get("exemplos", []) if x.get("url")][:2]}
+
+
 def montar(cfg, pautas, espionagem, enviados):
     """Uma ideia por manchete que serve. Devolve as aceitas, em ordem de nota, e as recusadas com o motivo."""
     boas, fora = [], []
@@ -99,13 +110,7 @@ def montar(cfg, pautas, espionagem, enviados):
                     fora.append({"pauta": m["titulo"], "motivo": "sem evidência medida de público"})
                     continue
                 nota, parcelas, porque, parecidas = pontuar(cfg, p, m, pilar, provas)
-                do_assunto.append({
-                    **p, "ideia": True, "pilar": pilar, "pilar_nome": estrategista.PILARES[pilar], "tema": estrategista.GRUPOS[pilar], "noticia": m,
-                    "nota": nota, "parcelas": parcelas, "justificativa": porque, "manchetes": [x["titulo"] for x in parecidas[:3]],
-                    "links": [x["url"] for x in parecidas[:3]],
-                    "evidencias": [{"tipo": "notícia", "titulo": x["titulo"], "url": x["url"]} for x in parecidas[:3]]
-                    + [{"tipo": "vídeo do nicho", "titulo": v["titulo"], "url": v["url"], "views": v["views"], "relativo": v["relativo"]} for v in provas[:2]]
-                    + [{"tipo": "público", "titulo": x["titulo"], "url": x["url"], "views": x["views"]} for x in (p.get("publico") or {}).get("exemplos", []) if x.get("url")][:2]})
+                do_assunto.append(_ideia(p, pilar, m, nota, parcelas, porque, parecidas, provas))
         do_assunto.sort(key=lambda i: -i["nota"])
         boas += do_assunto[:cfg["ideias"]["por_assunto"] * 2]  # folga para o que o editor recusar
     boas.sort(key=lambda i: -i["nota"])
@@ -138,6 +143,50 @@ def formular(ctx, ideias):
     return aceitas, fora
 
 
+def candidatas(ctx, radar, espionagem, enviados, medidas=()):
+    """Títulos sugeridos em pautas.yaml, com a mesma nota e as mesmas barreiras das ideias do Radar."""
+    arq, boas, fora = ctx.raiz / "pautas.yaml", [], []
+    lista = yaml.safe_load(arq.read_text(encoding="utf-8")) or [] if arq.exists() else []
+    prontas = {p["empresa"]: p for p in medidas if p.get("publico")}
+    fim = datetime.now().astimezone() + timedelta(days=ctx.cfg["calendario"]["dias"])
+    for c in lista:
+        nome = c.get("titulo") or c["origem"]
+        nao = lambda motivo: fora.append({"pauta": nome, "motivo": motivo})
+        if c.get("fora"):
+            nao(c["fora"])
+            continue
+        m = {**c["noticia"], "data": str(c["noticia"]["data"])}
+        p = {"empresa": c["assunto"], "setor": c["setor"], "termos": c["termos"], "busca": c.get("busca"), "rivais": [], "cvm": None, "noticias": [m], "mencoes": 1,
+             "nota": 0, "justificativa": "", "pilares": [c["pilar"]]}
+        regra = next((n for rx, n in [*gates.PROIBIDO, (gates.ISCA, "isca enganosa"), (r"\btest(?:ei|amos)\b|\bbastidor", "conta o bastidor em vez do assunto")] if re.search(rx, c["titulo"], re.I)), None)
+        if motivo := regra or estrategista.barrada(ctx.cfg, c["assunto"], f"{c['titulo']} {m['titulo']}"):
+            nao(motivo)
+            continue
+        if not estrategista.atual(m):
+            nao("sem notícia de até 30 dias")
+            continue
+        if estrategista.repetida(ctx.cfg, p, enviados, fim) or _repete(c["titulo"], enviados):
+            nao("assunto publicado há pouco tempo neste canal")
+            continue
+        provas = provas_do_nicho(p, espionagem)
+        if c["assunto"] in prontas:
+            p["publico"] = prontas[c["assunto"]]["publico"]
+        else:
+            try:
+                medida = estrategista.medir_publico(ctx, [p], extras=lambda termos: estrategista.conhecidos(ctx, radar, termos))
+            except (ErroModulo, FaltaCredencial) as e:
+                nao(f"falta medir o público: {e}")
+                continue
+            if not medida:
+                nao("público abaixo do mínimo")
+                continue
+            p = medida[0]
+        nota, parcelas, porque, _ = pontuar(ctx.cfg, p, m, c["pilar"], provas)
+        i = _ideia(p, c["pilar"], m, nota, parcelas, porque, [m], provas)
+        boas.append({**i, "origem": c["origem"], "formulacao": {k: c[k] for k in ("pergunta", "titulo", "texto_thumbnail", "gatilho", "hipotese")}})
+    return boas, fora
+
+
 def executar(ctx, radar, espionagem=None):
     pautas = estrategista.medidas(ctx, radar)
     por_nome = {e["empresa"]: e for e in radar["empresas"]}
@@ -148,11 +197,17 @@ def executar(ctx, radar, espionagem=None):
     enviados += [v for v in ctx.db.todos("SELECT * FROM videos WHERE youtube_id IS NULL AND status IN ('em produção','pronto (dry-run)')") if v["id"] != ctx.video_id]
     boas, fora = montar(ctx.cfg, pautas, espionagem, enviados)
     aceitas, recusadas = formular(ctx, boas[:ctx.cfg["ideias"]["no_ranking"] * 2]) if boas else ([], [])
+    sugeridas, sem_vez = candidatas(ctx, radar, espionagem, enviados, pautas)
+    links = {i["noticia"]["url"] for i in sugeridas}
+    aceitas = sorted(sugeridas + [i for i in aceitas if i["noticia"]["url"] not in links], key=lambda i: -i["nota"])
+    recusadas += sem_vez
     conta, ranking = Counter(), []
     for i in aceitas:
         conta[i["empresa"]] += 1
         if conta[i["empresa"]] <= ctx.cfg["ideias"]["por_assunto"] and len(ranking) < ctx.cfg["ideias"]["no_ranking"]:
             ranking.append(i)
+        else:
+            recusadas.append({"pauta": (i["formulacao"] or {}).get("titulo") or i["noticia"]["titulo"], "motivo": "boa, mas passou do limite de ideias por assunto ou do ranking"})
     if not ranking:
         ctx.aviso("Nenhuma ideia passou: falta notícia recente com público medido, ou os assuntos já viraram vídeo")
     venc = ranking[0] if ranking else None

@@ -110,8 +110,12 @@ ideias:
   pesos: {clique: 30, historia: 20, concorrencia: 15, fontes: 20, risco: 15}
   por_assunto: 2              # quantas ideias diferentes o mesmo assunto pode ter no ranking
   no_ranking: 12
-  # a Rockstar só tolera vídeo de fã sem fins comerciais: dos jogos dela, só entra negócio, checagem de boato e impacto no Brasil
+  # trava de monetização: pauta que bate em "quem" e em "o_que" nunca entra, venha do Radar ou de pautas.yaml
   barrar:
+    - quem: "."
+      o_que: "(como ganhar|ganhe) dinheiro|renda extra|fique rico|ficar rico|gameplay completo|full game|filme completo|baixar gr[áa]tis|(jogo|vers[ãa]o) pirata"
+      motivo: "promessa de ganho, conteúdo de terceiros ou enganoso: ameaça a monetização"
+    # a Rockstar só tolera vídeo de fã sem fins comerciais: dos jogos dela, só entra negócio, checagem de boato e impacto no Brasil
     - quem: "GTA|Rockstar|Red Dead"
       o_que: "easter egg|segredo|secret|escond|hidden|localiza|location|\\bloot\\b|\\bguia|guide|como (pegar|achar|fazer|conseguir)|onde (achar|encontrar|fica)|miss[ãa]o|miss[õo]es|mission|assalto|heist|final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|ve[íi]culo|vehicle|tela de morte|m[úu]sica|music"
       motivo: "jogo da Rockstar: segredo, missão, falha, vazamento e música ameaçam a monetização"

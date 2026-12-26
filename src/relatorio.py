@@ -1,3 +1,4 @@
+import json
 from datetime import datetime
 
 from .core import custos, youtube
@@ -71,11 +72,15 @@ def _vezes(x):
 NOMES = {"ia": "Inteligência artificial", "jogos": "Jogos", "tecnologia": "Tecnologia", "negocios": "Negócios"}
 
 
-def _espionagem(e):
+def _espionagem(e, resumo=False):
+    """resumo: sem as estatísticas brutas dos canais, que a API manda apagar em 30 dias e por isso não vão para o Git."""
     l = ["## 1. Canais concorrentes", "", f"Coleta de {e['em'][:10]}, com os envios mais recentes de {len(e['canais'])} canais. "
-         "\"Rende\" compara cada vídeo com a mediana do próprio canal no mesmo formato.", "",
-         "| Tema | Canal | Inscritos | Longos por semana | Shorts por semana | Duração mediana | Mediana de visualizações | Mudou desde a última |", "|---|---|---|---|---|---|---|---|"]
-    for c in e["canais"]:
+         "\"Rende\" compara cada vídeo com a mediana do próprio canal no mesmo formato."]
+    if resumo:
+        l += ["", "Canais: " + ", ".join(c["nome"] for c in e["canais"]) + "."]
+    else:
+        l += ["", "| Tema | Canal | Inscritos | Longos por semana | Shorts por semana | Duração mediana | Mediana de visualizações | Mudou desde a última |", "|---|---|---|---|---|---|---|---|"]
+    for c in e["canais"] if not resumo else []:
         ev = c["evolucao"]
         mudou = "primeira coleta" if not ev else f"{ev.get('inscritos', 0):+,} inscritos".replace(",", ".")
         l.append(f"| {NOMES.get(c['tema'], c['tema'])} | {c['nome'].replace('|', '/')} | {_n(c['inscritos'])} | {_n(c['longos_por_semana'], 1)} | {_n(c['curtos_por_semana'], 1)} | "
@@ -93,12 +98,15 @@ def _espionagem(e):
         l.append("- **Lacunas:** " + ("; ".join(a["lacunas"]) or "nenhuma clara nesta amostra"))
     if e["sem_cobertura"]:
         l += ["", "**Muita notícia e nenhum vídeo dos concorrentes em 14 dias:** " + ", ".join(f"{x['assunto']} ({x['noticias']} notícias)" for x in e["sem_cobertura"])]
+    if resumo:
+        return l + ["", "### Vídeos que mais passaram da mediana do próprio canal", ""] + [
+            f"- {_vezes(v['relativo'])}: [{v['titulo'].replace('|', '/')}]({v['url']}), {v['canal']}" for v in sorted(e["virais"], key=lambda v: -v["relativo"])[:15]]
     l += ["", "### Vídeos que mais passaram da mediana do próprio canal", "", "| Tema | Canal | Vídeo | Rende | Visualizações | Por hora | Por inscrito |", "|---|---|---|---|---|---|---|"]
     return l + [f"| {NOMES.get(v['tema'], v['tema'])} | {v['canal'].replace('|', '/')} | [{v['titulo'].replace('|', '/')}]({v['url']}) | {_vezes(v['relativo'])} | {_n(v['views'])} | {_n(v['views_hora'])} | {_n(v['views_por_inscrito'], 2)} |"
                 for v in sorted(e["virais"], key=lambda v: -v["relativo"])[:15]]
 
 
-def _ideias(x):
+def _ideias(x, resumo=False):
     l = ["", "## 2. Ideias ranqueadas", ""]
     if x["vencedora"]:
         v = x["vencedora"]
@@ -110,7 +118,7 @@ def _ideias(x):
         provas = ", ".join(f"[{e['tipo']} {k}]({e['url']})" for k, e in enumerate(i["evidencias"], 1))
         l.append(f"| {n} | **{i['nota']}** | {_n(p['clique'], 1)} | {_n(p['historia'], 1)} | {_n(p['concorrencia'], 1)} | {_n(p['fontes'], 1)} | {_n(p['risco'], 1)} | {i['empresa']}: {nome.replace('|', '/')} | {i['justificativa']}. {provas} |")
     if x["recusadas"]:
-        l += ["", f"**Recusadas ({len(x['recusadas'])}):**", ""] + [f"- {r['pauta']}: {r['motivo']}" for r in x["recusadas"][:12]]
+        l += ["", f"**Recusadas ({len(x['recusadas'])}):**", ""] + [f"- {r['pauta']}: {r['motivo']}" for r in x["recusadas"][:None if resumo else 12]]
     return l
 
 
@@ -145,11 +153,21 @@ def metodo(ctx, d):
     pasta = ctx.raiz / "reports"
     pasta.mkdir(exist_ok=True)
     arq = pasta / f"metodo-{ctx.video_id}.md"
+    arq.write_text(_planejamento(ctx, d), encoding="utf-8")
+    if "15_calendario" in d:  # a parte que vai para o GitHub: só a ideia do que fazer
+        publica = ctx.raiz / "planejamento"
+        publica.mkdir(exist_ok=True)
+        (publica / f"{datetime.now():%Y-%m-%d}.md").write_text(_planejamento(ctx, d, resumo=True), encoding="utf-8", newline="\n")
+        (publica / "calendario.json").write_text(json.dumps(d["15_calendario"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return arq
+
+
+def _planejamento(ctx, d, resumo=False):
     l = [f"# Planejamento do canal em {datetime.now():%d/%m/%Y}", ""]
     if "12_espionagem" in d:
-        l += _espionagem(d["12_espionagem"])
+        l += _espionagem(d["12_espionagem"], resumo)
     if "13_ideias" in d:
-        l += _ideias(d["13_ideias"])
+        l += _ideias(d["13_ideias"], resumo)
     if "14_anatomia" in d:
         l += _anatomia(d["14_anatomia"])
     if "15_calendario" in d:
@@ -157,5 +175,4 @@ def metodo(ctx, d):
     l += ["", f"**Cota do YouTube usada hoje:** {youtube.cota_hoje(ctx.db)} unidades (teto {ctx.cfg['cota']['teto_diario']}). **Custo no mês:** US$ {custos.total_mes(ctx.db):.2f}."]
     if ctx.avisos:
         l += ["", "## Avisos", ""] + [f"- {a}" for a in ctx.avisos]
-    arq.write_text("\n".join(l) + "\n", encoding="utf-8")
-    return arq
+    return "\n".join(l) + "\n"
