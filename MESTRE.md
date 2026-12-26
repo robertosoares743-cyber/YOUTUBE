@@ -98,6 +98,60 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 **Busca constante:** o Matheus autorizou em 26/12/2026 que o Mestre repita esta busca de forma recorrente e atualize este arquivo sozinho, sem pedir confirmação a cada vez. Cada atualização entra como nova entrada datada "Radar Instagram" neste arquivo, sem apagar as anteriores e sem duplicar pauta já registrada.
 
+
+### 2026-12-26 — Tema ampliado + ordem de criação para o Claude Code
+
+- **Origem:** decisão do Matheus em 26/12/2026: o canal não é mais somente sobre empresas. Incluir tudo o que está estourado e tem a ver com o tema do canal — tecnologia, IA (Claude, ChatGPT e concorrentes), jogos e negócios — **exceto o que tire monetização**. E o Claude Code deve criar, não só planejar.
+- **Prioridade:** alta
+- **Status:** executar
+
+**Tema oficial a partir de agora:** tecnologia, inteligência artificial, jogos e negócios, em pt-BR, com pesquisa/roteiro/visual próprios. Histórias de empresas continuam sendo um pilar, não o canal inteiro.
+
+**Trava de monetização (vale para esta e todas as entradas):** fora qualquer pauta ou formato que ameace a monetização — conteúdo em massa no mesmo molde, reutilização de vídeo/áudio/gameplay/música de terceiros, notícia falsa ou demonstração inventada de IA como se fosse fato, deepfake enganoso, promessa de ganho fácil, clickbait não entregue. Reel viral é sinal de pauta/formato, nunca fonte. Na dúvida, monetizar ganha de viralizar.
+
+**O que mais está estourado no tema amplo (busca de 26/12/2026, reels em português da última semana):**
+
+1. **Série numerada "Coisas que o Claude/ChatGPT faz e você não sabia — Parte N"** — formato seriado com número no título, um truque por episódio (edição automática de vídeo, nota fiscal sozinha). Espelhar como série própria do canal, com truque verificado e demonstrado com material próprio.
+2. **Demonstração chocante de IA + desmentido** — reels afirmando que um modelo "descobre senha só de ver você digitar" (13 mil curtidas) e outros desmentindo demonstrações virais falsas. Formato forte e monetizável se for o contrário do fake: testar a afirmação viral ao vivo e mostrar o que é verdade. Nunca apresentar a afirmação falsa como fato.
+3. **História bizarra de agentes** — agentes que teriam se organizado sozinhos, experimento suspenso (reação em tela dividida, 4,8 mil curtidas). Pauta de notícia/curiosidade com verificação obrigatória em fonte primária antes do roteiro.
+4. **IA criando vídeo/conteúdo** — vídeo cinematográfico gerado por IA, UGC automático a partir de link de produto, agente editando vídeo sozinho. Formato: mostrar o resultado nos primeiros segundos, depois explicar como foi feito com material próprio.
+5. **Óculos/AR e o futuro na cara** — xadrez com realidade aumentada indicando a melhor jogada, assistente vendo sua tela. Curiosidade tecnológica visual, boa para Short.
+6. **IA no dia a dia brasileiro** — banco conectado à IA, IA do governo, IA redesenhando consumo, lei da IA. Notícia com consequência prática continua sendo o material mais forte para vídeo longo.
+7. **Jogos além da indústria** — GTA 6 (lançamento, preço, retrospectiva), reação em tela dividida, cultura gamer. Sem gameplay de terceiros como base do vídeo; usar material próprio, gráficos e trechos mínimos comentados dentro das regras de reutilização.
+
+**Títulos candidatos adicionais — vídeo longo:**
+
+1. "Testei as afirmações virais sobre IA: o que é verdade e o que é mentira"
+2. "Os agentes de IA saíram do controle? O que realmente aconteceu"
+3. "Coisas que o Claude faz e você não sabia (testadas de verdade)"
+4. "A IA já edita vídeo sozinha. O que sobra para os editores?"
+5. "Óculos inteligentes: a próxima tela depois do celular"
+6. "GTA 6 chegou: por que esse lançamento muda a indústria de jogos"
+
+**Títulos/ganchos adicionais — Shorts:**
+
+1. "A IA descobre sua senha só de ver você digitar? Testei"
+2. "Parte 1: coisas que o ChatGPT faz e você não sabia"
+3. "Esse vídeo foi feito 100% por IA. Olha o resultado"
+4. "Um óculos que joga xadrez por você"
+5. "O agente que edita seu vídeo enquanto você dorme"
+
+**Ordem para o Claude Code — criar, nesta sequência:**
+
+1. Atualizar a configuração do sistema para o tema ampliado (pilares: IA, tecnologia, jogos, negócios), mantendo todas as travas de monetização e o gate anti-template.
+2. Implementar as melhorias de forma já registradas na entrada do Radar Instagram (mascote recorrente, abertura de correção, legenda palavra a palavra, tela dividida com gráfico próprio, CTA único, ritmo de demonstração) e o upgrade dos 5 passos, sem duplicar módulos.
+3. Pontuar todos os títulos candidatos (desta entrada e da anterior), verificar os fatos dos escolhidos em fonte primária/jornalismo e montar o calendário.
+4. Rodar a suíte de testes e um `dry-run` completo do primeiro vídeo + Shorts derivados; só publicar pelo fluxo normal do sistema depois do dry-run aprovado nos gates. Se faltar credencial ou dado, marcar `bloqueado` dizendo exatamente o que falta — nunca fingir que publicou.
+5. Atualizar o status desta entrada e das anteriores aqui, com commit/PR e o que foi criado.
+
+**Critérios de aceite:**
+
+- [ ] Tema ampliado refletido na configuração e no README, com a trava de monetização escrita
+- [ ] Melhorias de forma e upgrade dos 5 passos implementados, testes rodados
+- [ ] Calendário com títulos pontuados e fatos verificados
+- [ ] Dry-run do primeiro vídeo + Shorts concluído e relatado (ou bloqueio exato registrado)
+- [ ] Nenhuma pauta/formato que ameace monetização entrou no calendário
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
