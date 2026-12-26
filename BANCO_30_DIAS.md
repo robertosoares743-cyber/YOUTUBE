@@ -33,12 +33,12 @@
 | 5 | IA | Agentes de IA como funcionários: o que já funciona e o que é propaganda | demonstração verificada | O número que resume: Agentes de IA como funcionários · Verdade ou exagero? Agentes de IA como funcionários · Em 30 segundos: Agentes de IA como funcionários |
 | 6 | Jogos | Por que GTA VI não lançou com Online nem PC: a estratégia por trás | fact-check | O número que resume: Por que GTA VI não lançou com Online nem PC · Verdade ou exagero? Por que GTA VI não lançou com Online nem PC · Em 30 segundos: Por que GTA VI não lançou com Online nem PC |
 | 7 | Negócios | Marketplaces no Brasil: a batalha pelo frete grátis | corrida em gráfico | O número que resume: Marketplaces no Brasil · Verdade ou exagero? Marketplaces no Brasil · Em 30 segundos: Marketplaces no Brasil |
-| 8 | Tecnologia | Óculos inteligentes: o próximo celular ou o próximo fracasso? | comparativo com placar | O número que resume: Óculos inteligentes · Verdade ou exagero? Óculos inteligentes · Em 30 segundos: Óculos inteligentes |
+| 8 | Tecnologia | **Por que a Holanda proibiu os óculos da Meta?** (aprovado pelo Matheus) | documentário curto | O número que resume: os óculos da Meta na Holanda · Verdade ou exagero? os óculos da Meta na Holanda · Em 30 segundos: os óculos da Meta na Holanda |
 | 9 | IA | Você está usando a IA errado: 5 usos reais, sem milagre | série numerada | O número que resume: Você está usando a IA errado · Verdade ou exagero? Você está usando a IA errado · Em 30 segundos: Você está usando a IA errado |
-| 10 | Jogos | Roblox e Fortnite viraram plataformas: o jogo dentro do jogo | tese direta | O número que resume: Roblox e Fortnite viraram plataformas · Verdade ou exagero? Roblox e Fortnite viraram plataformas · Em 30 segundos: Roblox e Fortnite viraram plataformas |
+| 10 | Jogos | **Se o Roblox é grátis, quem paga a conta?** (aprovado pelo Matheus) | corrida em gráfico | O número que resume: de onde vem o dinheiro do Roblox · Verdade ou exagero? de onde vem o dinheiro do Roblox · Em 30 segundos: de onde vem o dinheiro do Roblox |
 | 11 | Negócios | Pix mudou o Brasil: quem perdeu dinheiro com ele | documentário curto | O número que resume: Pix mudou o Brasil · Verdade ou exagero? Pix mudou o Brasil · Em 30 segundos: Pix mudou o Brasil |
-| 12 | Tecnologia | A corrida dos chips: por que um componente trava o mundo | corrida em gráfico | O número que resume: A corrida dos chips · Verdade ou exagero? A corrida dos chips · Em 30 segundos: A corrida dos chips |
-| 13 | IA | IA no banco, no varejo e no governo brasileiro: o que já mudou | demonstração verificada | O número que resume: IA no banco, no varejo e no governo brasileiro · Verdade ou exagero? IA no banco, no varejo e no governo brasileiro · Em 30 segundos: IA no banco, no varejo e no governo brasileiro |
+| 12 | Tecnologia | **Por que a Nvidia agora quer ter a própria IA?** (aprovado pelo Matheus) | tese direta | O número que resume: a Nvidia fazendo IA · Verdade ou exagero? a Nvidia fazendo IA · Em 30 segundos: a Nvidia fazendo IA |
+| 13 | IA | **O que a IA pode fazer com sua conta do Nubank?** (aprovado pelo Matheus) | fact-check | O número que resume: a IA na conta do Nubank · Verdade ou exagero? a IA na conta do Nubank · Em 30 segundos: a IA na conta do Nubank |
 | 14 | Jogos | O preço do jogo novo no Brasil: R$ 449 virou o novo normal? | comparativo com placar | O número que resume: O preço do jogo novo no Brasil · Verdade ou exagero? O preço do jogo novo no Brasil · Em 30 segundos: O preço do jogo novo no Brasil |
 | 15 | Negócios | Streaming no Brasil: quantas assinaturas cabem no bolso? | tese direta | O número que resume: Streaming no Brasil · Verdade ou exagero? Streaming no Brasil · Em 30 segundos: Streaming no Brasil |
 | 16 | Tecnologia | Internet via satélite no Brasil: quem leva o interior | documentário curto | O número que resume: Internet via satélite no Brasil · Verdade ou exagero? Internet via satélite no Brasil · Em 30 segundos: Internet via satélite no Brasil |
@@ -56,6 +56,19 @@
 | 28 | Tecnologia | O relógio que virou médico: promessa e limite dos wearables | demonstração verificada | O número que resume: O relógio que virou médico · Verdade ou exagero? O relógio que virou médico · Em 30 segundos: O relógio que virou médico |
 | 29 | IA | Bastidores de um agente de IA trabalhando sozinho, sem encenação | demonstração verificada | O número que resume: Bastidores de um agente de IA trabalhando sozinho, sem encenação · Verdade ou exagero? Bastidores de um agente de IA trabalhando sozinho, sem encenação · Em 30 segundos: Bastidores de um agente de IA trabalhando sozinho, sem encenação |
 | 30 | Jogos/Negócios | O mês em que jogos, IA e negócios colidiram: retrospectiva com dados | retrospectiva | O número que resume: O mês em que jogos, IA e negócios colidiram · Verdade ou exagero? O mês em que jogos, IA e negócios colidiram · Em 30 segundos: O mês em que jogos, IA e negócios colidiram |
+
+## Voltam para a fila
+
+Em 26/12/2026 o Matheus aprovou quatro títulos, que ocuparam os dias 8, 10, 12 e 13. Os fatos e links deles estão em
+`pautas.yaml`. Estes itens saíram desses dias e esperam uma vaga, com pelo menos 30 dias de distância de vídeo sobre a
+mesma empresa (jogo pode voltar antes, com outra pauta):
+
+| Dia de origem | Pilar | Vídeo longo | Formato |
+|---|---|---|---|
+| 8 | Tecnologia | Óculos inteligentes: o próximo celular ou o próximo fracasso? | comparativo com placar |
+| 10 | Jogos | Roblox e Fortnite viraram plataformas: o jogo dentro do jogo | tese direta |
+| 12 | Tecnologia | A corrida dos chips: por que um componente trava o mundo | corrida em gráfico |
+| 13 | IA | IA no banco, no varejo e no governo brasileiro: o que já mudou | demonstração verificada |
 
 ## Produção e medição
 

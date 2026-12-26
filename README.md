@@ -54,7 +54,7 @@ Use o Python do ambiente: `.\.venv\Scripts\python.exe main.py ...`.
 
 ### Sugerir um título
 
-Escreva o título em `pautas.yaml`, com a notícia que o sustenta. Ele recebe nota pela mesma conta das outras ideias e passa pelas mesmas travas: só entra no calendário com notícia de até 30 dias e público medido. Em `fatos` ficam os links já conferidos. Título descartado leva `fora`, com o motivo.
+Escreva o título em `pautas.yaml`, com a notícia que o sustenta. Ele recebe nota pela mesma conta das outras ideias e passa pelas mesmas travas: só entra no calendário com notícia de até 30 dias e público medido. Em `fatos` ficam os links já conferidos. Título descartado leva `fora`, com o motivo. Título que o dono já aprovou leva `aprovada: AAAA-MM-DD`: ocupa esse dia mesmo sem público medido, mas continua sujeito às travas de monetização e ao prazo da notícia.
 
 ### Regras de monetização
 

@@ -489,3 +489,34 @@ def test_ler_a_noticia_reprova(roteiro, dossie):
 def test_tema_sem_anuncio_nao_vira_pauta(ctx):
     barra = lambda t: a03_estrategista.barrada(ctx.cfg, "OpenAI", t)
     assert barra("IA cria nudes falsos de atriz") and barra("Como hackear a IA do vizinho") and not barra("IA ajuda a barrar golpes no WhatsApp")
+
+
+# ---------- pauta aprovada pelo dono
+
+def test_pauta_aprovada_entra_sem_publico_medido_mas_nao_passa_das_travas(ctx, monkeypatch):
+    import yaml
+    dia = dias(-3)[:10]
+    lista = [_sugestao("Roblox", "Se o Roblox é grátis, quem paga a conta?", aprovada=dia), _sugestao("GTA VI", "O final de GTA 6 explicado", aprovada=dia),
+             _sugestao("Pong", "Por que Pong ainda vende?", n=60, aprovada=dia)]
+    (ctx.raiz / "pautas.yaml").write_text(yaml.safe_dump(lista, allow_unicode=True), encoding="utf-8")
+
+    def medir(*a, **k):
+        assert k["minimo"] is False
+        raise ErroModulo("youtube", "teto")
+    monkeypatch.setattr(a03_estrategista, "medir_publico", medir)
+    boas, fora = a13_ideias.candidatas(ctx, {"youtube": None}, None, [])
+    assert [(i["empresa"], i["dia"]) for i in boas] == [("Roblox", dia)]
+    assert "público não medido" in boas[0]["justificativa"] and "aprovada pelo dono" in boas[0]["justificativa"]
+    assert len(fora) == 2
+
+
+def test_dia_marcado_pelo_dono_e_respeitado_mesmo_fora_da_janela(ctx):
+    for m in ("m1", "m2", "m3"):
+        _molde(ctx, m)
+    livres = a03_estrategista.calendario(ctx.cfg, 12)
+    r = _ranking()
+    r[8] |= {"dia": livres[2][:10], "nota": 1}
+    r[9] |= {"dia": livres[10][:10], "nota": 1}
+    a15_calendario.executar(ctx, {"ranking": r})
+    datas = {i["ideia"]["empresa"]: i["data"] for i in a15_calendario.ler(ctx.db)}
+    assert datas["Assunto 8"] == livres[2] and datas["Assunto 9"] == livres[10] and len(datas) == 8 and len(set(datas.values())) == 8

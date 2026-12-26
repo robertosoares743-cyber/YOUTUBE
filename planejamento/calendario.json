@@ -1,8 +1,8 @@
 {
-  "em": "2026-12-26T13:25:51+00:00",
+  "em": "2026-12-26T16:38:37+00:00",
   "itens": [
     {
-      "id": 18,
+      "id": 22,
       "data": "2026-12-26T19:00:00-03:00",
       "tema": "jogos",
       "pilar": "G",
@@ -23,7 +23,7 @@
       "noticia": "https://www.comboinfinito.com.br/principal/ps5-sony-alerta-seguranca-contas-psn/"
     },
     {
-      "id": 19,
+      "id": 23,
       "data": "2026-12-27T19:00:00-03:00",
       "tema": "negocios",
       "pilar": "B",
@@ -44,7 +44,7 @@
       "noticia": "https://olhardigital.com.br/2026/12/25/inteligencia-artificial/oracle-depende-da-openai-para-recuperar-bilhoes-investidos-em-ia/"
     },
     {
-      "id": 20,
+      "id": 24,
       "data": "2026-12-28T19:00:00-03:00",
       "tema": "jogos",
       "pilar": "G",
@@ -65,7 +65,7 @@
       "noticia": "https://www.mixvale.com.br/2026/12/16/gta-vi-vende-us-379-bi-no-varejo-em-24-horas-diz-take-two/amp/"
     },
     {
-      "id": 21,
+      "id": 25,
       "data": "2027-01-01T19:00:00-03:00",
       "tema": "jogos",
       "pilar": "G",
@@ -84,6 +84,90 @@
       "motivo": null,
       "assunto": "GTA VI",
       "noticia": "https://rockstarintel.com/rockstar-trademarks-gta-vi-online-launcher-sixm/"
+    },
+    {
+      "id": 26,
+      "data": "2027-01-02T19:00:00-03:00",
+      "tema": "tecnologia",
+      "pilar": "F",
+      "pauta": "O que os óculos inteligentes fazem que assustou um tribunal?",
+      "gancho": "paradoxo",
+      "molde": "numero_choque-6b-PptRrzYY61w",
+      "combinacao": {
+        "titulo": "Por que a Holanda proibiu os óculos da Meta?",
+        "texto_thumbnail": "Ele está filmando",
+        "gatilho": "conflito",
+        "hipotese": "quem teme ser filmado sem saber quer ver o que a Justiça decidiu"
+      },
+      "nota": 26,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "Óculos da Meta",
+      "noticia": "https://www.infomoney.com.br/consumo/justica-holandesa-manda-suspender-vendas-de-oculos-inteligentes-da-meta/"
+    },
+    {
+      "id": 27,
+      "data": "2027-01-04T19:00:00-03:00",
+      "tema": "jogos",
+      "pilar": "G",
+      "pauta": "Como um jogo gratuito fatura bilhões?",
+      "gancho": "comeco_pelo_fim",
+      "molde": "promessa_direta-8b-f7pnQl1baIk",
+      "combinacao": {
+        "titulo": "Se o Roblox é grátis, quem paga a conta?",
+        "texto_thumbnail": "Grátis?",
+        "gatilho": "contraste",
+        "hipotese": "pais e jogadores que já compraram Robux querem saber para onde vai o dinheiro"
+      },
+      "nota": 36,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "Roblox",
+      "noticia": "https://olhardigital.com.br/2026/12/16/games-e-consoles/roblox-jogos-mais-jogados-2026-brasil-mundo/"
+    },
+    {
+      "id": 28,
+      "data": "2027-01-06T19:00:00-03:00",
+      "tema": "negocios",
+      "pilar": "C",
+      "pauta": "Por que quem vende os chips resolveu fazer modelos de IA?",
+      "gancho": "decisao_sala",
+      "molde": "paradoxo-8b-2zsPXbWKMwE",
+      "combinacao": {
+        "titulo": "Por que a Nvidia agora quer ter a própria IA?",
+        "texto_thumbnail": "Além dos chips",
+        "gatilho": "curiosidade",
+        "hipotese": "quem conhece a Nvidia pelas placas não espera vê-la fazendo a própria IA"
+      },
+      "nota": 38,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "Nvidia",
+      "noticia": "https://exame.com/inteligencia-artificial/nvidia-modelos-ia-jensen-huang/"
+    },
+    {
+      "id": 29,
+      "data": "2027-01-07T19:00:00-03:00",
+      "tema": "tecnologia",
+      "pilar": "F",
+      "pauta": "Até onde o ChatGPT consegue mexer no seu dinheiro?",
+      "gancho": "produto_cotidiano",
+      "molde": "resultado_primeiro-6b-wajoP_5Cpw8",
+      "combinacao": {
+        "titulo": "O que a IA pode fazer com sua conta do Nubank?",
+        "texto_thumbnail": "Você deixaria?",
+        "gatilho": "conflito",
+        "hipotese": "quem tem conta no Nubank quer saber se há risco para o dinheiro"
+      },
+      "nota": 40,
+      "status": "ideia",
+      "video_id": null,
+      "motivo": null,
+      "assunto": "Nubank",
+      "noticia": "https://tecnoblog.net/noticias/nubank-libera-chatgpt-claude-e-outros-agentes-de-ia-direto-na-conta"
     }
   ]
 }

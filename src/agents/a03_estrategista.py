@@ -120,14 +120,14 @@ def conhecidos(ctx, radar, termos):
             and any(p.search(v["titulo"]) for p in pads)]
 
 
-def medir_publico(ctx, pautas, medir=publico, extras=lambda termos: []):
-    """Metade da nota passa a ser quanta gente assiste ao assunto; o que quase ninguém vê sai da lista."""
+def medir_publico(ctx, pautas, medir=publico, extras=lambda termos: [], minimo=True):
+    """Metade da nota passa a ser quanta gente assiste ao assunto; o que quase ninguém vê sai da lista, a não ser com minimo=False."""
     cfg, saida = ctx.cfg["estrategia"], []
     for p in _alternar(pautas)[:cfg["assuntos_medidos"]]:
         m = medir(ctx, p["termos"], p.get("busca"))
         if "achados" in m:
             m = resumo_publico({v["url"]: v for v in extras(p["termos"]) + m["achados"]}.values())
-        if m["videos"] < cfg["publico_videos_min"] or m["mediana"] < cfg["publico_min"]:
+        if minimo and (m["videos"] < cfg["publico_videos_min"] or m["mediana"] < cfg["publico_min"]):
             ctx.aviso(f"Público: {p.get('empresa', p['termos'][0])} ficou fora, com {m['videos']} vídeos em português em 30 dias e mediana de {m['mediana']} visualizações "
                       f"(mínimo: {cfg['publico_videos_min']} vídeos e {cfg['publico_min']})")
             continue

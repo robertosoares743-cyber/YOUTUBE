@@ -165,7 +165,8 @@ def candidatas(ctx, radar, espionagem, enviados, medidas=()):
         if not estrategista.atual(m):
             nao("sem notícia de até 30 dias")
             continue
-        if estrategista.repetida(ctx.cfg, p, enviados, fim) or _repete(c["titulo"], enviados):
+        dia = str(c.get("aprovada") or "")  # o dono já escolheu: público e prazo do assunto não decidem mais; monetização e notícia recente, sim
+        if not dia and estrategista.repetida(ctx.cfg, p, enviados, fim) or _repete(c["titulo"], enviados):
             nao("assunto publicado há pouco tempo neste canal")
             continue
         provas = provas_do_nicho(p, espionagem)
@@ -173,17 +174,19 @@ def candidatas(ctx, radar, espionagem, enviados, medidas=()):
             p["publico"] = prontas[c["assunto"]]["publico"]
         else:
             try:
-                medida = estrategista.medir_publico(ctx, [p], extras=lambda termos: estrategista.conhecidos(ctx, radar, termos))
+                medida = estrategista.medir_publico(ctx, [p], extras=lambda termos: estrategista.conhecidos(ctx, radar, termos), minimo=not dia)
             except (ErroModulo, FaltaCredencial) as e:
-                nao(f"falta medir o público: {e}")
-                continue
+                if not dia:
+                    nao(f"falta medir o público: {e}")
+                    continue
+                medida = [p]
             if not medida:
                 nao("público abaixo do mínimo")
                 continue
             p = medida[0]
         nota, parcelas, porque, _ = pontuar(ctx.cfg, p, m, c["pilar"], provas)
-        i = _ideia(p, c["pilar"], m, nota, parcelas, porque, [m], provas)
-        boas.append({**i, "origem": c["origem"], "formulacao": {k: c[k] for k in ("pergunta", "titulo", "texto_thumbnail", "gatilho", "hipotese")}})
+        i = _ideia(p, c["pilar"], m, nota, parcelas, porque + ("; aprovada pelo dono" if dia else ""), [m], provas)
+        boas.append({**i, **({"dia": dia} if dia else {}), "origem": c["origem"], "formulacao": {k: c[k] for k in ("pergunta", "titulo", "texto_thumbnail", "gatilho", "hipotese")}})
     return boas, fora
 
 
@@ -204,7 +207,7 @@ def executar(ctx, radar, espionagem=None):
     conta, ranking = Counter(), []
     for i in aceitas:
         conta[i["empresa"]] += 1
-        if conta[i["empresa"]] <= ctx.cfg["ideias"]["por_assunto"] and len(ranking) < ctx.cfg["ideias"]["no_ranking"]:
+        if i.get("dia") or conta[i["empresa"]] <= ctx.cfg["ideias"]["por_assunto"] and len(ranking) < ctx.cfg["ideias"]["no_ranking"]:
             ranking.append(i)
         else:
             recusadas.append({"pauta": (i["formulacao"] or {}).get("titulo") or i["noticia"]["titulo"], "motivo": "boa, mas passou do limite de ideias por assunto ou do ranking"})

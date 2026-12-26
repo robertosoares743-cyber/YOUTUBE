@@ -1,5 +1,6 @@
 # Títulos candidatos que chegam de fora do Radar (MESTRE.md, dono do canal). O passo "ideias" dá nota a cada um com a mesma conta das demais.
 # Só entra no calendário quem tem notícia de até 30 dias com link e público medido. "fora" registra o motivo de quem não serve.
+# "aprovada" é o dia que o dono marcou: a pauta entra mesmo sem público medido, se passar nas travas de monetização e a notícia ainda valer.
 # "fatos" lista o que foi conferido em 26/12/2026; o pesquisador confere tudo de novo antes do roteiro.
 - origem: "Radar Instagram 4 e Tema ampliado 6: GTA 6, a máquina de dinheiro / muda a indústria"
   assunto: GTA VI
@@ -32,6 +33,7 @@
     - {texto: "vende assinatura, anúncio no plano gratuito e uso por API", url: "https://openai.com/pt-BR/index/a-business-that-scales-with-the-value-of-intelligence/"}
 - origem: "Radar Instagram 7: a empresa que vende a pá na corrida do ouro da IA"
   assunto: Nvidia
+  aprovada: 2027-01-06
   setor: chips
   termos: [Nvidia]
   pilar: C
@@ -47,6 +49,7 @@
     - {texto: "a reportagem não fala em disputa com clientes como a OpenAI: o vídeo não pode afirmar isso"}
 - origem: "Radar Instagram 2 e 6: Nubank for Agents / agentes nos bancos brasileiros"
   assunto: Nubank
+  aprovada: 2027-01-07
   setor: bancos digitais
   termos: [Nubank]
   busca: Nubank inteligência artificial
@@ -62,6 +65,7 @@
     - {texto: "começou com parte dos clientes Croma e Ultravioleta: 'entregou sua conta para a IA' seria falso"}
 - origem: "Tema ampliado 5: óculos inteligentes, a próxima tela depois do celular"
   assunto: Óculos da Meta
+  aprovada: 2027-01-02
   setor: tecnologia
   termos: [óculos inteligentes, óculos da Meta, Ray-Ban Meta]
   busca: óculos inteligentes Meta
@@ -76,6 +80,7 @@
     - {texto: "decisão liminar de 24/12/2026, por risco de filmagem oculta; a Meta discorda e vai recorrer", url: "https://www.infomoney.com.br/consumo/justica-holandesa-manda-suspender-vendas-de-oculos-inteligentes-da-meta/"}
 - origem: "Radar Instagram 8: Roblox e Fortnite, jogo grátis que virou império"
   assunto: Roblox
+  aprovada: 2027-01-04
   setor: jogos
   termos: [Roblox]
   pilar: G

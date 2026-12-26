@@ -31,19 +31,22 @@ def _feito(i):
 
 
 def planejar(cfg, ranking, historico, datas, moldes_de):
-    """Preenche as datas uma a uma, como se cada vídeo já tivesse saído: a rotação e o gate valem para a sequência inteira."""
-    hist, livres, itens = list(historico), list(ranking), []
+    """Preenche as datas uma a uma, como se cada vídeo já tivesse saído: a rotação e o gate valem para a sequência inteira.
+    Pauta com "dia" foi aprovada pelo dono: ocupa a primeira data livre a partir dele, sem esperar a vez do tema."""
+    marcadas = sorted((i for i in ranking if i.get("dia")), key=lambda i: i["dia"])
+    donos = {i["empresa"] for i in marcadas}
+    hist, livres, itens = list(historico), [i for i in ranking if i["empresa"] not in donos], []
     for data in datas:
         quando = datetime.fromisoformat(data)
         ultimo = hist[0].get("pilar") if hist else None
         serve = lambda i: not (i["pilar"] == ultimo and i["tema"] == "negocios") and not estrategista.repetida(cfg, i, hist, quando)
-        escolha = next((i for tema in estrategista.vez(cfg, hist) for i in livres if i["tema"] == tema and serve(i)), None)
+        escolha = next((i for i in marcadas if i["dia"] <= data[:10]), None) or next((i for tema in estrategista.vez(cfg, hist) for i in livres if i["tema"] == tema and serve(i)), None)
         if not escolha:
             continue
         combo = variacao.sortear(escolha["pilar"], hist, moldes_de(escolha["tema"]))
         if gates.variacao(cfg, {**combo, "pilar": escolha["pilar"]}, hist):
             continue
-        livres = [i for i in livres if i["noticia"]["url"] != escolha["noticia"]["url"]]
+        livres, marcadas = ([i for i in l if i["noticia"]["url"] != escolha["noticia"]["url"]] for l in (livres, marcadas))
         itens.append({"data": data, "ideia": escolha, "combo": combo})
         hist.insert(0, _feito(itens[-1]))
     return itens
@@ -59,10 +62,13 @@ def executar(ctx, ideias):
     producao = [l for l in ficam if l["status"] == "em produção"]
     ocupadas = {v["publicado"] for v in db.enviados()} | {l["data"] for l in producao}
     n = cfg["calendario"]["dias"]
-    datas = [d for d in estrategista.calendario(cfg, n + len(ocupadas)) if d not in ocupadas][:n]
     feitos = {v["id"] for v in db.enviados()}
     historico = [_feito(l) for l in reversed(producao) if l["video_id"] not in feitos] + db.enviados()
     ranking = [i for i in ideias["ranking"] if i["noticia"]["url"] not in com_dono]
+    livres = [d for d in estrategista.calendario(cfg, n + len(ocupadas) + 40) if d not in ocupadas]
+    datas = livres[:n]
+    for i in sorted((i for i in ranking if i.get("dia")), key=lambda i: i["dia"]):  # dia marcado além da janela também ganha vaga
+        datas += [d for d in livres if d not in datas and d[:10] >= i["dia"] > datas[-1][:10]][:1]
     moldes_de = lambda tema: _moldes_do_tema(db, tema)
     itens = planejar(cfg, ranking, historico, datas, moldes_de)
     voltaram = {l["ideia"]["noticia"]["url"]: l["id"] for l in ficam if l["status"] == "ideia"}
@@ -79,8 +85,10 @@ def executar(ctx, ideias):
                (i["data"], p["tema"], p["pilar"], (f or {}).get("pergunta") or p["noticia"]["titulo"], i["combo"]["gancho"], i["combo"].get("molde"),
                 json.dumps(f and {k: f[k] for k in ("titulo", "texto_thumbnail", "gatilho", "hipotese")}, ensure_ascii=False), p["nota"], "ideia", agora(),
                 json.dumps({"pauta": p, "combo": i["combo"]}, ensure_ascii=False)))
-    if len(itens) + len(de_novo) < n:
-        ctx.aviso(f"Calendário: {len(itens) + len(de_novo)} de {n} dias preenchidos; faltam ideias que respeitem a rotação e o prazo de repetição")
+    if faltou := [i["empresa"] for i in ranking if i.get("dia") and i["noticia"]["url"] not in {x["ideia"]["noticia"]["url"] for x in itens}]:
+        ctx.aviso(f"Calendário: pauta aprovada sem data: {', '.join(faltou)}")
+    if (cheios := sum(i["data"] in datas[:n] for i in [*itens, *de_novo])) < n:
+        ctx.aviso(f"Calendário: {cheios} de {n} dias preenchidos; faltam ideias que respeitem a rotação e o prazo de repetição")
     if itens and not itens[0]["combo"].get("molde"):
         ctx.aviso("Calendário sem molde de retenção: rode `python main.py anatomia`")
     return {"em": agora(), "itens": [{k: l[k] for k in ("id", "data", "tema", "pilar", "pauta", "gancho", "molde", "combinacao", "nota", "status", "video_id", "motivo")}
