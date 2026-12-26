@@ -588,3 +588,28 @@ def test_preco_em_reais_mostra_os_centavos_e_bilhao_segue_curto():
     casas = lambda unidade, x, todos: animacao.escrever(x, animacao.casas_do_valor({"unidade": unidade}, x, todos))
     assert casas("R$, preço da pré-venda", 449.9, [449.9, 549.9]) == "449,90"
     assert casas("R$ bilhões", 3.5, [3.5, 1]) == "3,5" and casas("R$", 80, [80, 100]) == "80"
+
+
+def test_video_de_ia_precisa_mostrar_a_ia_em_uso(ctx):
+    r = lambda *nomes: {"blocos": [{"visuais": [{"tipo": "tela", "texto": n} for n in nomes]}]}
+    assert gates.interface(ctx.cfg, "Por que o Pix incomoda os Estados Unidos?", r()) == []
+    assert "precisa de 4" in gates.interface(ctx.cfg, "Por que as empresas pagam mais pelo Claude?", r("a", "a", "b", "c"))[0]
+    assert gates.interface(ctx.cfg, "O que o ChatGPT faz com a sua conta?", r("a", "b", "c", "d")) == []
+
+
+def test_jogabilidade_so_entra_de_editora_que_aceita_anuncio(ctx):
+    v = lambda u: [{"tipo": "tela", "trecho": "olhe a rua", "texto": "rua", "unidade": u}]
+    assert gates.jogabilidade(ctx.cfg, v("Jogabilidade própria: Epic Games") + v("Dados de exemplo")) == []
+    assert "rockstargames" in gates.jogabilidade(ctx.cfg, v("Jogabilidade própria: Rockstar"))[0]
+    assert "não está" in gates.jogabilidade(ctx.cfg, v("Jogabilidade própria"))[0]
+
+
+def test_tela_do_site_da_empresa_nao_conta_como_imagem_nossa():
+    from src import direcao
+    assert not direcao.propria({"tipo": "tela", "unidade": "Tela do site claude.com, tradução nossa", "broll": ""})
+    assert direcao.propria({"tipo": "tela", "unidade": "Dados de exemplo", "broll": ""})
+
+
+def test_texto_em_ingles_nao_passa_e_nome_de_jogo_passa():
+    assert gates.portugues(["The Last of Us chegou ao Brasil", "O Claude Code no terminal", "Por que a Nvidia quer a própria IA?"]) == []
+    assert "traduza" in gates.portugues(["Can you find the bug and fix it for this store?"])[0]

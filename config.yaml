@@ -140,6 +140,20 @@ estrategia:
   publico_min: 50000           # mediana de visualizações em 30 dias; abaixo disso o assunto não vira vídeo
   publico_videos_min: 3        # com menos vídeos que isso, não há prova de interesse
 
+mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
+  telas_ia_min: 4              # telas diferentes da IA em uso, quando o título fala de uma IA
+  jogos:                       # regras oficiais lidas em 26/12/2026; vale só jogo gravado por nós, com comentário do começo ao fim
+    Valve: {anuncio: true, regra: "https://store.steampowered.com/video_policy"}
+    Epic Games: {anuncio: true, regra: "https://www.epicgames.com/site/en-US/fan-art-policy"}
+    Xbox: {anuncio: true, regra: "https://www.xbox.com/en-us/developers/rules"}
+    Ubisoft: {anuncio: true, regra: "https://www.ubisoft.com/en-us/videopolicy.html"}
+    Capcom: {anuncio: true, regra: "https://www.capcom.com/video-policy"}
+    Nintendo: {anuncio: true, regra: "https://www.nintendo.co.jp/networkservice_guideline/en/index.html"}
+    CD Projekt: {anuncio: true, regra: "https://www.cdprojektred.com/en/fan-content"}
+    Riot Games: {anuncio: true, regra: "https://www.riotgames.com/en/legal"}
+    Supercell: {anuncio: true, regra: "https://www.supercell.com/en/fan-content-policy/"}
+    Rockstar: {anuncio: false, regra: "https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material"}
+
 gates:
   similaridade_max: 0.6
   dimensoes_diferentes_min: 3

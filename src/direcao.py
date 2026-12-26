@@ -131,7 +131,9 @@ def partes(r):
 
 
 def propria(v):
-    """Cena desenhada pelo canal: gráfico, mapa, tela, documento ou animação. Foto de banco não conta, mesmo licenciada."""
+    """Cena desenhada pelo canal: gráfico, mapa, tela, documento ou animação. Foto de banco e tela do site de outra empresa não contam."""
+    if v["tipo"] == "tela" and v["unidade"].startswith("Tela do site"):
+        return False
     return v["tipo"] != "foto" or v["broll"].startswith("animação:")
 
 
@@ -171,6 +173,8 @@ def conferir(r, real_min=.6, telas=None):
     for v in todas + [v for s in r["shorts"] for v in s["visuais"]]:
         if v["tipo"] == "tela" and v["texto"] not in (telas or {}):
             e.append(f"gravação de tela inexistente: {v['texto']}")
+        elif v["tipo"] == "tela" and "em inglês" in telas[v["texto"]]:
+            e.append(f"a tela {v['texto']} está em inglês: grave a versão traduzida ou use 'documento' com a tradução")
     for onde, fala, vis in [(f"bloco {n}", f, b["visuais"]) for n, (b, f) in enumerate(zip(blocos, falas(r)), 1)] + [
             (f"short {n}", f"{s['gancho']} {s['narracao']}", s["visuais"]) for n, s in enumerate(r["shorts"], 1)]:
         fala = palavras(fala)

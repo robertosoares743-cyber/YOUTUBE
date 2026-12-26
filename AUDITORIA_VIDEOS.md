@@ -70,6 +70,29 @@ errado", time de agentes como funcionários, série numerada "coisas que a IA fa
 2. Comentário vem de torcida (A vs. B), discordância da tese e pedido da
    próxima parte. Fechar com pergunta específica, não "comenta aí".
 
+## O assunto na tela (medido em 26/12/2026)
+
+O Matheus pediu: quem abre vídeo de jogo quer ver o jogo, e quem abre vídeo de IA quer ver a IA em uso. Foram olhados
+40 quadros espalhados por cada vídeo. As proporções são contagem a olho, não medida exata.
+
+| Vídeo | Visualizações | O que ocupa a tela |
+|---|---|---|
+| [Dan Martell, Claude em 16 minutos](https://youtu.be/wZeOwqmSw84) | 2,8 mi | interface do Claude em cerca de 1 de cada 3 quadros; o resto é apresentador |
+| [Sandeep Swadia, usar melhor o Claude](https://youtu.be/28TGfTZweqw) | 2,9 mi | interface e quadros do método em cerca de 1 de cada 3 |
+| [Fireship, código do Claude vazado](https://youtu.be/mBHRPeg8zPU) | 3,3 mi | código e terminal em cerca de 1 de cada 3, sem apresentador |
+| [T5G, 50 detalhes de GTA 6](https://youtu.be/jdaixJMV7L8) | 5,4 mi | o jogo em quase todos os quadros |
+| [Any Austin, coisas que ninguém nota](https://youtu.be/Yb9r-EMxrbw) | 6,1 mi | o jogo em quase todos, com o narrador na frente |
+| [Mrwhosetheboss, por que GTA 6 importa](https://youtu.be/NrF4mkTmuTU) | 15,2 mi | vídeo de negócio, e o jogo aparece o tempo todo na TV ao lado |
+| [Bloomberg, por dentro da Anthropic](https://youtu.be/v1wZwxY3CMg) | 4,2 mi | entrevista; quase nenhuma interface |
+
+**O que vira regra:**
+1. Título que cita uma IA: pelo menos 4 telas diferentes dela em uso, a primeira no primeiro minuto (`gates.interface`).
+2. A tela entra na hora em que a voz explica aquela ação, com aproximação no trecho que importa. Nunca como enfeite.
+3. A melhor tela é a nossa: a IA fazendo o que o vídeo conta. Imagem do site da empresa entra por poucos segundos,
+   identificada e traduzida, e não conta como imagem nossa.
+4. Jogo só entra gravado por nós, comentado do começo ao fim, com música do jogo desligada, e de editora que aceita
+   anúncio em vídeo de fã. A lista com os links está em `config.yaml`, em `mostrar.jogos` (`gates.jogabilidade`).
+
 ## O que NÃO copiar (estoura, mas está fora da nossa lei)
 
 - Anunciar modelo/recurso de IA inventado ou não verificado como fato.

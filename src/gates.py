@@ -172,6 +172,37 @@ COMERCIAL = re.compile(r"^(cc0|public domain|pd\b|cc[ -]by[ -]\d|pexels|própria
 DE_JOGO = re.compile(r"gameplay|trailer|cutscene|screenshot|screen shot|captura (?:de tela )?do jogo|cena do jogo|rockstar", re.I)
 
 
+INGLES = frozenset("the and with from this that your what how why when which are was were will have has can does not for you they their into about".split())
+
+
+def portugues(textos):
+    """O público é brasileiro: frase em inglês não vai para a tela, a voz nem a descrição. Nome de jogo e de produto passa."""
+    return [f"texto em inglês, traduza: {t[:60]}" for t in textos if len(INGLES & set(re.findall(r"[a-z]+", t.lower()))) >= 3]
+
+
+PRODUTO_IA = re.compile(r"\b(claude|chatgpt|gpt-?\d|gemini|copilot|deepseek|grok|perplexity|midjourney|sora)\b", re.I)
+
+
+def interface(cfg, titulo, roteiro):
+    """Vídeo sobre uma IA mostra a IA em uso: quem clicou quer ver a tela dela, não só gente digitando."""
+    minimo = cfg["mostrar"]["telas_ia_min"]
+    telas = [v for b in roteiro["blocos"] for v in b["visuais"] if v["tipo"] == "tela"]
+    if not PRODUTO_IA.search(titulo) or len({v["texto"] for v in telas}) >= minimo:
+        return []
+    return [f"o título fala de uma IA e o vídeo tem {len({v['texto'] for v in telas})} telas diferentes dela; precisa de {minimo}"]
+
+
+def jogabilidade(cfg, visuais):
+    """Imagem de jogo só entra gravada por nós e de editora que aceita anúncio em vídeo de fã, com o nome dela na tela."""
+    e = []
+    for v in visuais:
+        if v["tipo"] == "tela" and re.search("jogabilidade", v.get("unidade", ""), re.I):
+            regra = next((r for n, r in cfg["mostrar"]["jogos"].items() if n.lower() in v["unidade"].lower()), None)
+            if not regra or not regra["anuncio"]:
+                e.append(f"a cena '{v['trecho'][:30]}' mostra jogo sem licença para anúncio ({v['unidade']}): " + (regra["regra"] if regra else "a editora não está em mostrar.jogos"))
+    return e
+
+
 def direitos(roteiro, creditos):
     """Só entra imagem nossa ou de licença que permita uso comercial; cena de jogo não entra, porque a editora só tolera uso não comercial."""
     visuais = [v for b in [*roteiro["blocos"], *roteiro.get("shorts", [])] for v in b.get("visuais", [])]

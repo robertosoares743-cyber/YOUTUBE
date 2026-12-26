@@ -429,7 +429,7 @@ como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
   de GTA VI sem nada do jogo, só criação própria; as pessoas querem ver coisas
   reais. Vale para todo o nicho: em IA, mostrar as sessões e as escritas.
 - **Prioridade:** máxima, antes de escalar a cadência
-- **Status:** executar
+- **Status:** executar (em andamento desde 26/12/2026)
 
 Análise profunda e doutrina nova em `REALIDADE_VISUAL.md`, referenciado no
 `CLAUDE.md`: evidência real primeiro (gameplay/sessão/tela/documento reais,
@@ -451,7 +451,44 @@ cabem juntos sem licença escrita.
 - [ ] Templates no padrão do `REALIDADE_VISUAL.md`
 - [ ] Biblioteca de captura própria com direitos registrados
 - [ ] Provas relatadas aqui e gates aprovados
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Status desta entrada atualizado aqui, com commit/PR
+
+**Andamento (Claude Code, 26/12/2026):**
+
+- **IA:** o vídeo do Claude já mostra um controle de estoque feito com o Claude Code, em uso, com o código e os testes rodando.
+  A interface do Claude vem do site oficial, traduzida e identificada, por poucos segundos. Falta a sessão real escrevendo:
+  o Claude Code no terminal e o ChatGPT pedem o login do Matheus.
+- **GTA VI:** a página oficial de mídia da Rockstar oferece para baixar 5 vídeos, 9 clipes e 138 capturas de tela. É a fonte
+  certa para a evidência curta e comentada, sem copiar de outro canal. A regra da Rockstar continua: só uso sem ganho.
+  Usar ou não nos vídeos prontos depende do sim do Matheus.
+- **Cadência:** não será escalada antes da prova aprovada, como manda a ordem 3.
+
+---
+
+### 2026-12-26 — O assunto na tela: jogo jogado e IA em uso
+
+- **Origem:** pedido do Matheus em 26/12/2026, depois de aprovar os Shorts.
+- **Prioridade:** alta
+- **Status:** executar (em andamento desde 26/12/2026)
+
+**O que fazer:** vídeo de IA mostra a interface da IA em uso; vídeo de jogo mostra jogabilidade, dentro da lei de monetização.
+
+**Critérios de aceite:**
+
+- [x] Análise quadro a quadro de canais grandes, no `AUDITORIA_VIDEOS.md`
+- [x] Regra oficial de cada editora lida e guardada com link em `config.yaml` (`mostrar.jogos`)
+- [x] Travas `interface` e `jogabilidade` no pipeline, com teste
+- [x] Vídeo do Claude refeito com telas do Claude Code e de um sistema de estoque funcionando
+- [x] Tudo em pt-BR (pedido do Matheus no mesmo dia): regra no `CLAUDE.md`, trava `portugues`, telas do Claude traduzidas e documentos do vídeo do Pix trocados por trechos traduzidos
+- [ ] Sessão gravada na conta do Matheus (Claude e ChatGPT), no lugar das telas do site oficial
+- [ ] Jogabilidade própria nos vídeos de jogo
+
+**Bloqueios:**
+- **ChatGPT e Claude com conta:** os dois pedem o login do Matheus. O ChatGPT também barra acesso automático.
+- **GTA VI:** a regra da Rockstar aceita vídeo de fã só quando não se ganha dinheiro com a imagem do jogo. Valve, Epic,
+  Xbox, Ubisoft, Capcom, Nintendo, CD Projekt, Riot e Supercell aceitam anúncio, cada uma com condições. Para as
+  liberadas falta quem jogue e grave.
+- **Roblox (vídeo de 04/01):** a regra de nome e logo não trata de vídeo com anúncio; conferir antes de produzir.
 
 ---
 

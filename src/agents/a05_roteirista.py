@@ -107,9 +107,13 @@ Tipos:
   Foto genérica (sala, notebook, prédio, calculadora) dá lugar a uma animação do canal, que mostra a ação narrada:
   comece "broll" com "animação:nome|" e deixe a foto como reserva. Nomes: {", ".join(cenas_proprias.CENAS)}.
   A mesma animação só volta depois de 15 cenas. Pelo menos metade do vídeo, e de cada Short, tem de ser imagem nossa.
-  Jogo: nunca peça gameplay, trailer ou captura; use as animações, mapa próprio e foto do lugar ou objeto real.
+  Jogo: em "broll", nunca peça gameplay, trailer ou captura; use as animações, mapa próprio e foto do lugar ou objeto real.
 - "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
-  de 0 a 1, aproxima uma parte; vazio mostra a tela inteira.
+  de 0 a 1, aproxima uma parte; vazio mostra a tela inteira. "unidade" diz o que é: "Dados de exemplo", "Tela do site tal, tradução nossa"
+  (imagem do site da própria empresa, poucos segundos) ou "Jogabilidade própria: editora".
+  Quem abre um vídeo sobre uma IA quer ver a IA: use todas as gravações dela que o pedido lista, a primeira já no primeiro minuto,
+  sempre na hora em que a voz explica aquela ação. Em vídeo de jogo, faça o mesmo com as gravações de jogabilidade, se houver.
+  Tudo o que aparece escrito é em português do Brasil: tela ou documento em inglês entra traduzido, com "tradução nossa".
 - "documento": folha com texto curto escrito por você; "titulo" diz de onde vem e *asteriscos* marcam o trecho principal.
 - "cena" com "acao" e "icones":
   destaque (1 objeto principal e até 4 em volta), fluxo (2 a 4 em cadeia, dinheiro correndo), ciclo (3 a 4 em roda),

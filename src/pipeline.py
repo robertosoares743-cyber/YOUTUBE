@@ -100,6 +100,10 @@ def _checar(ctx, d):
     titulo = d["06_titulo"]
     resultado = {
         "fatos": gates.fatos(r, d["04_dossie"]),
+        "portugues": gates.portugues([d["06_titulo"]["escolhido"], *(x for b in [*r["blocos"], *r["shorts"]] for x in re.split(r"(?<=[.!?]) ", b["narracao"])),
+                                      *(x for b in [*r["blocos"], *r["shorts"]] for v in b["visuais"] for x in (v["titulo"], v["texto"], v["unidade"], *v["rotulos"], *v["eventos"]))]),
+        "interface": gates.interface(ctx.cfg, d["06_titulo"]["escolhido"], r),
+        "jogabilidade": gates.jogabilidade(ctx.cfg, [v for b in [*r["blocos"], *r["shorts"]] for v in b["visuais"]]),
         "direitos": gates.direitos(r, [*d["08_edicao"]["creditos"], *(c for s in d["08_shorts"]["shorts"] for c in s.get("creditos", [])),
                                        *([titulo["credito_capa"]] if titulo.get("credito_capa") else [])]),
         "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),

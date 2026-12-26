@@ -25,7 +25,8 @@
 3. **Visual original** como base (gráficos, tabelas, mapas esquemáticos,
    animações próprias). Material de terceiro só como evidência curta e
    comentada, com direitos verificados; gameplay/guia de GTA segue proibido
-   pelo gate GTA/Rockstar.
+   pelo gate GTA/Rockstar. Jogo de outra editora só gravado por nós, comentado,
+   e se ela aceitar anúncio (lista em `config.yaml`, `mostrar.jogos`).
 4. **Variação real entre vídeos:** abertura, estrutura, ritmo e formato mudam
    conforme o tema. Série tem identidade, não molde idêntico em massa.
 5. **IA com transparência:** conteúdo gerado/alterado por IA que pareça real
