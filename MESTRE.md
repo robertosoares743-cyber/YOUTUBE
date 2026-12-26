@@ -532,6 +532,41 @@ cabem juntos sem licença escrita.
 
 ---
 
+
+### 2026-12-26 — Falha de contexto nos vídeos: roteiro auditável e contexto inteiro no a05
+
+- **Origem:** o Matheus relatou em 26/12/2026 que vê muita falha de contexto nos vídeos e pediu ao Mestre para verificar se há um roteiro real no repositório. Auditoria do Mestre no código atual (commit `96377bc`): o roteirista existe e é bem montado (`src/agents/a05_roteirista.py`, schema com história/tese/gancho/blocos/loops/CTA/Shorts, fatos citados por ID, revisor de desvio de assunto), mas os roteiros gerados **não estão no GitHub** — o `.gitignore` exclui `output/`, `reports/`, `logs/` e `*.db`, então roteiro, dossiê e relatório de gates de cada vídeo vivem só na máquina do Matheus e ninguém audita o que foi ao ar.
+- **Prioridade:** alta
+- **Status:** executar
+
+**Diagnóstico do Mestre (causas da falha de contexto, na ordem de impacto):**
+
+1. **Contexto fino na entrada do a05.** O pedido montado em `a05_roteirista.executar` traz assunto, pilar, título/data/URL da notícia, combo, molde, telas, aprendizados e a lista de fatos soltos (`[id] texto (fonte)`). O `resumo` do dossiê do a04 é descartado, as manchetes da pauta não entram, e não há linha do tempo nem o "o que aconteceu" narrado. O roteirista costura fragmentos sem o fio da história — frase certa no lugar errado, causa trocada, data fora de ordem.
+2. **Uma geração gigante faz tudo ao mesmo tempo.** Narração do longo, direção visual cena a cena (tipo, ação, ícones, séries, broll, foco), gráficos, 3 Shorts e CTA saem num único JSON. A atenção do modelo se divide entre escrever a história e preencher dezenas de campos visuais; a história perde.
+3. **Os gates conferem forma, não sentido.** `gates.historia` só verifica se um termo do assunto aparece em cada bloco/Short — bloco pode citar o nome e ainda contar outra história. `gates.fatos` confere números contra os fatos citados, mas não se a frase interpreta o fato direito (causa, período, quem fez o quê). O revisor (`revisar`) é uma única passada, só roda quando os outros gates já passaram, e não reescreve: ou aprova, ou o roteiro inteiro é regenerado do zero (máx. 3 tentativas em `executar`), perdendo o que estava bom e podendo trocar um desvio por outro.
+4. **Sem roteiro versionado, não há auditoria nem aprendizado.** Não dá para cruzar o vídeo publicado com o roteiro, o dossiê e os motivos de reprovação que o geraram, nem alimentar `aprendizados` com falha real de contexto.
+
+**O que fazer, nesta ordem:**
+
+1. **Roteiro auditável por vídeo.** Para cada vídeo que passar dos gates (e obrigatoriamente para os publicados), versionar no repo um pacote enxuto — por exemplo `roteiros/<video_id>/` com `05_roteiro.json`, `04_dossie.json` (fatos com fonte/URL, sem trecho longo de terceiros além do já usado na checagem), `10_gates.json` e um `roteiro.md` legível (história, tese, gancho, narração por bloco, Shorts). Ajustar o `.gitignore` só para esse pacote; vídeo, áudio, banco e logs continuam fora. Nada de segredo, token ou dado pessoal no pacote.
+2. **Contexto inteiro no a05.** Incluir no pedido: `resumo` do dossiê, manchetes que motivaram a pauta, a notícia com data e um resumo do que aconteceu (o que mudou, quando, quem está envolvido, os dois lados, situação mais recente) e uma linha do tempo dos fatos datados em ordem. A pergunta central e a resposta esperada vêm decididas da pauta/estratégia quando existirem; o a05 pode refinar a redação, não trocar de pergunta no meio. Fatos continuam citados por ID e número sem fato continua barrado.
+3. **Duas passadas: história primeiro, tela depois.** Passada 1: só texto — história, tese, gancho, blocos (título, mini-gancho, narração, fatos), loops, CTA e Shorts (título, gancho, narração, fatos). Passada 2: direção visual lendo a narração aprovada, gerando os `visuais` por bloco/Short sem alterar uma palavra da narração (conferir por teste/gate que a narração saiu idêntica). As regras atuais de realidade visual, autoria e imagem real continuam valendo na passada 2.
+4. **Revisor que corrige, não que só reprova.** Quando o revisor apontar desvio num bloco/Short, reescrever só aquele bloco/Short com o desvio como instrução, mantendo história, tese e os demais blocos intactos; repetir a checagem no trecho reescrito. Regenerar o roteiro inteiro só se a história/tese estiverem erradas. Registrar cada desvio e correção no pacote do vídeo.
+5. **Checagem semântica fato → frase.** Além do número, conferir se cada afirmação relevante da narração é sustentada pelos fatos citados naquele bloco (quem, o quê, quando, causa e período). Afirmação sem sustentação volta para reescrita do bloco, não para o vídeo. Não inventar fato novo nessa checagem: fato que falta volta ao a04 ou sai da narração.
+
+**Critérios de aceite:**
+
+- [ ] Pacote de roteiro versionado por vídeo publicado/pronto (roteiro, dossiê, gates, `roteiro.md`), sem mídia, banco, log ou segredo
+- [ ] Pedido do a05 inclui resumo do dossiê, manchetes, o que aconteceu e linha do tempo; teste cobrindo a montagem desse contexto
+- [ ] Narração e direção visual em duas passadas, com gate/teste provando que a passada visual não altera a narração
+- [ ] Desvio do revisor gera reescrita só do bloco/Short afetado, com desvio e correção registrados
+- [ ] Checagem semântica fato → frase rodando antes de voz/imagem, com motivo de reprovação legível
+- [ ] Um vídeo de prova gerado pelo caminho novo, com o pacote completo no repo para o Matheus e o Mestre auditarem
+- [ ] Suíte de testes rodada e resultado mostrado
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto
