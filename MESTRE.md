@@ -422,6 +422,37 @@ como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
 - **Títulos dos Shorts:** as três frases que se repetem nos 30 dias foram tratadas como ângulo, não como título. Usadas ao pé da letra, criariam 90 Shorts no mesmo molde, que o `MONETIZACAO.md` proíbe.
 - **Falta:** publicar, registrar link e data, e medir retenção, CTR, conclusão e compartilhamento.
 
+
+### 2026-12-26 — CORREÇÃO VISUAL: mostrar o real, não só criação própria
+
+- **Origem:** retorno do Matheus em 26/12/2026: Shorts melhores, mas o vídeo
+  de GTA VI sem nada do jogo, só criação própria; as pessoas querem ver coisas
+  reais. Vale para todo o nicho: em IA, mostrar as sessões e as escritas.
+- **Prioridade:** máxima, antes de escalar a cadência
+- **Status:** executar
+
+Análise profunda e doutrina nova em `REALIDADE_VISUAL.md`, referenciado no
+`CLAUDE.md`: evidência real primeiro (gameplay/sessão/tela/documento reais,
+captura própria), ilustração só para conectar/resumir, real nos primeiros 3s,
+comentário sobre a evidência e gate de realidade somado aos gates existentes.
+Limite que não muda: em GTA, a Take-Two só tolera uso não comercial do
+material, então o real entra como evidência curta comentada/transformada, nunca
+gameplay/guia/cutscene como produto — gameplay puro de GTA e monetização não
+cabem juntos sem licença escrita.
+
+**Ordem para o Claude Code:**
+1. Ajustar templates de longo e Shorts para evidência-primeiro e criar a
+   biblioteca de captura própria com registro de origem/direito.
+2. Refazer 1 longo + 3 Shorts de prova (jogos dentro do gate; IA com sessão
+   real escrevendo e resultado testado) e relatar aqui com commit/PR.
+3. Só escalar para 1 longo + 3 Shorts/dia depois da prova aprovada.
+
+**Critérios de aceite:**
+- [ ] Templates no padrão do `REALIDADE_VISUAL.md`
+- [ ] Biblioteca de captura própria com direitos registrados
+- [ ] Provas relatadas aqui e gates aprovados
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

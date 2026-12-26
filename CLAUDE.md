@@ -38,3 +38,12 @@ Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de v�
 ## Banco de 30 dias e cadência padrão
 
 Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts)**. O banco de pautas dos próximos 30 dias está em `BANCO_30_DIAS.md`, com regras de fura-fila por tema quente e de tema compartilhado com o outro projeto (mesmo assunto, peça diferente, nunca o mesmo material). Siga o banco, marque itens feitos e registre métricas conforme o arquivo.
+
+## Realidade visual: mostrar o real (obrigatório)
+
+Leia e siga o `REALIDADE_VISUAL.md` antes de produzir: evidência real primeiro
+(gameplay/sessão/tela/documento reais, captura própria sempre que possível),
+ilustração própria só para conectar e resumir. Em GTA, o real entra apenas como
+evidência curta, comentada e transformada dentro do gate GTA/Rockstar — nunca
+gameplay/guia/cutscene como produto. Em IA, mostrar a sessão real escrevendo e
+o resultado sendo testado, sem simulação.

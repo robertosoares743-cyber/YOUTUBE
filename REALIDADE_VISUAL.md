@@ -1,0 +1,113 @@
+# REALIDADE_VISUAL.md — Mostrar o real: prova na tela, não ilustração
+
+> Análise profunda do Mestre em 2026-12-26, a partir do retorno do Matheus:
+> os Shorts estão saindo melhores, mas o vídeo de GTA VI não tem nada do jogo,
+> só criação própria — e as pessoas querem ver coisas reais. Vale para todo o
+> nicho (jogos, IA, tecnologia, negócios), não só para games.
+> Este arquivo corrige o excesso do visual 100% inventado sem revogar o
+> `MONETIZACAO.md` nem o gate GTA/Rockstar. Em conflito, monetização ganha.
+
+## Diagnóstico: por que o vídeo "só criação própria" perde
+
+1. **Promessa quebrada nos primeiros segundos.** Título e thumbnail prometem
+   GTA VI / Claude / o produto; a tela entrega desenho, ícone e gráfico
+   genérico. O espectador sente a troca e sai — e o algoritmo lê a saída.
+2. **Ilustração não é prova.** Quem clica quer ver a coisa funcionando: o jogo
+   rodando, a sessão da IA escrevendo, a tela do app, o documento, o preço na
+   loja. Gráfico nosso explica; imagem real convence. Sem o real, parece
+   vídeo de IA sobre o tema, não vídeo sobre o tema.
+3. **Shorts melhores confirmam a tese:** formato curto obriga gancho e imagem
+   direta; o longo, com tempo sobrando, enche de ilustração e perde o real.
+4. **O erro foi a interpretação da trava.** "Visual original" virou "nada real
+   pode aparecer". Errado: a lei de monetização pune reutilizar material de
+   terceiro **sem valor próprio** e pune molde genérico — ela não proíbe
+   mostrar o real com comentário, análise e edição nossos. O problema nunca
+   foi mostrar; é mostrar sem transformar, ou mostrar o que não temos direito.
+
+## Doutrina nova: evidência real primeiro, ilustração depois
+
+Todo vídeo segue a ordem: **mostrar o real → explicar com o nosso visual →
+concluir com a nossa tese.** Meta de tela: a maior parte do tempo com evidência
+real ou dado verificável na tela; ilustração/animação própria só para conectar,
+comparar e resumir — nunca como substituta do assunto.
+
+### Por pilar, o que é "real" na tela
+
+**Jogos (incl. GTA VI)**
+- Gameplay real capturado por nós quando a política da publisher permite uso
+  comercial/comentado; trechos curtos e comentados de trailer/material oficial
+  como evidência; tela do jogo, mapa, menus, HUD, comparação lado a lado.
+- **GTA/Rockstar é a exceção dura:** a política da Take-Two só tolera uso não
+  comercial do material; monetizar footage de GTA não tem permissão escrita,
+  diferente de Minecraft/Fortnite/Roblox/Nintendo/EA. Portanto, em GTA o real
+  entra como **evidência curta, comentada e transformada** (análise, fact-check,
+  comparação com dados, ângulo Brasil), nunca como gameplay/guia/cutscene
+  isolada, nunca música licenciada do rádio, nunca vazamento/cheat/mod não
+  oficial. Se um dia houver licença escrita da Take-Two, o gate é revisto;
+  até lá, quem quer gameplay puro de GTA abre mão da monetização — decisão do
+  Matheus, registrada, nunca por padrão do pipeline.
+- Nos demais jogos, verificar a política de cada publisher antes da captura e
+  registrar no projeto; gameplay nosso com comentário/análise é o padrão.
+
+**IA (Claude, ChatGPT e concorrentes)**
+- **Sessões reais na tela:** gravação da nossa sessão escrevendo o prompt,
+  a IA respondendo, o código/documento sendo gerado, erro acontecendo e sendo
+  corrigido. Mostrar a escrita acontecendo (digitação, streaming da resposta,
+  diff, terminal, arquivo final aberto) — não print estático nem mockup.
+- Comparação real lado a lado: mesmo prompt nas duas IAs, cronômetro, resultado
+  aberto e testado. Se a demonstração falhar, mostrar a falha: é prova de
+  honestidade e segura retenção.
+- Nunca simular sessão, inventar resposta da IA ou editar para parecer milagre.
+  Dado pessoal/chave/token fora da tela sempre (borrar antes de gravar).
+
+**Tecnologia**
+- Produto real na mão ou na tela: interface aberta, teste rodando, medição
+  (velocidade, bateria, preço na loja com data), antes/depois real.
+- Sem acesso ao produto: material oficial curto e comentado + dado primário
+  na tela, dizendo claramente o que não foi testado por nós.
+
+**Negócios**
+- Documento e dado reais na tela: balanço, gráfico de fonte primária, preço,
+  loja/app funcionando, linha do tempo com fonte citada em cada número.
+- História de empresa sem documento vira opinião; com documento, vira prova.
+
+## Como montar (regras de edição)
+
+1. **Primeiros 3 segundos com o real:** o jogo rodando, a sessão escrevendo,
+   o produto funcionando ou o número-fonte na tela. Gancho visual é a coisa
+   de verdade, não desenho dela.
+2. **Comentário sobre a evidência, não ao lado dela:** narração aponta o que
+   olhar (zoom, destaque, pausa, replay curto comentado). Trecho real sem
+   comentário nosso é reutilização; com análise, é prova.
+3. **Proporção:** evidência real/dado é a base; nosso gráfico/animação entra
+   para comparar e resumir. Se tirar nossa parte e sobrar vídeo de terceiro
+   assistível sozinho, está errado. Se tirar o real e sobrar só ilustração,
+   também está errado.
+4. **Captura própria sempre que possível:** nossa gameplay, nossa sessão,
+   nossa tela, nosso teste. Material de terceiro só curto, oficial/licenciado
+   e comentado; nunca baixar vídeo de outro canal como B-roll.
+5. **Áudio do real com cuidado:** som do jogo/sessão baixo sob a narração;
+   música licenciada (rádio do GTA, trilha de trailer) fora ou mutada.
+6. **Shorts seguem a mesma doutrina:** real nos 2 primeiros segundos, um fato,
+   uma prova na tela, conclusão. Short de ilustração genérica está proibido
+   como padrão.
+
+## Gate de realidade (somado ao gate de monetização e ao gate GTA)
+
+- [ ] O assunto real aparece na tela nos primeiros 3 segundos
+- [ ] Evidência real/dado primário é a base visual; ilustração só conecta/resume
+- [ ] Captura é nossa ou material oficial/licenciado curto e comentado
+- [ ] Política da publisher/empresa verificada e registrada (GTA: só evidência
+      curta comentada, sem gameplay/guia/cutscene/música licenciada)
+- [ ] Sessão de IA é real, sem simulação, sem dado pessoal/chave na tela
+- [ ] Narração comenta a evidência; sem nossa parte, não sobra vídeo de terceiro
+- [ ] Número/preço com fonte e data na tela
+
+## Ordem de implementação
+
+1. Ajustar templates do longo e dos Shorts para a doutrina evidência-primeiro.
+2. Criar biblioteca de captura própria (sessões de IA, telas, testes, gameplay
+   permitida) com registro de origem/direito de cada material.
+3. Refazer 1 vídeo longo e 3 Shorts de prova já no padrão (um de jogos dentro
+   do gate, um de IA com sessão real) e relatar no `MESTRE.md` antes de escalar
+   para a cadência de 1 longo + 3 Shorts/dia.
