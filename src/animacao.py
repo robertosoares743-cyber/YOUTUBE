@@ -19,6 +19,8 @@ from .fontes import arquivo
 
 TINTA, TINTA2, BOM, RUIM = "#f4f6f8", "#b9c2cc", "#35c27a", "#ff5a5f"
 SERIES = ["#338ced", "#e76624", "#00a888"]
+LADOS = [(r"claude|anthropic", "#e8734a"), (r"chatgpt|openai|\bgpt", "#12a884"), (r"copilot|microsoft", "#338ced"), (r"\bpix\b", "#17b8a6"), (r"cart(ão|ões)|crédito", "#e0568f"),
+         (r"fednow", "#338ced")]  # numa comparação, cada lado tem sempre a mesma cor
 ICONES = json.loads((Path(__file__).parent / "icones.json").read_text(encoding="utf-8"))
 BRASIL = json.loads((Path(__file__).parent / "brasil.json").read_text(encoding="utf-8"))  # malha do IBGE
 PROPRIOS = ("moeda-real", "carne", "geladeira", "fogao", "loja", "aplicativo", "maquininha", "turbina-eolica", "torre-energia", "plataforma-petroleo")
@@ -286,6 +288,17 @@ def _marca(nome, tinta_=""):
 
 
 CINZA = skia.ColorFilters.Matrix([.25, .45, .1, 0, 0, .25, .45, .1, 0, 0, .25, .45, .1, 0, 0, 0, 0, 0, 1, 0])
+
+
+def cor_do_lado(nome, padrao):
+    achadas = {h for er, h in LADOS if re.search(er, nome, re.I)}
+    return achadas.pop() if len(achadas) == 1 else padrao
+
+
+def cores_das_barras(v, padrao):
+    """A cor de cada barra: pelo rótulo; se nenhum rótulo é um lado (anos, por exemplo), pelo título."""
+    cores = [cor_do_lado(r, None) for r in v["rotulos"]]
+    return [h or padrao for h in cores] if any(cores) else [cor_do_lado(v["titulo"], padrao)] * len(cores)
 
 
 def ler_numero(t):
@@ -852,7 +865,8 @@ class Palco:
         self.quadro[y0:y0 + ap, x0:x0 + lp, :3] = np.asarray(im.resize((lp, ap), Image.BILINEAR, box=corte))[:self.h - y0]
         self.tela.notifyContentWillChange(skia.Surface.kDiscard_ContentChangeMode)
         if v["titulo"]:
-            self.paragrafo(v["titulo"], self.cx, y + alt + barra + 18 * u, w * .86, (50 if not self.alto else 66) * u, 1 if not self.alto else 2, TINTA, suave(prog(t, .4, .4)))
+            topo = y + alt + barra + 18 * u if not self.alto else h * .105  # no Short a legenda falada fica logo abaixo da janela
+            self.paragrafo(v["titulo"], self.cx, topo, w * .86, (50 if not self.alto else 66) * u, 1 if not self.alto else 2, TINTA, suave(prog(t, .4, .4)))
 
     def documento(self, v, t, d):
         """Folha com um texto curto; o que está entre *asteriscos* é marcado enquanto a voz lê."""
@@ -898,13 +912,13 @@ class Palco:
         """Entrada do canal: a cidade sobe, a coroa pousa e entram o nome e o título do episódio."""
         c, u, w, h = self.c, self.u, self.w, self.h
         c.drawRect(skia.Rect.MakeLTRB(-w, -h, 2 * w, 2 * h), skia.Paint(Shader=skia.GradientShader.MakeLinear(
-            [(0, 0), (w, h)], [cor(x).toColor() for x in ("#0a1740", "#1a3f9f", "#0a1740")])))
+            [(0, 0), (w, h)], [cor(x).toColor() for x in ("#12062e", "#5a1f9c", "#12062e")])))
         self.luz(self.cx, h * .42, 900 * u * (1 + .04 * math.sin(t * 2)), .8 * prog(t, 0, .6))
         for x in range(-6, 24):
             c.drawLine(x * 120 * u - t * 14 * u, -h, x * 120 * u - t * 14 * u, 2 * h, traco("#ffffff", 1.5 * u, .05))
         rnd = random.Random(8)
         for k in range(20):
-            self._predio((k * 118 - 200) * u, h * rnd.uniform(.83, .89), 96 * u, "#1b3a8c", suave(prog(t, .02 * k, .7)), k)
+            self._predio((k * 118 - 200) * u, h * rnd.uniform(.83, .89), 96 * u, "#2a1160", suave(prog(t, .02 * k, .7)), k)
         lados = (("#2f6bff", .79), ("#12b8a6", .73), ("#ff4d6d", .67)), (("#7a4dff", .75), ("#2f6bff", .68), ("#ffb52e", .61))
         for lado, grupo in enumerate(lados):
             for k, (tom, topo) in enumerate(grupo):
@@ -1033,7 +1047,7 @@ class Palco:
             tam, larg = 32 * self.u, sum(fonte(round(32 * self.u)).measureText(s["nome"]) + 80 * self.u for s in v["series"])
             x = self.cx - larg / 2
             for k, s in enumerate(v["series"]):
-                self.c.drawCircle(x + 14 * self.u, fim + 78 * self.u, 12 * self.u, tinta(SERIES[k]))
+                self.c.drawCircle(x + 14 * self.u, fim + 78 * self.u, 12 * self.u, tinta(cor_do_lado(s["nome"], SERIES[k])))
                 x += 36 * self.u + self.escrita(s["nome"], x + 36 * self.u, fim + 90 * self.u, tam, TINTA, 1, True, "e") + 44 * self.u
         return (self.w * (.10 if not self.alto else .09), self.h * (.33 if not self.alto else .30),
                 self.w * (.90 if not self.alto else .91), self.h * (.70 if not self.alto else .62))
@@ -1046,7 +1060,7 @@ class Palco:
         u, s = self.u, v["series"][0]["valores"]
         n, mx = len(s), max(map(abs, s)) or 1
         alt, xb = (y1 - y0) / n, x0 + (x1 - x0) * (.24 if not self.alto else .0)
-        ic = v.get("icones") or []
+        ic, cores = v.get("icones") or [], cores_das_barras(v, self.destaque)
         for i, (r, x, q) in enumerate(zip(v["rotulos"], s, self.etapas(n, d, .4))):
             p, y = suave(prog(t, q, 1.0)), y0 + alt * i
             w = (x1 - xb) * .84 * abs(x) / mx * p
@@ -1055,7 +1069,7 @@ class Palco:
                 self.paragrafo(r, xb, y + alt * .04, x1 - xb, 46 * u, 1, TINTA, prog(t, q - .2, .3), True, "e")
             else:
                 self.paragrafo(r, xb - 24 * u, topo + esp / 2 - 26 * u, (x1 - x0) * .23, 46 * u, 1, TINTA, prog(t, q - .2, .3), True, "d")
-            h = self.destaque
+            h = cores[i]
             if w > 1:
                 self.c.drawRoundRect(skia.Rect.MakeXYWH(xb, topo, w, esp), 16 * u, 16 * u, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(xb, 0), (xb + w, 0)], [cor(mescla(h, "#000000", .2)).toColor(), cor(mescla(h, "#ffffff", .2)).toColor()])))
             if ic:
@@ -1075,7 +1089,7 @@ class Palco:
         for i, r in enumerate(v["rotulos"]):
             self.escrita(r, X(i), y1 + 56 * u, 40 * u, TINTA if p >= i - .02 else TINTA2, prog(t, .3, .4))
         for k, s in enumerate(v["series"]):
-            h, pts = SERIES[k] if len(v["series"]) > 1 else self.destaque, [(X(i), Y(x)) for i, x in enumerate(s["valores"])]
+            h, pts = cor_do_lado(s["nome"], SERIES[k]) if len(v["series"]) > 1 else self.destaque, [(X(i), Y(x)) for i, x in enumerate(s["valores"])]
             j = min(int(p), max(0, n - 2))
             q = p - j
             a, b = pts[j], pts[min(j + 1, n - 1)]
@@ -1207,7 +1221,7 @@ class Palco:
         xs, ys = zip(*(solto(*q)[:2] for q in cantos))
         aj = min((area[2] - area[0]) / (max(xs) - min(xs)), (area[3] - area[1]) / (max(ys) - min(ys))) * (.94 + .06 * g)
         ver = self.camera(giro, queda, 17.5, foco, aj, ((area[0] + area[2]) / 2 - (max(xs) + min(xs)) / 2 * aj, (area[1] + area[3]) / 2 - (max(ys) + min(ys)) / 2 * aj))
-        quando, negativos = self.etapas(n, d, .35), mn < 0
+        quando, negativos, cores = self.etapas(n, d, .35), mn < 0, cores_das_barras(v, self.destaque)
         alt = lambda x, i: x * k * suave(prog(t, quando[i], 1.0))
         peca = []
         for i in range(n):
@@ -1222,7 +1236,7 @@ class Palco:
                 a = alt(val, i)
                 if (val >= 0) != bool(fase) or abs(a) < .004:
                     continue
-                h = SERIES[j] if ns > 1 else (RUIM if val < 0 else (BOM if negativos else self.destaque))
+                h = cor_do_lado(v["series"][j]["nome"], SERIES[j]) if ns > 1 else (RUIM if val < 0 else (BOM if negativos else cores[i]))
                 if v.get("acao") == "entra" and val > 0:
                     self.pilha(ver, x, a, min(.62, bw * .55))
                 else:

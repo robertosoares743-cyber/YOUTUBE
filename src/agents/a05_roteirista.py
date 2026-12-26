@@ -1,5 +1,5 @@
 """Agente 5: roteiro com tese própria, preso aos fatos do dossiê."""
-from .. import direcao, gates
+from .. import cenas_proprias, direcao, gates
 from ..animacao import ACOES, BRASIL, CATALOGO
 from ..core import llm
 from ..core.erros import GateReprovado
@@ -93,6 +93,10 @@ A voz explica; a tela mostra. Texto na tela é rótulo, nunca frase.
 Tipos:
 - "foto": a imagem de "broll" em tela cheia, até {direcao.MAX_FOTO} palavras no ar. "texto" é uma chamada de 1 a 3 palavras em letra
   gigante e "titulo", uma linha menor; use os dois vazios na maioria das fotos.
+  Foto genérica (sala, notebook, prédio, calculadora) dá lugar a uma animação do canal, que mostra a ação narrada:
+  comece "broll" com "animação:nome|" e deixe a foto como reserva. Nomes: {", ".join(cenas_proprias.CENAS)}.
+  A mesma animação só volta depois de 15 cenas. Pelo menos metade do vídeo tem de ser imagem nossa.
+  Jogo: nunca peça gameplay, trailer ou captura; use as animações, mapa próprio e foto do lugar ou objeto real.
 - "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
   de 0 a 1, aproxima uma parte; vazio mostra a tela inteira.
 - "documento": folha com texto curto escrito por você; "titulo" diz de onde vem e *asteriscos* marcam o trecho principal.
@@ -141,7 +145,7 @@ def executar(ctx, entrada):
     pedido, motivos = base, []
     for _ in range(3):
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r)
+        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + direcao.autoria(r, v.get("imagem_propria_min", 0))
         motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
         if not motivos:
             return r

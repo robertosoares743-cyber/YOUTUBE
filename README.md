@@ -107,6 +107,12 @@ A base de cada vídeo é imagem real: fotos, gravações de tela e documentos. G
 - As técnicas e suas fontes estão em [docs/tecnicas-de-video.md](docs/tecnicas-de-video.md) e a estrutura dos vídeos, em [docs/analise-dos-grandes-canais.md](docs/analise-dos-grandes-canais.md).
 - Licenças de terceiros: [LICENCAS.md](LICENCAS.md).
 
+- `src/cenas_proprias.py` tem as animações do canal: cidade em movimento, código digitado, celular pagando, mapa de gente ligada e outras. No roteiro: `"broll": "animação:retro|foto de reserva"`. Cada uma é gravada uma vez em `data/animacoes/`.
+- Pelo menos metade do vídeo tem de ser imagem nossa (`video.imagem_propria_min`); `direcao.autoria` reprova o que ficar abaixo. Vídeo de jogo não usa gameplay, trailer nem captura: a Rockstar só tolera uso não comercial.
+- Numa comparação, cada empresa tem sempre a mesma cor (`LADOS`, em `src/animacao.py`).
+- A marca do canal (coroa sobre um controle) é desenhada em `src/marca.py` e aparece na abertura, na capa e no perfil.
+- Objetos que soltam moedas só entram em cena que fala de dinheiro; `src/direcao.py` barra o resto.
+
 ## Tema: um vídeo, um assunto
 
 1. O estrategista mede no YouTube quanta gente viu vídeos sobre cada assunto em alta. Abaixo de `estrategia.publico_min`, o assunto sai.
@@ -115,6 +121,10 @@ A base de cada vídeo é imagem real: fotos, gravações de tela e documentos. G
 4. `gates.historia` reprova título, bloco ou Short que não fale do assunto, e um revisor de IA aponta trecho que conta outra história.
 
 A medição usa os vídeos mais vistos da busca. Serve para comparar assuntos, não para prever a audiência do canal.
+
+- A narração fala só do assunto. Contar como o tema foi pesquisado, testado ou gravado reprova o roteiro (`gates.linguagem`); as fontes vão para a descrição.
+- Todo vídeo sai com 3 Shorts sobre o mesmo tema (`shorts.por_video`).
+- Vídeo refeito: `escolhida.substitui` em `03_estrategia.json` lista os IDs antigos, que saem da comparação de repetição.
 
 ## Demonstrações de IA
 

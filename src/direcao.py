@@ -130,6 +130,24 @@ def partes(r):
     return real / max(total, 1), icone / max(total, 1)
 
 
+def propria(v):
+    """Cena desenhada pelo canal: gráfico, mapa, tela, documento ou animação. Foto de banco não conta, mesmo licenciada."""
+    return v["tipo"] != "foto" or v["broll"].startswith("animação:")
+
+
+def autoria(r, minimo):
+    """O YouTube não monetiza vídeo montado com material dos outros; a maior parte da imagem tem de ser nossa."""
+    nossa = total = 0
+    for b, fala in zip(r["blocos"], falas(r)):
+        vis, fala = [completar(v) for v in b["visuais"]], palavras(fala)
+        pos = [p or 0 for p in localizar(fala, [v["trecho"] for v in vis])]
+        for v, a, z in zip(vis, pos, pos[1:] + [len(fala)]):
+            total += max(0, z - a)
+            nossa += max(0, z - a) * propria(v)
+    parte = nossa / max(total, 1)
+    return [] if parte >= minimo else [f"só {parte:.0%} da imagem é nossa; precisa de {minimo:.0%}: troque foto genérica por gráfico, tela ou 'animação:nome' em 'broll'"]
+
+
 DINHEIRO = re.compile(r"r\$|us\$|dinheiro|reais|real\b|d[óo]lar|receit|lucr|preju|pag[aou]|custo|custa|cobra|vend|compr|gast|pre[çc]o|taxa|caixa|d[íi]vid|juros|fatur|empr[ée]st|cr[ée]dito|dep[óo]sito|pix|tarifa|valor|invest", re.I)
 
 

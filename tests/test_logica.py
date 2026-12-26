@@ -190,6 +190,16 @@ def test_frases():
     assert a07_voz.frases("A Vale S.A. cresceu. Quanto? Muito.") == ["A Vale S.A. cresceu.", "Quanto?", "Muito."]
 
 
+def test_legenda_do_short_acende_a_palavra_falada():
+    f = [{"texto": "Foi para 56% em um ano, no Brasil.", "ini": 0.0, "fim": 6.0}]
+    itens = a08_editor.legendas(f, 26, "#FFC93C").strip().split("\n\n")
+    acesas = [i.split('">')[1].split("</font>")[0] for i in itens]
+    assert acesas == f[0]["texto"].split() and itens[-1].split(" --> ")[1].startswith("00:00:06,000")
+    dura = [a08_editor._peso(p) for p in acesas]
+    assert dura[2] == max(dura)  # número demora mais do que os três caracteres dele
+    assert "font" not in a08_editor.legendas(f, 26)
+
+
 def test_legendas_cobrem_a_frase():
     srt = a08_editor.legendas([{"texto": "uma frase bem comprida para quebrar em partes", "ini": 1.0, "fim": 5.0}], 20)
     assert srt.startswith("1\n00:00:01,000 -->") and "00:00:05,000" in srt
@@ -500,3 +510,33 @@ def test_moeda_so_com_dinheiro_na_fala():
     r = lambda fala: {"gancho": "", "cta": "", "blocos": [{"titulo": "a", "narracao": fala, "visuais": [cena]}], "shorts": []}
     assert any("moedas" in e for e in direcao.conferir(r("Ligue a chave e aperte o botão da televisão."), 0))
     assert not any("moedas" in e for e in direcao.conferir(r("Ligue a chave e aperte o botão que paga a conta."), 0))
+
+
+def test_animacao_propria_entra_no_lugar_da_foto_e_fica_fora_dos_creditos(monkeypatch):
+    from src import cenas_proprias
+    monkeypatch.setattr(cenas_proprias, "arquivo", lambda nome, vertical=False: f"{nome}{'_v' if vertical else ''}.mp4" if nome in cenas_proprias.CENAS else None)
+    v = {"tipo": "foto", "broll": "animação:retro|animação:sol", "trecho": "x"}
+    a = a08_editor.imagem_real(None, v, True, None, 0, [])
+    b = a08_editor.imagem_real(None, v, False, None, 1, [a["url"]])
+    assert (a["arquivo"], b["arquivo"]) == ("retro_v.mp4", "sol.mp4")
+    assert a09_publicador.creditos([a, b]) == []
+    assert cenas_proprias.quadro("retro", 1920, 1080, 1.0).shape == cenas_proprias.quadro("painel", 1920, 1080, 1.0).shape == (1080, 1920, 3)
+
+
+def test_cada_lado_da_comparacao_tem_sempre_a_mesma_cor():
+    from src import animacao
+    cores = lambda titulo, *r: animacao.cores_das_barras({"titulo": titulo, "rotulos": list(r)}, "#ffffff")
+    claude, chatgpt = cores("IA nas empresas", "Claude", "ChatGPT")
+    assert claude != chatgpt
+    assert cores("Pesquisa", "OpenAI", "Anthropic") == [chatgpt, claude]
+    assert cores("Quem paga por qual", "Os dois", "Só o Claude", "Só o ChatGPT") == ["#ffffff", claude, chatgpt]
+    assert cores("Grandes clientes do Claude", "2025", "2026") == [claude, claude]
+    assert cores("Claude contra ChatGPT", "2025", "2026") == ["#ffffff", "#ffffff"]
+
+
+def test_metade_da_imagem_tem_de_ser_nossa():
+    from src import direcao
+    fala = "um dois três quatro cinco seis sete oito"
+    r = lambda *b: {"blocos": [{"narracao": fala, "visuais": [{"tipo": "foto", "trecho": "um dois três", "broll": b[0]}, {"tipo": "foto", "trecho": "cinco seis sete", "broll": b[1]}]}], "gancho": "", "cta": ""}
+    assert "0%" in direcao.autoria(r("sala", "prédio"), .5)[0]
+    assert direcao.autoria(r("animação:retro|sala", "prédio"), .5) == []

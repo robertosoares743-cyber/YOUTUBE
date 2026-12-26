@@ -15,6 +15,7 @@ video:
   abertura_s: 4               # entrada do canal, com o título do episódio; 0 desliga
   abertura_apos_s: 25         # ela entra depois do gancho, perto deste segundo
   imagem_real_min: 0.6        # parte do vídeo com foto, vídeo ou tela de verdade
+  imagem_propria_min: 0.5     # parte do vídeo com gráfico, mapa, tela ou animação nossa (MONETIZACAO.md)
   legenda_no_longo: false     # a legenda vai em arquivo .srt; nos Shorts ela fica na imagem
 
 shorts:

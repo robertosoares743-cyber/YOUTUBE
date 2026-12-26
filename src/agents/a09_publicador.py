@@ -41,7 +41,7 @@ def _agrupados(itens):
 
 def creditos(itens, curto=False):
     """Uma linha por obra que exige autoria; as de domínio público saem juntas, com os nomes de quem fez."""
-    unicos = {c["url"]: c for c in itens}.values()
+    unicos = {c["url"]: c for c in itens if c["licenca"] != "própria"}.values()  # "desenhos próprios" já está na linha das ilustrações
     livre = [c for c in unicos if re.match(r"(cc0|public domain|pd\b|pexels)", c["licenca"], re.I)]
     junta = [c for c in unicos if curto and c not in livre and c["url"].startswith("https://commons.wikimedia.org/?curid=")]
     linhas = (_agrupados(junta) if junta else []) + [f"{c['obra']}: {c['autor']} ({c['licenca']}) {c['url']}" for c in unicos if c not in livre and c not in junta]

@@ -10,10 +10,11 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import requests
 
-from .. import animacao, direcao, fontes as letras
+from .. import animacao, cenas_proprias, direcao, fontes as letras
 from ..core import fotos, logos
 from ..core.config import env
 from ..core.erros import ErroModulo
+from ..core.fala import por_extenso
 from ..core.ff import ffmpeg
 
 ACORDES = {"calmo": [(220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7), (164.8, 207.7, 246.9)],
@@ -42,23 +43,30 @@ def tempo(s):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
-def legendas(frases, limite):
-    """Quebra frases longas e divide o tempo pelo tamanho de cada pedaço."""
+def _peso(palavra):
+    """Quanto a palavra demora na boca: "56%" se fala "cinquenta e seis por cento", e vírgula pede pausa."""
+    return len(por_extenso(palavra)) + 1 + 3 * (palavra[-1] in ",;:")
+
+
+def legendas(frases, limite, destaque=""):
+    """Quebra frases longas e divide o tempo pelo que se fala em cada pedaço. Com `destaque`, a palavra falada ganha essa cor."""
     itens = []
     for f in frases:
-        pedacos, atual = [], ""
+        pedacos = [[]]
         for p in f["texto"].split():
-            if atual and len(atual) + 1 + len(p) > limite:
-                pedacos.append(atual)
-                atual = p
-            else:
-                atual = f"{atual} {p}".strip()
-        pedacos.append(atual)
-        total, t = sum(map(len, pedacos)), f["ini"]
-        for p in pedacos:
-            fim = t + (f["fim"] - f["ini"]) * len(p) / total
-            itens.append((t, fim, p))
-            t = fim
+            if pedacos[-1] and len(" ".join(pedacos[-1])) + 1 + len(p) > limite:
+                pedacos.append([])
+            pedacos[-1].append(p)
+        t, passo = f["ini"], (f["fim"] - f["ini"]) / (sum(_peso(p) for q in pedacos for p in q) or 1)
+        for q in pedacos:
+            inicio = t
+            for n, p in enumerate(q):
+                fim = t + passo * _peso(p)
+                if destaque:
+                    itens.append((t, fim, " ".join(f'<font color="{destaque}">{x}</font>' if m == n else x for m, x in enumerate(q))))
+                t = fim
+            if not destaque:
+                itens.append((inicio, t, " ".join(q)))
     return "\n".join(f"{n}\n{tempo(a)} --> {tempo(b)}\n{p}\n" for n, (a, b, p) in enumerate(itens, 1))
 
 
@@ -258,6 +266,12 @@ def hora_da_abertura(cenas, frases, fps, alvo):
 def imagem_real(ctx, v, vertical, pasta, n, usadas):
     """Vídeo (com chave do Pexels) ou foto de licença livre para a cena; "broll" aceita opções separadas por "|"."""
     termos = [t.strip() for t in v["broll"].split("|") if t.strip()]
+    nossas = [t.partition(":")[2] for t in termos if t.startswith("animação:")]
+    termos = [t for t in termos if not t.startswith("animação:")]
+    if v["tipo"] == "foto":
+        for nome in nossas:
+            if f"canal:{nome}" not in usadas[-LONGE:] and (arq := cenas_proprias.arquivo(nome, vertical)):
+                return {"arquivo": arq, "obra": "Animação", "autor": "Império em Jogo", "licenca": "própria", "url": f"canal:{nome}"}
     if v["tipo"] in ("foto", "numero"):
         for t in termos:
             filme = broll(ctx, t, vertical, pasta / f"b{n:03d}.mp4")
@@ -297,7 +311,7 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
         creditos.append({"obra": "Mapa", "autor": "IBGE, malha municipal", "licenca": "uso livre com citação", "url": "https://servicodados.ibge.gov.br/api/docs/malhas"})
 
     (ctx.pasta / f"{nome}.srt").write_text(legendas(voz["frases"], 26 if vertical else 72), encoding="utf-8")
-    (pasta / "leg.srt").write_bytes((ctx.pasta / f"{nome}.srt").read_bytes())
+    (pasta / "leg.srt").write_text(legendas(voz["frases"], 26 if vertical else 72, "#FFC93C" if vertical else ""), encoding="utf-8")
     estilo = ""
     if vertical or ctx.cfg["video"]["legenda_no_longo"]:
         estilo = (f"FontName={letras.FAMILIA}," + ("Bold=1,FontSize=13,MarginV=34" if vertical else "FontSize=14,MarginV=16") +

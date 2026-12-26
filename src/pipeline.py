@@ -68,7 +68,8 @@ def _etapa(ctx, feitos, nome, fn):
 
 def _checar(ctx, d):
     r, radar = d["05_roteiro"], d["01_radar"]
-    anteriores = [v for v in ctx.db.enviados() if v["id"] != ctx.video_id]
+    fora = {ctx.video_id, *((ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("substitui") or [])}  # vídeo refeito não concorre com o antigo
+    anteriores = [v for v in ctx.db.enviados() if v["id"] not in fora]
     if radar.get("youtube") is None:
         aviso = "comparação com títulos do YouTube não foi feita (falta YOUTUBE_API_KEY)"
         ctx.aviso(f"Gate de similaridade: {aviso}")
@@ -152,7 +153,7 @@ def _executar(ctx, d):
         demos.gravar_telas(ctx, pauta["demo"])
     base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"])
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0))
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)
