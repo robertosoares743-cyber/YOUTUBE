@@ -1,0 +1,4 @@
+Tenho uma confeitaria. Nesta pasta estão as vendas de novembro (vendas.csv) e os meus custos (custos.csv).
+Quero uma tela que abra no navegador, onde eu carrego as duas planilhas e vejo onde ganho e onde perco dinheiro.
+No topo, diga em uma frase o que eu preciso olhar primeiro.
+Um arquivo só, sem internet e sem instalar nada.

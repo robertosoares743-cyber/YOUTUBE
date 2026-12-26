@@ -74,20 +74,25 @@ def fato_ipca(ini, fim):
              "verificado": True, "metodo": "cálculo sobre dados do Banco Central"}]
 
 
+AGENTE = "video-asset-fetcher/1.0 (python-requests)"
+
+
 def _plano(t):
     t = unicodedata.normalize("NFKD", html.unescape(t))
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9%$,.]+", " ", t).strip()
 
 
-def _pagina(url):
+def _pagina(url, agente="Mozilla/5.0"):
     if not re.match(r"https?://", url):
         return None
     try:
-        with requests.get(url, timeout=20, stream=True, headers={"User-Agent": "Mozilla/5.0"}) as r:
+        with requests.get(url, timeout=20, stream=True, headers={"User-Agent": agente}) as r:
+            if r.status_code == 403 and agente != AGENTE:
+                return _pagina(url, AGENTE)  # a SEC só atende programa que se identifica
             if r.status_code != 200:
                 return None
-            corpo = r.raw.read(8_000_000, decode_content=True)
+            corpo = r.raw.read(24_000_000, decode_content=True)  # prospecto da SEC passa de 14 MB
             tipo, cod = r.headers.get("Content-Type", ""), r.encoding
     except requests.RequestException:
         return None

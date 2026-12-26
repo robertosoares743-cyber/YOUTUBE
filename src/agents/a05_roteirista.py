@@ -32,8 +32,8 @@ faz de verdade nelas. Tom de narrador curioso e preciso: nunca guru, nunca espec
 
 Por pilar:
 - IA na prática: um sistema construído e testado por nós. Ordem: o problema de uma empresa comum, o pedido feito à IA, a
-  construção, o erro que apareceu, a medição contra o gabarito, os limites e quem pode usar. Diga que os dados são fictícios
-  e que o sistema foi feito com o Claude, da Anthropic, a mesma ferramenta que ajuda a produzir o canal.
+  construção, o erro que apareceu, a medição contra o gabarito, os limites e quem pode usar. Diga em uma frase que os
+  dados são fictícios. O foco é o que o sistema resolve para a empresa, não os passos de quem o construiu.
 - Por dentro do sistema: parta do que o cliente vê e revele o sistema por trás: o que ele faz, quanto custa ou rende, o que
   deu errado. Separe o que a empresa declara do que terceiros mediram.
 - Ascensão e queda, Como ganha dinheiro, A decisão, Guerra de empresas: conte o negócio e reserve um bloco para o papel da
@@ -48,6 +48,12 @@ Um vídeo, um assunto. Antes de escrever, preencha "historia":
   não ajuda a responder fica de fora, mesmo que seja interessante.
 - Fim ("parte": fim, 1 bloco): responde à pergunta com clareza, volta à cena do começo e diz o que acontece agora.
 - O assunto é citado pelo nome em todos os blocos e em cada Short. Os Shorts são três momentos desta mesma história.
+
+Só o assunto. A narração nunca conta como a informação foi achada, quem consultou o quê, que teste o canal fez nem como o
+vídeo foi produzido: isso fica na descrição. Dúvida sobre um fato cabe em poucas palavras ("ainda sem confirmação").
+Ao menos quatro em cada cinco frases do meio respondem à pergunta com causa, caso, número ou consequência. Quando a pergunta
+é "por que", cada bloco do meio traz um motivo diferente, com exemplo de empresa e o limite dele. Quando o assunto é um
+lugar ou um jogo, cada item diz onde fica e aparece marcado no mapa.
 
 Regras de conteúdo:
 - Defenda uma tese própria, em uma frase, sustentada só pelos fatos fornecidos.
@@ -135,7 +141,7 @@ def executar(ctx, entrada):
     pedido, motivos = base, []
     for _ in range(3):
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r)
+        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r)
         motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
         if not motivos:
             return r

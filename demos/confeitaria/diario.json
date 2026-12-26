@@ -1,0 +1,50 @@
+[
+  {
+    "hora": "21:09:11",
+    "etapa": "Começo",
+    "o_que": "Anotei a hora antes de abrir o pedido.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:09:13",
+    "etapa": "Leitura",
+    "o_que": "Li o pedido e olhei as duas planilhas: 1.200 linhas de venda, 7 produtos, 3 canais e uma taxa de 27% no Aplicativo.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:09:28",
+    "etapa": "Conta por fora",
+    "o_que": "Fiz a conta em separado: venda menos custo menos taxa do canal, por produto e por canal.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:10:54",
+    "etapa": "Achado",
+    "o_que": "Vi que só um caso dá prejuízo: Bolo de pote no Aplicativo, menos R$ 279,04 no mês. E é justamente o que mais vende.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:10:56",
+    "etapa": "Tela pronta",
+    "o_que": "Terminei de escrever a primeira versão do painel, num arquivo só, e fui testar no navegador.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:11:24",
+    "etapa": "Ajuste do visual",
+    "o_que": "No primeiro print a frase do topo soava estranha e faltava avisar que aluguel, luz e salários não entram na conta. Arrumei os dois.",
+    "deu_errado": true
+  },
+  {
+    "hora": "21:11:43",
+    "etapa": "Conferência",
+    "o_que": "Comparei 37 pontos da tela com a conta feita por fora: nenhuma diferença. Testei também planilha faltando, ordem trocada e arquivo errado.",
+    "deu_errado": false
+  },
+  {
+    "hora": "21:11:47",
+    "etapa": "Fim",
+    "o_que": "Rodei a conferência uma última vez, deu tudo igual, e encerrei.",
+    "deu_errado": false
+  }
+]

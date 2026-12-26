@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde ganho e onde perco</title>
+<style>
+:root{--fundo:#f5f4f7;--cartao:#fff;--tinta:#241a2c;--suave:#655c6e;--linha:#e4e0e9;--marca:#6b2a5b;--ganho:#14694a;--perda:#c0271f;--perda-clara:#fdeceb}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--fundo);color:var(--tinta);font:22px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh}
+main{max-width:1560px;margin:0 auto;padding:22px 32px 24px}
+header{display:flex;align-items:center;gap:24px;min-height:56px}
+.nome{font-size:26px;font-weight:700;color:var(--marca)}
+#resumo{color:var(--suave);flex:1}
+.botao{display:inline-block;background:var(--marca);color:#fff;font-weight:600;border-radius:12px;padding:12px 24px;cursor:pointer;white-space:nowrap}
+.botao:hover{background:#54204a}
+#arquivos{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#arquivos:focus-visible~main .botao{outline:4px solid #d9a7cd;outline-offset:2px}
+#aviso{margin-top:14px;padding:14px 20px;border-radius:12px;background:#fff4d6;color:#5b4300}
+/* antes de carregar */
+#inicio{margin-top:36px;background:var(--cartao);border:3px dashed #cdc3d4;border-radius:24px;min-height:660px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:40px}
+#inicio h1{font-size:56px;line-height:1.12;max-width:18em;text-wrap:balance}
+#inicio p{font-size:26px;color:var(--suave);max-width:34em}
+#inicio .botao{font-size:28px;padding:18px 40px;margin-top:10px}
+.solta #inicio{border-color:var(--marca);background:#fbf3f9}
+/* depois de carregar */
+#frase{font-size:44px;line-height:1.18;font-weight:700;letter-spacing:-.01em;margin:16px 0 20px;text-wrap:balance}
+#frase em{font-style:normal;color:var(--perda);white-space:nowrap}
+#frase.bom em{color:var(--ganho)}
+.contas{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cartao);border:1px solid var(--linha);border-radius:18px}
+.contas div{padding:14px 26px}
+.contas div+div{border-left:1px solid var(--linha)}
+.contas span{color:var(--suave);display:block}
+.contas b{font-size:38px;line-height:1.15;font-variant-numeric:tabular-nums}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) 450px;gap:20px;margin-top:20px}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:16px 22px}
+h2{font-size:26px;line-height:1.25}
+table{width:100%;border-collapse:separate;border-spacing:6px 5px;margin-top:4px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left}
+thead th{color:var(--suave);text-align:right;padding:2px 14px}
+thead th:first-child{text-align:left;padding-left:0}
+td{text-align:right;padding:0;height:41px}
+td.soma,tfoot td{padding:0 14px;font-weight:700}
+tfoot th,tfoot td{border-top:2px solid var(--linha);padding-top:4px;padding-bottom:0;vertical-align:middle}
+#nota{color:var(--suave);margin-top:14px}
+td button{font:inherit;width:100%;height:41px;border:0;border-radius:9px;text-align:right;padding:0 14px;color:var(--tinta);cursor:pointer;font-variant-numeric:tabular-nums}
+td button.perda{background:var(--perda);color:#fff;font-weight:700}
+td button[aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta)}
+td button:focus-visible{outline:3px solid var(--marca);outline-offset:3px}
+td.vazio{color:var(--suave);padding:0 14px}
+.neg{color:var(--perda)}.pos{color:var(--ganho)}
+#unidade{display:flex;flex-direction:column}
+#unidade .quem{color:var(--suave);margin-bottom:8px}
+dl{font-variant-numeric:tabular-nums}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linha)}
+dl div.fim{border:0;align-items:baseline;font-weight:700;font-size:26px;padding-top:12px}
+dl .fim dd{font-size:42px;line-height:1.1}
+#dica{margin-top:auto;border-radius:12px;padding:14px 18px;background:#f1edf4}
+#dica.alerta{background:var(--perda-clara)}
+@media(max-width:1200px){.duas{grid-template-columns:1fr}.contas{grid-template-columns:1fr 1fr}.cartao{overflow-x:auto}#dica{margin-top:14px}}
+</style>
+</head>
+<body>
+<input type="file" id="arquivos" multiple accept=".csv,text/csv">
+<main>
+  <header>
+    <div class="nome">Onde ganho e onde perco</div>
+    <div id="resumo"></div>
+    <label class="botao" for="arquivos" id="trocar" hidden>Trocar planilhas</label>
+  </header>
+  <div id="aviso" role="alert" hidden></div>
+  <section id="inicio">
+    <h1>Veja o que dá dinheiro e o que dá prejuízo</h1>
+    <p>Escolha a planilha de vendas e a de custos, as duas de uma vez.<br>Nada sai do seu computador.</p>
+    <label class="botao" for="arquivos">Escolher as duas planilhas</label>
+  </section>
+  <section id="resultado" hidden>
+    <h1 id="frase"></h1>
+    <div class="contas">
+      <div><span>Vendi</span><b id="k-venda"></b></div>
+      <div><span>Custo dos produtos</span><b id="k-custo"></b></div>
+      <div><span>Taxas dos canais</span><b id="k-taxa"></b></div>
+      <div><span>Sobrou</span><b id="k-sobra"></b></div>
+    </div>
+    <div class="duas">
+      <div class="cartao"><h2>Quanto sobrou em cada produto e canal</h2><table id="tabela"></table></div>
+      <aside class="cartao" id="unidade" aria-live="polite"></aside>
+    </div>
+    <p id="nota">Sobrou = venda − custo do produto − taxa do canal. Aluguel, luz e salários não entram. Clique num valor para ver a conta.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const chave = t => String(t).trim().toLocaleLowerCase("pt-BR").normalize("NFC");
+const guardado = {};
+
+// Dinheiro em inteiros (milionésimos de real), para não perder centavo em arredondamento.
+const UM = 1e6;
+function numero(t) {
+  let s = String(t).replace(/[R$\s%]/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  return s !== "" && isFinite(s) ? Number(s) : NaN;
+}
+function reais(v, casas = 2) {
+  const p = casas ? UM / 100 : UM, n = Math.floor((Math.abs(v) + p / 2) / p) / (casas ? 100 : 1);
+  return (v < 0 && n ? "−" : "") + "R$ " + n.toLocaleString("pt-BR", {minimumFractionDigits: casas, maximumFractionDigits: casas});
+}
+
+function lerCSV(texto) {
+  texto = texto.replace(/^\uFEFF/, "");
+  const topo = texto.split(/\r?\n/, 1)[0];
+  const sep = [";", "\t", ","].sort((a, b) => topo.split(b).length - topo.split(a).length)[0];
+  const linhas = []; let campo = "", linha = [], aspas = false;
+  for (let i = 0; i <= texto.length; i++) {
+    const c = texto[i];
+    if (aspas && c !== undefined) { if (c === '"') { if (texto[i + 1] === '"') { campo += c; i++; } else aspas = false; } else campo += c; }
+    else if (c === '"') aspas = true;
+    else if (c === sep) { linha.push(campo); campo = ""; }
+    else if (c === "\n" || c === undefined) { linha.push(campo.replace(/\r$/, "")); if (linha.some(x => x.trim())) linhas.push(linha); linha = []; campo = ""; }
+    else campo += c;
+  }
+  const cab = (linhas.shift() || []).map(chave);
+  return {cab, linhas: linhas.map(l => Object.fromEntries(cab.map((n, i) => [n, (l[i] || "").trim()])))};
+}
+async function textoDe(arq) {
+  const b = await arq.arrayBuffer();
+  try { return new TextDecoder("utf-8", {fatal: true}).decode(b); } catch { return new TextDecoder("windows-1252").decode(b); }
+}
+
+async function receber(lista) {
+  const estranhos = [];
+  for (const arq of lista) {
+    const t = lerCSV(await textoDe(arq)), tem = (...n) => n.every(x => t.cab.includes(x));
+    if (tem("produto", "canal", "quantidade", "preco")) guardado.vendas = t.linhas;
+    else if (tem("item", "tipo", "valor")) guardado.custos = t.linhas;
+    else estranhos.push(arq.name);
+  }
+  const falta = !guardado.vendas ? "a planilha de vendas" : !guardado.custos ? "a planilha de custos" : "";
+  const avisos = [];
+  if (estranhos.length) avisos.push("Não reconheci: " + estranhos.join(", ") + ".");
+  if (falta) avisos.push("Ainda falta " + falta + ".");
+  else avisos.push(...mostrar(calcular(guardado.vendas, guardado.custos)));
+  $("#aviso").textContent = avisos.join(" ");
+  $("#aviso").hidden = !avisos.length;
+}
+
+function calcular(vendas, custos) {
+  const custo = new Map(), taxa = new Map();
+  for (const c of custos) {
+    const v = numero(c.valor); if (isNaN(v)) continue;
+    if (/taxa/i.test(c.tipo)) taxa.set(chave(c.item), Math.round(v * 100)); // 27% = 2700
+    else custo.set(chave(c.item), Math.round(v * 100));                    // centavos
+  }
+  const novo = () => ({q: 0, venda: 0, custo: 0, taxa: 0, sobra: 0});
+  const r = {total: novo(), produtos: new Map(), canais: new Map(), pares: new Map(), datas: new Set(), lidas: 0, semCusto: new Set(), semTaxa: new Set(), ruins: 0};
+  for (const v of vendas) {
+    const q = numero(v.quantidade), p = Math.round(numero(v.preco) * 100), kp = chave(v.produto), kc = chave(v.canal);
+    if (isNaN(q) || isNaN(p) || !kp || !kc) { r.ruins++; continue; }
+    if (!custo.has(kp)) { r.semCusto.add(v.produto); continue; }
+    if (!taxa.has(kc)) { r.semTaxa.add(v.canal); continue; }
+    const venda = q * p * 10000, cst = q * custo.get(kp) * 10000, tx = q * p * taxa.get(kc);
+    const par = kp + "|" + kc;
+    if (!r.produtos.has(kp)) r.produtos.set(kp, {nome: v.produto, ...novo()});
+    if (!r.canais.has(kc)) r.canais.set(kc, {nome: v.canal, ...novo()});
+    if (!r.pares.has(par)) r.pares.set(par, {id: par, produto: v.produto, canal: v.canal, pct: taxa.get(kc), custoUn: custo.get(kp), precos: new Set(), ...novo()});
+    r.pares.get(par).precos.add(p);
+    for (const g of [r.total, r.produtos.get(kp), r.canais.get(kc), r.pares.get(par)]) {
+      g.q += q; g.venda += venda; g.custo += cst; g.taxa += tx; g.sobra += venda - cst - tx;
+    }
+    r.lidas++; if (v.data) r.datas.add(v.data);
+  }
+  return r;
+}
+
+function periodo(datas) {
+  const meses = new Set([...datas].map(d => d.split("/").slice(1).join("/")));
+  if (meses.size !== 1) return "";
+  const [m, a] = [...meses][0].split("/").map(Number);
+  return m >= 1 && m <= 12 && a ? new Date(a, m - 1, 1).toLocaleDateString("pt-BR", {month: "long"}) : "";
+}
+
+function mostrar(r) {
+  const avisos = [];
+  if (r.semCusto.size) avisos.push("Ficou de fora da conta, por falta de custo: " + [...r.semCusto].join(", ") + ".");
+  if (r.semTaxa.size) avisos.push("Ficou de fora da conta, por falta de taxa: " + [...r.semTaxa].join(", ") + ".");
+  if (r.ruins) avisos.push(r.ruins + " linha(s) de venda sem número válido ficaram de fora.");
+  if (!r.lidas) { avisos.push("Nenhuma venda pôde ser calculada."); $("#resultado").hidden = true; $("#inicio").hidden = false; return avisos; }
+
+  const pares = [...r.pares.values()], pior = pares.reduce((a, b) => b.sobra < a.sobra ? b : a);
+  const campeao = pares.reduce((a, b) => b.q > a.q ? b : a), mes = periodo(r.datas), em = mes ? " em " + mes : "";
+  $("#resumo").textContent = `${r.lidas.toLocaleString("pt-BR")} vendas${mes ? " de " + mes : ""} · ${r.produtos.size} produtos · ${r.canais.size} canais`;
+
+  const f = $("#frase"), alvo = `${esc(pior.produto)} ${/a$/i.test(pior.canal) ? "na" : "no"} ${esc(pior.canal)}`;
+  f.className = pior.sobra < 0 ? "" : "bom";
+  f.innerHTML = pior.sobra < 0
+    ? `Olhe primeiro: ${alvo} ${pior === campeao ? "é o que mais vende e mesmo assim deu" : `vendeu ${pior.q.toLocaleString("pt-BR")} unidades e deu`} <em>${reais(-pior.sobra)} de prejuízo</em>${em}.`
+    : `Nada deu prejuízo${em}. Onde sobrou menos foi ${alvo}: <em>${reais(pior.sobra)}</em>.`;
+
+  for (const k of ["venda", "custo", "taxa", "sobra"]) $("#k-" + k).textContent = reais(r.total[k], 0);
+  $("#k-sobra").className = r.total.sobra < 0 ? "neg" : "pos";
+
+  const canais = [...r.canais.entries()].sort((a, b) => b[1].venda - a[1].venda);
+  const menor = p => Math.min(...canais.map(([c]) => r.pares.get(p + "|" + c)?.sobra ?? Infinity));
+  const produtos = [...r.produtos.entries()].sort((a, b) => (menor(a[0]) < 0 ? menor(a[0]) : 0) - (menor(b[0]) < 0 ? menor(b[0]) : 0) || b[1].sobra - a[1].sobra);
+  const maior = Math.max(...pares.map(p => p.sobra), 1);
+  const soma = v => `<td class="soma ${v < 0 ? "neg" : ""}">${reais(v)}</td>`;
+  $("#tabela").innerHTML =
+    `<thead><tr><th scope="col">Produto</th>${canais.map(([, c]) => `<th scope="col">${esc(c.nome)}</th>`).join("")}<th scope="col">Total</th></tr></thead><tbody>` +
+    produtos.map(([kp, p]) => `<tr><th scope="row">${esc(p.nome)}</th>` + canais.map(([kc]) => {
+      const x = r.pares.get(kp + "|" + kc);
+      if (!x) return `<td class="vazio">não vendeu</td>`;
+      const cor = x.sobra < 0 ? 'class="perda"' : `style="background:rgba(28,140,96,${(.09 + .36 * x.sobra / maior).toFixed(3)})"`;
+      return `<td><button type="button" data-par="${esc(x.id)}" ${cor}>${reais(x.sobra)}</button></td>`;
+    }).join("") + soma(p.sobra) + "</tr>").join("") +
+    `</tbody><tfoot><tr><th scope="row">Total</th>${canais.map(([, c]) => soma(c.sobra)).join("")}${soma(r.total.sobra)}</tr></tfoot>`;
+
+  const abrir = x => {
+    document.querySelectorAll("#tabela button").forEach(b => b.setAttribute("aria-pressed", b.dataset.par === x.id));
+    const un = x.sobra / x.q, fora = 10000 - x.pct;
+    let dica = `Em ${x.q.toLocaleString("pt-BR")} unidades, sobrou <b>${reais(x.sobra)}</b>.`;
+    if (x.sobra < 0) {
+      dica = `Foram ${x.q.toLocaleString("pt-BR")} unidades.`;
+      if (fora > 0) dica += ` Para não perder, o preço aqui precisa ser de pelo menos <b>${reais(Math.ceil(x.custoUn * 10000 / fora) * 10000)}</b>.`;
+    }
+    $("#unidade").innerHTML = `<h2>A conta de 1 unidade</h2><p class="quem">${esc(x.produto)} · ${esc(x.canal)}</p><dl>
+      <div><dt>${x.precos.size > 1 ? "Preço médio" : "Preço de venda"}</dt><dd>${reais(x.venda / x.q)}</dd></div>
+      <div><dt>Custo do produto</dt><dd>${reais(-x.custo / x.q)}</dd></div>
+      <div><dt>Taxa do canal (${(x.pct / 100).toLocaleString("pt-BR")}%)</dt><dd>${reais(-x.taxa / x.q)}</dd></div>
+      <div class="fim"><dt>${un < 0 ? "Você perde" : "Sobra"}</dt><dd class="${un < 0 ? "neg" : "pos"}">${reais(Math.abs(un))}</dd></div></dl>
+      <p id="dica" class="${un < 0 ? "alerta" : ""}">${dica}</p>`;
+  };
+  $("#tabela").onclick = e => { const b = e.target.closest("button"); if (b) abrir(r.pares.get(b.dataset.par)); };
+  abrir(pior);
+  $("#inicio").hidden = true; $("#resultado").hidden = false; $("#trocar").hidden = false;
+  return avisos;
+}
+
+$("#arquivos").addEventListener("change", e => receber([...e.target.files]));
+$("#arquivos").addEventListener("click", e => { e.target.value = ""; });
+addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("solta"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("solta"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("solta"); receber([...e.dataTransfer.files]); });
+</script>
+</body>
+</html>

@@ -12,6 +12,12 @@ PROIBIDO = [
     (r"vale a pena investir|eu recomendo|lucro garantido|renda garantida|dinheiro f[áa]cil|fique rico", "promessa ou recomendação"),
     (r"\b(como|sou) (seu |um )?(especialista|analista|consultor) (financeiro|de investimentos)", "falso especialista"),
 ]
+BASTIDOR = [  # quem assiste quer o assunto, não o caminho até ele
+    r"\b(?:a gente|n[óo]s)?\s*(?:testou|testamos|pesquisou|pesquisamos|apuramos|investigamos|fomos al[ée]m da not[íi]cia)\b",
+    r"\b(?:nosso|neste|no nosso) (?:teste|v[íi]deo foi|levantamento)\b|\bteste nosso\b|\bguardamos? (?:um |o )?gabarito\b",
+    r"\b(?:um|dos|os|só um|v[áa]rios) guias?\b|\bsegundo (?:o|um) (?:site|guia|blog|youtuber)\b|\bquem (?:achou|descobriu) primeiro\b",
+    r"\b(?:este|o) canal (?:usa|produz|faz)\b|\bn[ãa]o usamos cenas\b|\bcomo (?:este|o) v[íi]deo foi feito\b|\bas fotos s[ãa]o\b",
+]
 CRIME = r"\b(fraud\w+|corrup\w+|crimin\w+|golp(?:e|ista)s?|roub\w+|lavagem de dinheiro|estelionat\w+)\b"
 
 
@@ -94,8 +100,9 @@ def historia(r, titulo=None):
     return erros + [f"{o}: não fala do assunto do vídeo ({h['assunto']})" for o, t in onde if not _tem(termos, t)]
 
 
-def linguagem(r):
-    return [f"{onde}: {nome}" for onde, t, _, _ in _trechos(r) for rx, nome in PROIBIDO if re.search(rx, t, re.I)]
+def linguagem(r, demonstracao=False):
+    regras = PROIBIDO + [(rx, "conta o bastidor em vez do assunto") for rx in (() if demonstracao else BASTIDOR)]
+    return [f"{onde}: {nome}: {achado[0].strip()}" for onde, t, _, _ in _trechos(r) for rx, nome in regras if (achado := re.search(rx, t, re.I))]
 
 
 def tamanho(cfg, r):

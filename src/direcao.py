@@ -130,6 +130,9 @@ def partes(r):
     return real / max(total, 1), icone / max(total, 1)
 
 
+DINHEIRO = re.compile(r"r\$|us\$|dinheiro|reais|real\b|d[óo]lar|receit|lucr|preju|pag[aou]|custo|custa|cobra|vend|compr|gast|pre[çc]o|taxa|caixa|d[íi]vid|juros|fatur|empr[ée]st|cr[ée]dito|dep[óo]sito|pix|tarifa|valor|invest", re.I)
+
+
 def conferir(r, real_min=.6, telas=None):
     """Ritmo, variedade e legibilidade do que aparece na tela."""
     e, blocos = [], r["blocos"]
@@ -152,6 +155,10 @@ def conferir(r, real_min=.6, telas=None):
         for v, a, z in zip(vis, pos, pos[1:] + [len(fala)]):
             if GENTE.search(v.get("broll", "")) and ACUSACAO.search(" ".join(fala[a:z])):
                 e.append(f"{onde}: a fala acusa alguém e a cena '{v['trecho'][:30]}' mostra gente ({v['broll']}): use prédio, objeto ou tela")
+        for v, i, z in zip(vis, pos, pos[1:] + [len(fala)]):
+            so_moeda = v.get("acao") == "fluxo" or v.get("acao") in ("entra", "sai") and len(v.get("icones", [])) < 2
+            if v["tipo"] == "cena" and so_moeda and not DINHEIRO.search(" ".join([v["titulo"], *v["rotulos"], *fala[i:z]])):
+                e.append(f"{onde}: a cena '{v['trecho'][:30]}' faz correr moedas e a fala não trata de dinheiro: use destaque, lista ou comparacao")
     real, icone = partes(r)
     if real < real_min:
         e.append(f"só {real:.0%} do vídeo tem imagem real; precisa de {real_min:.0%}: use foto, tela ou 'broll' atrás dos números e gráficos")

@@ -79,7 +79,7 @@ def metadados(ctx, entrada):
     falado = " ".join(b["narracao"] for b in r["blocos"]).lower()
     citados = [x for x in p["rivais"] if x.lower() in falado]  # tag só do que o vídeo trata
     tags, soma = [], 0
-    for t in dict.fromkeys(x[:1].upper() + x[1:] for x in [PILARES[p["pilar"]], *([] if p["pilar"] == "E" else [p["empresa"], p["setor"]]), *citados, *tit.get("tags", []), "empresas", canal["nome"]]):
+    for t in dict.fromkeys(x[:1].upper() + x[1:] for x in [p.get("pilar_nome") or PILARES[p["pilar"]], *([] if p["pilar"] == "E" else [p["empresa"], p["setor"]]), *citados, *tit.get("tags", []), "empresas", canal["nome"]]):
         if soma + len(t) + 2 <= 470:
             tags.append(t)
             soma += len(t) + 2
@@ -103,12 +103,12 @@ def privacidade(ctx, enviados):
     return {"privacyStatus": "private", "publishAt": vaga}, vaga
 
 
-def _enviar(yt, arquivo, titulo, descricao, tags, status):
+def _enviar(yt, arquivo, titulo, descricao, tags, status, categoria="27"):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     pedido = yt.videos().insert(
         part="snippet,status",
-        body={"snippet": {"title": titulo, "description": descricao, "tags": tags, "categoryId": "27",
+        body={"snippet": {"title": titulo, "description": descricao, "tags": tags, "categoryId": categoria,
                           "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"}, "status": status},
         media_body=MediaFileUpload(str(arquivo), chunksize=16 * 1024 * 1024, resumable=True))
     try:
@@ -116,6 +116,9 @@ def _enviar(yt, arquivo, titulo, descricao, tags, status):
         while r is None:
             _, r = pedido.next_chunk(num_retries=4)
     except HttpError as e:
+        if "uploadLimitExceeded" in str(e):
+            raise ErroModulo(f"o canal chegou ao limite de envios do YouTube neste período; {arquivo.name} e os seguintes ficaram "
+                             "de fora. Rode de novo mais tarde: o envio continua daqui, sem repetir o que já subiu") from e
         raise ErroModulo(f"YouTube recusou o envio de {arquivo.name}: {e.reason}") from e
     return r["id"]
 
@@ -135,7 +138,8 @@ def _playlist(yt, nome):
 def executar(ctx, entrada):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
-    meta = entrada["metadados"]
+    meta, pauta = entrada["metadados"], entrada["pauta"]
+    categoria = pauta.get("categoria", "27")  # 27 é Educação; 20, Jogos
     linha = ctx.db.todos("SELECT youtube_id FROM videos WHERE id=?", (ctx.video_id,))
     vid = linha[0]["youtube_id"] if linha else None
     anteriores = len([v for v in ctx.db.enviados() if v["id"] != ctx.video_id])
@@ -143,7 +147,7 @@ def executar(ctx, entrada):
     fixo = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]}
     yt = youtube.canal()
     if not vid:
-        vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo})
+        vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo}, categoria)
         ctx.db.salvar_video(ctx.video_id, youtube_id=vid, publicado=vaga or agora(), status="enviado")
     pendente = []
     passos = {
@@ -151,12 +155,17 @@ def executar(ctx, entrada):
         "legendas": lambda: yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "pt-BR", "name": "Português"}},
                                                  media_body=MediaFileUpload(str(ctx.pasta / "longo.srt"), mimetype="application/octet-stream")).execute(),
         "playlist": lambda: yt.playlistItems().insert(part="snippet", body={"snippet": {
-            "playlistId": _playlist(yt, PILARES[entrada["pauta"]["pilar"]]),
+            "playlistId": _playlist(yt, pauta.get("pilar_nome") or PILARES[pauta["pilar"]]),
             "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute(),
     }
+    feitos = ctx.ler("09_passos") or []  # ao retomar, não repete legenda nem item de playlist
     for nome, passo in passos.items():
+        if nome in feitos:
+            continue
         try:
             passo()
+            feitos.append(nome)
+            ctx.salvar("09_passos", feitos)
         except HttpError as e:
             pendente.append(f"{nome}: {e.reason}")
             ctx.aviso(f"Publicador: {nome} não foi aplicado ({e.reason})")
@@ -170,7 +179,7 @@ def executar(ctx, entrada):
             h, m = map(int, horas[(n - 1) % len(horas)].split(":"))
             st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=1)).replace(hour=h, minute=m).astimezone(timezone.utc).isoformat()
         sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts",
-                      descricao_short(ctx, s, meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo})
+                      descricao_short(ctx, s, meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo}, categoria)
         shorts.append({"n": n, "id": sid, "link": f"https://youtu.be/{sid}"})
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])

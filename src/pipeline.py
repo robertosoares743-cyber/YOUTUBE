@@ -80,7 +80,7 @@ def _checar(ctx, d):
     titulo = d["06_titulo"]
     resultado = {
         "fatos": gates.fatos(r, d["04_dossie"]),
-        "linguagem": gates.linguagem(r),
+        "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),
         "historia": gates.historia(r, titulo["escolhido"]),
         "variacao": gates.variacao(ctx.cfg, d["03_combo"], anteriores),
         "similaridade": gates.similaridade(ctx.cfg, titulo["escolhido"], texto,
@@ -152,7 +152,7 @@ def _executar(ctx, d):
         demos.gravar_telas(ctx, pauta["demo"])
     base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"]) + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"])
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"])
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)

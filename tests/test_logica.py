@@ -354,7 +354,7 @@ def test_chaves_preservam_o_arquivo(tmp_path):
 
 
 @pytest.mark.parametrize("escrito,falado", [
-    ("R$ 38 bilhões", "trinta e oito bilhões de reais"), ("R$ 1.234,50", "mil duzentos e trinta e quatro reais e cinquenta centavos"),
+    ("R$ 38 bilhões", "trinta e oito bilhões de reais"), ("R$ 0,64", "sessenta e quatro centavos"), ("GTA VI", "gê tê á seis"), ("R$ 1.234,50", "mil duzentos e trinta e quatro reais e cinquenta centavos"),
     ("4,07 bilhões", "quatro vírgula zero sete bilhões"), ("298 lojas", "duzentas e noventa e oito lojas"),
     ("em 1952.", "em mil novecentos e cinquenta e dois."), ("33,1%.", "trinta e três vírgula um por cento."),
     ("21 dias", "vinte e um dias"), ("R$ 70 mil", "setenta mil reais"), ("R$ 1 milhão", "um milhão de reais"),
@@ -463,3 +463,40 @@ def test_descricao_encurta_creditos_sem_perder_autoria():
     assert "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/): Ana 1, 2" in texto and "/by/3.0/br/): P & B 3" in texto
     assert "Mapa: IBGE" in texto and "Zé" not in texto and "Demais fotos" in texto
     assert 'Foto "1": Ana from Recife, Brazil (CC BY 2.0) https://' in "\n".join(a09_publicador.creditos(itens))
+
+
+def test_limite_de_envios_do_youtube_e_explicado(tmp_path):
+    from types import SimpleNamespace as N
+
+    from googleapiclient.errors import HttpError
+    (tmp_path / "short2.mp4").write_bytes(b"x")
+    corpo = b'{"error": {"message": "exceeded", "errors": [{"reason": "uploadLimitExceeded", "domain": "youtube.video"}]}}'
+    enviado = {}
+
+    def insert(**k):
+        enviado.update(k["body"]["snippet"])
+
+        def next_chunk(num_retries=0):
+            raise HttpError(N(status=400, reason="exceeded"), corpo)
+        return N(next_chunk=next_chunk)
+    yt = N(videos=lambda: N(insert=insert))
+    with pytest.raises(ErroModulo, match="limite de envios.*continua daqui"):
+        a09_publicador._enviar(yt, tmp_path / "short2.mp4", "t", "d", [], {}, "20")
+    assert enviado["categoryId"] == "20"
+
+
+def test_bastidor_nao_entra_na_narracao(roteiro):
+    assert not gates.linguagem(roteiro)
+    for frase in ("Então, em vez de só contar, a gente testou.", "Um guia diz que ela aparece depois.", "E este canal usa o Claude."):
+        r = {**roteiro, "blocos": [{**roteiro["blocos"][0], "narracao": frase}, *roteiro["blocos"][1:]]}
+        assert any("bastidor" in e for e in gates.linguagem(r)), frase
+        assert not gates.linguagem(r, demonstracao=True)
+
+
+def test_moeda_so_com_dinheiro_na_fala():
+    from src import direcao
+    cena = {"tipo": "cena", "acao": "fluxo", "titulo": "Dentro da sala", "texto": "", "unidade": "", "icones": ["key"], "rotulos": ["Chave", "Botão"],
+            "series": [], "eventos": [], "fatos": [], "broll": "room", "foco": [], "trecho": "Ligue a chave e aperte"}
+    r = lambda fala: {"gancho": "", "cta": "", "blocos": [{"titulo": "a", "narracao": fala, "visuais": [cena]}], "shorts": []}
+    assert any("moedas" in e for e in direcao.conferir(r("Ligue a chave e aperte o botão da televisão."), 0))
+    assert not any("moedas" in e for e in direcao.conferir(r("Ligue a chave e aperte o botão que paga a conta."), 0))

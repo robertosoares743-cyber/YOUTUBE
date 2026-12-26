@@ -1,0 +1,21 @@
+titulo: Painel da confeitaria
+setor: pequeno comércio que vende no balcão, no WhatsApp e em aplicativo
+pesquisar: >-
+  quanto os aplicativos de entrega cobram de taxa, quantos pequenos negócios não sabem a margem de cada produto
+pedido: pedido.txt
+telas:
+  pedido.jpg: o pedido do cliente, em texto comum
+  planilha: as 1.200 vendas em texto, como a IA recebeu
+  codigo: o código que a IA escreveu, rolando
+  diario: diário da construção, com a hora de cada etapa
+  vazio.jpg: painel aberto, esperando as planilhas
+  abrindo: as planilhas entram e o painel se preenche
+  painel.jpg: painel completo, com a frase do topo e o prejuízo em vermelho
+  clicando: cliques nos valores da tabela, com a conta de uma unidade mudando ao lado
+fatos:
+  - {id: base, texto: "Teste com dados fictícios: 1.200 vendas de uma confeitaria em novembro, com 7 produtos e 3 canais, que somam R$ 25.166,00."}
+  - {id: tempo, texto: "O Claude levou 2 minutos e 36 segundos, das 21:09:11 às 21:11:47, para ler o pedido, montar o painel e conferir."}
+  - {id: achado, texto: "O bolo de pote vendido no aplicativo é o campeão de vendas, com 436 unidades, e dá R$ 279,04 de prejuízo no mês."}
+  - {id: conta, texto: "Conta de um bolo de pote no aplicativo: preço de R$ 12,00, custo de R$ 9,40 e taxa de 27%, ou R$ 3,24; a perda é de R$ 0,64 por unidade."}
+  - {id: preco, texto: "Para não perder dinheiro no aplicativo, o bolo de pote precisa custar pelo menos R$ 12,88."}
+  - {id: conferido, texto: "O resultado bateu com o gabarito guardado à parte: o mesmo produto, o mesmo canal e os mesmos R$ 279,04."}

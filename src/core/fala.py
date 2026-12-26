@@ -58,7 +58,8 @@ def _reais(m):
     fala = f"{extenso(n)} " + ("real" if n == 1 else "de reais" if n and n % 10**6 == 0 else "reais")
     if cent and int(cent):
         c = int(cent.ljust(2, "0")[:2])
-        fala += f" e {extenso(c)} " + ("centavo" if c == 1 else "centavos")
+        centavos = f"{extenso(c)} " + ("centavo" if c == 1 else "centavos")
+        fala = f"{fala} e {centavos}" if n else centavos
     return fala
 
 
@@ -81,8 +82,12 @@ def _sigla(m):
     return " ".join(_LETRAS[x] for x in s) if soletra else s
 
 
+_ROMANOS = {"III": "três", "IV": "quatro", "V": "cinco", "VI": "seis"}
+
+
 def por_extenso(t):
     t = re.sub(r"\b(ltda|cia|s\.a|s/a)\b(\.(?=\s+[a-zà-ú]))?", lambda m: _ABREVIADAS[m[1].lower()], t, flags=re.I)
+    t = re.sub(r"\b(GTA|Capítulo|Século) (III|IV|VI|V)\b", lambda m: f"{m[1]} {_ROMANOS[m[2]]}", t)
     t = re.sub(r"\b[A-Z]{2,5}\b", _sigla, t)
     t = re.sub(rf"R\$\s*({_NUM})(?:\s+(mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões)\b(?:\s+de\s+reais)?)?", _reais, t)
     t = re.sub(rf"({_NUM})\s*%", lambda m: _numero(m[1]) + " por cento", t)
