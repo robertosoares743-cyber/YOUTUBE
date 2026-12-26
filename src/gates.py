@@ -5,7 +5,7 @@ import unicodedata
 from PIL import Image
 
 from .core.numeros import casa, dispensado, extrair
-from .variacao import DIMENSOES, diferencas
+from .variacao import DIMENSOES, diferencas, trio
 
 PROIBIDO = [
     (r"(\bcompre\b|\binvista em\b|(?:^|[.!?:;]\s*|\bou\s+)venda\b)[^.]{0,40}\ba[çc](?:[õo]es|[ãa]o)\b", "recomendação de investimento"),
@@ -100,6 +100,64 @@ def historia(r, titulo=None):
     return erros + [f"{o}: não fala do assunto do vídeo ({h['assunto']})" for o, t in onde if not _tem(termos, t)]
 
 
+def molde(r, plano):
+    """O roteiro segue o plano de retenção: número e tamanho dos blocos e loops que atravessam o vídeo."""
+    if not plano:
+        return []
+    n, alvo, erros = len(r["blocos"]), plano["blocos"], []
+    if abs(n - len(alvo)) > 1:
+        erros.append(f"molde: o roteiro tem {n} blocos e o plano pede {len(alvo)}")
+    elif n == len(alvo):
+        for b, p in zip(r["blocos"], alvo):
+            ps = len(b["narracao"].split())
+            if ps > p["palavras"] * 1.6 + 30:
+                erros.append(f"molde: bloco {p['n']} com {ps} palavras; o plano pede cerca de {p['palavras']}")
+    loops = r.get("loops") or []
+    if not loops:
+        return erros + ["molde: nenhum loop registrado em \"loops\""]
+    if any(not 1 <= l["abre_bloco"] <= l["fecha_bloco"] <= n for l in loops):
+        erros.append("molde: loop que não fecha ou aponta para bloco inexistente")
+    if any(l["abre_bloco"] < l["fecha_bloco"] for l in plano["loops"]) and not any(l["abre_bloco"] < l["fecha_bloco"] for l in loops):
+        erros.append("molde: nenhuma curiosidade atravessa de um bloco para outro")
+    return erros
+
+
+ISCA = r"n[ãa]o vai acreditar|\bchocante\b|\burgente\b|vai mudar tudo|ningu[ée]m (?:te )?conta|\bbomba\b|assista antes"
+
+
+def combinacoes(p, r, dossie):
+    """Título e capa: várias apostas de verdade, honestas, curtas e com número do dossiê."""
+    cs, erros = p["combinacoes"], []
+    if len(cs) < 3 or len({c["letra"] for c in cs}) != len(cs):
+        erros.append("precisa de ao menos 3 combinações de título e capa, cada uma com a sua letra")
+    if p.get("escolhida") not in {c["letra"] for c in cs}:
+        erros.append("a combinação escolhida não existe")
+    if len({c["gatilho"] for c in cs}) < 2:
+        erros.append("todas as combinações apostam no mesmo gatilho")
+    if any(parecidos(a["titulo"], b["titulo"]) > .8 for n, a in enumerate(cs) for b in cs[n + 1:]):
+        erros.append("há títulos quase iguais entre as combinações")
+    base = [{"valor": x} for f in dossie["fatos"] for x in f["valores"]]
+    for c in cs:
+        onde, tudo = f"combinação {c['letra']}", f"{c['titulo']} | {c['texto_thumbnail']} | {c['destaque_thumbnail']}"
+        if not 20 <= len(c["titulo"]) <= 70 or c["titulo"].isupper():
+            erros.append(f"{onde}: título precisa ter de 20 a 70 letras, sem caixa alta inteira")
+        if not 0 < len(c["texto_thumbnail"].split()) <= 4 or len(f"{c['texto_thumbnail']} {c['destaque_thumbnail']}".split()) > 5:
+            erros.append(f"{onde}: capa com palavras demais para o celular")
+        if len(c["hipotese"]) < 20:
+            erros.append(f"{onde}: falta a hipótese do clique")
+        if not _tem(r["historia"]["termos"], c["titulo"]):
+            erros.append(f"{onde}: o título não cita o assunto ({', '.join(r['historia']['termos'])})")
+        erros += [f"{onde}: {nome}" for rx, nome in [*PROIBIDO, (ISCA, "isca enganosa")] if re.search(rx, tudo, re.I)]
+        erros += [f"{onde}: número sem fonte: {n['texto']}" for n in extrair(tudo) if not dispensado(n) and not casa(n, base)]
+    return erros
+
+
+def copia(r, falas):
+    """Oito palavras seguidas iguais às de um vídeo de referência reprovam o roteiro."""
+    fontes = _janelas(" ".join(f["texto"] for f in falas), 8)
+    return [f"{onde}: repete um trecho de vídeo de referência" for onde, t, _, _ in _trechos(r) if _janelas(t, 8) & fontes]
+
+
 def linguagem(r, demonstracao=False):
     regras = PROIBIDO + [(rx, "conta o bastidor em vez do assunto") for rx in (() if demonstracao else BASTIDOR)]
     return [f"{onde}: {nome}: {achado[0].strip()}" for onde, t, _, _ in _trechos(r) for rx, nome in regras if (achado := re.search(rx, t, re.I))]
@@ -122,7 +180,10 @@ def variacao(cfg, combo, historico):
     if not historico:
         return []
     d, minimo = diferencas(combo, historico[0]), cfg["gates"]["dimensoes_diferentes_min"]
-    return [] if d >= minimo else [f"molde repetido: só {d} de {len(DIMENSOES)} dimensões mudaram desde o último vídeo"]
+    erros = [] if d >= minimo else [f"molde repetido: só {d} de {len(DIMENSOES)} dimensões mudaram desde o último vídeo"]
+    if combo.get("pilar") and trio(combo) == trio(historico[0]):
+        erros.append("pilar, gancho e molde iguais aos do último vídeo")
+    return erros
 
 
 def _palavras(t):
@@ -134,11 +195,16 @@ def _janelas(t, n=6):
     return {tuple(p[i:i + n]) for i in range(len(p) - n + 1)}
 
 
+def parecidos(a, b):
+    """De 0 a 1: parte das palavras que dois títulos têm em comum."""
+    a, b = _palavras(a), _palavras(b)
+    return len(a & b) / len(a | b) if a and b else 0
+
+
 def similaridade(cfg, titulo, texto, titulos, textos):
-    erros, a = [], _palavras(titulo)
+    erros = []
     for t in titulos:
-        b = _palavras(t)
-        if a and b and len(a & b) / len(a | b) > cfg["gates"]["similaridade_max"]:
+        if parecidos(titulo, t) > cfg["gates"]["similaridade_max"]:
             erros.append(f"título parecido demais com: {t}")
     meu = _janelas(texto)
     for t in textos:

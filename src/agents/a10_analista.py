@@ -1,7 +1,7 @@
 """Agente 10: mede 24h, 72h e 7 dias e grava aprendizados para o próximo ciclo."""
 import json
 from datetime import datetime, timezone
-from statistics import mean
+from statistics import mean, median
 
 from ..core import youtube
 from ..core.db import agora
@@ -22,10 +22,10 @@ def pendentes(db, ref=None):
 
 
 def aprender(db):
-    linhas = db.todos("""SELECT v.pilar, v.gancho, m.views, m.retencao, m.ctr FROM metricas m JOIN videos v ON v.id=m.video_id
+    linhas = db.todos("""SELECT v.pilar, v.gancho, v.molde, m.views, m.retencao, m.ctr FROM metricas m JOIN videos v ON v.id=m.video_id
                          WHERE m.coletado=(SELECT MAX(coletado) FROM metricas WHERE video_id=v.id)""")
     novos = []
-    for dim in ("pilar", "gancho"):
+    for dim in ("pilar", "gancho", "molde"):
         grupos = {}
         for l in linhas:
             if l[dim]:
@@ -36,9 +36,40 @@ def aprender(db):
         melhor, pior = max(medias, key=medias.get), min(medias, key=medias.get)
         novos.append(f"Retenção média por {dim}: {melhor} foi melhor ({medias[melhor]:.0f}%, {len(grupos[melhor])} vídeo(s)) "
                      f"e {pior} foi pior ({medias[pior]:.0f}%, {len(grupos[pior])} vídeo(s)).")
+    novos += aprender_combinacoes(db)
     for t in novos:
         db.exe("INSERT INTO aprendizados VALUES(?,?)", (agora(), t))
     return novos
+
+
+def hipoteses(db):
+    """Cada combinação publicada, a aposta que ela fez e o CTR que veio, contra a mediana do canal."""
+    ls = db.todos("""SELECT c.video_id, c.letra, c.titulo, c.texto, c.gatilho, c.hipotese, m.ctr, m.janela FROM combinacoes c
+                     LEFT JOIN metricas m ON m.video_id=c.video_id AND m.ctr IS NOT NULL
+                       AND m.coletado=(SELECT MAX(coletado) FROM metricas WHERE video_id=c.video_id AND ctr IS NOT NULL)
+                     WHERE c.publicada=1 ORDER BY c.video_id""")
+    ctrs = [l["ctr"] for l in ls if l["ctr"] is not None]
+    meio = median(ctrs) if len(ctrs) >= 3 else None
+    for l in ls:
+        l["veredito"] = ("sem CTR ainda" if l["ctr"] is None else "faltam vídeos para comparar" if not meio else
+                         "confirmada" if l["ctr"] >= meio * 1.15 else "não confirmada" if l["ctr"] <= meio * .85 else "dentro da média")
+    return ls
+
+
+def aprender_combinacoes(db):
+    """Que tipo de aposta de título e capa rende mais clique. Só fala com dois vídeos ou mais de cada tipo."""
+    grupos = {}
+    for l in hipoteses(db):
+        if l["ctr"] is not None:
+            grupos.setdefault(l["gatilho"], []).append(l["ctr"])
+    medias = {k: mean(v) for k, v in grupos.items() if len(v) >= 2}
+    if len(medias) < 2:
+        return []
+    melhor, pior = max(medias, key=medias.get), min(medias, key=medias.get)
+    if medias[melhor] == medias[pior]:
+        return []
+    vezes = f"{medias[melhor] / medias[pior]:.1f} vezes".replace(".", ",") if medias[pior] else "acima"
+    return [f"CTR por gatilho de título e capa: {melhor} foi melhor ({len(grupos[melhor])} vídeos), {vezes} o de {pior} ({len(grupos[pior])} vídeos)."]
 
 
 def cenas_que_seguram(curva, plano, minimo=3):

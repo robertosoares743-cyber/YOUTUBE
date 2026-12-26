@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | analisar | auth | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | auth | chaves | status"""
 import argparse
 import json
 import sys
@@ -12,6 +12,13 @@ def main():
         p = sub.add_parser(nome, help=ajuda)
         p.add_argument("--retomar", metavar="ID", help="continua uma execução anterior")
     sub.add_parser("radar", help="só mostra as 10 pautas mais fortes")
+    for nome, ajuda in (("espionar", "passo 1: o que funciona, morreu e falta nos canais concorrentes"), ("ideias", "passo 2: ideias com nota, prova e link"),
+                        ("anatomia", "passo 3: moldes de retenção tirados de vídeos virais"), ("calendario", "passo 5: pautas prontas com data, molde e título")):
+        p = sub.add_parser(nome, help=ajuda)
+        p.add_argument("--retomar", metavar="ID", help="continua um planejamento anterior")
+        if nome == "anatomia":
+            p.add_argument("--video", action="append", default=[], metavar="ID", help="disseca este vídeo do YouTube; a legenda fica em data/legendas/ID.txt")
+    sub.add_parser("titulos", help="passo 4: combinações de título e capa publicadas, a hipótese e o CTR")
     sub.add_parser("analisar", help="coleta métricas dos vídeos publicados")
     sub.add_parser("auth", help="login no YouTube pelo navegador")
     sub.add_parser("chaves", help="abre a janela para guardar as chaves")
@@ -38,6 +45,18 @@ def main():
                 print("\n".join(f"   - {t}" for t in p["manchetes"]))
             print(f"\nESCOLHIDA: {e['escolhida']['empresa']} | {e['escolhida']['pilar_nome']}")
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
+        elif a.cmd in pipeline.PASSOS:
+            ctx, d, arq = pipeline.metodo(a.cmd, a.retomar, getattr(a, "video", ()))
+            print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
+            print(f"\nPlanejamento: {ctx.video_id}\nDados: output/{ctx.video_id}/\nRelatório: reports/{arq.name}\nCota do YouTube hoje: {youtube.cota_hoje(ctx.db)}")
+        elif a.cmd == "titulos":
+            from src.agents import a10_analista
+            ctx = pipeline.contexto()
+            ls = a10_analista.hipoteses(ctx.db)
+            for l in ls:
+                print(f"{l['video_id']} {l['letra']} | {l['titulo']} | {l['texto']} | {l['gatilho']}: {l['hipotese']}\n   CTR: {l['ctr'] if l['ctr'] is not None else '-'} ({l['veredito']})")
+            if not ls:
+                print("Nenhuma combinação publicada ainda. As de cada vídeo ficam em output/ID/06_titulo.json")
         elif a.cmd == "analisar":
             from src.agents import a01_radar, a03_estrategista, a10_analista
             from src.core import memoria
@@ -58,6 +77,7 @@ def main():
             for c in ("YOUTUBE_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_TTS_API_KEY", "PEXELS_API_KEY"):
                 print(f"{c}: {'ok' if env(c) else 'falta'}")
             print(f"Login do YouTube: {'ok' if youtube.TOKEN.exists() else 'falta'}")
+            print(f"Cota do YouTube hoje: {youtube.cota_hoje(ctx.db)} de {ctx.cfg['cota']['teto_diario']} unidades")
             print(f"Gasto no mês: US$ {custos.total_mes(ctx.db):.2f} de {ctx.cfg['custos']['teto_mensal_usd']}")
             for v in ctx.db.todos("SELECT id, status, titulo, youtube_id FROM videos ORDER BY criado DESC LIMIT 5"):
                 print(f"{v['id']} | {v['status']} | {v['titulo'] or '-'} | {v['youtube_id'] or 'não enviado'}")

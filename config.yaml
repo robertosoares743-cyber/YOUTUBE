@@ -55,19 +55,23 @@ voz:
   sapi_velocidade: 1
   pausa_s: 0.32
 
+cota:
+  teto_diario: 6000           # unidades da API do YouTube por dia; o limite do Google é 10.000 e o envio de vídeos também gasta
+
 radar:
   janela_dias: 7
   paginas: {InfoMoney: 12, Money Times: 12, NeoFeed: 6}   # demais feeds: só a primeira
-  canais_referencia: [MagnatesMedia, ColdFusion, ModernMBA, BusinessCasual, PolyMatter, HowMoneyWorks, johnnyharris, kurzgesagt, Wendoverproductions]
+  canais_referencia: [MagnatesMedia, ColdFusion, ModernMBA, BusinessCasual, PolyMatter, HowMoneyWorks, johnnyharris, kurzgesagt, Wendoverproductions, Fireship, mkbhd, GameTheory, GTASeriesVideos]
   buscas_youtube:
+    # cada busca custa 100 unidades de cota
+    - "GTA 6 recorde vendas preço Rockstar"
+    - "jogos easter egg segredo missão"
+    - "jogos lançamento novidade gameplay"
+    - "inteligência artificial novidade"
+    - "Claude ChatGPT Gemini como usar"
+    - "tecnologia novidade lançamento"
     - "como empresa ganha dinheiro Brasil"
-    - "história da empresa brasileira documentário"
     - "por que empresa quebrou Brasil"
-    - "guerra de empresas Brasil"
-    - "caso empresarial varejo bancos Brasil"
-    - "inteligência artificial nas empresas na prática"
-    - "criando sistema com Claude IA"
-    - "agentes de IA empresas Brasil"
   feeds:
     InfoMoney: https://www.infomoney.com.br/feed/
     Money Times: https://www.moneytimes.com.br/feed/
@@ -83,11 +87,48 @@ radar:
     MIT Technology Review Brasil: https://mittechreview.com.br/feed/
     Mobile Time: https://www.mobiletime.com.br/feed/
     TI Inside: https://tiinside.com.br/feed/
+    Critical Hits: https://criticalhits.com.br/feed/
+    IGN Brasil: https://br.ign.com/feed.xml
+    Adrenaline: https://www.adrenaline.com.br/feed/
+    MeuPlayStation: https://meups.com.br/feed/
+    Flow Games: https://flowgames.gg/feed/
+    PSX Brasil: https://psxbrasil.com.br/feed/
+    Combo Infinito: https://www.comboinfinito.com.br/principal/feed/
+    Rockstar Intel: https://rockstarintel.com/feed/
+
+espionagem:
+  videos_por_canal: 50        # os envios mais recentes; 3 unidades de cota por canal
+  intervalo_dias: 3           # antes disso, reaproveita a última coleta
+  guardar_dias: 30            # os termos da API não deixam guardar dados de vídeos por mais tempo
+  canais:                     # endereço do canal, sem @
+    jogos: [BRKsEDU, IGNBrasil, FunkyBlackCat, TheEnemyBR, MrBossFTW, GTASeriesVideos, GameTheory]
+    ia: [AsimovAcademy, NateHerk, aiexplained-official, Fireship, matthew_berman]
+    tecnologia: [TecMundo, Canaltech, FilipeDeschamps, CodigoFonteTV, CoisadeNerd, mkbhd, ColdFusion]
+    negocios: [MagnatesMedia, ModernMBA, HowMoneyWorks, PolyMatter]
+
+ideias:
+  pesos: {clique: 30, historia: 20, concorrencia: 15, fontes: 20, risco: 15}
+  por_assunto: 2              # quantas ideias diferentes o mesmo assunto pode ter no ranking
+  no_ranking: 12
+  # a Rockstar só tolera vídeo de fã sem fins comerciais: dos jogos dela, só entra negócio, checagem de boato e impacto no Brasil
+  barrar:
+    - quem: "GTA|Rockstar|Red Dead"
+      o_que: "easter egg|segredo|secret|escond|hidden|localiza|location|\\bloot\\b|\\bguia|guide|como (pegar|achar|fazer|conseguir)|onde (achar|encontrar|fica)|miss[ãa]o|miss[õo]es|mission|assalto|heist|final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|ve[íi]culo|vehicle|tela de morte|m[úu]sica|music"
+      motivo: "jogo da Rockstar: segredo, missão, falha, vazamento e música ameaçam a monetização"
+
+anatomia:
+  referencias: 5              # quantos vídeos virais o módulo pede para dissecar
+  variacao: 0.15              # quanto o molde muda a cada uso
+
+calendario:
+  dias: 7
 
 estrategia:
   pesos: {tendencia: 25, busca: 15, concorrencia: 15, historia: 20, dados: 15, risco: 10}
   dias_sem_repetir_empresa: 30
-  assuntos_medidos: 6          # os primeiros da lista têm o público medido no YouTube (100 unidades de cota cada)
+  dias_sem_repetir_jogo: 3     # o mesmo jogo volta antes, desde que a pauta seja outra
+  rotacao: {tecnologia: 2, jogos: 2, negocios: 1}   # em cada 5 vídeos; IA conta como tecnologia
+  assuntos_medidos: 10         # os mais fortes de cada tema, alternados, têm o público medido no YouTube (101 unidades de cota cada)
   publico_min: 50000           # mediana de visualizações em 30 dias; abaixo disso o assunto não vira vídeo
   publico_videos_min: 3        # com menos vídeos que isso, não há prova de interesse
 
