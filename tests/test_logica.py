@@ -544,3 +544,13 @@ def test_metade_da_imagem_tem_de_ser_nossa():
     r = lambda *b: {"blocos": [{"narracao": fala, "visuais": [{"tipo": "foto", "trecho": "um dois três", "broll": b[0]}, {"tipo": "foto", "trecho": "cinco seis sete", "broll": b[1]}]}], "gancho": "", "cta": ""}
     assert "0%" in direcao.autoria(r("sala", "prédio"), .5)[0]
     assert direcao.autoria(r("animação:retro|sala", "prédio"), .5) == []
+
+
+def test_direitos_barram_imagem_de_jogo_e_licenca_que_nao_monetiza():
+    r = lambda broll: {"blocos": [{"visuais": [{"tipo": "foto", "trecho": "o carro escondido", "broll": broll}]}]}
+    foto = lambda licenca, obra="Foto \"Miami\"": [{"obra": obra, "autor": "a", "licenca": licenca, "url": licenca + obra}]
+    assert gates.direitos(r("Miami à noite"), foto("CC BY 2.0") + foto("CC0") + foto("própria") + foto("Public domain")) == []
+    assert "imagem de jogo" in gates.direitos(r("GTA VI gameplay|Miami"), [])[0]
+    for ruim in ("CC BY-NC 2.0", "CC BY-SA 4.0", "All rights reserved"):
+        assert "não serve" in gates.direitos(r("Miami"), foto(ruim))[0]
+    assert "parece imagem de jogo" in gates.direitos(r("Miami"), foto("CC BY 4.0", "Foto \"GTA trailer\""))[0]

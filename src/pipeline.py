@@ -100,6 +100,8 @@ def _checar(ctx, d):
     titulo = d["06_titulo"]
     resultado = {
         "fatos": gates.fatos(r, d["04_dossie"]),
+        "direitos": gates.direitos(r, [*d["08_edicao"]["creditos"], *(c for s in d["08_shorts"]["shorts"] for c in s.get("creditos", [])),
+                                       *([titulo["credito_capa"]] if titulo.get("credito_capa") else [])]),
         "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),
         "historia": gates.historia(r, titulo["escolhido"]),
         "variacao": gates.variacao(ctx.cfg, {**d["03_combo"], "pilar": d["03_estrategia"]["escolhida"]["pilar"]}, anteriores),

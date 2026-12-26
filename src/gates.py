@@ -168,6 +168,22 @@ def copia(r, falas):
     return [f"{onde}: repete um trecho de vídeo de referência" for onde, t, _, _ in _trechos(r) if _janelas(t, 8) & fontes]
 
 
+COMERCIAL = re.compile(r"^(cc0|public domain|pd\b|cc[ -]by[ -]\d|pexels|própria|uso livre)", re.I)
+DE_JOGO = re.compile(r"gameplay|trailer|cutscene|screenshot|screen shot|captura (?:de tela )?do jogo|cena do jogo|rockstar", re.I)
+
+
+def direitos(roteiro, creditos):
+    """Só entra imagem nossa ou de licença que permita uso comercial; cena de jogo não entra, porque a editora só tolera uso não comercial."""
+    visuais = [v for b in [*roteiro["blocos"], *roteiro.get("shorts", [])] for v in b.get("visuais", [])]
+    erros = [f"a cena '{v['trecho'][:30]}' pede imagem de jogo ({achado[0]})" for v in visuais if (achado := DE_JOGO.search(v.get("broll", "")))]
+    for c in {c["url"]: c for c in creditos}.values():
+        if not COMERCIAL.match(c["licenca"]):
+            erros.append(f"{c['obra']}: a licença '{c['licenca']}' não serve para vídeo monetizado")
+        elif DE_JOGO.search(c["obra"]):
+            erros.append(f"{c['obra']}: parece imagem de jogo")
+    return erros
+
+
 def linguagem(r, demonstracao=False):
     regras = PROIBIDO + [(rx, "conta o bastidor em vez do assunto") for rx in (() if demonstracao else BASTIDOR)]
     return [f"{onde}: {nome}: {achado[0].strip()}" for onde, t, _, _ in _trechos(r) for rx, nome in regras if (achado := re.search(rx, t, re.I))]
