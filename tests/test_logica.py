@@ -564,3 +564,27 @@ def test_autoria_mede_cada_short_e_nao_so_o_longo():
          "shorts": [{"gancho": fala, "narracao": "Veja.", "visuais": foto("animação:noite|rua")}, {"gancho": fala, "narracao": "Veja.", "visuais": foto("rua")}]}
     erros = direcao.autoria(r, .5)
     assert len(erros) == 1 and "Short 2" in erros[0]
+
+
+def test_corrida_solta_as_barras_juntas_e_a_menor_para_antes(monkeypatch):
+    from src import animacao
+    ditos = []
+    palco = animacao.Palco((1280, 720), "petroleo_agua")
+    monkeypatch.setattr(palco, "escrita", lambda texto, *a, **k: ditos.append(texto))
+    v = {"tipo": "barras_h", "acao": "corrida", "titulo": "", "unidade": "US$ bilhões", "icones": [], "rotulos": ["A", "B"], "series": [{"nome": "", "valores": [4.0, 1.0]}]}
+
+    def valores(t):
+        ditos.clear()
+        palco.barras_h(v, t, 8)
+        return [float(x.replace(",", ".")) for x in ditos if x[:1].isdigit()]
+    cedo, meio, fim = valores(1.5), valores(3.8), valores(8)
+    assert cedo[0] == cedo[1] < 1          # mesmo passo na largada
+    assert meio[1] == 1 < meio[0] < 4      # a menor já parou, a maior continua
+    assert fim == [4, 1]
+
+
+def test_preco_em_reais_mostra_os_centavos_e_bilhao_segue_curto():
+    from src import animacao
+    casas = lambda unidade, x, todos: animacao.escrever(x, animacao.casas_do_valor({"unidade": unidade}, x, todos))
+    assert casas("R$, preço da pré-venda", 449.9, [449.9, 549.9]) == "449,90"
+    assert casas("R$ bilhões", 3.5, [3.5, 1]) == "3,5" and casas("R$", 80, [80, 100]) == "80"
