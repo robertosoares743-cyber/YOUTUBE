@@ -1,6 +1,6 @@
 # Império em Jogo
 
-Sistema que pesquisa, escreve, narra, edita e publica vídeos sobre empresas e tecnologia: como elas crescem e caem, o que a inteligência artificial muda nelas e o que dá para construir com IA, com demonstração real na tela.
+Sistema que pesquisa, escreve, narra, edita e publica vídeos sobre o que está em alta em inteligência artificial, jogos e tecnologia. Empresas continuam na pauta quando o público procura por elas.
 
 ## Instalação (Windows)
 
@@ -27,6 +27,11 @@ Copy-Item .env.example .env
 | Comando | O que faz |
 |---|---|
 | `python main.py radar` | mostra as 10 pautas mais fortes e a escolhida |
+| `python main.py espionar` | passo 1: o que funciona, o que morreu e o que falta nos canais concorrentes |
+| `python main.py ideias` | passo 2: ideias com nota, conta e link; a vencedora vem destacada |
+| `python main.py anatomia` | passo 3: moldes de retenção tirados de vídeos virais (`--video ID` escolhe o vídeo) |
+| `python main.py titulos` | passo 4: combinações de título e capa publicadas, a hipótese de cada uma e o CTR |
+| `python main.py calendario` | passo 5: próximas pautas com data, molde, título e capa previstos |
 | `python main.py dry-run` | ciclo completo, sem publicar |
 | `python main.py run` | ciclo completo e publica sozinho |
 | `python main.py run --retomar ID` | continua uma execução que parou |
@@ -36,6 +41,34 @@ Copy-Item .env.example .env
 | `python main.py status` | credenciais, custos e últimos vídeos |
 
 Use o Python do ambiente: `.\.venv\Scripts\python.exe main.py ...`.
+
+## Planejamento em 5 passos
+
+`calendario` roda os passos 1, 2, 3 e 5 em sequência; `ideias` e `anatomia` param no próprio passo. Cada um grava um JSON em `output/ID/`, e o relatório sai em `reports/metodo-ID.md`. O ciclo completo (`dry-run` e `run`) faz o mesmo antes de escolher a pauta. Se um desses passos parar por falta de chave ou de cota, o aviso aparece no relatório e o ciclo segue.
+
+1. **Espionagem** (`12_espionagem.json`). Lê os envios recentes dos canais em `espionagem.canais`, no `config.yaml`, e compara cada vídeo com a mediana do próprio canal. Repete a coleta a cada `intervalo_dias` e guarda o resumo para mostrar o que mudou. Os dados de cada vídeo são apagados após 30 dias, como pedem os termos da API.
+2. **Ideias** (`13_ideias.json`). A nota soma cinco partes: clique, história, concorrência, fontes e risco. Os pesos ficam em `ideias.pesos`. Ideia sem link ou sem medição de público (na busca ou nos canais concorrentes) não entra, nem assunto que o canal já fez. O que nunca entra fica em `ideias.barrar`: hoje, segredos, missões, falhas e vazamentos dos jogos da Rockstar, que ameaçam a monetização.
+3. **Anatomia** (`14_anatomia.json`, `03_molde.json`). Transforma um vídeo viral em molde: quando abre e fecha cada curiosidade, quando lembra a promessa, quantas palavras tem cada bloco. O texto do vídeo não é guardado nem mostrado ao roteirista.
+4. **Título e capa** (`06_titulo.json`, `thumbnail_A.png` a `thumbnail_D.png`). São 4 pares, cada um com uma hipótese. O par publicado fica no banco, e o CTR diz se a hipótese se confirmou.
+5. **Calendário** (`15_calendario.json`). Distribui as ideias conforme `estrategia.rotacao` e nunca repete em seguida o mesmo trio de pilar, gancho e molde. O status passa de "ideia" para "em produção" e "publicado" sozinho. Pauta que falha volta para a fila com data nova, depois das outras; se o motivo foi falta de chave ou teto de custo, ela guarda o lugar. Dia sem ideia que respeite as regras fica vazio, com aviso.
+
+### Legendas para a anatomia
+
+A API do YouTube só entrega a legenda ao dono do vídeo, e o sistema não raspa a página. Para criar um molde novo:
+
+1. Abra o vídeo, clique em **Mostrar transcrição** e copie o texto com os tempos.
+2. Salve em `data/legendas/ID.txt`, em que `ID` é o código do vídeo. Também valem `.srt`, `.vtt` e `.json`.
+3. Rode `python main.py anatomia --video ID`.
+
+O projeto já vem com 4 moldes, em `src/moldes.json`: jogos, IA, tecnologia e negócios.
+
+### Sem a chave do Claude
+
+O passo 2 dá as notas, mas não escreve pergunta e título; o passo 3 usa só os moldes prontos. Uma sessão do Claude pode escrever essas partes à mão: `output/ID/13_formulacao.json` para as ideias e `data/legendas/ID.anatomia.json` para a estrutura. O sistema confere os dois antes de usar.
+
+### Cota do YouTube
+
+Cada busca custa 100 unidades e cada leitura, 1. O uso do dia fica no banco e aparece em `python main.py status`. Ao chegar a `cota.teto_diario`, o sistema para de consultar até a virada do dia na Califórnia.
 
 ## Chaves
 
@@ -133,10 +166,14 @@ Para criar outra, copie a estrutura de `demos/notas`.
 | Analista | `a10_analista` | `00_analista.json` |
 | Radar | `a01_radar` | `01_radar.json` |
 | Engenharia reversa | `a02_engenharia` | `02_engenharia.json` |
+| Espionagem | `a12_espiao` | `12_espionagem.json` |
+| Ideias | `a13_ideias` | `13_ideias.json` |
+| Anatomia | `a14_anatomia` | `14_anatomia.json`, `03_molde.json` |
+| Calendário | `a15_calendario` | `15_calendario.json`, `03_combo.json` |
 | Estrategista | `a03_estrategista` | `03_estrategia.json` |
 | Pesquisa e checagem | `a04_pesquisador` | `04_bruto.json`, `04_dossie.json` |
 | Roteiro | `a05_roteirista` | `05_roteiro.json` |
-| Título e thumbnail | `a06_titulo_thumb` | `06_titulo.json`, `thumbnail.png` |
+| Título e thumbnail | `a06_titulo_thumb` | `06_titulo.json`, `thumbnail.png`, `thumbnail_A.png` a `thumbnail_D.png` |
 | Voz | `a07_voz` | `07_voz.json`, `narracao.wav` |
 | Edição | `a08_editor` | `longo.mp4`, `longo.srt` |
 | Shorts e carrossel | `a11_reaproveitador` | `short1.mp4` a `short3.mp4`, `carrossel.md` |
@@ -149,7 +186,10 @@ Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar
 - **Fatos:** todo número falado ou desenhado precisa casar com um fato do dossiê. Cada fato tem o trecho procurado na página de origem; o que não for encontrado é descartado.
 - **Direção visual:** ritmo, variedade, proporção de imagem real, tamanho do texto e sincronia das cenas com a fala.
 - **Linguagem:** barra recomendação de investimento, promessa de ganho e acusação sem fato documentado.
-- **Molde:** pelo menos 3 de 5 dimensões mudam entre vídeos seguidos.
+- **Variação:** pelo menos 3 de 5 dimensões mudam entre vídeos seguidos, e o trio pilar, gancho e molde nunca se repete em seguida.
+- **Molde de retenção:** confere a quantidade e o tamanho dos blocos e exige curiosidade que atravesse de um bloco para outro.
+- **Cópia:** compara o roteiro com a legenda do vídeo de referência, se ela estiver na máquina, e reprova 8 palavras seguidas iguais.
+- **Título e capa:** as 4 combinações citam o assunto, usam números do dossiê e não apelam para isca enganosa.
 - **Similaridade:** compara com títulos do nicho e com roteiros anteriores do canal.
 - **Técnico:** resolução, duração, áudio, thumbnail e metadados.
 
