@@ -70,7 +70,11 @@ Regras de conteúdo:
 - Opinião e interpretação aparecem como tal; não crie contexto que os fatos não sustentem.
 - Empresa em recuperação judicial não faliu: use o termo exato.
 - Acusação só com a situação processual exata. Nada de recomendação de compra ou venda.
-- Texto original: não reproduza frases das fontes.
+- Texto original: não reproduza frases das fontes. Resumir uma notícia não basta: explique a causa, compare e diga o que muda
+  para quem assiste.
+- O vídeo precisa poder ter anúncio: nada de palavrão, violência descrita em detalhe, instrução para invadir conta, trapacear em
+  jogo ou piratear, nem conselho de saúde, jurídico ou de investimento. Golpe e falha de segurança entram pelo lado da proteção.
+- O CTA nunca oferece algo em troca de comentário ou inscrição.
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.

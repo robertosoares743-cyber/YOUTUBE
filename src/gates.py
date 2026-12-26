@@ -11,6 +11,13 @@ PROIBIDO = [
     (r"(\bcompre\b|\binvista em\b|(?:^|[.!?:;]\s*|\bou\s+)venda\b)[^.]{0,40}\ba[çc](?:[õo]es|[ãa]o)\b", "recomendação de investimento"),
     (r"vale a pena investir|eu recomendo|lucro garantido|renda garantida|dinheiro f[áa]cil|fique rico", "promessa ou recomendação"),
     (r"\b(como|sou) (seu |um )?(especialista|analista|consultor) (financeiro|de investimentos)", "falso especialista"),
+    # regras de monetização do YouTube, lidas em 26/12/2026: support.google.com/youtube/answer/6162278, 1311392 e 2801973
+    (r"\b(?:porra|caralho|merda|foda(?:-se)?|fod(?:eu|ido|ida)|puta|puto|cacete|buceta|cuz[ãa]o|arrombad[oa]|desgra[çc]ad[oa])\b", "palavrão tira anúncio"),
+    (r"decapit\w+|esquartej\w+|mutilad\w+|ensanguentad\w+|v[íi]sceras|(?:banho|po[çc]a) de sangue|\bcad[áa]ver(?:es)?\b", "violência explícita tira anúncio"),
+    (r"\bcomo (?:invadir|hackear|clonar|roubar|piratear|crackear|burlar)\b", "ensina acesso não autorizado"),
+    (r"\b(?:ative|use|usar|baixe|baixar|instale|instalar) (?:o |um |esse |este )?(?:cheat|hack|aimbot|mod menu|trapa[çc]a)|dinheiro infinito", "ensina trapaça"),
+    (r"\b(?:como|sou) (?:seu |um |uma )?(?:m[ée]dic[oa]|advogad[oa]|psic[óo]log[oa])\b|pare de tomar|cura garantida|(?:n[ãa]o precisa|em vez) (?:de|do) m[ée]dico", "conselho de saúde ou falso especialista"),
+    (r"\b(?:comente|comenta|digite)\b[^.!?]{0,40}\b(?:mando|envio|te mandar|no direct)\b|\bsub por sub\b|troca de inscri", "engajamento artificial"),
 ]
 BASTIDOR = [  # quem assiste quer o assunto, não o caminho até ele
     r"\b(?:a gente|n[óo]s)?\s*(?:testou|testamos|pesquisou|pesquisamos|apuramos|investigamos|fomos al[ée]m da not[íi]cia)\b",
@@ -40,6 +47,7 @@ def fatos(r, dossie):
     por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
     todos = list(por_id)
     refs = lambda ids: [{"valor": x} for i in ids if i in por_id for x in por_id[i]["valores"]]
+    lidos = set().union(*(_janelas(f.get("trecho") or "", 15) for f in dossie["fatos"]))
     for onde, texto, ids, visuais in _trechos(r):
         citados = todos if ids is None else ids
         for i in citados:
@@ -71,6 +79,8 @@ def fatos(r, dossie):
                     erros.append(f"{onde}: número sem fonte no visual: {n['texto']}")
         if re.search(CRIME, texto, re.I) and not any(por_id[i]["acusacao"] for i in citados if i in por_id):
             erros.append(f"{onde}: termo criminal sem fato que documente a situação processual")
+        if _janelas(texto, 15) & lidos:
+            erros.append(f"{onde}: repete um trecho da notícia; o YouTube não monetiza leitura de texto alheio")
     return list(dict.fromkeys(erros))
 
 

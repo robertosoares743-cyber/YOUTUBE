@@ -459,3 +459,33 @@ def test_canal_brasileiro_sem_pais_conta_pela_lingua(ctx):
     a12_espiao._guardar(ctx, {**base, "id": "EN", "pais": None, "videos": [{**v, "id": "en" + v["id"], "titulo": "Why Roblox keeps growing"} for v in base["videos"]]}, "tecnologia", dias(0))
     achados = a03_estrategista.conhecidos(ctx, {"youtube": None}, ["Roblox"])
     assert achados and all("Por que" in v["titulo"] for v in achados)
+
+
+# ---------- monetização
+
+@pytest.mark.parametrize("frase, motivo", [
+    ("Que merda de lançamento.", "palavrão"), ("O chefe termina decapitado na tela.", "violência"), ("Veja como invadir uma conta da PSN.", "acesso não autorizado"),
+    ("Baixe o mod menu e vença.", "trapaça"), ("Pare de tomar o remédio.", "saúde"), ("Comente EU QUERO que eu mando o link.", "engajamento")])
+def test_fala_que_tira_anuncio_reprova(roteiro, frase, motivo):
+    roteiro["blocos"][1]["narracao"] += " " + frase
+    assert any(motivo in e for e in gates.linguagem(roteiro))
+
+
+def test_assunto_serio_tratado_com_cuidado_passa(roteiro):
+    roteiro["blocos"][1]["narracao"] += (" Golpistas roubam contas por mensagem falsa. Veja como proteger a sua. O programa executou a ordem. "
+                                         "O estudo ouviu um médico. Comente qual jogo vem agora.")
+    assert gates.linguagem(roteiro) == []
+
+
+def test_ler_a_noticia_reprova(roteiro, dossie):
+    lida = "A empresa informou nesta quinta que vai fechar todas as lojas do interior do estado até o fim do próximo mês"
+    dossie["fatos"][0]["trecho"] = lida
+    roteiro["blocos"][1]["narracao"] += " As lojas do interior do estado vão fechar."
+    assert gates.fatos(roteiro, dossie) == []
+    roteiro["blocos"][1]["narracao"] += " " + lida + "."
+    assert any("trecho da notícia" in e for e in gates.fatos(roteiro, dossie))
+
+
+def test_tema_sem_anuncio_nao_vira_pauta(ctx):
+    barra = lambda t: a03_estrategista.barrada(ctx.cfg, "OpenAI", t)
+    assert barra("IA cria nudes falsos de atriz") and barra("Como hackear a IA do vizinho") and not barra("IA ajuda a barrar golpes no WhatsApp")

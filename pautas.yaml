@@ -94,7 +94,7 @@
   termos: [PlayStation, PS5, PS6]
   pilar: G
   titulo: "Sua conta da PSN está segura? O alerta da Sony"
-  pergunta: "Como uma conta da PSN é tomada e o que protege a sua?"
+  pergunta: "O que protege sua conta da PSN de um golpe?"
   texto_thumbnail: "Olhe sua conta"
   gatilho: curiosidade
   hipotese: "quem joga no PlayStation clica porque o aviso fala da própria conta"
@@ -102,6 +102,7 @@
   fatos:
     - {texto: "a Sony mandou e-mail e aviso no aplicativo pedindo revisão da segurança: chave de acesso, cuidado com golpe por e-mail, QR code e mensagem de desconhecido", url: "https://www.comboinfinito.com.br/principal/ps5-sony-alerta-seguranca-contas-psn/"}
     - {texto: "a Sony não disse o motivo; a suspeita de vazamento interno veio de um youtuber e não tem confirmação: não tratar como fato"}
+    - {texto: "o vídeo ensina a proteger a conta, nunca o passo a passo do golpe: instrução de invasão tira anúncio", url: "https://support.google.com/youtube/answer/6162278?hl=pt-BR"}
 - origem: "Radar de 26/12, fatos conferidos"
   assunto: OpenAI
   setor: inteligência artificial
@@ -118,6 +119,7 @@
     - {texto: "estudo na Science: em 284 de 344 conversas que começaram seguras, os modelos recuaram depois da insistência", url: "https://exame.com/ciencia/ia-conselho-medico-insistencia-estudo-harvard/"}
     - {texto: "foram testados modelos da OpenAI, do Google e da Anthropic por acesso direto, não os aplicativos: o vídeo não pode dizer que o ChatGPT foi testado"}
     - {texto: "a reportagem não explica a causa; o pesquisador precisa achar estudo sobre isso antes do roteiro"}
+    - {texto: "a parte médica entra só como dado do estudo, sem conselho de saúde", url: "https://support.google.com/youtube/answer/1311392?hl=pt-BR"}
 - origem: "Radar de 26/12, fatos conferidos"
   assunto: GTA VI
   setor: jogos

@@ -115,6 +115,9 @@ ideias:
     - quem: "."
       o_que: "(como ganhar|ganhe) dinheiro|renda extra|fique rico|ficar rico|gameplay completo|full game|filme completo|baixar gr[áa]tis|(jogo|vers[ãa]o) pirata"
       motivo: "promessa de ganho, conteúdo de terceiros ou enganoso: ameaça a monetização"
+    - quem: "."
+      o_que: "estupr|su[ií]c[ií]d|massacre|chacina|porn[ôo]|\\bnud(a|as|es|ez)\\b|sexual|onlyfans|como (hackear|invadir|clonar|piratear)|\\baimbot\\b"
+      motivo: "tema que o YouTube limita ou tira dos anúncios"
     # jogos da Rockstar: segredos, easter eggs e missões liberados pelo dono em 26/12/2026; o resto daqui segue fora
     - quem: "GTA|Rockstar|Red Dead"
       o_que: "final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|m[úu]sica|music"

@@ -56,6 +56,20 @@ Use o Python do ambiente: `.\.venv\Scripts\python.exe main.py ...`.
 
 Escreva o título em `pautas.yaml`, com a notícia que o sustenta. Ele recebe nota pela mesma conta das outras ideias e passa pelas mesmas travas: só entra no calendário com notícia de até 30 dias e público medido. Em `fatos` ficam os links já conferidos. Título descartado leva `fora`, com o motivo.
 
+### Regras de monetização
+
+Conferidas em 26/12/2026 na Ajuda do YouTube. O roteiro, o título e a capa que quebram uma delas são reprovados antes de publicar.
+
+| Regra do YouTube | Como o sistema cumpre |
+|---|---|
+| [Nada produzido em massa ou só lido de notícias](https://support.google.com/youtube/answer/1311392?hl=pt-BR) | pilar, gancho e molde mudam a cada vídeo; 15 palavras seguidas iguais às de uma fonte reprovam o roteiro |
+| [Conteúdo adequado para anúncios](https://support.google.com/youtube/answer/6162278?hl=pt-BR) | barra palavrão, violência explícita, instrução de invasão ou trapaça e conselho de saúde |
+| [Uso mínimo de imagens de jogo sem licença](https://support.google.com/youtube/answer/138161?hl=pt-BR) | o sistema não usa cenas de jogo: só fotos de licença livre, mapas e desenhos próprios |
+| [Aviso de uso de IA](https://support.google.com/youtube/answer/14328491?hl=pt-BR) | `marcar_sintetico: true` marca todo envio, e a descrição avisa que a voz é gerada |
+| [Sem isca enganosa nem troca de comentário](https://support.google.com/youtube/answer/2801973?hl=pt-BR) | título e capa precisam bater com o assunto e com os números das fontes |
+
+A [política da Rockstar](https://support.rockstargames.com/articles/200153756) trata de uso não comercial. Por isso, vídeo de GTA traz explicação própria e nenhuma cena do jogo. Passar nas travas não garante a aprovação: quem decide é o YouTube.
+
 ### O que vai para o GitHub
 
 `planejamento/` guarda só a ideia do que fazer: ideias com nota, títulos, capas em texto, moldes e calendário, um arquivo por dia. `python main.py calendario` escreve os arquivos; depois é preciso fazer o commit. Vídeos, Shorts, banco, chaves e os números brutos de cada canal ficam fora.

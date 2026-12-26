@@ -298,6 +298,28 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 **Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` da `main` ainda traz a proibição antiga e precisa ser ajustado. O status da entrada não mudou.
 
+
+### 2026-12-26 — Regras de monetização: a mesma lista para o Muse e o Claude Code
+
+- **Origem:** decisão do Matheus em 26/12/2026: tudo dentro das regras de monetização, e o Muse só envia pauta que possa monetizar.
+- **Prioridade:** máxima
+- **Status:** feito (regras lidas na Ajuda do YouTube em 26/12/2026 e postas nas travas do sistema; branch `claude/metodo-5-passos-418239`, ainda sem merge na `main`)
+
+**Toda pauta precisa:**
+
+- ter uma pergunta só, com explicação própria: resumir ou ler notícia não monetiza ([regra](https://support.google.com/youtube/answer/1311392?hl=pt-BR));
+- trazer link de notícia de até 30 dias; reel é sinal de pauta, nunca fonte;
+- ter título e capa que o vídeo cumpre, sem isca nem troca de comentário ([regra](https://support.google.com/youtube/answer/2801973?hl=pt-BR)).
+
+**Fica fora:**
+
+- palavrão, violência explícita, conteúdo sexual, instrução de invasão, trapaça ou pirataria ([regra](https://support.google.com/youtube/answer/6162278?hl=pt-BR));
+- conselho de saúde, jurídico ou de investimento, e promessa de ganho;
+- cena de jogo, música ou vídeo de terceiros. Sem licença, o uso de jogo precisa ser mínimo ([regra](https://support.google.com/youtube/answer/138161?hl=pt-BR));
+- em GTA: vazamento, trapaça, mod, música, falha do jogo e final da história. Segredos, easter eggs e missões podem, com explicação e visual próprios.
+
+**Como fica o combinado:** o sistema confere de novo tudo o que chegar, inclusive do Muse. O título recusado aparece em `pautas.yaml` ou no planejamento do dia, com o motivo.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
