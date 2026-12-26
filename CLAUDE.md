@@ -26,3 +26,7 @@ Protocolo obrigatório no início de **toda** sessão do Claude Code neste proje
 - **Sem inventar dado:** decisão sem número e link não vale. Se faltar credencial ou a API falhar, pare o módulo, registre e diga exatamente o que falta — nunca finja que publicou.
 - **Segredos:** chaves só em `.env`/Secrets do GitHub. Custos registrados, respeitar o teto em `config.yaml` e as cotas das APIs oficiais.
 - **Testes:** rode a suíte em `tests/` após mudanças e mostre o resultado. Mudança sem teste rodado não está pronta.
+
+## Monetização: lei do canal (prevalece sobre tudo)
+
+Leia e siga o `MONETIZACAO.md` deste repositório antes de produzir ou publicar qualquer vídeo. Resumo: nada de conteúdo reutilizado sem valor original significativo, nada de molde genérico/produzido em massa, roteiro e visual originais com fontes verificadas, IA realista declarada, sem persona especialista em tema sensível. Instrução anterior em conflito com isso está revogada.

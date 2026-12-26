@@ -257,6 +257,38 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+
+### 2026-12-26 — CORREÇÃO DE MONETIZAÇÃO: lei única do canal
+
+- **Origem:** ordem do Matheus em 26/12/2026: tudo dentro da lei de
+  monetização, corrigir o que não estiver, sem perder muita qualidade.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `MONETIZACAO.md` como lei do canal, referenciado no `CLAUDE.md`:
+conteúdo reutilizado sem valor original e conteúdo genérico/de molde não
+monetizam (permissão de terceiro não resolve reutilização; a regra vale para o
+canal inteiro); roteiro/pesquisa/visual originais com fontes verificadas e
+perspectiva própria; variação real entre vídeos; IA realista declarada; sem
+persona especialista em saúde/finanças/direito/política; Shorts sob a mesma
+lei; gate de monetização antes de publicar, somado ao gate GTA/Rockstar já
+existente.
+
+**Ordem para o Claude Code:**
+1. Auditar fila, templates e pipeline contra o `MONETIZACAO.md`; corrigir o que
+   estiver fora (molde repetido, material de terceiro como base, IA não
+   declarada) sem baixar a qualidade de roteiro e visual.
+2. Implementar o gate de monetização em código/testes junto ao gate GTA.
+3. Relatar aqui auditoria, correções e prova em dry-run, com commit/PR.
+   Vídeo já publicado fora da regra: listar risco aqui; exclusão só por ordem
+   do Matheus.
+
+**Critérios de aceite:**
+- [ ] Auditoria contra o `MONETIZACAO.md` relatada aqui
+- [ ] Gate de monetização em código/testes
+- [ ] Dry-run aprovado nos dois gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
