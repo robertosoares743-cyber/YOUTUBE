@@ -135,17 +135,22 @@ def propria(v):
     return v["tipo"] != "foto" or v["broll"].startswith("animação:")
 
 
-def autoria(r, minimo):
-    """O YouTube não monetiza vídeo montado com material dos outros; a maior parte da imagem tem de ser nossa."""
+def _parte_nossa(blocos_e_falas):
     nossa = total = 0
-    for b, fala in zip(r["blocos"], falas(r)):
-        vis, fala = [completar(v) for v in b["visuais"]], palavras(fala)
+    for visuais, fala in blocos_e_falas:
+        vis, fala = [completar(v) for v in visuais], palavras(fala)
         pos = [p or 0 for p in localizar(fala, [v["trecho"] for v in vis])]
         for v, a, z in zip(vis, pos, pos[1:] + [len(fala)]):
             total += max(0, z - a)
             nossa += max(0, z - a) * propria(v)
-    parte = nossa / max(total, 1)
-    return [] if parte >= minimo else [f"só {parte:.0%} da imagem é nossa; precisa de {minimo:.0%}: troque foto genérica por gráfico, tela ou 'animação:nome' em 'broll'"]
+    return nossa / max(total, 1)
+
+
+def autoria(r, minimo):
+    """O YouTube não monetiza vídeo montado com material dos outros; a maior parte da imagem tem de ser nossa, no longo e em cada Short."""
+    partes_nossas = [("o vídeo", _parte_nossa(zip([b["visuais"] for b in r["blocos"]], falas(r))))]
+    partes_nossas += [(f"o Short {n}", _parte_nossa([(s["visuais"], f"{s['gancho']} {s['narracao']}")])) for n, s in enumerate(r.get("shorts", []), 1)]
+    return [f"só {p:.0%} da imagem d{onde} é nossa; precisa de {minimo:.0%}: troque foto genérica por gráfico, tela ou 'animação:nome' em 'broll'" for onde, p in partes_nossas if p < minimo]
 
 
 DINHEIRO = re.compile(r"r\$|us\$|dinheiro|reais|real\b|d[óo]lar|receit|lucr|preju|pag[aou]|custo|custa|cobra|vend|compr|gast|pre[çc]o|taxa|caixa|d[íi]vid|juros|fatur|empr[ée]st|cr[ée]dito|dep[óo]sito|pix|tarifa|valor|invest", re.I)

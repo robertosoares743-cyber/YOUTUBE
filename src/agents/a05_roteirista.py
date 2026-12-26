@@ -106,7 +106,7 @@ Tipos:
   gigante e "titulo", uma linha menor; use os dois vazios na maioria das fotos.
   Foto genérica (sala, notebook, prédio, calculadora) dá lugar a uma animação do canal, que mostra a ação narrada:
   comece "broll" com "animação:nome|" e deixe a foto como reserva. Nomes: {", ".join(cenas_proprias.CENAS)}.
-  A mesma animação só volta depois de 15 cenas. Pelo menos metade do vídeo tem de ser imagem nossa.
+  A mesma animação só volta depois de 15 cenas. Pelo menos metade do vídeo, e de cada Short, tem de ser imagem nossa.
   Jogo: nunca peça gameplay, trailer ou captura; use as animações, mapa próprio e foto do lugar ou objeto real.
 - "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
   de 0 a 1, aproxima uma parte; vazio mostra a tela inteira.

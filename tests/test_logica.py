@@ -554,3 +554,13 @@ def test_direitos_barram_imagem_de_jogo_e_licenca_que_nao_monetiza():
     for ruim in ("CC BY-NC 2.0", "CC BY-SA 4.0", "All rights reserved"):
         assert "não serve" in gates.direitos(r("Miami"), foto(ruim))[0]
     assert "parece imagem de jogo" in gates.direitos(r("Miami"), foto("CC BY 4.0", "Foto \"GTA trailer\""))[0]
+
+
+def test_autoria_mede_cada_short_e_nao_so_o_longo():
+    from src import direcao
+    fala = "A cidade antiga voltou para o jogo e ninguém esperava por isso"
+    foto = lambda broll: [{"tipo": "foto", "trecho": "A cidade antiga", "broll": broll}]
+    r = {"gancho": "", "cta": "", "blocos": [{"narracao": fala, "visuais": foto("animação:retro|sala")}],
+         "shorts": [{"gancho": fala, "narracao": "Veja.", "visuais": foto("animação:noite|rua")}, {"gancho": fala, "narracao": "Veja.", "visuais": foto("rua")}]}
+    erros = direcao.autoria(r, .5)
+    assert len(erros) == 1 and "Short 2" in erros[0]
