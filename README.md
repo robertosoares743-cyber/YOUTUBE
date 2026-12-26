@@ -182,6 +182,14 @@ A medição usa os vídeos mais vistos da busca. Serve para comparar assuntos, n
 - Todo vídeo sai com 3 Shorts sobre o mesmo tema (`shorts.por_video`).
 - Vídeo refeito: `escolhida.substitui` em `03_estrategia.json` lista os IDs antigos, que saem da comparação de repetição.
 
+## Roteiro: história primeiro, tela depois
+
+1. **Contexto inteiro.** O roteirista recebe o resumo do dossiê, as manchetes da pauta, o que aconteceu (o quê, quando, quem, os dois lados e como está agora), a linha do tempo dos fatos e a pergunta já decidida. A montagem está em `a05_roteirista.contexto`.
+2. **Duas passadas.** A primeira escreve só o texto. A segunda lê a narração aprovada e devolve só as cenas, sem campo para mexer na fala.
+3. **Revisor que corrige.** Ele aponta o trecho que perde o fio, e o checador aponta a frase que os fatos citados não sustentam. Só o bloco ou Short apontado é reescrito, até 3 vezes. O roteiro inteiro só volta ao começo se a história estiver errada.
+4. **Registro.** Cada desvio e cada correção ficam em `revisao`, com uma assinatura da narração. A trava `revisao` reprova roteiro sem revisão ou com fala alterada depois dela.
+5. **Roteiro guardado.** Vídeo que passa nas travas grava `roteiros/<id>/` com roteiro, fatos, travas e um `roteiro.md` para ler. Vídeo, áudio, banco e logs ficam de fora. Na rotina da nuvem, essa pasta ainda não é enviada sozinha ao GitHub.
+
 ## Demonstrações de IA
 
 Cada pasta em `demos/` guarda um sistema que a IA construiu, os pedidos feitos a ela, os dados fictícios, a medição contra um gabarito e a gravação da tela. Uma demonstração só vira vídeo quando o `demo.yaml` traz `noticia` (titulo, url, data de até 30 dias) ligada a ela: estar pronta não é motivo.
@@ -205,7 +213,7 @@ Para criar outra, copie a estrutura de `demos/notas`.
 | Calendário | `a15_calendario` | `15_calendario.json`, `03_combo.json` |
 | Estrategista | `a03_estrategista` | `03_estrategia.json` |
 | Pesquisa e checagem | `a04_pesquisador` | `04_bruto.json`, `04_dossie.json` |
-| Roteiro | `a05_roteirista` | `05_roteiro.json` |
+| Roteiro | `a05_roteirista`, `pacote` | `05_roteiro.json`, `roteiros/<id>/` |
 | Título e thumbnail | `a06_titulo_thumb` | `06_titulo.json`, `thumbnail.png`, `thumbnail_A.png` a `thumbnail_D.png` |
 | Voz | `a07_voz` | `07_voz.json`, `narracao.wav` |
 | Edição | `a08_editor` | `longo.mp4`, `longo.srt` |
@@ -217,6 +225,7 @@ Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar
 ### Checagens antes de publicar
 
 - **Fatos:** todo número falado ou desenhado precisa casar com um fato do dossiê. Cada fato tem o trecho procurado na página de origem; o que não for encontrado é descartado.
+- **Revisão:** o roteiro passou pela revisão de contexto e a narração não mudou depois dela.
 - **Direção visual:** ritmo, variedade, proporção de imagem real, tamanho do texto e sincronia das cenas com a fala.
 - **Linguagem:** barra recomendação de investimento, promessa de ganho e acusação sem fato documentado.
 - **Variação:** pelo menos 3 de 5 dimensões mudam entre vídeos seguidos, e o trio pilar, gancho e molde nunca se repete em seguida.

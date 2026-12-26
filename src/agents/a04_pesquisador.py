@@ -16,12 +16,16 @@ Para cada fato, copie em "trecho" uma passagem literal curta da página que o co
 contenha todos os números do fato. Sem página que comprove, não inclua o fato.
 Procure sempre que tecnologia ou IA a empresa usa, o que ela muda na prática, quanto custa ou economiza e o que deu errado.
 Número anunciado pela própria empresa entra como declaração dela ("a empresa diz que"); procure também um número de terceiros.
+Em "aconteceu", conte a história da notícia para quem nunca ouviu falar dela: "o_que" (o que mudou, na ordem em que aconteceu e por quê),
+"quando", "quem" (cada pessoa e empresa, com uma palavra sobre quem é), "lados" (o que cada lado diz) e "agora" (a situação mais recente).
+Nada entra ali sem estar em algum fato. Em "quando" de cada fato, ponha a data do acontecimento (AAAA, AAAA-MM ou AAAA-MM-DD) ou deixe vazio.
 Não afirme crime ou irregularidade sem condenação: descreva a situação processual exata.
 Não faça recomendação de investimento."""
 
 FATO = llm.obj(texto=llm.TXT, trecho=llm.TXT, fonte=llm.TXT, url=llm.TXT,
-               tipo={"type": "string", "enum": ["oficial", "imprensa"]}, acusacao=llm.BOOL)
-ESQUEMA = llm.obj(resumo=llm.TXT, fatos=llm.lista(FATO))
+               tipo={"type": "string", "enum": ["oficial", "imprensa"]}, quando=llm.TXT, acusacao=llm.BOOL)
+ACONTECEU = llm.obj(o_que=llm.TXT, quando=llm.TXT, quem=llm.TXT, lados=llm.TXT, agora=llm.TXT)
+ESQUEMA = llm.obj(resumo=llm.TXT, aconteceu=ACONTECEU, fatos=llm.lista(FATO))
 
 
 def pct(v):
@@ -138,7 +142,7 @@ def executar(ctx, estrategia):
                   "\n".join(f"- {f['texto']}" for f in medidos_) +
                   f"\nPesquise de 10 a 15 fatos que mostrem o tamanho desse problema em empresas de verdade: {d['pesquisar']}")
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, busca=True, rotulo="a04_pesquisador")
-        return {"empresa": p["empresa"], "resumo": r["resumo"], "fatos": medidos_ + r["fatos"]}
+        return {"empresa": p["empresa"], "resumo": r["resumo"], "aconteceu": r.get("aconteceu"), "fatos": medidos_ + r["fatos"]}
     oficiais = fatos_cvm(ctx.raiz, p["empresa"], p["cvm"])
     anos = [f["ano"] for f in oficiais if f.get("serie") == "receita"]
     if len(anos) > 1:
@@ -151,7 +155,7 @@ def executar(ctx, estrategia):
               "Pesquise e traga de 20 a 30 fatos que expliquem essa notícia: o que aconteceu, por quê, quem está envolvido, os dois lados, "
               "o que muda para quem assiste e a situação mais recente, com datas e números. Deixe de fora o que não ajuda a explicá-la.")
     r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, busca=True, rotulo="a04_pesquisador")
-    return {"empresa": p["empresa"], "resumo": r["resumo"], "fatos": oficiais + r["fatos"]}
+    return {"empresa": p["empresa"], "resumo": r["resumo"], "aconteceu": r.get("aconteceu"), "fatos": oficiais + r["fatos"]}
 
 
 def checar(ctx, dossie):

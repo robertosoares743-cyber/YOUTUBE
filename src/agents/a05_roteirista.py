@@ -1,4 +1,6 @@
-"""Agente 5: roteiro com tese própria, preso aos fatos do dossiê."""
+"""Agente 5: roteiro com tese própria, preso aos fatos do dossiê. Primeiro a história inteira, revisada; só depois a tela."""
+import re
+
 from .. import cenas_proprias, direcao, gates
 from ..animacao import ACOES, BRASIL, CATALOGO
 from ..core import llm
@@ -13,22 +15,36 @@ VISUAL = llm.obj(
     series=llm.lista(llm.obj(nome=llm.TXT, valores=llm.lista(llm.NUM))),
     eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
 BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
-                fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
-SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT), visuais=llm.lista(VISUAL))
+                fatos=llm.lista(llm.TXT))
+SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT))
 HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
 LOOP = llm.obj(pergunta=llm.TXT, abre_bloco={"type": "integer"}, fecha_bloco={"type": "integer"})
-REVISAO = llm.obj(desvios=llm.lista(llm.TXT))
+REVISAO = llm.obj(desvios=llm.lista(llm.obj(onde=llm.TXT, trecho=llm.TXT, motivo=llm.TXT)))
 REVISOR = """Você é um espectador brasileiro impaciente e revisa o roteiro de um vídeo. O vídeo tem um assunto e uma pergunta.
-Liste em "desvios", com o bloco e o motivo, só problemas reais:
+Você só sabe o que a voz contou até ali. Liste em "desvios" só problemas reais, um por item:
+- pessoa, lugar, empresa, objeto ou termo citado sem dizer quem ou o que é, na primeira vez;
+- "ele", "ela", "isso" ou "lá" sem deixar claro de quem ou do que se fala;
+- frase que não nasce da anterior: salto de assunto, causa trocada, data fora de ordem, passo contado depois do resultado;
 - trecho que conta outra história ou caso que não ajuda a responder à pergunta;
 - começo que não apresenta a notícia nem faz a pergunta em até 30 segundos;
 - resposta completa entregue antes do último bloco, ou último bloco que não responde;
-- título de bloco ou Short sobre outro assunto;
+- título de bloco ou Short sobre outro assunto, ou Short que não se entende sozinho;
 - assunto que não afeta nem desperta curiosidade em quem não trabalha na área.
-Se o vídeo se sustenta do começo ao fim, devolva a lista vazia."""
+"onde" é o rótulo entre colchetes ("bloco 2", "short 1"); use "historia" só quando a pergunta ou a tese é que está errada.
+"trecho" copia a frase com problema. "motivo" diz o que falta, em uma frase. Se tudo se sustenta, devolva a lista vazia."""
+CHECADOR = """Você confere se cada afirmação de um roteiro está nos fatos citados. Cada parte vem com o texto e só os fatos que ela cita.
+Liste em "desvios" a frase que afirma o que os fatos dela não dizem: quem fez, o que fez, quando, por que, quanto, em que lugar ou em que
+período. Vale também para dica prática que nenhum fato confirma e para causa que os fatos não ligam.
+Não liste pergunta, convite, opinião apresentada como opinião, comparação do dia a dia nem o que decorre diretamente de um fato citado.
+"onde" é o rótulo entre colchetes, "trecho" copia a frase e "motivo" diz o que não tem sustentação, em uma frase."""
+CONSERTO = """Reescreva só a parte pedida do roteiro, corrigindo cada problema apontado. O resto do vídeo já foi aprovado e não muda:
+a parte nova continua a anterior, prepara a seguinte e conta a mesma história. Afirmação sem fato sai do texto; não invente fato novo.
+Mantenha o tamanho aproximado, o que já estava certo e as regras do canal."""
 ESQUEMA = llm.obj(historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), loops=llm.lista(LOOP), cta=llm.TXT, shorts=llm.lista(SHORT))
+TELA = llm.obj(visuais=llm.lista(VISUAL))
+ESQUEMA_TELA = llm.obj(blocos=llm.lista(TELA), shorts=llm.lista(TELA))  # não tem campo de narração: esta passada não consegue mexer nela
 
-SISTEMA = f"""Você escreve vídeos em português brasileiro sobre o que está em alta em inteligência artificial, jogos, tecnologia e empresas,
+SISTEMA = """Você escreve vídeos em português brasileiro sobre o que está em alta em inteligência artificial, jogos, tecnologia e empresas,
 para adultos de 18 a 44 anos. O canal mostra o que a IA já faz de verdade, os segredos e as novidades dos jogos e como as
 empresas funcionam por dentro. Tom de narrador curioso e preciso: nunca guru, nunca especialista financeiro, nunca "a IA vai mudar tudo".
 
@@ -80,8 +96,19 @@ Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.
 - Frases de até 25 palavras, ritmo de fala. "mini_gancho" repete a última frase da narração.
 - Campo que não se aplica fica vazio.
-
 - O gancho e o primeiro bloco contam a promessa em até 30 segundos; a vinheta do canal entra logo depois, sozinha.
+
+O fio da história. Quem assiste só sabe o que a voz já contou:
+- Leia "O que aconteceu" e a linha do tempo antes de escrever, e conte nessa ordem. Voltar no tempo só com aviso ("antes disso").
+- Na primeira vez, diga em poucas palavras quem é a pessoa, o que é a empresa, o lugar, o objeto ou o termo.
+- Cada frase nasce da anterior: por isso, só que, então, enquanto isso. Fato solto, sem ligação, fica de fora.
+- "Ele", "ela", "isso" e "lá" só com um dono claro na frase anterior. Item de lista segue sempre a mesma ordem de informação.
+- Cada Short se entende sozinho, sem o vídeo longo.
+- Dica prática também é afirmação: só entra se um fato a confirma."""
+
+SISTEMA_TELA = f"""Você dirige a imagem de um vídeo em português brasileiro cuja narração já está pronta e aprovada. Não mude nenhuma palavra dela:
+devolva só as cenas ("visuais") de cada bloco e de cada Short, na mesma ordem e na mesma quantidade em que chegaram.
+Só o assunto do vídeo aparece na tela. Todo número desenhado vem de um fato, citado pelo id em "fatos".
 
 Direção visual. A base do vídeo é imagem REAL: foto, vídeo filmado e tela de sistema funcionando. Gráficos, mapas e logos explicam.
 Ícone é apoio: no máximo {round(direcao.MAX_ICONES * 100)}% do vídeo. Ao menos 60% da narração corre sobre imagem real.
@@ -139,36 +166,159 @@ def _noticia(p):
     return f"{n.get('titulo', p['empresa'])} ({str(n.get('data', ''))[:10]}, {n.get('url', '')})"
 
 
+DATA = re.compile(r"\b(?:(\d{1,2}) de )?(?:(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de )?((?:19|20)\d{2})\b", re.I)
+MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+
+
+def quando(fato):
+    """Data do fato para pôr em ordem: a que o pesquisador marcou ou a primeira escrita no texto. Sem data, fica fora da linha do tempo."""
+    if re.fullmatch(r"\d{4}(-\d{2}){0,2}", str(fato.get("quando") or "")):
+        return fato["quando"]
+    if not (m := DATA.search(fato["texto"])):
+        return ""
+    dia, mes, ano = m.groups()
+    return ano + (f"-{MESES.index(mes.lower()) + 1:02d}" + (f"-{int(dia):02d}" if dia else "") if mes else "")
+
+
+def contexto(p, dossie):
+    """A história que o roteirista precisa saber antes de ver os fatos soltos."""
+    n, a = p.get("noticia") or {}, dossie.get("aconteceu") or {}
+    linhas = [f"Notícia do vídeo, a única: {_noticia(p)}"]
+    if n.get("pergunta"):
+        linhas.append(f"Pergunta central, já decidida (refine a redação, não troque a pergunta): {n['pergunta']}")
+    if n.get("resposta"):
+        linhas.append(f"Resposta esperada: {n['resposta']}")
+    if dossie.get("resumo"):
+        linhas.append(f"Resumo da pesquisa: {dossie['resumo']}")
+    nomes = (("o_que", "O que aconteceu"), ("quando", "Quando"), ("quem", "Quem está envolvido"), ("lados", "Os dois lados"), ("agora", "Situação mais recente"))
+    linhas += [f"{nome}: {a[k]}" for k, nome in nomes if a.get(k)]
+    if p.get("manchetes"):
+        linhas.append("Manchetes que motivaram a pauta:\n" + "\n".join(f"- {t}" for t in p["manchetes"]))
+    if tempo := sorted((quando(f), f["id"], f["texto"]) for f in dossie["fatos"] if quando(f)):
+        linhas.append("Linha do tempo, do mais antigo ao mais novo:\n" + "\n".join(f"- {d}: {x} [{i}]" for d, i, x in tempo))
+    return "\n".join(linhas)
+
+
+def _partes(r):
+    return [(f"bloco {n}", b) for n, b in enumerate(r["blocos"], 1)] + [(f"short {n}", s) for n, s in enumerate(r["shorts"], 1)]
+
+
+def _fala(x):
+    return f"{x['gancho']} {x['narracao']}" if "gancho" in x else x["narracao"]
+
+
+def _texto(r):
+    return (f"Assunto: {r['historia']['assunto']}\nPergunta: {r['historia']['pergunta']}\nTese: {r['tese']}\nGancho, antes do bloco 1: {r['gancho']}\n\n" +
+            "\n\n".join(f"[{onde}] {x['titulo']}\n{_fala(x)}" for onde, x in _partes(r)))
+
+
 def revisar(ctx, r):
-    """Leitura de quem assiste: aponta onde o vídeo sai do assunto."""
-    texto = f"Assunto: {r['historia']['assunto']}\nPergunta: {r['historia']['pergunta']}\nGancho: {r['gancho']}\n\n" + "\n\n".join(
-        f"[{b['parte']}] {b['titulo']}\n{b['narracao']}" for b in r["blocos"]) + "\n\n" + "\n\n".join(
-        f"[short] {s['titulo']}\n{s['gancho']} {s['narracao']}" for s in r["shorts"])
-    return llm.gerar_json(ctx, REVISOR, texto, REVISAO, rotulo="a05_revisor")["desvios"]
+    """Leitura de quem assiste: aponta onde falta contexto ou o vídeo sai do assunto."""
+    return llm.gerar_json(ctx, REVISOR, _texto(r), REVISAO, rotulo="a05_revisor")["desvios"]
+
+
+def sustentar(ctx, r, dossie):
+    """Cada afirmação precisa estar nos fatos citados na mesma parte: quem, o quê, quando, por quê."""
+    por_id = {f["id"]: f["texto"] for f in dossie["fatos"]}
+    texto = "\n\n".join(f"[{onde}] {r['gancho'] + ' ' if onde == 'bloco 1' else ''}{_fala(x)}\nFatos citados:\n" +
+                         "\n".join(f"- {por_id[i]}" for i in x["fatos"] if i in por_id) for onde, x in _partes(r))
+    return llm.gerar_json(ctx, CHECADOR, texto, REVISAO, rotulo="a05_checador")["desvios"]
+
+
+def _local(motivo):
+    m = re.search(r"\b(bloco|short) (\d+)", motivo, re.I)
+    return f"{m[1].lower()} {int(m[2])}" if m else ""
+
+
+def consertar(ctx, r, onde, motivos, base):
+    """Troca só a parte com problema; história, tese e as outras partes ficam como estão."""
+    tipo, n = onde.split()
+    lista = r["blocos" if tipo == "bloco" else "shorts"]
+    velho = lista[int(n) - 1]
+    pedido = f"{base}\n\nRoteiro inteiro, para você continuar a mesma história:\n{_texto(r)}\n\nReescreva só o [{onde}]. Problemas:\n- " + "\n- ".join(motivos)
+    novo = llm.gerar_json(ctx, SISTEMA + "\n\n" + CONSERTO, pedido, BLOCO if tipo == "bloco" else SHORT, rotulo="a05_conserto")
+    if tipo == "bloco":
+        novo["parte"] = velho["parte"]
+    lista[int(n) - 1] = novo
+    return {"onde": onde, "motivos": motivos, "antes": _fala(velho), "depois": _fala(novo)}
+
+
+def aprovar(ctx, r, dossie, conferir, base):
+    """Revisa e conserta por partes, até 3 vezes. Devolve (motivos que sobraram, o que foi corrigido)."""
+    feitos, motivos = [], []
+    for volta in range(4):
+        motivos = conferir(r)
+        if not motivos:
+            for d in revisar(ctx, r) + sustentar(ctx, r, dossie):
+                motivos.append(f"{_local(d['onde']) or 'historia'}: {d['motivo']} (\"{d['trecho']}\")")
+        if not motivos or volta == 3:
+            break
+        por_parte = {}
+        for m in motivos:
+            por_parte.setdefault(_local(m), []).append(m)
+        existe = {onde for onde, _ in _partes(r)}
+        if set(por_parte) - existe:  # o problema é da história, não de uma parte: consertar pedaço não resolve
+            break
+        ctx.log("a05_roteirista").info("conserto: %s", motivos)
+        feitos += [consertar(ctx, r, onde, ms, base) for onde, ms in por_parte.items()]
+    return motivos, feitos
+
+
+def escrever(ctx, base, dossie, conferir):
+    """Primeira passada: só o texto."""
+    pedido, motivos, historico = base, [], []
+    for _ in range(3):
+        r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
+        motivos, feitos = aprovar(ctx, r, dossie, conferir, base)
+        historico += feitos
+        if not motivos:
+            return {**r, "revisao": {"assinatura": gates.assinatura(r), "por": "revisor e checador do a05", "correcoes": historico}}
+        ctx.log("a05_roteirista").info("reprovado: %s", motivos)
+        historico.append({"onde": "roteiro inteiro", "motivos": motivos, "antes": "", "depois": "escrito de novo"})
+        pedido = base + "\n\nA versão anterior foi reprovada. Escreva de novo corrigindo:\n- " + "\n- ".join(motivos[:40])
+    raise GateReprovado(motivos)
+
+
+def dirigir(ctx, r, pedido_tela, conferir):
+    """Segunda passada: a imagem de cada parte, com a narração já fechada."""
+    vozes = [*direcao.falas(r), *(_fala(s) for s in r["shorts"])]
+    partes = "\n\n".join(f"[{onde}] {x['titulo']}\n{fala}\nFatos: {', '.join(x['fatos'])}" for (onde, x), fala in zip(_partes(r), vozes))
+    base, motivos = f"{pedido_tela}\n\nNarração pronta:\n\n{partes}", []
+    pedido = base
+    for _ in range(3):
+        t = llm.gerar_json(ctx, SISTEMA_TELA, pedido, ESQUEMA_TELA, rotulo="a05_direcao")
+        if (len(t["blocos"]), len(t["shorts"])) == (len(r["blocos"]), len(r["shorts"])):
+            pronto = {**r, "blocos": [{**b, "visuais": v["visuais"]} for b, v in zip(r["blocos"], t["blocos"])],
+                      "shorts": [{**s, "visuais": v["visuais"]} for s, v in zip(r["shorts"], t["shorts"])]}
+            motivos = conferir(pronto) + gates.revisado(pronto)
+            if not motivos:
+                return pronto
+        else:
+            motivos = [f"devolva {len(r['blocos'])} blocos e {len(r['shorts'])} Shorts, na mesma ordem"]
+        ctx.log("a05_roteirista").info("direção reprovada: %s", motivos)
+        pedido = base + "\n\nAs cenas anteriores foram reprovadas. Refaça corrigindo:\n- " + "\n- ".join(motivos[:40])
+    raise GateReprovado(motivos)
 
 
 def executar(ctx, entrada):
     p, dossie, combo = entrada["pauta"], entrada["dossie"], entrada["combo"]
     v = ctx.cfg["video"]
     alvo = round((v["duracao_min_s"] + v["duracao_max_s"]) / 120 * v["palavras_por_minuto"])
-    plano = entrada.get("molde")
-    base = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\nNotícia do vídeo, a única: {_noticia(p)}\n"
+    plano, telas = entrada.get("molde"), entrada.get("telas")
+    lista_fatos = "\n\nFatos verificados:\n" + "\n".join(f"[{f['id']}] {f['texto']} ({f['fonte']})" for f in dossie["fatos"])
+    aprendizados = "Aprendizados de vídeos anteriores:\n" + ("\n".join(f"- {a}" for a in ctx.db.aprendizados()) or "- nenhum")
+    base = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\n{contexto(p, dossie)}\n"
             f"Caminho do meio da história: {combo['ordem']}.\n"
-            f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\nGráfico principal: {combo['grafico']}.\n"
-            f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
+            f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\n"
             + (instrucoes(plano) + "\nO caminho do meio diz o conteúdo; o molde diz o tempo. Una partes do caminho se o molde tiver menos blocos.\n" if plano else "Não há molde de retenção: devolva \"loops\" vazio.\n") +
             f"Tamanho: cerca de {alvo} palavras de narração, somando todos os blocos.\n"
-            f"Shorts: {ctx.cfg['shorts']['por_video']}, de 70 a 110 palavras, cada um com gancho próprio.\n"
-            + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in entrada["telas"].items()) + "\n" if entrada.get("telas") else "Não há gravação de tela: não use o tipo \"tela\".\n") +
-            "Aprendizados de vídeos anteriores:\n" + ("\n".join(f"- {a}" for a in ctx.db.aprendizados()) or "- nenhum") +
-            "\n\nFatos verificados:\n" + "\n".join(f"[{f['id']}] {f['texto']} ({f['fonte']})" for f in dossie["fatos"]))
-    pedido, motivos = base, []
-    for _ in range(3):
-        r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + gates.molde(r, plano) + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
-        motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
-        if not motivos:
-            return r
-        ctx.log("a05_roteirista").info("reprovado: %s", motivos)
-        pedido = base + "\n\nA versão anterior foi reprovada. Escreva de novo corrigindo:\n- " + "\n- ".join(motivos[:40])
-    raise GateReprovado(motivos)
+            f"Shorts: {ctx.cfg['shorts']['por_video']}, de 70 a 110 palavras, cada um com gancho próprio.\n{aprendizados}{lista_fatos}")
+    tela = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\nGráfico principal: {combo['grafico']}.\n"
+            f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
+            + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in telas.items()) + "\n" if telas else "Não há gravação de tela: não use o tipo \"tela\".\n") +
+            aprendizados + lista_fatos)
+    texto = lambda r: (gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r, False)
+                       + gates.historia(r) + gates.molde(r, plano))
+    imagem = lambda r: (gates.fatos(r, dossie) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], telas)
+                        + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]))
+    return dirigir(ctx, escrever(ctx, base, dossie, texto), tela, imagem)

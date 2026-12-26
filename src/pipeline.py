@@ -6,7 +6,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import direcao, gates, relatorio, variacao
+from . import direcao, gates, pacote, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
@@ -109,6 +109,7 @@ def _checar(ctx, d):
         "realidade": direcao.realidade(r, ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]),
         "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),
         "historia": gates.historia(r, titulo["escolhido"]),
+        "revisao": gates.revisado(r),
         "variacao": gates.variacao(ctx.cfg, {**d["03_combo"], "pilar": d["03_estrategia"]["escolhida"]["pilar"]}, anteriores),
         "molde": gates.molde(r, d.get("03_molde")) + gates.copia(r, _legenda_de_referencia(ctx, d.get("03_molde"))),
         "combinacoes": gates.combinacoes(titulo, r, d["04_dossie"]) if titulo.get("combinacoes") else [],
@@ -193,7 +194,7 @@ def _executar(ctx, d):
         demos.gravar_telas(ctx, pauta["demo"])
     base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}, "molde": plano}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0)) + direcao.realidade(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.revisado(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0)) + direcao.realidade(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)
@@ -212,6 +213,7 @@ def _executar(ctx, d):
     falhas = [m for lista in d["10_gates"].values() for m in lista]
     if falhas:
         raise GateReprovado(falhas)
+    pacote.gravar(ctx.raiz, ctx.video_id, base["titulo"]["escolhido"], base["roteiro"], dossie, d["10_gates"])
     if ctx.dry_run:
         d["11_publicacao"] = {"simulado": True}
         ctx.db.salvar_video(ctx.video_id, status="pronto (dry-run)")

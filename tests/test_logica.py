@@ -1,11 +1,14 @@
+import copy
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from src import gates, variacao
-from src.agents import a01_radar, a03_estrategista, a04_pesquisador, a07_voz, a08_editor, a09_publicador, a10_analista
+from conftest import VIS
+
+from src import direcao, gates, pacote, variacao
+from src.agents import a01_radar, a03_estrategista, a04_pesquisador, a05_roteirista, a07_voz, a08_editor, a09_publicador, a10_analista
 from src.core import custos
-from src.core.erros import ErroModulo, TetoCusto
+from src.core.erros import ErroModulo, GateReprovado, TetoCusto
 from src.core.numeros import casa, extrair, reais
 from src.ganchos import GANCHOS
 
@@ -655,3 +658,94 @@ def test_imagem_oficial_so_de_editora_com_regra_lida_e_marca_video_sem_anuncio(t
     assert "leia a regra" in gates.direitos(r, [c], {})[0]
     assert gates.sem_anuncio({"mostrar": {"jogos": {"Rockstar": {"anuncio": False}}}}, [c]) == ["Rockstar"]
     assert gates.sem_anuncio({"mostrar": {"jogos": {"Rockstar": {"anuncio": True}}}}, [c]) == []
+
+
+# ---------- roteiro: contexto, duas passadas e revisão
+
+def _sem_tela(r):
+    return {**r, "loops": [], "blocos": [{k: v for k, v in b.items() if k != "visuais"} for b in r["blocos"]],
+            "shorts": [{k: v for k, v in s.items() if k != "visuais"} for s in r["shorts"]]}
+
+
+def test_contexto_do_roteirista_traz_a_historia_inteira(dossie):
+    dossie.update(resumo="A receita cresceu, o caixa não.", aconteceu={"o_que": "A empresa vendeu mais e lucrou menos.", "quando": "2024", "quem": "A varejista X", "lados": "X culpa os juros.", "agora": "Renegocia a dívida."})
+    dossie["fatos"].append({"id": "F3", "texto": "A dívida foi renegociada.", "quando": "2023-05", "fonte": "x"})
+    p = {"empresa": "X", "manchetes": ["Receita da X cresce"], "noticia": {"titulo": "X cresce", "data": "2024-03-01", "url": "https://x", "pergunta": "A receita bastou?"}}
+    t = a05_roteirista.contexto(p, dossie)
+    for parte in ("A receita cresceu, o caixa não.", "vendeu mais e lucrou menos", "A varejista X", "X culpa os juros", "Renegocia a dívida", "- Receita da X cresce", "2024-03-01", "A receita bastou?"):
+        assert parte in t, parte
+    assert t.index("- 2023: ") < t.index("- 2023-05: ") < t.index("- 2024: ")
+    assert a05_roteirista.quando({"texto": "Saiu em 19 de novembro de 2026."}) == "2026-11-19" and a05_roteirista.quando({"texto": "Sem data."}) == ""
+
+
+def _llm(monkeypatch, respostas):
+    pedidos = []
+    def gerar(ctx, sistema, pedido, schema, busca=False, rotulo="llm"):
+        pedidos.append((rotulo, pedido, schema))
+        fila = respostas[rotulo]
+        return copy.deepcopy(fila.pop(0) if len(fila) > 1 else fila[0])
+    monkeypatch.setattr(a05_roteirista.llm, "gerar_json", gerar)
+    return pedidos
+
+
+def test_desvio_refaz_so_a_parte_com_problema(ctx, roteiro, dossie, monkeypatch):
+    texto = _sem_tela(roteiro)
+    novo = {**texto["blocos"][1], "parte": "fim", "narracao": "A varejista X vendeu mais: a receita foi a R$ 38 bilhões em 2024. E aí veio a conta."}
+    desvio = {"onde": "[bloco 2]", "trecho": "Em 2024 a receita", "motivo": "não diz de qual empresa"}
+    pedidos = _llm(monkeypatch, {"a05_roteirista": [texto], "a05_revisor": [{"desvios": [desvio]}, {"desvios": []}], "a05_checador": [{"desvios": []}], "a05_conserto": [novo]})
+    r = a05_roteirista.escrever(ctx, "base", dossie, lambda r: [])
+    assert [p[0] for p in pedidos].count("a05_roteirista") == 1 and [p[0] for p in pedidos].count("a05_conserto") == 1
+    assert r["blocos"][1]["narracao"] == novo["narracao"] and r["blocos"][1]["parte"] == "meio"
+    assert [r["blocos"][n] for n in (0, 2)] == [texto["blocos"][n] for n in (0, 2)] and r["shorts"] == texto["shorts"] and r["tese"] == texto["tese"]
+    c = r["revisao"]["correcoes"][0]
+    assert c["onde"] == "bloco 2" and "não diz de qual empresa" in c["motivos"][0] and c["antes"] != c["depois"] == novo["narracao"]
+    assert gates.revisado(r) == []
+
+
+def test_afirmacao_sem_fato_volta_para_reescrita(ctx, roteiro, dossie, monkeypatch):
+    texto = _sem_tela(roteiro)
+    desvio = {"onde": "short 1", "trecho": "A receita foi", "motivo": "nenhum fato diz a causa"}
+    pedidos = _llm(monkeypatch, {"a05_roteirista": [texto], "a05_revisor": [{"desvios": []}], "a05_checador": [{"desvios": [desvio]}, {"desvios": []}], "a05_conserto": [texto["shorts"][0]]})
+    a05_roteirista.escrever(ctx, "base", dossie, lambda r: [])
+    lido = next(p[1] for p in pedidos if p[0] == "a05_checador")
+    assert "Em 2024, a receita foi de R$ 38,0 bilhões." in lido and "Em 2023" not in lido  # só os fatos citados na parte
+    assert "nenhum fato diz a causa" in next(p[1] for p in pedidos if p[0] == "a05_conserto")
+
+
+def test_historia_errada_refaz_o_roteiro_e_desiste_com_motivo(ctx, roteiro, dossie, monkeypatch):
+    desvio = {"onde": "historia", "trecho": "", "motivo": "a pergunta não interessa a ninguém"}
+    pedidos = _llm(monkeypatch, {"a05_roteirista": [_sem_tela(roteiro)], "a05_revisor": [{"desvios": [desvio]}], "a05_checador": [{"desvios": []}]})
+    with pytest.raises(GateReprovado) as e:
+        a05_roteirista.escrever(ctx, "base", dossie, lambda r: [])
+    assert "não interessa" in str(e.value.motivos) and [p[0] for p in pedidos].count("a05_roteirista") == 3 and "a05_conserto" not in [p[0] for p in pedidos]
+
+
+def test_direcao_nao_consegue_mudar_a_narracao(ctx, roteiro, monkeypatch):
+    texto = _sem_tela(roteiro)
+    texto["revisao"] = {"assinatura": gates.assinatura(texto)}
+    tela = {"visuais": [VIS], "narracao": "Outra história."}
+    curto = {"blocos": [tela], "shorts": [tela]}
+    pedidos = _llm(monkeypatch, {"a05_direcao": [curto, {"blocos": [tela] * 3, "shorts": [tela] * 3}]})
+    r = a05_roteirista.dirigir(ctx, texto, "tela", lambda r: [])
+    assert len(pedidos) == 2 and "devolva 3 blocos e 3 Shorts" in pedidos[1][1]
+    assert direcao.falas(r) == direcao.falas(texto) and gates.assinatura(r) == gates.assinatura(texto) and r["blocos"][0]["visuais"] == [VIS]
+    assert "narracao" not in str(a05_roteirista.ESQUEMA_TELA) and "visuais" not in str(a05_roteirista.ESQUEMA)
+
+
+def test_roteiro_sem_revisao_ou_mudado_depois_dela_nao_passa(roteiro):
+    assert "sem revisão" in gates.revisado(roteiro)[0]
+    roteiro["revisao"] = {"assinatura": gates.assinatura(roteiro)}
+    assert gates.revisado(roteiro) == []
+    roteiro["shorts"][0]["narracao"] += " Mais uma frase."
+    assert "mudou depois" in gates.revisado(roteiro)[0]
+
+
+def test_pacote_do_roteiro_so_tem_texto(tmp_path, roteiro, dossie):
+    dossie["descartados"] = [{"texto": "fora"}]
+    roteiro["revisao"] = {"por": "revisor", "assinatura": "x", "correcoes": [{"onde": "bloco 2", "motivos": ["faltava dizer quem"], "antes": "Ela caiu.", "depois": "A X caiu."}]}
+    for _ in range(2):  # gravar de novo substitui
+        p = pacote.gravar(tmp_path, "20261226-1000", "Título", roteiro, dossie, {"fatos": []})
+    assert sorted(a.name for a in p.iterdir()) == ["04_dossie.json", "05_roteiro.json", "10_gates.json", "roteiro.md"] and len(list(p.parent.iterdir())) == 1
+    md = (p / "roteiro.md").read_text(encoding="utf-8")
+    assert "Crescer não bastou." in md and "faltava dizer quem" in md and "https://x/2" in md and "Olhe este número." in md
+    assert "descartados" not in (p / "04_dossie.json").read_text(encoding="utf-8")

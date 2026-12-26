@@ -6,7 +6,7 @@ secrets/
 *client_secret*
 *token*.json
 
-# Vídeos, roteiros, relatórios e dados de execução
+# Vídeos, relatórios e dados de execução (o texto de cada vídeo aprovado fica em roteiros/)
 output/
 reports/
 data/

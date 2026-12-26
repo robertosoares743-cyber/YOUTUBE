@@ -1,4 +1,5 @@
 """Checagens obrigatórias. Cada função devolve a lista de motivos de reprovação."""
+import hashlib
 import re
 import unicodedata
 
@@ -37,10 +38,10 @@ def _fator(unidade):
 def _trechos(r):
     yield "gancho", r["gancho"], None, []
     for n, b in enumerate(r["blocos"], 1):
-        yield f"bloco {n}", f"{b['narracao']} {b['mini_gancho']}", b["fatos"], b["visuais"]
+        yield f"bloco {n}", f"{b['narracao']} {b['mini_gancho']}", b["fatos"], b.get("visuais", [])
     yield "CTA", r["cta"], None, []
     for n, s in enumerate(r["shorts"], 1):
-        yield f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}", s["fatos"], s["visuais"]
+        yield f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}", s["fatos"], s.get("visuais", [])
 
 
 def fatos(r, dossie):
@@ -230,7 +231,7 @@ def linguagem(r, demonstracao=False):
     return [f"{onde}: {nome}: {achado[0].strip()}" for onde, t, _, _ in _trechos(r) for rx, nome in regras if (achado := re.search(rx, t, re.I))]
 
 
-def tamanho(cfg, r):
+def tamanho(cfg, r, com_tela=True):
     v, erros = cfg["video"], []
     n = sum(len(b["narracao"].split()) for b in r["blocos"])
     mn, mx = (round(v[k] / 60 * v["palavras_por_minuto"]) for k in ("duracao_min_s", "duracao_max_s"))
@@ -238,9 +239,23 @@ def tamanho(cfg, r):
         erros.append(f"narração com {n} palavras; precisa ficar entre {mn} e {mx}")
     if len(r["shorts"]) != cfg["shorts"]["por_video"]:
         erros.append(f"precisa de {cfg['shorts']['por_video']} shorts")
-    if len(r["blocos"]) < 3 or any(not b["visuais"] for b in r["blocos"]):
+    if len(r["blocos"]) < 3 or com_tela and any(not b["visuais"] for b in r["blocos"]):
         erros.append("precisa de ao menos 3 blocos, todos com visuais")
     return erros
+
+
+def assinatura(r):
+    """Marca o texto falado: qualquer palavra trocada depois da revisão muda a assinatura."""
+    falas = [r["gancho"], *(b["narracao"] for b in r["blocos"]), r["cta"], *(x for s in r["shorts"] for x in (s["gancho"], s["narracao"]))]
+    return hashlib.sha1("\n".join(falas).encode()).hexdigest()[:16]
+
+
+def revisado(r):
+    """Nenhum roteiro vira vídeo sem a leitura de contexto, e a leitura vale só para o texto que foi lido."""
+    lida = (r.get("revisao") or {}).get("assinatura")
+    if not lida:
+        return ["roteiro sem revisão de contexto registrada"]
+    return [] if lida == assinatura(r) else ["a narração mudou depois da revisão de contexto: revise de novo"]
 
 
 def variacao(cfg, combo, historico):
