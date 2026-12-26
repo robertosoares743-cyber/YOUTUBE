@@ -1,0 +1,162 @@
+# PEDIDOS_E_ERROS.md — base de todo pedido
+
+Auditoria de tudo o que o Matheus pediu e de todo erro que ele apontou no canal Império em Jogo,
+de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso como base para todo pedido".
+
+**Como usar (Claude Code e Muse):**
+
+1. Antes de começar qualquer pedido, leia a seção 1 inteira e confira o pedido contra ela.
+2. Antes de entregar ou postar, passe a conferência da seção 1 item por item. Item sem "sim" não sai.
+3. Quando o Matheus apontar um erro novo, inclua uma linha na seção 2 no mesmo dia, com a regra que nasce dele,
+   e suba aos dois repositórios. Nunca apague linha: o histórico é a base.
+4. Quando o arquivo contrariar o que o Matheus disse no chat, vale o chat, e o arquivo é corrigido.
+
+---
+
+## 1. Conferência obrigatória antes de entregar
+
+### O pedido
+- [ ] Li o pedido inteiro e fiz **tudo** o que ele pede, não só a primeira parte (E19).
+- [ ] O que já foi autorizado não volta como pergunta. Só pergunto o que só o Matheus pode gerar ou decidir (E17).
+- [ ] Um exemplo dado por ele é um exemplo, não a regra inteira: não moldo o sistema por um caso (E04).
+- [ ] Li o `git fetch` e os arquivos do Muse antes de cada etapa (P-Muse).
+
+### O tema
+- [ ] Um assunto só, que o título anuncia e o fim fecha: notícia, projeto, tecnologia, jogo ou empresa com nome (E10).
+- [ ] Tem público: alguém procuraria isso hoje. Caso sem nome, sem data e sem interesse não é tema (E11).
+- [ ] Está em alta em IA, jogos ou tecnologia, ou está no banco de 30 dias (P-pauta).
+
+### O roteiro
+- [ ] Lido do começo ao fim como quem nunca ouviu falar do assunto: cada nome é apresentado antes de ser usado,
+      cada bloco puxa o seguinte, o fim responde a pergunta do começo (E20).
+- [ ] 100% conteúdo. Nenhuma frase conta como achei, testei, gravei ou montei (E12).
+- [ ] Cada número e cada afirmação tem fonte no dossiê. Sem fonte, sai da fala **e da tela** (E21).
+- [ ] Revisão registrada no `05_roteiro.json` e pacote em `roteiros/<id>/` no GitHub (E20).
+- [ ] Texto que vai para a voz relido palavra por palavra: sigla, estrangeirismo e começo de frase (E13).
+
+### A imagem
+- [ ] 60% ou mais de imagem real em todo vídeo e Short; os primeiros 3 s (2 s no Short) são imagem real (E06, E15).
+- [ ] Nenhuma tela só de texto ou só de ícone. Gráfico se mexe, sobe e cai (E02).
+- [ ] Vídeo de jogo mostra o jogo sendo jogado; vídeo de IA mostra a interface real da IA citada (E15).
+- [ ] Vídeo de lugar no jogo mostra o mapa com o ponto marcado e o lugar em jogo (E16).
+- [ ] Cada foto conferida uma a uma: é o que a fala diz, é bonita, tem licença, serve para anúncio (E14).
+- [ ] Vídeo tem entrada da marca depois do gancho (E07).
+- [ ] Quadros do vídeo pronto olhados por mim antes de postar, longo e Shorts (E01, E05, E21).
+
+### A embalagem
+- [ ] Capa com foto chamativa; título e descrição na técnica dos grandes canais (P-capa).
+- [ ] Descrição do vídeo é do vídeo; descrição do canal é do canal, sem citar empresa de um vídeo (E05).
+- [ ] Descrição automática completa: resumo, capítulos, fontes, créditos, aviso educativo (P-descrição).
+- [ ] Tudo em português do Brasil, inclusive o que aparece na tela; inglês entra traduzido e com fonte (E18).
+
+### A entrega
+- [ ] Vídeo longo sai com 3 Shorts do mesmo assunto (P-shorts).
+- [ ] Todas as travas passam, sem aviso. Reprovou: corrijo ou deixo rascunho e relato.
+- [ ] Dentro da lei de monetização (`MONETIZACAO.md`) e do gate GTA/Rockstar (P-monetização).
+- [ ] Postagem pelo navegador do Claude ou pela API, nunca pelo Chrome do Matheus (E08).
+- [ ] Formato antigo sai do canal antes de o novo entrar, só dentro da lista autorizada (P-apagar).
+- [ ] Toda alteração nos **dois** repositórios, com os testes rodados (P-github).
+- [ ] Digo o que foi feito, o que não foi e o que não consegui conferir. Nunca finjo que postou.
+
+---
+
+## 2. Erros apontados pelo Matheus
+
+Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde ela está garantida.
+"Trava" é checagem automática que reprova o vídeo; "manual" depende da conferência da seção 1.
+
+| Nº | Data | O que o Matheus disse | O erro | Regra | Garantia |
+|---|---|---|---|---|---|
+| E01 | 25/12 | "Não pode ser voz robótica, precisa ser suave" | Entreguei a primeira voz sem comparar opções. | Voz suave, opção B (Supertonic F2). | `config.yaml` (voz); manual: não ouço áudio, então mostro amostras quando a voz mudar. |
+| E02 | 25/12 | "voce colocou apenas escrita, sem imagem, sem detalhes, apenas escrita, isso cansa" | Vídeo inteiro de texto na tela. | Nada de tela só com escrita; gráfico em movimento, logos, vídeo. | Limite de palavras por cena e tipos de cena (`src/direcao.py`); trava `realidade`. |
+| E03 | 25/12 | "Inclua aprendizado para criação de video 3D, grafico, tudo que tem nos grandes canais" | Não tinha estudado a forma dos grandes canais. | Estudar forma (estrutura, edição), não só conteúdo. | `docs/tecnicas-de-video.md`, `docs/analise-dos-grandes-canais.md`, `AUDITORIA_VIDEOS.md`. |
+| E04 | 25/12 | "Não se apegue somente a casas bahia ... é somente um caso e um video" | Moldei cenas, ícones e textos pelo primeiro caso. | Um exemplo não vira a regra do canal. | Manual; testes rodam com setores diferentes. |
+| E05 | 25/12 | "Voce colocou a descrição do video da casas habia na descrição do natal"; "Provavelmente voce criou com erro, verifique" (logo) | Texto de um vídeo no campo do canal; ícone enviado sem conferir como ficou. | Conferir no próprio YouTube o que subiu, campo por campo. | Manual: abrir o canal e olhar depois de cada envio. |
+| E06 | 25/12 | "Precisamos de fotos reais e aplicações reais, o video esta somente emoji e escritas" | Ícone e emoji no lugar de imagem real. | Foto e vídeo reais como base; ícone só de apoio. | Trava `realidade` (60%). |
+| E07 | 25/12 | "O video precisa de um banner, uma entrada, esta iniciando direto no conteudo" | Sem abertura da marca. | Todo vídeo tem entrada depois do gancho. | `src/animacao.py` (entrada do canal), montada pelo editor. |
+| E08 | 25/12 | "Quero que utilize sempre o navegador do claude" | Pedido direto: nada pelo Chrome dele. | Sempre o painel do app. | Manual; memória `navegador-do-claude`. |
+| E09 | 25/12 | "A descrição e todo a estrutura do canal deve ser com base no que falei e não apenas crescimento e queda" | Canal preso a "ascensão e queda de empresas". | Canal de IA, tecnologia, jogos e negócios. | `CLAUDE.md`, pilares em `config.yaml`. |
+| E10 | 25/12 | "o vídeo precisa ter começo, meio e fim, um assunto em específico ... voce esta postando qualquer coisa" | Vídeo sem tema único; título, meio e fim falavam de coisas diferentes. | Um assunto por vídeo, do título ao fim. | Trava `historia`. |
+| E11 | 25/12 | "ninguem quer saber sobre uma nota que foi cobrada duas vezes, de nao sei quem, nao sei quando, isso não é tema" | Tema sem público, sem nome e sem data. | Tema precisa de procura real e de um sujeito conhecido. | `a13_ideias` (nota com procura), `a16_busca`; manual. |
+| E12 | 26/12 | "voce fez um video basicamente mostrando como voce fez o video ... não tem informação direito sobre o tema" | Narrei o bastidor (como testei e montei) em vez do assunto. | 100% conteúdo, nunca o caminho até ele. | Trava `linguagem` (lista `BASTIDOR` em `src/gates.py`) e filtro de título em `a13_ideias`. |
+| E13 | 26/12 | "Tem um erro de fala no inicio do video também, 'en empresa'" | Erro de pronúncia logo na abertura, não conferido. | Reler o texto da voz; frase suspeita é reescrita. | **Sem trava automática.** Manual. |
+| E14 | 26/12 | "essas fotos do playstation não ficou bom, inclua gameplay real do gta" | Foto genérica de console no lugar do jogo. | Mostrar o assunto, não um objeto parecido. | Trava `jogabilidade`; fotos conferidas uma a uma. |
+| E15 | 26/12 | "os usuarios querem ver jogabilidade ... video de IA mostra a interface do claude ou do gpt" | Vídeos longos sem o jogo jogado nem a IA em uso. | Jogo jogado e interface real na tela. | Travas `jogabilidade` e `interface`. |
+| E16 | 26/12 | "quero gameplay do game, local dos carros 'print do mapa' tudo" | Vídeo dos carros sem mapa nem o lugar em jogo. | Local no mapa + gameplay em todo vídeo de localização. | Manual; mapas gerados por vídeo. Lugar exato depende de gravação no console. |
+| E17 | 26/12 | "Não precisa pedir, ja vi o que vai apagar, apague sozinho" | Pedi de novo uma confirmação já dada. | Autorização dada vale para aquele alvo; não repito a pergunta. | Manual; lista autorizada na seção 3. |
+| E18 | 26/12 | "Inclua na regra tudo sempre em portugues, publico é PT BR" | Telas e interface em inglês. | Tudo em pt-BR, inclusive na tela. | Trava `portugues`. |
+| E19 | 26/12 | "Voce não estava criando um video onde falava localização de carros no GTA VI?" | Deixei um pedido para trás sem avisar. | Pedido não some: ou é feito, ou aparece como pendente. | Seção 3 deste arquivo; plano da sessão. |
+| E20 | 26/12 | "achei os videos feitos sem roteiro, verifique" | Roteiro só no notebook, e os de GTA eram fatos colados, sem fio. | História primeiro, tela depois; roteiro guardado no GitHub. | Trava `revisao`, `src/pacote.py`, `roteiros/<id>/`. |
+| E21 | 26/12 | (achado por mim na revisão) | Ficha na tela afirmava algo que eu já tinha tirado da fala por falta de fonte; promessa de uma empresa atribuída a outra. | O que sai da fala sai da tela; conferir quem disse o quê. | Trava `fatos` cobre a fala. **A tela é manual.** |
+| E22 | 26/12 | (limite do YouTube, duas vezes) | Tentei enviar mais do que o canal novo aceita por dia. | Longo primeiro, depois Shorts; parou no limite, retoma no dia seguinte sem insistir. | `a09_publicador` retoma de onde parou. |
+
+### O que está por trás dos erros
+
+1. **Entregar sem olhar como espectador.** E01, E02, E05, E06, E07, E13, E14, E21 teriam aparecido se eu tivesse
+   assistido aos quadros e lido o texto antes de mostrar. Regra: olhar o resultado final é etapa, não opção.
+2. **Cumprir a letra do pedido e perder o motivo.** E10, E11, E12, E20: havia vídeo, mas não havia história.
+   Regra: a pergunta "quem procura isso e o que leva para casa?" vem antes do roteiro.
+3. **Generalizar a partir de um caso.** E04, E09. Regra: caso é caso.
+4. **Texto no lugar de imagem.** E02, E06, E14, E15, E16: cinco avisos sobre o mesmo ponto. Regra: imagem real é a base.
+5. **Perder pedido no caminho ou repetir pergunta.** E17, E19. Regra: a seção 3 é a lista viva dos pedidos.
+
+---
+
+## 3. Pedidos do Matheus e situação (26/12/2026, 20h40)
+
+### Regras permanentes
+| Ref. | Pedido | Situação |
+|---|---|---|
+| P-dono | "voce vai ser o 'dono' eu vou só receber o monetizado": escolho pauta, produzo e publico. | Em vigor. |
+| P-rotina | Vídeo longo + 3 Shorts todos os dias, sem ele pedir. | Em vigor pela sessão; rotina na nuvem desligada. |
+| P-agendar | Agendamento só depois de ele ver e aprovar; até lá, postar pela sessão. | Agendamento desligado. |
+| P-postar | "Faça postagem sozinho": o que passa nas travas é postado sem pedir. | Em vigor. |
+| P-shorts | "Cada vide com 3 shorts como regra." | Em vigor (trava `tamanho`). |
+| P-pauta | Postar o que está em alta em IA, jogos (easter egg, novidade, missão) e tecnologia. | Em vigor. |
+| P-nome | Nome do canal fica o mesmo. | Em vigor. |
+| P-capa | Capa chamativa, título e descrição como os grandes canais. | Em vigor. |
+| P-descrição | Descrição automática 100% funcional; descrição do canal sem cara de IA. | Em vigor. |
+| P-monetização | Tudo dentro da lei de monetização. | Em vigor (`MONETIZACAO.md`). |
+| P-Muse | Seguir o que o Muse escreve no GitHub e ficar de olho nas atualizações. | Em vigor. |
+| P-github | Toda alteração, minha e do Muse, nos dois repositórios; só código funcional, sem vídeo nem chave. | Em vigor. |
+| P-navegador | Sempre o navegador do Claude. | Em vigor. |
+| P-baixar | Pode baixar o que precisar (só fonte confiável; gameplay de outro canal fica fora). | Em vigor. |
+| P-apagar | Apagar e refazer sem pedir, só estes seis: `dEodAMcVuqY`, `VpBfoQVaR30`, `Nyj9YYw2a4k`, `wbfv24henfI`, `oQAblROFFLY`, `DN8SEqQJarI`. Cada um sai quando o substituto estiver pronto. | Aguardando os substitutos. |
+| P-custo | Sem faturamento no Google; teto provisório de US$ 30/mês. | Em vigor. |
+| P-mostrar | "me mostra o vídeo e os shorts quando ficar pronto." | Em vigor. |
+
+### Entregas
+| Pedido | Situação |
+|---|---|
+| Construir o sistema (agentes, travas, banco, testes, README) | Feito. |
+| Código no GitHub, privado | Feito, nos dois repositórios. |
+| Logo (3 opções), ícone e banner do canal | Feito. |
+| Descrição do canal refeita para IA, tecnologia, jogos e negócios | Feito. |
+| Análise dos grandes canais (conteúdo e estrutura) | Feito (`docs/`, `AUDITORIA_VIDEOS.md`). |
+| Vídeo Pix e Estados Unidos + 3 Shorts | Postado; será refeito (lista P-apagar). |
+| Vídeo Claude e ChatGPT + 3 Shorts | Postado com erro (E12, E13); roteiro corrigido, falta voz, montagem e troca. |
+| 2 vídeos e 6 Shorts de GTA VI, com easter egg, novidade ou carro escondido | Roteiros corrigidos. Carros: longo montado, Shorts montando. Portal: falta voz e montagem. **Nada postado.** |
+| Localização no mapa nos vídeos de GTA | Feito no vídeo dos carros (mapa esquemático). Ponto exato depende de gravação no console. |
+| "Poste os shorts do GTA VI e o video" | **Pendente**: YouTube barrou por limite diário em 26/12 (12h10 e 16h33). |
+| Refazer todos os vídeos e Shorts depois dos de GTA | Pendente, nesta ordem: carros, portal, Claude, Pix, negócios de GTA. |
+| Upgrade em 5 passos e teste | Feito. |
+| Itens do Muse em `MESTRE.md` | Feitos até o roteiro auditável; busca e métricas com código pronto, a subir. |
+| Banco de 30 dias | Em vigor; próximo é o dia 3 (bancos digitais). |
+
+### Depende do Matheus
+- Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
+- Secrets no GitHub, teste na nuvem e, só depois do sim dele, `ATIVO=sim` em **um** dos repositórios.
+- GTA VI no console para gravar o lugar exato dos carros.
+- Sessão real do Claude e do ChatGPT gravada (ou login) para os vídeos de IA.
+- Dizer se o formato novo ficou bom, para ligar a rotina.
+- Monetização: 1.000 inscritos + 4.000 horas (ou 10 milhões de views em Shorts em 90 dias), verificação em duas etapas e AdSense.
+
+---
+
+## 4. Limites que não mudam por pedido
+
+- Chave e senha nunca passam pelo chat: o Matheus digita em `python main.py chaves` e nos Secrets.
+- Sem dado inventado. Faltou credencial ou a API falhou: paro, registro e digo o que falta.
+- Sem conteúdo de terceiros como base; sem contornar limite de envio nem detecção de robô do YouTube.
+- Sem acusação além do documentado; sem recomendação de investimento.
+- Apagar fora da lista, gastar dinheiro e mexer em chave ou permissão pedem o sim do Matheus no chat.

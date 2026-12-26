@@ -2,6 +2,12 @@
 
 Sistema automático de canal de YouTube em pt-BR sobre **tecnologia, inteligência artificial (Claude, ChatGPT e concorrentes), jogos e negócios** — não é mais só sobre empresas. Formatos: documentários e histórias (empresas, guerras de mercado, como ganha dinheiro), notícias e novidades de IA/tecnologia com consequência prática, demonstrações e curiosidades verificadas, bastidores de agentes/automação e cultura/indústria de jogos. Tudo com pesquisa, roteiro e visual próprios. Pipeline de agentes em `src/agents/` (a01 radar → a11 reaproveitador), entrada por `python main.py` (`radar`, `dry-run`, `run`, `analisar`, `status`), configuração em `config.yaml`, segredos só em `.env` (nunca no Git).
 
+## Base de todo pedido — LEIA ANTES DE QUALQUER TAREFA (pedido do Matheus, 26/12/2026)
+
+O `PEDIDOS_E_ERROS.md` reúne todo pedido do Matheus e todo erro que ele apontou, com a regra que nasceu de cada um.
+Antes de começar qualquer pedido, leia a seção 1 dele; antes de entregar ou postar, passe a conferência item por item.
+Erro novo apontado pelo Matheus entra no arquivo no mesmo dia, com a regra, e sobe aos dois repositórios. Nunca apague linha.
+
 ## Ponte com o Mestre — LEIA EM TODA SESSÃO
 
 Este repositório tem uma ponte com o **Mestre**, o agente pessoal do Matheus, que acompanha o projeto de fora e registra dicas, ideias que o Matheus viu e mandou para ele, e análises no arquivo **`MESTRE.md`** na raiz deste repositório.
