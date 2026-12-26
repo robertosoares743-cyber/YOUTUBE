@@ -152,6 +152,83 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Dry-run do primeiro vídeo + Shorts concluído e relatado (ou bloqueio exato registrado)
 - [ ] Nenhuma pauta/formato que ameace monetização entrou no calendário
 
+
+### 2026-12-26 — Pesquisa aprofundada: GTA VI e temas do canal
+
+- **Origem:** pedido do Matheus ao Mestre em 26/12/2026. O sistema está postando GTA VI; esta entrada registra a pesquisa aprofundada de temas, com fato/estimativa/boato separados e fontes. Trava de monetização vale integralmente.
+- **Prioridade:** alta
+- **Status:** executar
+
+**Conclusão direta:** GTA VI é o tema certo no formato errado se o canal postar gameplay/guia como todo mundo. Guia de loot/segredo/easter egg é o formato mais saturado do Instagram e o mais arriscado: a política da Rockstar/Take-Two só não objeta a vídeo de fã **não comercial** sem spoilers — monetizar footage de GTA não é autorizado por escrito (diferente de Minecraft/Fortnite/Roblox/Nintendo/EA) e funciona só porque a Take-Two escolhe não agir. O espaço defensável é **GTA VI como negócio + fact-check de boatos + ângulo Brasil**, com narração/análise e visual próprios.
+
+**Fatos confirmados (fontes convergentes, verificar de novo antes do roteiro):** lançamento em 19/11/2026 só para PS5 e Xbox Series X|S, sem PC/Online/DLC anunciados; preço no Brasil R$ 449,90 (Standard) e R$ 549,90 (Ultimate); Take-Two declarou 32,5 milhões de unidades antes do lançamento e US$ 3,79 bilhões em vendas no primeiro dia (estimativa da empresa); caixa "física" sem disco, só código + pôster; 30 FPS sem modo desempenho; até 212 GB; Xbox Cloud Gaming em TVs Samsung desde 08/12. Fontes: zonagamer.com.br, ezgame.com.br, heistatlas.com, nasdaq.com, heerclan.com, gtanswers.com.
+
+**Estimativas (não apresentar como fato):** ~60 milhões de cópias em 21 dias (Alinea, não confirmado) vs ~24,6M até o fim do dia 1 (Sensor Tower) — divergência é pauta de fact-check. Orçamento nunca revelado; analistas estimam US$ 1,0–1,5 bi e a Rockstar disse à Bloomberg que não passou de US$ 1,5 bi. "US$ 2 bilhões" é boato.
+
+**Boatos (só entram como pauta de fact-check, nunca como notícia):** data de GTA VI Online (Kotaku/Bloomberg apontam 2027, sem anúncio), versão de PC (cópias circulando são ports não oficiais; pré-venda/beta de terceiros é golpe), DLC de janeiro, terceiro protagonista, tamanho exato do mapa, IA generativa nos NPCs (Take-Two declarou em fev/2026 que não entra no processo criativo).
+
+**Regras práticas de copyright/monetização para GTA:**
+- Nunca: footage vazado, cutscene isolada/final, TV/comédia dentro do jogo sozinha, cheat/glitch de dinheiro, mod/port não oficial.
+- Música do rádio do jogo = Content ID. Silenciar música licenciada; trilha só licenciada/biblioteca do YouTube.
+- Gameplay cru sem comentário não monetiza (reutilizado). Formato seguro: narração e análise próprias + gráficos, mapas esquemáticos, tabelas e material promocional oficial em trechos mínimos comentados. Nunca baixar gameplay de terceiros.
+- Cortar violência gráfica nos primeiros 7 segundos e nudez (clubes do jogo).
+
+**Ranking de temas (nota 1-5; demanda/concorrência/monetização/automação):**
+1. GTA VI como negócio: recordes e Take-Two — 5
+2. Fact-check de boatos (orçamento, Online, PC, DLC) — 5
+3. Preço no Brasil R$ 449,90 e o novo preço dos jogos — 5
+4. Caixa sem disco: o fim do jogo físico — 4,5
+5. GTA V × RDR2 × GTA VI em números — 4,5
+6. Por que não tem Online nem PC (estratégia Rockstar) — 4,5
+7. IA nos jogos: NPCs que conversam vs GTA VI "feito por humanos" — 4,5
+8. Roblox × Fortnite: plataforma vs jogo — 4
+9. Indústria de games 2026 (US$ 216,9 bi, Newzoo) — 4
+10. Leonida/Vice City: o mapa como produto — 3,5
+11. 30 FPS e 212 GB: custo técnico — 3,5
+12. Lançamentos de 2027 que herdam a audiência — 3,5
+13. Cyberpunk × GTA VI: dois lançamentos — 3,5
+14. Jogar sem console: nuvem e TV — 3,5
+15. Guias de segredos/loot — 2, evitar como pilar (saturado, risco de copyright/molde)
+
+**Títulos prontos — vídeo longo:**
+1. "GTA VI faturou US$ 3,79 bilhões em um dia. Como isso é possível?"
+2. "R$ 449,90: o GTA VI mudou o preço dos jogos no Brasil para sempre"
+3. "A caixa vazia do GTA VI e o fim do jogo físico"
+4. "Sem Online, sem PC: a estratégia por trás do lançamento do GTA VI"
+5. "GTA V, Red Dead 2 e GTA VI: 13 anos e US$ 1,5 bilhão em números"
+6. "Testei os boatos do GTA VI: orçamento, DLC e data do Online"
+7. "Os NPCs de IA já existem. Por que a Rockstar disse não?"
+8. "Roblox tem 138 milhões de jogadores por dia. Fortnite não conta os dele"
+9. "A indústria de jogos vale US$ 216 bilhões. Quem fica com o dinheiro?"
+10. "Cyberpunk quebrou no lançamento. O GTA VI fez o oposto"
+
+**Ganchos prontos — Shorts:**
+1. "Você está lendo o GTA VI errado: ele já se pagou no primeiro dia"
+2. "32,5 milhões de cópias antes do jogo sair. Antes."
+3. "A caixa do GTA VI não tem disco. Tem um código e um pôster"
+4. "GTA VI Online não existe. E a data que você viu é falsa"
+5. "Quanto custa o GTA VI em salários mínimos no Brasil?"
+6. "O mapa de Leonida tem 6 regiões. Vice City é só uma delas"
+7. "30 FPS no PS5 Pro: decisão ou limite do console?"
+8. "212 GB: o GTA VI não cabe em muito console vendido no Brasil"
+9. "Um NPC de IA já conversa com você em outros jogos. No GTA, não"
+10. "O jogo mais jogado do mundo não é o GTA. É o Roblox"
+
+**Calendário sugerido — 4 semanas (~50% GTA VI negócio/fact-check, 50% outros pilares):**
+- Semana 1: longos 1 e 2; Shorts 1, 2, 5.
+- Semana 2: longos 6 e 7; Shorts 4, 9 + 1 Short de IA do radar.
+- Semana 3: longos 3 e 8; Shorts 3, 10 + 1 Short de tecnologia.
+- Semana 4: longos 5 e 9; Shorts 6, 7, 8.
+- Gatilhos para furar a fila, só com fonte primária: balanço da Take-Two em fev/2027, anúncio oficial de Online/PC/DLC, patch grande.
+
+**Ordem para o Claude Code:** adotar este ranking e calendário como base do a03 estrategista (pontuar e ajustar com os dados do canal), verificar cada número em fonte primária antes do roteiro, aplicar as regras de copyright acima como gate no pipeline e atualizar o status aqui com commit/PR.
+
+**Critérios de aceite:**
+- [ ] Gate de copyright/monetização de GTA aplicado no pipeline (sem footage de terceiros, sem música licenciada, sem cutscene isolada)
+- [ ] Calendário de 4 semanas registrado como artefato que os agentes leem
+- [ ] Primeiro vídeo do calendário em dry-run aprovado nos gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
