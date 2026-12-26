@@ -1,11 +1,12 @@
 """Os cinco passos do planejamento, sem rede."""
+import copy
 import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from src import gates, pipeline, relatorio, variacao
-from src.agents import a03_estrategista, a06_titulo_thumb, a10_analista, a12_espiao, a13_ideias, a14_anatomia, a15_calendario
+from src.agents import a03_estrategista, a06_titulo_thumb, a10_analista, a12_espiao, a13_ideias, a14_anatomia, a15_calendario, a16_busca
 from src.core import youtube
 from src.core.db import Banco
 from src.core.erros import ErroModulo, FaltaCredencial, GateReprovado
@@ -520,3 +521,81 @@ def test_dia_marcado_pelo_dono_e_respeitado_mesmo_fora_da_janela(ctx):
     a15_calendario.executar(ctx, {"ranking": r})
     datas = {i["ideia"]["empresa"]: i["data"] for i in a15_calendario.ler(ctx.db)}
     assert datas["Assunto 8"] == livres[2] and datas["Assunto 9"] == livres[10] and len(datas) == 8 and len(set(datas.values())) == 8
+
+
+def test_busca_escolhe_termo_medido_e_tira_tag_que_o_video_nao_responde(ctx, roteiro):
+    roteiro["historia"]["termos"] = ["GTA VI"]
+    roteiro["gancho"], roteiro["blocos"][0]["narracao"] = "GTA VI esconde carros de cinema.", "O carro do Paul Walker está numa garagem."
+    for n, (t, v) in enumerate([("GTA 6: carros escondidos", 9000), ("Carros escondidos no GTA VI", 5000), ("Mapa do GTA 6", 100)]):
+        ctx.db.exe("INSERT INTO radar_videos VALUES(?,?,?,?)", (f"r{n}", dias(0), t, v))
+    t = {"escolhido": "Os carros escondidos em GTA VI", "abertura_descricao": "Veja onde estão.", "tags": ["gta 6 carros escondidos", "gta 6 dinheiro infinito", "gta 6 paul walker"]}
+    r = a16_busca.executar(ctx, t, roteiro)
+    assert r["principal"]["termo"] == "gta 6 carros escondidos" and r["principal"]["mediana"] == 7000 and r["principal"]["videos"] == 2
+    assert r["nao_respondidos"] == ["gta 6 dinheiro infinito"] and "gta 6 dinheiro infinito" not in r["tags"]
+    sem = next(m for m in r["secundarios"] if m["termo"] == "gta 6 paul walker")
+    assert not sem["medido"] and sem["mediana"] is None and sem["justificativa"].startswith("não verificado")
+    assert any("começo da descrição" in a for a in r["ajustes"]) and any("capítulo" in a for a in r["ajustes"]) and not any("título" in a for a in r["ajustes"])
+    assert ctx.ler("06_busca") == r and a16_busca.analisar(ctx.db, {**t, "tags": r["tags"]}, roteiro)["tags"] == r["tags"]
+
+
+def test_busca_que_ja_trouxe_publico_passa_na_frente(ctx, roteiro):
+    t = {"escolhido": "A receita recorde", "tags": ["receita recorde", "receita 2024"]}
+    ctx.db.exe("INSERT INTO buscas VALUES('v1','7d','receita em 2024',40)")
+    ctx.db.exe("INSERT INTO buscas VALUES('v1','24h','receita em 2024',10)")
+    r = a16_busca.analisar(ctx.db, t, roteiro)
+    assert r["principal"]["termo"] == "receita 2024" and r["principal"]["no_canal"] == 40 and "receita em 2024 (40 visualizações)" in a16_busca.historico(ctx.db)
+
+
+def test_titulo_e_refeito_uma_vez_pela_busca(ctx, roteiro, dossie, monkeypatch):
+    base = {**_titulos(), "tags": ["receita"], "abertura_descricao": "Os números vieram bons."}
+    base["combinacoes"][1]["destaque_thumbnail"] = "38 bilhões"
+    pedidos = []
+    monkeypatch.setattr(a06_titulo_thumb.llm, "gerar_json", lambda c, s, p, e, rotulo: pedidos.append(p) or ({**base, "abertura_descricao": "A receita subiu."} if len(pedidos) > 1 else base))
+    r = a06_titulo_thumb._escrever(ctx, {"roteiro": roteiro, "dossie": dossie, "pauta": {"empresa": "X"}, "engenharia": {}})
+    assert len(pedidos) == 2 and "busca principal" in pedidos[1] and r["abertura_descricao"] == "A receita subiu."
+
+
+def _medidos(db, dim, valores):
+    for n, (g, ret) in enumerate(valores):
+        db.salvar_video(f"m{n}", **{dim: g}, youtube_id=f"y{n}", publicado=dias(9), titulo=f"T{n}")
+        db.exe("INSERT INTO metricas VALUES(?,?,?,?,?,?,?)", (f"m{n}", "7d", dias(0), 10, 1, ret, None))
+
+
+def test_retencao_do_canal_muda_nota_e_rodizio(ctx):
+    ideias = [{"pilar": p, "pilar_nome": p, "nota": 60, "parcelas": {}, "justificativa": ""} for p in "GF"]
+    assert [i["nota"] for i in a13_ideias.pelo_canal(ctx.db, copy.deepcopy(ideias))] == [60, 60] and a15_calendario.melhor_molde(ctx.db) is None
+    _medidos(ctx.db, "pilar", [("G", 50), ("G", 50), ("F", 40), ("F", 40)])
+    r = a13_ideias.pelo_canal(ctx.db, ideias)
+    assert [(i["pilar"], i["nota"]) for i in r] == [("G", 62), ("F", 58)] and "segura 50%" in r[0]["justificativa"]
+    hist = [{**dict.fromkeys(variacao.DIMENSOES, "x"), "molde": m} for m in ("b", "a")]
+    assert variacao.sortear("G", hist, ["a", "b"], "b")["molde"] == "a"  # o melhor também não se repete em seguida
+    assert variacao.sortear("G", [{**hist[0], "molde": "c"}, *hist], ["a", "b", "c"], "b")["molde"] == "b"
+
+
+def test_metricas_manuais_completam_sem_apagar(ctx):
+    _medidos(ctx.db, "pilar", [("G", 50)])
+    arq = ctx.raiz / "data" / "metricas_manuais.csv"
+    arq.parent.mkdir(exist_ok=True)
+    arq.write_text("youtube_id;janela;views;minutos;retencao;ctr\ny0;7d;;;;4,8\nnada;7d;1;;;\ny0;30d;1;;;\n", encoding="utf-8")
+    assert a10_analista.manuais(ctx) == 1 and sum("ignorada" in a for a in ctx.avisos) == 2
+    m = ctx.db.todos("SELECT * FROM metricas")[0]
+    assert (m["views"], m["retencao"], m["ctr"]) == (10, 50, 4.8)
+
+
+def test_analista_guarda_origem_e_busca(ctx, monkeypatch):
+    ctx.db.salvar_video("v1", youtube_id="y1", publicado=dias(2), titulo="T")
+
+    class Falso:
+        def reports(self): return self
+        def query(self, **k): self.k = k; return self
+        def execute(self):
+            d = self.k.get("dimensions")
+            assert self.k["filters"].startswith("video==y1")
+            if d == "insightTrafficSourceDetail":
+                assert self.k["filters"].endswith(";insightTrafficSourceType==YT_SEARCH") and self.k["maxResults"] == 25
+                return {"rows": [["gta 6 carros", 7]]}
+            return {"rows": [["YT_SEARCH", 7, 3], ["SHORTS", 5, 1]] if d else [[12, 4, 41]] if "Percentage" in self.k["metrics"] else [[300, 4.2]]}
+    monkeypatch.setattr(a10_analista.youtube, "analytics", lambda: Falso())
+    r = a10_analista.executar(ctx)
+    assert r["medidos"][0]["origens"] == {"YT_SEARCH": 7, "SHORTS": 5} and r["medidos"][0]["ctr"] == 4.2
+    assert a16_busca.procurados(ctx.db) == [{"termo": "gta 6 carros", "views": 7}]

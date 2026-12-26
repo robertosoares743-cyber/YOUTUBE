@@ -190,6 +190,18 @@ A medição usa os vídeos mais vistos da busca. Serve para comparar assuntos, n
 4. **Registro.** Cada desvio e cada correção ficam em `revisao`, com uma assinatura da narração. A trava `revisao` reprova roteiro sem revisão ou com fala alterada depois dela.
 5. **Roteiro guardado.** Vídeo que passa nas travas grava `roteiros/<id>/` com roteiro, fatos, travas e um `roteiro.md` para ler. Vídeo, áudio, banco e logs ficam de fora. Na rotina da nuvem, essa pasta ainda não é enviada sozinha ao GitHub.
 
+## Busca e métricas
+
+- **Busca (`a16_busca`):** depois do título, escolhe a busca principal e as secundárias entre as tags que o roteiro responde. A conta usa os vídeos que o Radar e o espião já leram e as buscas que já trouxeram público ao canal. Termo sem medição sai como "não verificado". Tag que o vídeo não responde é retirada. Se o título, o começo da descrição ou os capítulos não trouxerem a busca principal, o título é refeito uma vez ou o aviso vai para o relatório. O resultado fica em `06_busca.json`.
+- **Métricas (`a10_analista`):** em 24h, 72h e 7 dias, guarda visualizações, minutos, retenção, CTR, origem do público e o que as pessoas digitaram na busca.
+- **De volta à criação:** as buscas e o CTR entram no pedido de título; a retenção por pilar muda a nota das ideias em até 8 pontos; o molde que mais segurou o público ganha uma vez a mais no rodízio. Tudo isso só começa com dois vídeos medidos em cada grupo.
+- **Número que a API não entrega:** copie do YouTube Studio para `data/metricas_manuais.csv` e rode `python main.py analisar`. Campo vazio não apaga nada:
+
+```
+youtube_id;janela;views;minutos;retencao;ctr
+ID_DO_VIDEO;7d;;;;4,8
+```
+
 ## Demonstrações de IA
 
 Cada pasta em `demos/` guarda um sistema que a IA construiu, os pedidos feitos a ela, os dados fictícios, a medição contra um gabarito e a gravação da tela. Uma demonstração só vira vídeo quando o `demo.yaml` traz `noticia` (titulo, url, data de até 30 dias) ligada a ela: estar pronta não é motivo.
@@ -215,6 +227,7 @@ Para criar outra, copie a estrutura de `demos/notas`.
 | Pesquisa e checagem | `a04_pesquisador` | `04_bruto.json`, `04_dossie.json` |
 | Roteiro | `a05_roteirista`, `pacote` | `05_roteiro.json`, `roteiros/<id>/` |
 | Título e thumbnail | `a06_titulo_thumb` | `06_titulo.json`, `thumbnail.png`, `thumbnail_A.png` a `thumbnail_D.png` |
+| Busca | `a16_busca` | `06_busca.json` |
 | Voz | `a07_voz` | `07_voz.json`, `narracao.wav` |
 | Edição | `a08_editor` | `longo.mp4`, `longo.srt` |
 | Shorts e carrossel | `a11_reaproveitador` | `short1.mp4` a `short3.mp4`, `carrossel.md` |

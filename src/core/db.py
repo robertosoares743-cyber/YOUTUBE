@@ -12,6 +12,10 @@ CREATE TABLE IF NOT EXISTS custos(
 CREATE TABLE IF NOT EXISTS metricas(
   video_id TEXT, janela TEXT, coletado TEXT, views INTEGER, minutos REAL,
   retencao REAL, ctr REAL, PRIMARY KEY(video_id, janela));
+CREATE TABLE IF NOT EXISTS origens(
+  video_id TEXT, janela TEXT, origem TEXT, views INTEGER, minutos REAL, PRIMARY KEY(video_id, janela, origem));
+CREATE TABLE IF NOT EXISTS buscas(
+  video_id TEXT, janela TEXT, termo TEXT, views INTEGER, PRIMARY KEY(video_id, janela, termo));
 CREATE TABLE IF NOT EXISTS aprendizados(em TEXT, texto TEXT);
 CREATE TABLE IF NOT EXISTS noticias(url TEXT PRIMARY KEY, fonte TEXT, titulo TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS radar_videos(

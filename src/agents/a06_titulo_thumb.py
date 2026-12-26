@@ -2,6 +2,7 @@
 from .. import animacao, gates
 from ..core import fotos, llm
 from ..core.erros import ErroModulo, GateReprovado
+from . import a16_busca
 
 GATILHOS = ["curiosidade", "numero", "contraste", "conflito"]
 COMBINACAO = llm.obj(letra={"type": "string", "enum": ["A", "B", "C", "D"]}, titulo=llm.TXT, texto_thumbnail=llm.TXT, destaque_thumbnail=llm.TXT,
@@ -22,7 +23,8 @@ Curiosidade honesta: o vídeo precisa entregar o que o título promete.
   que o CTR possa confirmar ou negar. Número no título ou na capa é um número do roteiro. "escolhida" é a letra mais forte e "motivo", o porquê.
 - "abertura_descricao": 2 a 4 frases curtas que contam a história e param antes da resposta. A primeira tem até 120 letras e
   funciona sozinha, porque é o que aparece antes de "mostrar mais". Fale com quem assiste; sem "neste vídeo você vai aprender".
-- "hashtags": 3, sem #. "tags": de 8 a 12 buscas reais que levariam a este vídeo."""
+- "hashtags": 3, sem #. "tags": de 8 a 12 buscas que uma pessoa digitaria e que o roteiro responde, a principal primeiro.
+- A busca principal aparece com naturalidade no título escolhido e nas primeiras 120 letras da descrição, sem empilhar palavras."""
 
 
 def completar(pronto):
@@ -58,13 +60,18 @@ def _escrever(ctx, entrada):
     r = entrada["roteiro"]
     base = (f"Assunto: {entrada['pauta']['empresa']}\nAssunto único: {r['historia']['assunto']}\nTermos: {', '.join(r['historia']['termos'])}\nPergunta: {r['historia']['pergunta']}\nTese: {r['tese']}\nGancho: {r['gancho']}\n"
             f"Padrões estatísticos do nicho: {entrada['engenharia']}\n"
-            f"O que o CTR do canal já mostrou: {'; '.join(a for a in ctx.db.aprendizados(30) if a.startswith('CTR')) or 'ainda nada'}\nEscreva as 4 combinações e escolha 1.")
-    motivos = []
-    for _ in range(2):
+            f"O que o CTR do canal já mostrou: {'; '.join(a for a in ctx.db.aprendizados(30) if a.startswith('CTR')) or 'ainda nada'}\nBuscas do YouTube que já trouxeram público ao canal: {a16_busca.historico(ctx.db)}\nEscreva as 4 combinações e escolha 1.")
+    motivos, boa = [], None
+    for tentativa in range(2):
         p = llm.gerar_json(ctx, SISTEMA, base + ("\n\nA versão anterior foi reprovada. Corrija:\n- " + "\n- ".join(motivos) if motivos else ""), ESQUEMA, rotulo="a06_titulo")
         motivos = gates.combinacoes(p, r, entrada["dossie"])
         if not motivos:
-            return p
+            motivos = a16_busca.analisar(ctx.db, completar(p), r)["ajustes"]
+            if not motivos or tentativa:
+                return p
+            boa = p
+    if boa:  # aprovada nas travas; só a busca pedia ajuste, e a segunda versão saiu pior
+        return boa
     raise GateReprovado(motivos)
 
 
@@ -77,6 +84,7 @@ def executar(ctx, entrada):
         registrar(ctx, pronto)
     else:
         ctx.aviso("Título e capa sem combinações: não haverá hipótese para comparar com o CTR")
+    pronto["tags"] = a16_busca.executar(ctx, pronto, entrada["roteiro"])["tags"] or pronto.get("tags", [])
     if not (ctx.pasta / "thumbnail.png").exists():
         foto = _capa(ctx, entrada, pronto, ctx.pasta / "thumbnail.png")
         if not foto:

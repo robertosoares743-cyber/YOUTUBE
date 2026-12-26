@@ -5,6 +5,7 @@ from datetime import datetime
 from .. import gates, variacao
 from ..core.db import agora
 from . import a03_estrategista as estrategista
+from . import a10_analista
 from .a14_anatomia import moldes
 
 STATUS = ("ideia", "em produção", "publicado")
@@ -25,12 +26,18 @@ def _moldes_do_tema(db, tema):
     return do_tema if len(do_tema) > 1 else [m["id"] for m in todos]
 
 
+def melhor_molde(db):
+    """O molde com maior retenção medida, quando já há comparação."""
+    r = a10_analista.desempenho(db, "molde")
+    return max(r, key=r.get) if r else None
+
+
 def _feito(i):
     """O item como se já fosse um vídeo do canal, para a rotação e o gate contarem com ele."""
     return {**i["combo"], "pilar": i["ideia"]["pilar"], "empresa": i["ideia"]["empresa"], "criado": i["data"], "titulo": i["ideia"]["noticia"]["titulo"]}
 
 
-def planejar(cfg, ranking, historico, datas, moldes_de):
+def planejar(cfg, ranking, historico, datas, moldes_de, melhor=None):
     """Preenche as datas uma a uma, como se cada vídeo já tivesse saído: a rotação e o gate valem para a sequência inteira.
     Pauta com "dia" foi aprovada pelo dono: ocupa a primeira data livre a partir dele, sem esperar a vez do tema."""
     marcadas = sorted((i for i in ranking if i.get("dia")), key=lambda i: i["dia"])
@@ -43,7 +50,7 @@ def planejar(cfg, ranking, historico, datas, moldes_de):
         escolha = next((i for i in marcadas if i["dia"] <= data[:10]), None) or next((i for tema in estrategista.vez(cfg, hist) for i in livres if i["tema"] == tema and serve(i)), None)
         if not escolha:
             continue
-        combo = variacao.sortear(escolha["pilar"], hist, moldes_de(escolha["tema"]))
+        combo = variacao.sortear(escolha["pilar"], hist, moldes_de(escolha["tema"]), melhor)
         if gates.variacao(cfg, {**combo, "pilar": escolha["pilar"]}, hist):
             continue
         livres, marcadas = ([i for i in l if i["noticia"]["url"] != escolha["noticia"]["url"]] for l in (livres, marcadas))
@@ -70,7 +77,7 @@ def executar(ctx, ideias):
     for i in sorted((i for i in ranking if i.get("dia")), key=lambda i: i["dia"]):  # dia marcado além da janela também ganha vaga
         datas += [d for d in livres if d not in datas and d[:10] >= i["dia"] > datas[-1][:10]][:1]
     moldes_de = lambda tema: _moldes_do_tema(db, tema)
-    itens = planejar(cfg, ranking, historico, datas, moldes_de)
+    itens = planejar(cfg, ranking, historico, datas, moldes_de, melhor_molde(db))
     voltaram = {l["ideia"]["noticia"]["url"]: l["id"] for l in ficam if l["status"] == "ideia"}
     sobra = [d for d in datas if not itens or d > itens[-1]["data"]]
     de_novo = planejar(cfg, [l["ideia"] for l in ficam if l["status"] == "ideia" and estrategista.atual(l["ideia"]["noticia"])],
@@ -109,7 +116,7 @@ def combo(ctx, pauta, item):
     enviados = [v for v in ctx.db.enviados() if v["id"] != ctx.video_id]
     if item and not gates.variacao(ctx.cfg, {**item["combo"], "pilar": pauta["pilar"]}, enviados):
         return item["combo"]
-    return variacao.sortear(pauta["pilar"], enviados, _moldes_do_tema(ctx.db, estrategista.GRUPOS[pauta["pilar"]]))
+    return variacao.sortear(pauta["pilar"], enviados, _moldes_do_tema(ctx.db, estrategista.GRUPOS[pauta["pilar"]]), melhor_molde(ctx.db))
 
 
 def marcar(ctx, status, item=None, motivo=None):

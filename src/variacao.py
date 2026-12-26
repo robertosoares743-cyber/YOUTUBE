@@ -33,13 +33,14 @@ PALETAS = {
 RITMOS = {"calmo": 7, "medio": 6, "rapido": 5}  # segundos por cena, em média
 
 
-def _menos_usado(opcoes, historico, dim):
+def _menos_usado(opcoes, historico, dim, melhor=None):
     usados = [h[dim] for h in historico]
-    return min(opcoes, key=lambda o: (usados.count(o), -(usados.index(o) if o in usados else 999), opcoes.index(o)))
+    return min(opcoes, key=lambda o: (usados.count(o) - (o == melhor), -(usados.index(o) if o in usados else 999), opcoes.index(o)))
 
 
-def sortear(pilar, historico, moldes=()):
-    """historico: vídeos do mais novo ao mais antigo. moldes: ids dos moldes de retenção que servem ao assunto."""
+def sortear(pilar, historico, moldes=(), melhor=None):
+    """historico: vídeos do mais novo ao mais antigo. moldes: ids dos moldes de retenção que servem ao assunto.
+    melhor: o molde que mais segurou o público; ganha uma vez a mais no rodízio, sem repetir em seguida."""
     fontes = {"gancho": GANCHOS_PILAR[pilar], "ordem": ORDENS[pilar], "grafico": GRAFICOS[pilar],
               "paleta": list(PALETAS), "ritmo": list(RITMOS)}
     combo = {}
@@ -48,7 +49,7 @@ def sortear(pilar, historico, moldes=()):
         combo[dim] = _menos_usado([o for o in opcoes if o != ultimo], historico, dim)
     if moldes:
         ultimo = historico[0].get("molde") if historico else None
-        combo["molde"] = _menos_usado([m for m in moldes if m != ultimo] or list(moldes), [{"molde": h.get("molde")} for h in historico], "molde")
+        combo["molde"] = _menos_usado([m for m in moldes if m != ultimo] or list(moldes), [{"molde": h.get("molde")} for h in historico], "molde", melhor)
     return combo
 
 

@@ -13,6 +13,7 @@ from ..core import llm
 from ..core.db import agora
 from ..core.erros import ErroModulo, FaltaCredencial
 from . import a03_estrategista as estrategista
+from . import a10_analista
 from .a01_radar import padrao
 
 GATILHOS = ["curiosidade", "numero", "contraste", "conflito"]
@@ -190,6 +191,17 @@ def candidatas(ctx, radar, espionagem, enviados, medidas=()):
     return boas, fora
 
 
+def pelo_canal(db, ideias):
+    """Soma ou tira até 8 pontos conforme a retenção medida do pilar neste canal. Sem comparação medida, a nota não muda."""
+    ret = a10_analista.desempenho(db, "pilar")
+    meio = sum(ret.values()) / len(ret) if ret else 0
+    for i in ideias:
+        if i["pilar"] in ret and (d := round(max(-8, min(8, (ret[i["pilar"]] - meio) / 2)))):
+            i["nota"], i["parcelas"] = max(0, min(100, i["nota"] + d)), {**i["parcelas"], "canal": d}
+            i["justificativa"] += f"; no canal, {i['pilar_nome']} segura {ret[i['pilar']]:.0f}% do vídeo, contra média de {meio:.0f}% ({d:+d} pontos)"
+    return sorted(ideias, key=lambda i: -i["nota"])
+
+
 def executar(ctx, radar, espionagem=None):
     pautas = estrategista.medidas(ctx, radar)
     por_nome = {e["empresa"]: e for e in radar["empresas"]}
@@ -202,7 +214,7 @@ def executar(ctx, radar, espionagem=None):
     aceitas, recusadas = formular(ctx, boas[:ctx.cfg["ideias"]["no_ranking"] * 2]) if boas else ([], [])
     sugeridas, sem_vez = candidatas(ctx, radar, espionagem, enviados, pautas)
     links = {i["noticia"]["url"] for i in sugeridas}
-    aceitas = sorted(sugeridas + [i for i in aceitas if i["noticia"]["url"] not in links], key=lambda i: -i["nota"])
+    aceitas = pelo_canal(ctx.db, sugeridas + [i for i in aceitas if i["noticia"]["url"] not in links])
     recusadas += sem_vez
     conta, ranking = Counter(), []
     for i in aceitas:

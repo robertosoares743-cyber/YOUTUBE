@@ -1,4 +1,5 @@
 """Agente 10: mede 24h, 72h e 7 dias e grava aprendizados para o próximo ciclo."""
+import csv
 import json
 from datetime import datetime, timezone
 from statistics import mean, median
@@ -19,6 +20,51 @@ def pendentes(db, ref=None):
         if vencidas:
             saida.append((v, vencidas[-1]))
     return saida
+
+
+def desempenho(db, dim):
+    """Retenção média por pilar, gancho ou molde. Só compara grupo com dois vídeos ou mais; com um grupo só, não há comparação."""
+    grupos = {}
+    for l in db.todos(f"""SELECT v.{dim} g, m.retencao r FROM metricas m JOIN videos v ON v.id=m.video_id WHERE v.{dim} IS NOT NULL AND m.retencao IS NOT NULL
+                          AND m.coletado=(SELECT MAX(coletado) FROM metricas WHERE video_id=v.id AND retencao IS NOT NULL)"""):
+        grupos.setdefault(l["g"], []).append(l["r"])
+    medias = {k: mean(v) for k, v in grupos.items() if len(v) >= 2}
+    return medias if len(medias) > 1 else {}
+
+
+def manuais(ctx):
+    """Números copiados do YouTube Studio para data/metricas_manuais.csv: completam o que a API não entrega, como o CTR. Campo vazio não apaga nada."""
+    arq, n = ctx.raiz / "data" / "metricas_manuais.csv", 0
+    if not arq.exists():
+        return 0
+    ids = {v["youtube_id"]: v["id"] for v in ctx.db.enviados()}
+    with open(arq, encoding="utf-8-sig", newline="") as f:
+        for i, l in enumerate(csv.DictReader(f, delimiter=";"), 2):
+            try:
+                vid, janela = ids[(l["youtube_id"] or "").strip()], l["janela"].strip()
+                assert janela in JANELAS
+                x = [float(l[k].strip().rstrip("%").replace(",", ".")) if (l.get(k) or "").strip() else None for k in ("views", "minutos", "retencao", "ctr")]
+                assert all(v is None or v >= 0 for v in x) and all(v is None or v <= 100 for v in x[3:])
+            except (KeyError, ValueError, AssertionError, AttributeError):
+                ctx.aviso(f"Analista: linha {i} de metricas_manuais.csv ignorada: vídeo desconhecido, janela fora de 24h, 72h e 7d ou número inválido")
+                continue
+            ctx.db.exe("""INSERT INTO metricas VALUES(?,?,?,?,?,?,?) ON CONFLICT(video_id, janela) DO UPDATE SET views=COALESCE(excluded.views, views),
+                          minutos=COALESCE(excluded.minutos, minutos), retencao=COALESCE(excluded.retencao, retencao), ctr=COALESCE(excluded.ctr, ctr)""",
+                       (vid, janela, agora(), *x))
+            n += 1
+    return n
+
+
+def _origens(ctx, consultar, v, janela):
+    """De onde veio o público e, na busca do YouTube, o que as pessoas digitaram."""
+    linhas = consultar(v, "views,estimatedMinutesWatched", dimensions="insightTrafficSourceType", sort="-views")
+    for origem, views, minutos in linhas:
+        ctx.db.exe("INSERT OR REPLACE INTO origens VALUES(?,?,?,?,?)", (v["id"], janela, origem, views, minutos))
+    termos = consultar(v, "views", dimensions="insightTrafficSourceDetail", sort="-views", maxResults=25,
+                       filtro=";insightTrafficSourceType==YT_SEARCH") if any(l[0] == "YT_SEARCH" for l in linhas) else []
+    for termo, views in termos:
+        ctx.db.exe("INSERT OR REPLACE INTO buscas VALUES(?,?,?,?)", (v["id"], janela, termo, views))
+    return {l[0]: l[1] for l in linhas}
 
 
 def aprender(db):
@@ -106,25 +152,31 @@ def _curva(ctx, an, v):
 
 
 def executar(ctx, _=None):
+    r = _medir(ctx)
+    n = manuais(ctx)  # depois da API, para completar sem ser sobrescrito
+    return {**r, "manuais": n, "aprendizados": aprender(ctx.db) if r["medidos"] or n else ctx.db.aprendizados()}
+
+
+def _medir(ctx):
     fila = pendentes(ctx.db)
     if not fila:
-        return {"medidos": [], "aprendizados": ctx.db.aprendizados()}
+        return {"medidos": []}
     try:
         an = youtube.analytics()
     except FaltaCredencial as e:
         ctx.aviso(f"Analista: {e}")
-        return {"medidos": [], "aprendizados": ctx.db.aprendizados(), "falta": str(e)}
+        return {"medidos": [], "falta": str(e)}
     from googleapiclient.errors import HttpError
     medidos = []
 
-    def consultar(v, metricas):
+    def consultar(v, metricas, filtro="", **mais):
         r = an.reports().query(ids="channel==MINE", startDate=v["publicado"][:10], endDate=agora()[:10],
-                               metrics=metricas, filters=f"video=={v['youtube_id']}").execute()
-        return (r.get("rows") or [None])[0]
+                               metrics=metricas, filters=f"video=={v['youtube_id']}{filtro}", **mais).execute()
+        return r.get("rows") or ([] if mais else [None])
 
     for v, janela in fila:
         try:
-            base = consultar(v, "views,estimatedMinutesWatched,averageViewPercentage")
+            base = consultar(v, "views,estimatedMinutesWatched,averageViewPercentage")[0]
         except HttpError as e:
             ctx.aviso(f"Analista: métricas de {v['titulo']} indisponíveis ({e.reason})")
             continue
@@ -132,13 +184,18 @@ def executar(ctx, _=None):
             ctx.aviso(f"Analista: o YouTube ainda não liberou dados de {v['titulo']}")
             continue
         try:
-            linha = consultar(v, "videoThumbnailImpressions,videoThumbnailImpressionsClickRate")
+            linha = consultar(v, "videoThumbnailImpressions,videoThumbnailImpressionsClickRate")[0]
             ctr = linha[1] if linha else None
         except HttpError:
             ctr = None
         if ctr is None:
             ctx.aviso("CTR ainda indisponível na API; confira no YouTube Studio")
         ctx.db.exe("INSERT OR REPLACE INTO metricas VALUES(?,?,?,?,?,?,?)", (v["id"], janela, agora(), base[0], base[1], base[2], ctr))
+        try:
+            origem = _origens(ctx, consultar, v, janela)
+        except HttpError as e:
+            origem = {}
+            ctx.aviso(f"Analista: origem do público de {v['titulo']} indisponível ({e.reason})")
         if janela == "7d":
             try:
                 licao = _curva(ctx, an, v)
@@ -147,5 +204,5 @@ def executar(ctx, _=None):
                 ctx.aviso(f"Analista: curva de retenção de {v['titulo']} indisponível ({e.reason})")
             if licao:
                 ctx.db.exe("INSERT INTO aprendizados VALUES(?,?)", (agora(), f"{v['titulo']}: {licao}"))
-        medidos.append({"titulo": v["titulo"], "janela": janela, "views": base[0], "minutos": base[1], "retencao": base[2], "ctr": ctr})
-    return {"medidos": medidos, "aprendizados": aprender(ctx.db) if medidos else ctx.db.aprendizados()}
+        medidos.append({"titulo": v["titulo"], "janela": janela, "views": base[0], "minutos": base[1], "retencao": base[2], "ctr": ctr, "origens": origem})
+    return {"medidos": medidos}
