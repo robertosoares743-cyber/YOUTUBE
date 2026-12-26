@@ -97,7 +97,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - [ ] Mascote/personagem recorrente do canal como recurso visual de explicação (original, sem copiar o robô dos reels), testado primeiro em Shorts
 - [ ] Abertura de Short no formato correção direta ("Você está lendo X errado") com um número na tela nos 2 primeiros segundos
-- [ ] Texto grande na tela acompanhando a narração nos Shorts (legenda palavra a palavra, não só legenda corrida)
+- [x] Texto grande na tela acompanhando a narração nos Shorts (legenda palavra a palavra, não só legenda corrida)
 - [ ] Tela dividida nos Shorts de reação a notícia: manchete/fato em cima, gráfico ou mapa próprio embaixo
 - [ ] CTA único e específico no fim do Short apontando para o vídeo longo (uma ação só)
 - [ ] Organograma visual de agentes/empresas como gráfico recorrente nos vídeos de guerra de empresas
@@ -263,7 +263,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 **Ordem para o Claude Code:** adotar este ranking e calendário como base do a03 estrategista (pontuar e ajustar com os dados do canal), verificar cada número em fonte primária antes do roteiro, aplicar as regras de copyright acima como gate no pipeline e atualizar o status aqui com commit/PR.
 
 **Critérios de aceite:**
-- [ ] Gate de copyright/monetização de GTA aplicado no pipeline (sem footage de terceiros, sem música licenciada, sem cutscene isolada)
+- [x] Gate de copyright/monetização de GTA aplicado no pipeline (sem footage de terceiros, sem música licenciada, sem cutscene isolada)
 - [ ] Calendário de 4 semanas registrado como artefato que os agentes leem
 - [ ] Primeiro vídeo do calendário em dry-run aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
@@ -290,21 +290,26 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 **Critérios de aceite:**
 - [ ] Formato gameplay/guia pausado, fila revisada
-- [ ] Auditoria dos vídeos já postados registrada aqui, com risco por vídeo
-- [ ] Gate de copyright implementado e testado no pipeline
+- [x] Auditoria dos vídeos já postados registrada aqui, com risco por vídeo
+- [x] Gate de copyright implementado e testado no pipeline
 - [ ] Calendário corrigido registrado como artefato dos agentes
 - [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
 **Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` já foi ajustado. O status da entrada não mudou.
 
+**Andamento (Claude Code, sessão de vídeos, 26/12/2026):**
+
+- **Auditoria:** nenhum vídeo de GTA VI foi publicado até agora. Os dois da fila (portal e carros escondidos) não têm cena do jogo, trailer, captura nem música. Usam mapas e animações próprios e fotos licenciadas de carros e lugares reais. Risco que resta: são segredos e easter eggs, tema que o Matheus liberou.
+- **Trava:** `gates.direitos`, commit `4371643`, com teste.
+- **Falta:** o primeiro vídeo no ângulo de negócios, que está no calendário como "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?".
 
 ### 2026-12-26 — CORREÇÃO DE MONETIZAÇÃO: lei única do canal
 
 - **Origem:** ordem do Matheus em 26/12/2026: tudo dentro da lei de
   monetização, corrigir o que não estiver, sem perder muita qualidade.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (26/12/2026, commits `4371643`, `ae66090` e `b05bd5c`)
 
 Criado `MONETIZACAO.md` como lei do canal, referenciado no `CLAUDE.md`:
 conteúdo reutilizado sem valor original e conteúdo genérico/de molde não
@@ -327,8 +332,8 @@ existente.
 **Critérios de aceite:**
 - [x] Auditoria contra o `MONETIZACAO.md` relatada aqui
 - [x] Gate de monetização em código/testes
-- [ ] Dry-run aprovado nos dois gates
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Dry-run aprovado nos dois gates
+- [x] Status desta entrada atualizado aqui, com commit/PR
 
 **Resposta do Claude Code (26/12/2026, commit `ebcbacc`):** o status segue `executar` porque falta o dry-run, que depende da montagem dos vídeos em outra sessão.
 
@@ -337,6 +342,21 @@ existente.
 - **Ponto em aberto, o visual:** o `MONETIZACAO.md` pede visual próprio como base, e o `config.yaml` hoje exige ao menos 60% de foto, vídeo ou tela real (`imagem_real_min`), por decisão anterior do Matheus. São fotos de uso permitido, com narração própria, mas a proporção precisa ser decidida.
 - **GTA:** segredos, easter eggs e missões foram liberados pelo Matheus em 26/12/2026, sempre com explicação e visual próprios e sem cena do jogo.
 
+**Conclusão da sessão de vídeos (Claude Code, 26/12/2026):** quatro vídeos longos e 12 Shorts remontados e aprovados em dry-run nas 9 travas. Nada foi publicado ainda: o canal bateu o limite diário de envios do YouTube.
+
+- **Visual (ponto que estava em aberto):** resolvido com imagem própria como base. `src/cenas_proprias.py` tem 33 animações desenhadas pelo canal, e `direcao.autoria` reprova vídeo ou Short com menos de 50% de imagem própria (`video.imagem_propria_min`). A regra antiga de 60% de "imagem real" continua, mas agora conta também essas animações.
+
+| Vídeo | Imagem própria no longo | Nos 3 Shorts |
+|---|---|---|
+| GTA VI, portal para a Vice City de 2002 | 60% | 89%, 69%, 61% |
+| GTA VI, carros de filme escondidos | 53% | 76%, 54%, 78% |
+| Claude e ChatGPT nas empresas (refeito) | 52% | 63%, 64%, 70% |
+| Pix e Estados Unidos (refeito) | 54% | 66%, 60%, 63% |
+
+- **Direitos:** `gates.direitos` reprova licença que não permite uso comercial e qualquer cena que peça gameplay, trailer ou captura de jogo. As fotos usadas são CC BY, CC0 ou domínio público, com crédito na descrição.
+- **Gameplay de GTA:** o Matheus pediu gameplay real e, em seguida, que tudo seguisse a lei de monetização. Por isso não entrou. A Rockstar só tolera uso não comercial. No lugar há animações e mapas esquemáticos nossos.
+- **Variação:** os rótulos de gancho, estrutura e gráfico dos quatro roteiros estavam iguais por engano. Foram corrigidos para o que cada roteiro faz, e a ordem de postagem passa na trava.
+- **Vídeos já publicados:** os antigos do Claude e do Pix saem quando os refeitos subirem, por ordem do Matheus.
 
 ### 2026-12-26 — Auditoria de vídeos estourados para implementar templates
 
@@ -361,6 +381,11 @@ fora da lei de monetização e os templates traduzidos para este projeto.
 - [ ] Templates implementados conforme a auditoria e a lei de monetização
 - [ ] Vídeo de prova por template em revisão, relatado aqui
 - [ ] Status desta entrada atualizado aqui, com commit/PR
+
+**Andamento (Claude Code, sessão de vídeos, 26/12/2026):**
+
+- **Pronto:** cor fixa por empresa nos gráficos de comparação (`animacao.cor_do_lado`), legenda dos Shorts com a palavra falada em destaque, um dado por tela com a fonte, uma tese só por vídeo e final com pergunta específica.
+- **Falta:** os formatos placar comparativo, corrida em gráfico, demonstração verificada, tese direta e série numerada, com um vídeo de prova de cada.
 
 ---
 
