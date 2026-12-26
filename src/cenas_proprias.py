@@ -402,7 +402,7 @@ def acampamento(c, W, H, t, queda=None):
 
 
 def vanflutua(c, W, H, t): acampamento(c, W, H, t)
-def vancai(c, W, H, t): acampamento(c, W, H, t, 3.6)
+def vancai(c, W, H, t): acampamento(c, W, H, t, 1.5)
 
 
 def placa(c, W, H, t):
