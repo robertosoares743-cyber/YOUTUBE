@@ -252,13 +252,14 @@ FOLGA = 1.15  # a foto é guardada um pouco maior que a tela, para a câmera and
 
 
 @lru_cache(4)
-def _cobrir(arq, w, h, veu=0):
+def _cobrir(arq, w, h, veu=0, centro=.5):
     """Foto recortada para cobrir a tela; o corte vertical privilegia o terço de cima, onde ficam rostos e fachadas."""
     with Image.open(arq) as im:
         im = im.convert("RGB")
         k = max(w * FOLGA / im.width, h * FOLGA / im.height)
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
-        x, y = (im.width - round(w * FOLGA)) // 2, round((im.height - h * FOLGA) * .40)
+        sobra = im.width - round(w * FOLGA)
+        x, y = min(max(round(centro * im.width - w * FOLGA / 2), 0), sobra), round((im.height - h * FOLGA) * .40)
         im = im.crop((x, y, x + round(w * FOLGA), y + round(h * FOLGA)))
         return Image.blend(im, Image.new("RGB", im.size, "#070a10"), veu) if veu else im
 
@@ -330,7 +331,7 @@ def escrever(v, casas=0):
 class Palco:
     def __init__(self, tam, paleta, logos=None, foto=None, pasta="."):
         self.w, self.h = tam
-        self.foto, self.pasta, self.veu = foto, Path(pasta), 0.0
+        self.foto, self.pasta, self.veu, self.centro = foto, Path(pasta), 0.0, .5
         self.u, self.alto = min(tam) / 1080, tam[1] > tam[0]
         self.fundo, self.destaque = PALETAS[paleta]["fundo"], PALETAS[paleta]["destaque"]
         self.logos, self.agora, self.clima = logos or {}, 0.0, self.destaque
@@ -357,7 +358,7 @@ class Palco:
 
     def fotografia(self, t, d, veu):
         """Foto real cobrindo a tela, com movimento lento de câmera e véu escuro para o texto ler bem."""
-        w, h, im = self.w, self.h, _cobrir(self.foto, self.w, self.h, veu)
+        w, h, im = self.w, self.h, _cobrir(self.foto, self.w, self.h, veu, self.centro)
         q = ida(prog(t, 0, d)) if d else 0
         sentido = 1 if im.width % 2 else -1
         k = 1.04 + .09 * (q if sentido > 0 else 1 - q)
@@ -1379,6 +1380,8 @@ def gravar(pedido):
     """Desenha uma cena inteira e entrega os quadros direto ao FFmpeg. Roda em processo separado."""
     p = pedido
     palco = Palco(p["tam"], p["paleta"], p["logos"], p.get("foto"), Path(p["pasta"]).parent)
+    foco = p["visual"].get("foco") if p["visual"]["tipo"] == "foto" else None
+    palco.centro = (foco[0] + foco[2]) / 2 if foco else .5  # em pé, o corte acompanha o assunto
     w, h = p["tam"]
     fps, q, ini = p["fps"], p["quadros"], p["ini"]
     leg = "format=yuv420p[v]"
@@ -1386,8 +1389,8 @@ def gravar(pedido):
         leg = f"setpts=PTS+{ini:.6f}/TB,subtitles=leg.srt:force_style='{p['estilo']}',setpts=PTS-{ini:.6f}/TB," + leg
     crus = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
     if p.get("video"):
-        ent = ["-stream_loop", "-1", "-i", p["video"], *crus]
-        fx = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},eq=saturation=1.05[b];[b][1:v]overlay=alpha=premultiplied,{leg}")
+        ent = ["-stream_loop", "-1", "-ss", str(p.get("desde", 0)), "-i", p["video"], *crus]
+        fx = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}:'clip({palco.centro:.3f}*in_w-{w}/2,0,in_w-{w})':(in_h-{h})/2,fps={fps},eq=saturation=1.05[b];[b][1:v]overlay=alpha=premultiplied,{leg}")
     else:
         ent, fx = crus, f"[0:v]{leg}"
     cmd = [ferramenta("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", *ent, "-filter_complex", fx, "-map", "[v]", "-frames:v", str(q),

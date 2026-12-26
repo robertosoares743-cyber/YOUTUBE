@@ -203,16 +203,26 @@ def jogabilidade(cfg, visuais):
     return e
 
 
-def direitos(roteiro, creditos):
-    """Só entra imagem nossa ou de licença que permita uso comercial; cena de jogo não entra, porque a editora só tolera uso não comercial."""
+def direitos(roteiro, creditos, jogos=None):
+    """Entra imagem nossa, de licença que permita uso comercial, ou a que a própria editora oferece para baixar, em trecho curto e comentado."""
     visuais = [v for b in [*roteiro["blocos"], *roteiro.get("shorts", [])] for v in b.get("visuais", [])]
-    erros = [f"a cena '{v['trecho'][:30]}' pede imagem de jogo ({achado[0]})" for v in visuais if (achado := DE_JOGO.search(v.get("broll", "")))]
+    erros = [f"a cena '{v['trecho'][:30]}' pede imagem de jogo ({achado[0]})" for v in visuais
+             if not v.get("broll", "").startswith("oficial:") and (achado := DE_JOGO.search(v.get("broll", "")))]
     for c in {c["url"]: c for c in creditos}.values():
-        if not COMERCIAL.match(c["licenca"]):
+        if c.get("editora"):
+            if c["editora"] not in (jogos or {}):
+                erros.append(f"{c['obra']}: leia a regra de {c['editora']} e registre em mostrar.jogos antes de usar")
+        elif not COMERCIAL.match(c["licenca"]):
             erros.append(f"{c['obra']}: a licença '{c['licenca']}' não serve para vídeo monetizado")
         elif DE_JOGO.search(c["obra"]):
             erros.append(f"{c['obra']}: parece imagem de jogo")
     return erros
+
+
+def sem_anuncio(cfg, creditos):
+    """Editoras com imagem no vídeo que só aceitam uso sem ganho: esse vídeo fica com os anúncios desligados."""
+    jogos = cfg.get("mostrar", {}).get("jogos", {})
+    return sorted({c["editora"] for c in creditos if c.get("editora") and not jogos.get(c["editora"], {}).get("anuncio")})
 
 
 def linguagem(r, demonstracao=False):

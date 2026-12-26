@@ -15,6 +15,13 @@ Protocolo obrigatório no início de **toda** sessão do Claude Code neste proje
 5. Ao concluir um item, atualize o status dele no `MESTRE.md` para `feito`, com data, o que foi feito e o commit/PR correspondente, e faça commit dessa atualização junto com o trabalho. Se travar, marque `bloqueado` e escreva exatamente o que falta (credencial, decisão do Matheus, erro).
 6. Nunca apague entradas do `MESTRE.md`. Histórico é parte da ponte: o Mestre lê o que você marcou para saber o que já foi feito sem o Matheus precisar repetir.
 
+## Dois repositórios, sempre iguais (pedido do Matheus, 26/12/2026)
+
+Toda alteração vai para os dois: `Matheus-Senff/YOUTUBE` (principal, `origin`) e `robertosoares743-cyber/YOUTUBE` (`espelho`).
+O Mestre só escreve no principal: a cada `git fetch` com novidade dele, repasse para o espelho com
+`git push espelho origin/main:main`. Nunca use `--force`; se o espelho tiver algo que o principal não tem, pare e avise.
+A variável `ATIVO` (rotina automática) só pode ser `sim` em um deles, senão o canal posta em dobro.
+
 ## Regras do projeto (não negociáveis)
 
 - **Separação de projetos:** este repositório é só o canal do YouTube (tecnologia, IA, jogos e negócios, vídeo longo + Shorts). O projeto TikTok (podcast, jogos e cortes de streamers) vive no repositório `TIKTOK`, com ponte e radar próprios. Pauta de corte de streamer/podcast não entra aqui; pauta deste canal não entra lá. Não misturar conteúdo, calendário nem métricas entre os dois.
@@ -46,5 +53,8 @@ Leia e siga o `REALIDADE_VISUAL.md` antes de produzir: evidência real primeiro
 (gameplay/sessão/tela/documento reais, captura própria sempre que possível),
 ilustração própria só para conectar e resumir. Em GTA, o real entra apenas como
 evidência curta, comentada e transformada dentro do gate GTA/Rockstar — nunca
-gameplay/guia/cutscene como produto. Em IA, mostrar a sessão real escrevendo e
+gameplay/guia/cutscene como produto; vídeo com imagem da Rockstar fica sem anúncio.
+Vale para todo vídeo e Short, de qualquer tema (pedido do Matheus, 26/12/2026): a
+trava `realidade` reprova menos de 60% de imagem real ou abertura com animação.
+Imagem oficial baixada fica em `data/oficial/` (fora do Git) e entra como `oficial:nome`. Em IA, mostrar a sessão real escrevendo e
 o resultado sendo testado, sem simulação.

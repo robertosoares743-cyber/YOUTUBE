@@ -116,6 +116,11 @@ def _sequencia(visuais, fala, onde, primeira=True):
     return e
 
 
+def imagem_real(v):
+    """O assunto de verdade ocupando a tela: foto, vídeo, tela gravada ou mapa. Animação e gráfico nossos explicam, mas não contam."""
+    return v["tipo"] == "tela" or v["tipo"] == "foto" and not v["broll"].startswith("animação:")
+
+
 def partes(r):
     """Quanto da narração corre sobre imagem real (foto, vídeo, tela) e quanto só sobre ícones."""
     real = icone = total = 0
@@ -125,7 +130,7 @@ def partes(r):
         for v, a, z in zip(vis, pos, pos[1:] + [len(fala)]):
             n = max(0, z - a)
             total += n
-            real += n * bool(v["tipo"] in ("foto", "tela") or v["broll"])
+            real += n * imagem_real(v)
             icone += n * (v["tipo"] == "cena" and not v["broll"])
     return real / max(total, 1), icone / max(total, 1)
 
@@ -137,22 +142,46 @@ def propria(v):
     return v["tipo"] != "foto" or v["broll"].startswith("animação:")
 
 
-def _parte_nossa(blocos_e_falas):
+def _parte(blocos_e_falas, conta):
     nossa = total = 0
     for visuais, fala in blocos_e_falas:
         vis, fala = [completar(v) for v in visuais], palavras(fala)
         pos = [p or 0 for p in localizar(fala, [v["trecho"] for v in vis])]
         for v, a, z in zip(vis, pos, pos[1:] + [len(fala)]):
             total += max(0, z - a)
-            nossa += max(0, z - a) * propria(v)
+            nossa += max(0, z - a) * conta(v)
     return nossa / max(total, 1)
 
 
+def _parte_nossa(blocos_e_falas):
+    return _parte(blocos_e_falas, propria)
+
+
+def _pecas(r):
+    """O longo e cada Short, com as cenas e a fala."""
+    return [("o vídeo", list(zip([b["visuais"] for b in r["blocos"]], falas(r))))] + [
+        (f"o Short {n}", [(s["visuais"], f"{s['gancho']} {s['narracao']}")]) for n, s in enumerate(r.get("shorts", []), 1)]
+
+
 def autoria(r, minimo):
-    """O YouTube não monetiza vídeo montado com material dos outros; a maior parte da imagem tem de ser nossa, no longo e em cada Short."""
-    partes_nossas = [("o vídeo", _parte_nossa(zip([b["visuais"] for b in r["blocos"]], falas(r))))]
-    partes_nossas += [(f"o Short {n}", _parte_nossa([(s["visuais"], f"{s['gancho']} {s['narracao']}")])) for n, s in enumerate(r.get("shorts", []), 1)]
-    return [f"só {p:.0%} da imagem d{onde} é nossa; precisa de {minimo:.0%}: troque foto genérica por gráfico, tela ou 'animação:nome' em 'broll'" for onde, p in partes_nossas if p < minimo]
+    """Além da narração, uma parte da imagem é análise nossa (gráfico, mapa marcado, número): o YouTube não monetiza só material dos outros."""
+    return [f"só {p:.0%} da imagem d{onde} é nossa; precisa de {minimo:.0%}: explique com gráfico, número ou mapa marcado"
+            for onde, x in _pecas(r) if (p := _parte(x, propria)) < minimo]
+
+
+def realidade(r, minimo, oficial_max=.6):
+    """Pedido do dono em 26/12/2026: todo vídeo e todo Short mostra o assunto de verdade, desde a primeira cena (REALIDADE_VISUAL.md)."""
+    e, oficial = [], lambda v: v["broll"].startswith("oficial:")
+    for onde, x in _pecas(r):
+        if (p := _parte(x, imagem_real)) < minimo:
+            e.append(f"só {p:.0%} de {onde[2:]} mostra imagem real; precisa de {minimo:.0%}: troque animação por foto, vídeo ou tela do assunto")
+        if x[0][0] and not imagem_real(completar(x[0][0][0])):
+            e.append(f"{onde[2:]}: a primeira cena precisa ser imagem real do assunto")
+        if (p := _parte(x, oficial)) > oficial_max:
+            e.append(f"{p:.0%} de {onde[2:]} é material oficial da empresa; o limite é {oficial_max:.0%}: comente com mapa, número ou foto")
+        usados = [v["broll"].split("|")[0] for vis, _ in x for v in vis if v.get("broll", "").startswith("oficial:")]
+        e += [f"{onde[2:]}: o trecho {u} aparece mais de uma vez" for u in sorted({u for u in usados if usados.count(u) > 1})]
+    return e
 
 
 DINHEIRO = re.compile(r"r\$|us\$|dinheiro|reais|real\b|d[óo]lar|receit|lucr|preju|pag[aou]|custo|custa|cobra|vend|compr|gast|pre[çc]o|taxa|caixa|d[íi]vid|juros|fatur|empr[ée]st|cr[ée]dito|dep[óo]sito|pix|tarifa|valor|invest", re.I)

@@ -3,6 +3,7 @@ import html
 import re
 from datetime import datetime, timedelta, timezone
 
+from .. import gates
 from ..core import youtube
 from ..core.db import agora
 from ..core.erros import ErroModulo
@@ -83,7 +84,8 @@ def metadados(ctx, entrada):
         if soma + len(t) + 2 <= 470:
             tags.append(t)
             soma += len(t) + 2
-    return {"titulo": tit["escolhido"][:100], "descricao": re.sub(r"[<>]", "", texto(n, curto)), "tags": tags, "fontes_omitidas": len(fontes) - n}
+    return {"titulo": tit["escolhido"][:100], "descricao": re.sub(r"[<>]", "", texto(n, curto)), "tags": tags, "fontes_omitidas": len(fontes) - n,
+            "sem_anuncio": gates.sem_anuncio(ctx.cfg, tudo)}
 
 
 def descricao_short(ctx, s, titulo, link):

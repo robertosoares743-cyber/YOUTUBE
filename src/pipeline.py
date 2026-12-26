@@ -105,7 +105,8 @@ def _checar(ctx, d):
         "interface": gates.interface(ctx.cfg, d["06_titulo"]["escolhido"], r),
         "jogabilidade": gates.jogabilidade(ctx.cfg, [v for b in [*r["blocos"], *r["shorts"]] for v in b["visuais"]]),
         "direitos": gates.direitos(r, [*d["08_edicao"]["creditos"], *(c for s in d["08_shorts"]["shorts"] for c in s.get("creditos", [])),
-                                       *([titulo["credito_capa"]] if titulo.get("credito_capa") else [])]),
+                                       *([titulo["credito_capa"]] if titulo.get("credito_capa") else [])], ctx.cfg["mostrar"]["jogos"]),
+        "realidade": direcao.realidade(r, ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]),
         "linguagem": gates.linguagem(r, (ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("pilar") == "E"),
         "historia": gates.historia(r, titulo["escolhido"]),
         "variacao": gates.variacao(ctx.cfg, {**d["03_combo"], "pilar": d["03_estrategia"]["escolhida"]["pilar"]}, anteriores),
@@ -192,7 +193,7 @@ def _executar(ctx, d):
         demos.gravar_telas(ctx, pauta["demo"])
     base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}, "molde": plano}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0))
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0)) + direcao.realidade(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
     if falhas:
         raise GateReprovado(falhas)
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)

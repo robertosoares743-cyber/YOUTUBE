@@ -460,7 +460,11 @@ cabem juntos sem licença escrita.
   o Claude Code no terminal e o ChatGPT pedem o login do Matheus.
 - **GTA VI:** a página oficial de mídia da Rockstar oferece para baixar 5 vídeos, 9 clipes e 138 capturas de tela. É a fonte
   certa para a evidência curta e comentada, sem copiar de outro canal. A regra da Rockstar continua: só uso sem ganho.
-  Usar ou não nos vídeos prontos depende do sim do Matheus.
+  O Matheus pediu em 26/12/2026: imagem real em todo vídeo, de qualquer tema, e jogo e mapa no vídeo dos carros. O material
+  oficial entra em trechos de até 8 segundos, com a origem na tela, e esses vídeos ficam com os anúncios desligados.
+- **Trava nova `realidade`:** 60% ou mais de imagem real no longo e em cada Short, primeira cena real, material oficial em até
+  metade do vídeo e nenhum trecho repetido. Mapas dos vídeos de GTA agora são o mapa oficial de Leonida com os pontos marcados.
+- **Falta:** mostrar cada carro no lugar exato e o mapa de dentro do jogo. Isso só com gravação no console do Matheus.
 - **Cadência:** não será escalada antes da prova aprovada, como manda a ordem 3.
 
 ---

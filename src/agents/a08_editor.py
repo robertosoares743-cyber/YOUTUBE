@@ -11,7 +11,7 @@ import numpy as np
 import requests
 
 from .. import animacao, cenas_proprias, direcao, fontes as letras
-from ..core import fotos, logos
+from ..core import fotos, logos, oficial
 from ..core.config import env
 from ..core.erros import ErroModulo
 from ..core.fala import por_extenso
@@ -266,6 +266,8 @@ def hora_da_abertura(cenas, frases, fps, alvo):
 def imagem_real(ctx, v, vertical, pasta, n, usadas):
     """Vídeo (com chave do Pexels) ou foto de licença livre para a cena; "broll" aceita opções separadas por "|"."""
     termos = [t.strip() for t in v["broll"].split("|") if t.strip()]
+    if termos and termos[0].startswith("oficial:"):
+        return oficial.buscar(ctx, termos[0].partition(":")[2])
     nossas = [t.partition(":")[2] for t in termos if t.startswith("animação:")]
     termos = [t for t in termos if not t.startswith("animação:")]
     if v["tipo"] == "foto":
@@ -321,11 +323,12 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
         v = c["visual"]
         real = imagem_real(ctx, v, vertical, pasta, n, usadas)
         if real:
-            usadas.append(real["url"])
-            creditos.append({k: x for k, x in real.items() if k != "arquivo"})
+            usadas.append(real.get("imagem") or real["url"])
+            creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem")})
         filme = real and real["arquivo"].endswith(".mp4") and real["arquivo"]
+        fontes = [origens[i] for i in v["fatos"] if i in origens] + ([f"{real['autor']}, imagem oficial"] if real and "editora" in real and v["tipo"] == "foto" else [])
         pedidos.append({"visual": v, "tam": tam, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
-                        "ini": c["ini"] / fps, "origem": creditar(origens[i] for i in v["fatos"] if i in origens),
+                        "ini": c["ini"] / fps, "origem": creditar(fontes), "desde": real.get("desde", 0) if real else 0,
                         "capitulo": blocos[c["bloco"]].get("titulo", "") if c["bloco"] >= 0 else "", "primeira": c["bloco"] not in visto,
                         "estilo": estilo, "pasta": str(pasta), "saida": f"c{n:04d}.mp4", "video": filme or None, "foto": real["arquivo"] if real and not filme else None})
         visto.add(c["bloco"])

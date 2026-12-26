@@ -22,10 +22,14 @@
    registradas; reel/post é sinal de pauta, nunca fonte de fato.
 2. **Perspectiva própria visível:** tese, análise, comparação com dados,
    fact-check, ângulo Brasil — algo que só este canal entrega naquele tema.
-3. **Visual original** como base (gráficos, tabelas, mapas esquemáticos,
-   animações próprias). Material de terceiro só como evidência curta e
-   comentada, com direitos verificados; gameplay/guia de GTA segue proibido
-   pelo gate GTA/Rockstar. Jogo de outra editora só gravado por nós, comentado,
+3. **Imagem real como base, análise nossa por cima** (`REALIDADE_VISUAL.md` e
+   pedido do Matheus em 26/12/2026: "somente imagem criada não deixa um vídeo
+   interessante"). Pelo menos 60% do longo e de cada Short mostra o assunto de
+   verdade, desde a primeira cena; animação só explica ou resume. Material
+   oficial da empresa entra em trecho curto e comentado, até metade do vídeo,
+   com a origem na tela. Gameplay/guia de GTA como produto segue proibido pelo
+   gate GTA/Rockstar, e **vídeo com imagem da Rockstar fica com os anúncios
+   desligados** (o pipeline marca em `sem_anuncio`). Jogo de outra editora só gravado por nós, comentado,
    e se ela aceitar anúncio (lista em `config.yaml`, `mostrar.jogos`).
 4. **Variação real entre vídeos:** abertura, estrutura, ritmo e formato mudam
    conforme o tema. Série tem identidade, não molde idêntico em massa.
@@ -43,7 +47,8 @@
 
 - [ ] Roteiro original com fontes registradas e números verificados
 - [ ] Tese/perspectiva própria identificável em uma frase
-- [ ] Visual majoritariamente original; terceiro só curto, comentado e com direito
+- [ ] 60% ou mais de imagem real, no longo e em cada Short; terceiro só curto, comentado e com direito
+- [ ] Vídeo com imagem de editora que não aceita anúncio (Rockstar): anúncios desligados no YouTube
 - [ ] Não é molde repetido dos vídeos anteriores
 - [ ] IA realista declarada; sem persona especialista em tema sensível
 - [ ] Sem música/imagem sem direito, sem clickbait não entregue

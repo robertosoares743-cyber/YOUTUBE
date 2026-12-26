@@ -14,8 +14,8 @@ video:
   fps: 30
   abertura_s: 4               # entrada do canal, com o título do episódio; 0 desliga
   abertura_apos_s: 25         # ela entra depois do gancho, perto deste segundo
-  imagem_real_min: 0.6        # parte do vídeo com foto, vídeo ou tela de verdade
-  imagem_propria_min: 0.5     # parte do vídeo com gráfico, mapa, tela ou animação nossa (MONETIZACAO.md)
+  imagem_real_min: 0.6        # parte do longo e de cada Short com foto, vídeo ou tela de verdade (REALIDADE_VISUAL.md)
+  imagem_propria_min: 0.15    # parte com análise nossa na tela: gráfico, número, mapa marcado (MONETIZACAO.md)
   legenda_no_longo: false     # a legenda vai em arquivo .srt; nos Shorts ela fica na imagem
 
 shorts:
@@ -142,7 +142,8 @@ estrategia:
 
 mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
   telas_ia_min: 4              # telas diferentes da IA em uso, quando o título fala de uma IA
-  jogos:                       # regras oficiais lidas em 26/12/2026; vale só jogo gravado por nós, com comentário do começo ao fim
+  oficial_max: 0.5             # teto de imagem que a própria empresa oferece para baixar; sempre em trecho curto e comentado
+  jogos:                       # regras oficiais lidas em 26/12/2026; anuncio false: o vídeo com imagem do jogo fica com os anúncios desligados
     Valve: {anuncio: true, regra: "https://store.steampowered.com/video_policy"}
     Epic Games: {anuncio: true, regra: "https://www.epicgames.com/site/en-US/fan-art-policy"}
     Xbox: {anuncio: true, regra: "https://www.xbox.com/en-us/developers/rules"}

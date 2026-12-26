@@ -163,7 +163,7 @@ def test_imagem_real_e_obrigatoria(roteiro):
     roteiro["blocos"][0]["visuais"][0]["trecho"] = " ".join(roteiro["gancho"].split()[:3])
     assert any("imagem real" in e for e in direcao.conferir(roteiro))
     for b in roteiro["blocos"]:
-        b["visuais"][0]["broll"] = "warehouse"
+        b["visuais"][0] |= {"tipo": "foto", "broll": "warehouse"}  # foto escurecida atrás de ícone não conta: a imagem real ocupa a tela
     assert not any("imagem real" in e for e in direcao.conferir(roteiro))
 
 
@@ -613,3 +613,43 @@ def test_tela_do_site_da_empresa_nao_conta_como_imagem_nossa():
 def test_texto_em_ingles_nao_passa_e_nome_de_jogo_passa():
     assert gates.portugues(["The Last of Us chegou ao Brasil", "O Claude Code no terminal", "Por que a Nvidia quer a própria IA?"]) == []
     assert "traduza" in gates.portugues(["Can you find the bug and fix it for this store?"])[0]
+
+
+def test_todo_video_e_short_precisam_de_imagem_real_desde_a_primeira_cena():
+    from src import direcao
+    fala = "um dois três quatro cinco seis sete oito nove dez"
+    cenas = lambda a, b: [{"tipo": "foto", "trecho": "um dois três", "broll": a}, {"tipo": "foto", "trecho": "oito nove dez", "broll": b}]
+    r = lambda longo, short: {"gancho": "", "cta": "", "blocos": [{"narracao": fala, "visuais": cenas(*longo)}], "shorts": [{"gancho": fala, "narracao": "", "visuais": cenas(*short)}]}
+    real, nossa = ("Eclipse verde", "animação:noite|rua"), ("animação:noite|rua", "Eclipse verde")
+    assert direcao.realidade(r(real, real), .6) == []
+    erros = direcao.realidade(r(real, nossa), .6)
+    assert any("30% de Short 1" in e for e in erros) and any("primeira cena" in e for e in erros)
+
+
+def test_material_oficial_tem_teto_e_nao_se_repete():
+    from src import direcao
+    fala = "um dois três quatro cinco seis sete oito nove dez"
+    r = lambda b: {"gancho": "", "cta": "", "blocos": [{"narracao": fala, "visuais": [{"tipo": "foto", "trecho": "um dois três", "broll": "oficial:gta6/a"}, {"tipo": "foto", "trecho": "seis sete oito", "broll": b}]}]}
+    assert direcao.realidade(r("Miami"), .6) == []
+    erros = direcao.realidade(r("oficial:gta6/a"), .6)
+    assert any("o limite é 60%" in e for e in erros) and any("mais de uma vez" in e for e in erros)
+
+
+def test_imagem_oficial_so_de_editora_com_regra_lida_e_marca_video_sem_anuncio(tmp_path):
+    import json as j
+    from types import SimpleNamespace
+    from src.core import oficial
+    pasta = tmp_path / "data" / "oficial" / "gta6"
+    (pasta / "jogo").mkdir(parents=True)
+    (pasta / "jogo" / "rua.mp4").write_bytes(b"x")
+    (pasta / "origem.json").write_text(j.dumps({"obra": "Imagens de GTA VI", "autor": "Rockstar Games", "editora": "Rockstar", "url": "https://x"}), encoding="utf-8")
+    ctx = SimpleNamespace(raiz=tmp_path)
+    c = oficial.buscar(ctx, "gta6/jogo/rua@2.5")
+    assert c["arquivo"].endswith("rua.mp4") and c["desde"] == 2.5
+    with pytest.raises(Exception, match="falta a imagem oficial"):
+        oficial.buscar(ctx, "gta6/jogo/outra")
+    r = {"blocos": [{"visuais": [{"tipo": "foto", "trecho": "a rua", "broll": "oficial:gta6/jogo/rua"}]}]}
+    assert gates.direitos(r, [c], {"Rockstar": {"anuncio": False}}) == []
+    assert "leia a regra" in gates.direitos(r, [c], {})[0]
+    assert gates.sem_anuncio({"mostrar": {"jogos": {"Rockstar": {"anuncio": False}}}}, [c]) == ["Rockstar"]
+    assert gates.sem_anuncio({"mostrar": {"jogos": {"Rockstar": {"anuncio": True}}}}, [c]) == []

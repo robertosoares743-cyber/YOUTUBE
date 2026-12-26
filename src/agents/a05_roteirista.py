@@ -104,10 +104,12 @@ A voz explica; a tela mostra. Texto na tela é rótulo, nunca frase.
 Tipos:
 - "foto": a imagem de "broll" em tela cheia, até {direcao.MAX_FOTO} palavras no ar. "texto" é uma chamada de 1 a 3 palavras em letra
   gigante e "titulo", uma linha menor; use os dois vazios na maioria das fotos.
-  Foto genérica (sala, notebook, prédio, calculadora) dá lugar a uma animação do canal, que mostra a ação narrada:
-  comece "broll" com "animação:nome|" e deixe a foto como reserva. Nomes: {", ".join(cenas_proprias.CENAS)}.
-  A mesma animação só volta depois de 15 cenas. Pelo menos metade do vídeo, e de cada Short, tem de ser imagem nossa.
-  Jogo: em "broll", nunca peça gameplay, trailer ou captura; use as animações, mapa próprio e foto do lugar ou objeto real.
+  O público quer ver o assunto de verdade: ao menos 60% do vídeo, e de cada Short, é foto, vídeo ou tela real, a começar pela primeira cena.
+  Peça a coisa, o lugar ou o objeto exato de que a voz fala; sala, notebook e prédio qualquer não servem.
+  Animação do canal só explica ou resume o que a imagem real mostrou: comece "broll" com "animação:nome|" e deixe a foto como reserva.
+  Nomes: {", ".join(cenas_proprias.CENAS)}. A mesma animação só volta depois de 15 cenas.
+  Jogo: use "oficial:nome", com os trechos oficiais que o pedido lista, cada um uma vez só e até 8 segundos, com a voz comentando o que aparece.
+  Nunca peça gameplay, trailer ou captura de outra origem.
 - "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
   de 0 a 1, aproxima uma parte; vazio mostra a tela inteira. "unidade" diz o que é: "Dados de exemplo", "Tela do site tal, tradução nossa"
   (imagem do site da própria empresa, poucos segundos) ou "Jogabilidade própria: editora".
@@ -163,7 +165,7 @@ def executar(ctx, entrada):
     pedido, motivos = base, []
     for _ in range(3):
         r = llm.gerar_json(ctx, SISTEMA, pedido, ESQUEMA, rotulo="a05_roteirista")
-        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + gates.molde(r, plano) + direcao.autoria(r, v.get("imagem_propria_min", 0))
+        motivos = gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], entrada.get("telas")) + gates.historia(r) + gates.molde(r, plano) + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
         motivos = motivos or [f"fora do assunto: {x}" for x in revisar(ctx, r)]
         if not motivos:
             return r
