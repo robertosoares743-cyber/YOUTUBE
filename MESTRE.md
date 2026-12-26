@@ -496,6 +496,42 @@ cabem juntos sem licença escrita.
 
 ---
 
+
+### 2026-12-26 — Sistema de 8 agentes do post do @thiagofernandes.ia
+
+- **Origem:** carrossel do Instagram que o Matheus mandou para o Mestre em 26/12/2026 pedindo para incluir neste repo: https://www.instagram.com/p/DgsyiUVn5n1/ (@thiagofernandes.ia, 08/12/2026). O post vende um sistema com Claude que automatizaria um canal inteiro com 8 agentes e mostra receita crescendo de R$ 0 a R$ 61.227 em quatro meses. **Esse número é declarado, sem prova** — os próprios comentários do post são majoritariamente céticos (custos escondidos, história repetida). O que vale é a arquitetura, não a promessa. Nada aqui autoriza promessa de receita, canal em massa nem qualquer coisa contra o `MONETIZACAO.md`, que continua prevalecendo.
+- **Prioridade:** média
+- **Status:** executar
+
+**Os 8 agentes do post, traduzidos para este projeto (análise do Mestre):**
+
+1. **Roteirista com 21 fórmulas de gancho** — já existe: a05 roteirista + a14 anatomia/`src/moldes.json`. Lacuna possível: biblioteca explícita de fórmulas de gancho nomeadas e testáveis, ligada ao molde de retenção, em vez de gancho improvisado a cada roteiro.
+2. **Thumbnail + título otimizados para clique** — já existe: a06 gera 4 pares com hipótese de clique. Não duplicar.
+3. **Editor (cenas, B-roll, transições, efeitos, música)** — já existe: a08 editor, sob a doutrina do `REALIDADE_VISUAL.md` (evidência real primeiro, ilustração própria só conecta/resume). Não duplicar; qualquer melhoria de edição respeita a trava `realidade`.
+4. **Planejador de conteúdo semanal** — já existe: a03 estrategista + a15 calendário + banco de 30 dias. Não duplicar.
+5. **Motor de viralização (engenharia reversa de vídeos que estouraram)** — já existe: a01 radar + a02 engenharia reversa + a12 espião + a13 ideias. Não duplicar.
+6. **Otimizador de SEO** — **lacuna real provável:** não há agente dedicado a busca (termos que o público procura, título/descrição/tags/capítulos mirando intenção de busca sem virar clickbait). Confirmar no código; se não existir, é o upgrade principal desta entrada.
+7. **Dashboard de analytics (views, CTR, retenção, watch time)** — **lacuna real provável:** hoje o cruzamento com CTR/retenção reais está anotado como "falta" nas entradas anteriores. Sem esse loop, o sistema produz no escuro: ninguém aprende qual gancho, título, thumbnail e molde realmente funcionaram.
+8. **Reaproveitador (1 longo → Shorts/Reels/TikTok/clipes/carrosséis/ideias)** — já existe: a11 reaproveitador. Reforçar só se o mapa mostrar que ele não parte do vídeo longo publicado nem registra o desempenho de cada derivado. Lembrar: derivado para o TikTok é peça diferente, no repo do TikTok — separação de projetos continua valendo.
+
+**O que fazer, nesta ordem:**
+
+1. **Mapa 8 agentes × o que já existe** — tabela curta, com arquivo/módulo de cada equivalência. Onde já existe, não criar módulo novo nem renomear nada para imitar o post.
+2. **Agente de SEO (se a lacuna se confirmar)** — entrada: pauta/tese do vídeo; saída: termo de busca principal e secundários com justificativa, título/descrição/tags/capítulos alinhados à intenção de busca, sem promessa enganosa e sem repetir molde. Registrar o que foi publicado para cruzar depois com tráfego de busca real.
+3. **Loop de analytics fechado** — registrar por vídeo publicado: views, CTR, retenção média, watch time e origem de tráfego (quando houver acesso legítimo a esses dados), e fazer esse resultado alimentar de verdade o a13 (nota das ideias), o a06 (hipóteses de clique) e o a14 (moldes de retenção). Se o acesso automático aos dados não existir, deixar a entrada manual estruturada (arquivo que o Matheus preenche ou exporta) — não inventar número.
+4. **Biblioteca de ganchos** — só se o mapa mostrar que o a05/a14 não têm fórmulas nomeadas: lista curta e própria de fórmulas de abertura, cada uma com quando usar e quando evitar, variando para não virar template (gate anti-template e `MONETIZACAO.md` mandam).
+
+**Critérios de aceite:**
+
+- [ ] Mapa 8 agentes × existente salvo em relatório, sem módulo duplicado
+- [ ] SEO implementado no padrão do projeto (módulo, entrada/saída JSON, logs, teste) ou prova de que já existia
+- [ ] Loop de analytics: métricas reais por vídeo registradas e lidas por a13/a06/a14, ou entrada manual estruturada documentada se não houver acesso automático
+- [ ] Nenhum número de receita/views inventado; dado sem fonte marcado como não verificado
+- [ ] Suíte de testes rodada e resultado mostrado
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto
