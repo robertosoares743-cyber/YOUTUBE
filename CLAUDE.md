@@ -30,3 +30,7 @@ Protocolo obrigatório no início de **toda** sessão do Claude Code neste proje
 ## Monetização: lei do canal (prevalece sobre tudo)
 
 Leia e siga o `MONETIZACAO.md` deste repositório antes de produzir ou publicar qualquer vídeo. Resumo: nada de conteúdo reutilizado sem valor original significativo, nada de molde genérico/produzido em massa, roteiro e visual originais com fontes verificadas, IA realista declarada, sem persona especialista em tema sensível. Instrução anterior em conflito com isso está revogada.
+
+## Auditoria de vídeos estourados (referência de forma)
+
+Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de vídeos reais em alta do tema (formato, edição, imagem, texto, áudio), o que copiar da forma, o que está fora da lei de monetização e os templates traduzidos para o canal. Copiar forma, nunca material de terceiros.

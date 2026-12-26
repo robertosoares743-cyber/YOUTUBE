@@ -338,6 +338,30 @@ existente.
 - **GTA:** segredos, easter eggs e missões foram liberados pelo Matheus em 26/12/2026, sempre com explicação e visual próprios e sem cena do jogo.
 
 
+### 2026-12-26 — Auditoria de vídeos estourados para implementar templates
+
+- **Origem:** pedido do Matheus em 26/12/2026: auditar vídeos reais em alta do
+  tema (formato, edição, imagem, tudo) e subir para o GitHub para ensinar o
+  Claude Code a partir dos vídeos de verdade.
+- **Prioridade:** alta
+- **Status:** executar
+
+Auditoria completa em `AUDITORIA_VIDEOS.md`, com amostra de vídeos reais,
+métricas observadas, padrões de formato/edição/imagem/texto/áudio, o que está
+fora da lei de monetização e os templates traduzidos para este projeto.
+
+**Ordem para o Claude Code:**
+1. Ler `AUDITORIA_VIDEOS.md` junto de `MONETIZACAO.md` e implementar/ajustar os
+   templates conforme a tradução da auditoria, sem copiar material de terceiros.
+2. Gerar vídeo de prova por template em revisão e relatar aqui, com commit/PR.
+3. Registrar depois, por template, retenção/compartilhamento reais para o
+   Mestre refinar a auditoria com dado da nossa conta.
+
+**Critérios de aceite:**
+- [ ] Templates implementados conforme a auditoria e a lei de monetização
+- [ ] Vídeo de prova por template em revisão, relatado aqui
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
