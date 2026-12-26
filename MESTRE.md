@@ -293,7 +293,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [x] Auditoria dos vídeos já postados registrada aqui, com risco por vídeo
 - [x] Gate de copyright implementado e testado no pipeline
 - [ ] Calendário corrigido registrado como artefato dos agentes
-- [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
+- [x] Dry-run do primeiro vídeo corrigido aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
 **Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` já foi ajustado. O status da entrada não mudou.
@@ -302,7 +302,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Auditoria:** nenhum vídeo de GTA VI foi publicado até agora. Os dois da fila (portal e carros escondidos) não têm cena do jogo, trailer, captura nem música. Usam mapas e animações próprios e fotos licenciadas de carros e lugares reais. Risco que resta: são segredos e easter eggs, tema que o Matheus liberou.
 - **Trava:** `gates.direitos`, commit `4371643`, com teste.
-- **Falta:** o primeiro vídeo no ângulo de negócios, que está no calendário como "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?".
+- **Primeiro vídeo no ângulo de negócios:** "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?", com 3 Shorts, montado e aprovado em dry-run nas travas (inclusive a de direitos). 47 fatos com link, valores divergentes mostrados lado a lado, preço no Brasil em horas de salário mínimo, nenhuma imagem do jogo.
+- **Falta:** publicar. O YouTube está limitando os envios do canal até a verificação da conta terminar.
 
 ### 2026-12-26 — CORREÇÃO DE MONETIZAÇÃO: lei única do canal
 
@@ -385,14 +386,15 @@ fora da lei de monetização e os templates traduzidos para este projeto.
 **Andamento (Claude Code, sessão de vídeos, 26/12/2026):**
 
 - **Pronto:** cor fixa por empresa nos gráficos de comparação (`animacao.cor_do_lado`), legenda dos Shorts com a palavra falada em destaque, um dado por tela com a fonte, uma tese só por vídeo e final com pergunta específica.
-- **Falta:** os formatos placar comparativo, corrida em gráfico, demonstração verificada, tese direta e série numerada, com um vídeo de prova de cada.
+- **Pronto (26/12/2026):** corrida em gráfico. No roteiro, `barras_h` com `acao: "corrida"`: todas as barras largam juntas, no mesmo passo, e a menor para antes. Vídeo de prova: "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?".
+- **Falta:** os formatos placar comparativo, demonstração verificada, tese direta e série numerada, com um vídeo de prova de cada.
 
 
 ### 2026-12-26 — Banco de 30 dias e nova cadência padrão
 
 - **Origem:** ordem do Matheus em 26/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** executar (em andamento desde 26/12/2026)
 
 Criado `BANCO_30_DIAS.md` neste repositório com a cadência padrão de 1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts),
 grade/temas dos 30 dias, regras de fura-fila por estouro do dia e de tema
@@ -410,7 +412,15 @@ como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
 **Critérios de aceite:**
 - [ ] Cadência rodando a partir do banco
 - [ ] Itens marcados e métricas registradas
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Status desta entrada atualizado aqui, com commit/PR
+
+**Andamento (Claude Code, 26/12/2026):**
+
+- **Fila:** o banco virou a ordem oficial. O estado de cada peça está em "Execução", no fim do `BANCO_30_DIAS.md`.
+- **Folga:** 5 vídeos longos e 15 Shorts prontos, contra a meta de 3 dias. Os dias 1 e 2 do banco já têm vídeo.
+- **Publicação:** nada subiu ainda. O YouTube recusou novos envios hoje por limite diário; a próxima tentativa é em 27/12. O agendamento automático segue desligado por decisão do Matheus.
+- **Títulos dos Shorts:** as três frases que se repetem nos 30 dias foram tratadas como ângulo, não como título. Usadas ao pé da letra, criariam 90 Shorts no mesmo molde, que o `MONETIZACAO.md` proíbe.
+- **Falta:** publicar, registrar link e data, e medir retenção, CTR, conclusão e compartilhamento.
 
 ---
 

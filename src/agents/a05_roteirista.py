@@ -8,7 +8,7 @@ from ..ganchos import GANCHOS
 from ..variacao import RITMOS
 
 VISUAL = llm.obj(
-    trecho=llm.TXT, tipo={"type": "string", "enum": direcao.TIPOS}, acao={"type": "string", "enum": ["", *ACOES]},
+    trecho=llm.TXT, tipo={"type": "string", "enum": direcao.TIPOS}, acao={"type": "string", "enum": ["", *ACOES, "corrida"]},
     titulo=llm.TXT, texto=llm.TXT, icones=llm.lista(llm.TXT), unidade=llm.TXT, rotulos=llm.lista(llm.TXT),
     series=llm.lista(llm.obj(nome=llm.TXT, valores=llm.lista(llm.NUM))),
     eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
@@ -118,7 +118,8 @@ Tipos:
   quebra (1 que racha), aperta (centro e os 2 que pressionam), lista (2 a 5 "rotulos", um ícone para cada).
 - "numero": número em "texto", legenda em "titulo", 1 ícone; "acao" sobe, cai ou vazia.
   Parte de um todo em "%" fica com "acao" vazia e vira anel que se enche; variação em "%" usa sobe ou cai.
-- "barras" (3D; "acao": "entra" vira pilhas de moedas), "barras_h", "linha": "rotulos", "series" e "unidade" (ex.: "R$ bilhões", "%").
+- "barras" (3D; "acao": "entra" vira pilhas de moedas), "barras_h" ("acao": "corrida" solta todas as barras juntas, no mesmo passo,
+  e a menor para antes: use para comparar recordes ou rivais), "linha": "rotulos", "series" e "unidade" (ex.: "R$ bilhões", "%").
 - "grade": parte de um total. Uma série [parte, total], dois rótulos ("lojas fechadas", "que existiam em junho"), 1 ícone,
   "unidade" no plural; "acao" cai apaga a parte.
 - "linha_tempo": "rotulos" (datas), "eventos" e 1 ícone para cada; de 2 a 5 pontos.

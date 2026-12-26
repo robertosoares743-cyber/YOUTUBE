@@ -20,7 +20,8 @@ from .fontes import arquivo
 TINTA, TINTA2, BOM, RUIM = "#f4f6f8", "#b9c2cc", "#35c27a", "#ff5a5f"
 SERIES = ["#338ced", "#e76624", "#00a888"]
 LADOS = [(r"claude|anthropic", "#e8734a"), (r"chatgpt|openai|\bgpt", "#12a884"), (r"copilot|microsoft", "#338ced"), (r"\bpix\b", "#17b8a6"), (r"cart(ão|ões)|crédito", "#e0568f"),
-         (r"fednow", "#338ced")]  # numa comparação, cada lado tem sempre a mesma cor
+         (r"fednow", "#338ced"), (r"\bgta (vi|6)\b", "#ff5fa8"), (r"\bgta (v|5)\b", "#35c0e8"), (r"vingadores", "#8f6bff"),
+         (r"\blojas\b", "#ff7a4d"), (r"take-two", "#ffc93c")]  # numa comparação, cada lado tem sempre a mesma cor
 ICONES = json.loads((Path(__file__).parent / "icones.json").read_text(encoding="utf-8"))
 BRASIL = json.loads((Path(__file__).parent / "brasil.json").read_text(encoding="utf-8"))  # malha do IBGE
 PROPRIOS = ("moeda-real", "carne", "geladeira", "fogao", "loja", "aplicativo", "maquininha", "turbina-eolica", "torre-energia", "plataforma-petroleo")
@@ -314,6 +315,12 @@ def casas_de(x, todos=()):
     """Casas decimais para escrever `x`: as que ele tem (até 2); os vizinhos inteiros de um gráfico acompanham com uma."""
     q = lambda y: len(f"{abs(y):.2f}".rstrip("0").partition(".")[2])
     return max(q(x), 1 if any(q(y) for y in todos) else 0)
+
+
+def casas_do_valor(v, x, todos):
+    """Preço em reais se escreve com os centavos: R$ 449,90, e não 449,9. Milhões e bilhões seguem curtos."""
+    n = casas_de(x, todos)
+    return 2 if n and re.match(r"R\$(?!\s*(mil|bi|tri))", v["unidade"]) else n
 
 
 def escrever(v, casas=0):
@@ -1061,8 +1068,10 @@ class Palco:
         n, mx = len(s), max(map(abs, s)) or 1
         alt, xb = (y1 - y0) / n, x0 + (x1 - x0) * (.24 if not self.alto else .0)
         ic, cores = v.get("icones") or [], cores_das_barras(v, self.destaque)
-        for i, (r, x, q) in enumerate(zip(v["rotulos"], s, self.etapas(n, d, .4))):
-            p, y = suave(prog(t, q, 1.0)), y0 + alt * i
+        corrida = v.get("acao") == "corrida"  # todas largam juntas, no mesmo passo; quem tem menos para antes
+        passo = mx * prog(t, .5, max(1.5, d * .6)) ** 1.5
+        for i, (r, x, q) in enumerate(zip(v["rotulos"], s, [.3] * n if corrida else self.etapas(n, d, .4))):
+            p, y = min(1, passo / max(abs(x), 1e-9)) if corrida else suave(prog(t, q, 1.0)), y0 + alt * i
             w = (x1 - xb) * .84 * abs(x) / mx * p
             topo, esp = (y + alt * .16, alt * .60) if not self.alto else (y + alt * .40, alt * .44)
             if self.alto:
@@ -1074,7 +1083,7 @@ class Palco:
                 self.c.drawRoundRect(skia.Rect.MakeXYWH(xb, topo, w, esp), 16 * u, 16 * u, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(xb, 0), (xb + w, 0)], [cor(mescla(h, "#000000", .2)).toColor(), cor(mescla(h, "#ffffff", .2)).toColor()])))
             if ic:
                 self.icone(ic[i % len(ic)], xb + w - 60 * u, topo + esp / 2, min(esp * .85, 150 * u) * min(1, p * 1.2))
-            self.escrita(escrever(x * p, casas_de(x, s)) + self._suf(v), xb + w + 22 * u, topo + esp / 2 + 20 * u, 58 * u, TINTA, prog(t, q, .3), True, "e")
+            self.escrita(escrever(x * p, casas_do_valor(v, x, s)) + self._suf(v), xb + w + 22 * u, topo + esp / 2 + 20 * u, 58 * u, TINTA, prog(t, q, .3), True, "e")
 
     def linha(self, v, t, d):
         x0, y0, x1, y1 = self._quadro_grafico(v, t)
@@ -1110,7 +1119,7 @@ class Palco:
                     self.c.drawCircle(px, py, 15 * u * e, tinta(TINTA))
                     self.c.drawCircle(px, py, 9 * u * e, tinta(h))
                     if len(v["series"]) == 1:
-                        self.escrita(escrever(s["valores"][i], casas_de(s["valores"][i], vals)) + self._suf(v), px, py - 34 * u, max(1, 44 * u * e))
+                        self.escrita(escrever(s["valores"][i], casas_do_valor(v, s["valores"][i], vals)) + self._suf(v), px, py - 34 * u, max(1, 44 * u * e))
             self.luz(*fim, 120 * u * (1 + .15 * math.sin(t * 7)), .9)
             self.c.drawCircle(*fim, 20 * u, tinta("#ffffff"))
 
@@ -1248,7 +1257,7 @@ class Palco:
                 continue
             a = alt(val, i)
             px, py, _ = ver(x, a, -.1)
-            texto = ("-" if val < 0 else "") + escrever(abs(val) * suave(prog(t, quando[i], 1.0)), casas_de(val, vals)) + self._suf(v)
+            texto = ("-" if val < 0 else "") + escrever(abs(val) * suave(prog(t, quando[i], 1.0)), casas_do_valor(v, val, vals)) + self._suf(v)
             self.escrita(texto, px, py - 26 * u if val >= 0 else py + tam + 8 * u, tam, TINTA, p)
         for i, r in enumerate(v["rotulos"]):
             px, py, s = ver((i - (n - 1) / 2) * vao, 0, -1.3)

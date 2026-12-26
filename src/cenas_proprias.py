@@ -412,8 +412,115 @@ def placa(c, W, H, t):
     n = int(S((t - .5) / 1.1) * 7 + .01); txt(c, "HAD YOU"[:n], cx, cy + u * .075, u * .2, "#1d3f8a", f=mono); e = E((t - 2.2) / .4); e and txt(c, "“te peguei”", cx, cy + h / 2 + u * .13, u * .075, "#ffd34d", e)
 
 
+def calendario(c, W, H, t):
+    fundo(c, W, H, "#1a0f3a", "#7a2a6a"); u = min(W, H); cx, cy = W / 2, H * (.46 if W > H else .38); w, h = u * .62, u * .58; meses = ("JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO"); f = min(5., t / .75); n = int(f); q = E((f - n - .55) / .45) if n < 5 else 0
+    bloco(c, cx - w / 2 + u * .012, cy - h / 2 + u * .02, w, h, u * .03, P("#000000", .35)); bloco(c, cx - w / 2, cy - h / 2, w, h, u * .03, P("#ffffff")); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx - w / 2, cy - h / 2, w, h), u * .03, u * .03), True); c.drawRect(skia.Rect.MakeXYWH(cx - w / 2, cy - h / 2, w, h * .26), P("#e83e6b")); c.restore()
+    txt(c, meses[n], cx, cy - h * .315, u * .072, "#ffffff", 1 - q); dias = (30, 31, 31, 30, 31, 30)[n]
+    for d in range(dias):
+        x, y = cx - w * .40 + d % 7 * w * .133, cy - h * .13 + d // 7 * h * .125; marcado = (n == 0 and d >= 24) or 0 < n < 5 or (n == 5 and d < 19); a = E((t - .15 - (0 if n else (d - 24) * .06)) / .2) if marcado else 0
+        a and c.drawCircle(x, y - u * .010, u * .030, P("#ffd34d", a * (1 - q))); txt(c, str(d + 1), x, y, u * .030, "#2a1a4a", (1 - q) * (1 if marcado else .45))
+    for k in (-.3, .3): bloco(c, cx + k * w - u * .012, cy - h / 2 - u * .04, u * .024, u * .08, u * .012, P("#c9cfe0"))
+    e = E((t - 4.1) / .4)
+    if e: x, y = cx - w * .40 + 4 * w * .133, cy - h * .13 + 2 * h * .125 - u * .010; c.drawCircle(x, y, u * .042 * (1.5 - .5 * e), traco("#e83e6b", u * .009, e)); txt(c, "Lançamento", cx, cy + h / 2 + u * .10, u * .066, "#ffffff", e)
+
+
+def caixa(c, W, H, t):
+    fundo(c, W, H, "#0c1c3a", "#2a5a9a"); u = min(W, H); cx, cy = W / 2, H * (.47 if W > H else .39); q = E((t - .7) / .9); w, h = u * .42, u * .56
+    x = cx - w / 2; bloco(c, x, cy - h / 2, w, h, u * .02, P("#1f6fd0")); bloco(c, x + u * .02, cy - h / 2 + u * .02, w - u * .04, h - u * .04, u * .012, P("#eef3fb"))
+    k = E((t - 1.7) / .35)
+    if q > .5:
+        p = skia.Paint(Color4f=C("#9aa6bd", (q - .5) * 2 * (1 - .4 * k)), Style=skia.Paint.kStroke_Style, StrokeWidth=u * .006, PathEffect=skia.DashPathEffect.Make([u * .018, u * .014], 0), AntiAlias=True); c.drawCircle(x + w / 2, cy - h * .16, u * .125, p); txt(c, "sem disco", x + w / 2, cy - h * .145, u * .036, "#6a7690", (q - .5) * 2)
+    if k: yy = cy + h * .13 + (1 - k) * u * .05; bloco(c, x + w * .10, yy, w * .80, h * .24, u * .014, P("#ffd34d", k)); txt(c, "CÓDIGO", x + w / 2, yy + h * .085, u * .034, "#3a2a10", k); txt(c, "XXXX-XXXX", x + w / 2, yy + h * .18, u * .048, "#3a2a10", k, mono)
+    if q < 1: c.save(); c.translate(x, 0); c.scale(max(.02, 1 - q), 1); bloco(c, 0, cy - h / 2, w, h, u * .02, grad((0, cy - h / 2), (w, cy + h / 2), ["#ff5fa8", "#7a3df0"])); c.drawCircle(w / 2, cy + h * .02, u * .11, P("#ffd98a")); [c.drawRect(skia.Rect.MakeXYWH(w * .1, cy + h * (.02 + j * .05), w * .8, h * .018), P("#7a3df0")) for j in range(4)]; txt(c, "JOGO NOVO", w / 2, cy - h * .32, u * .052, "#ffffff"); c.restore()
+
+
+def fatia(c, W, H, t):
+    fundo(c, W, H, "#0f2a2a", "#1f7a5a"); u = min(W, H); cx, cy = W * (.36 if W > H else .5), H * (.48 if W > H else .34); R = u * .30; q = E((t - .8) / .7); ang = 108.
+    for ini, var, cor_, d in ((-90 + ang, 360 - ang, "#ffc93c", 0), (-90, ang, "#ff7a4d", q)):
+        m = math.radians(ini + var / 2); dx, dy = math.cos(m) * u * .06 * d, math.sin(m) * u * .06 * d; o = skia.Rect.MakeXYWH(cx + dx - R, cy + dy - R, 2 * R, 2 * R); c.drawArc(o.makeOffset(0, u * .025), ini, var, True, P("#000000", .28)); c.drawArc(o, ini, var, True, P(cor_)); o.inset(R * .12, R * .12); c.drawArc(o, ini + 3, var - 6, False, traco("#ffffff", u * .006, .5)); txt(c, "$", cx + dx + math.cos(m) * R * .55, cy + dy + math.sin(m) * R * .55 + u * .035, u * .11, "#5a3a08")
+    for n, (s, sub, h_) in enumerate((("Lojas", "Sony, Microsoft e outras", "#ff7a4d"), ("Editora", "Take-Two", "#ffc93c"))):
+        a = E((t - 1.4 - n * .5) / .3); x, y = (W * .60, H * (.38 + n * .20)) if W > H else (W * .20, H * (.60 + n * .085))
+        if a: c.drawCircle(x, y - u * .02, u * .028, P(h_, a)); esq(c, s, x + u * .055, y, u * .066, "#ffffff", a); esq(c, sub, x + u * .055, y + u * .052, u * .036, "#d8f0e6", a)
+
+
+def cinema(c, W, H, t):
+    fundo(c, W, H, "#0a0612", "#241030"); u = min(W, H); cx = W / 2; w = min(W * .82, u * 1.25); h = w * .46; y = H * (.12 if W > H else .20); c.drawRect(skia.Rect.MakeXYWH(cx - w / 2, y, w, h), brilho("#9fc4ff", .5, u * .06)); c.drawRect(skia.Rect.MakeXYWH(cx - w / 2, y, w, h), grad((0, y), (0, y + h), ["#2a4aa0", "#e8734a"])); c.save(); c.clipRect(skia.Rect.MakeXYWH(cx - w / 2, y, w, h)); rn = random.Random(4)
+    for k in range(40): a = rn.random() * 6.283; r = (rn.random() + t * .35) % 1; x0, y0 = cx + math.cos(a) * r * w * .6, y + h * .5 + math.sin(a) * r * h * .8; c.drawLine(x0, y0, x0 + math.cos(a) * u * .05 * r, y0 + math.sin(a) * u * .05 * r, traco("#fff2c4", u * .005, r))
+    txt(c, "ESTREIA", cx, y + h * .60, h * .27 * (1 + .03 * math.sin(t * 2)), "#ffffff", 1, tf, "#ffc93c"); c.restore(); rn = random.Random(9); passo = u * .125
+    for f in range(4 if W > H else 6):
+        yy = y + h + u * (.11 + f * .115); n = int(W / passo) + 2
+        for k in range(n):
+            x = (k - .5 * (f % 2)) * passo; dy = math.sin(t * 2.4 + rn.random() * 6) * u * .004; h_ = ("#2a1a3a", "#231532", "#1c1029", "#150b20", "#100818", "#0b0511")[f]; c.drawCircle(x, yy + dy, u * .036, P(h_)); bloco(c, x - u * .052, yy + u * .038 + dy, u * .104, u * .16, u * .03, P(h_))
+
+
+def controle(c, W, H, t):
+    fundo(c, W, H, "#150a35", "#4a1f8a"); u = min(W, H); cx, cy = W / 2, H * (.47 if W > H else .40)
+    for k in range(4): r = ((t * .35 + k / 4) % 1); c.drawCircle(cx, cy, u * (.22 + r * .55), traco(("#ff4fb0", "#35e0ff")[k % 2], u * .008, (1 - r) * .6))
+    c.save(); c.translate(cx, cy + math.sin(t * 2) * u * .012); c.rotate(math.sin(t * 1.3) * 4); z = u * .86; k = skia.Path(); k.moveTo(-.28, -.20); k.cubicTo(-.12, -.26, .12, -.26, .28, -.20); k.cubicTo(.42, -.14, .50, .14, .46, .26); k.cubicTo(.42, .34, .32, .30, .24, .14); k.quadTo(0, .10, -.24, .14); k.cubicTo(-.32, .30, -.42, .34, -.46, .26); k.cubicTo(-.50, .14, -.42, -.14, -.28, -.20); k.close(); k.transform(skia.Matrix.Scale(z, z)); c.drawPath(k, brilho("#000000", .5, u * .03)); c.drawPath(k, P("#f4f5fb"))
+    bloco(c, -.30 * z, -.085 * z, .15 * z, .05 * z, u * .008, P("#2a2f45")); bloco(c, -.25 * z, -.135 * z, .05 * z, .15 * z, u * .008, P("#2a2f45"))
+    for n, (a, b, h_) in enumerate(((.225, -.13, "#2fc38a"), (.29, -.06, "#e83e6b"), (.225, .01, "#35a0ff"), (.16, -.06, "#ffb03a"))): p = 1 - .18 * (math.sin(t * 5 - n * 1.57) > .85); c.drawCircle(a * z, b * z, .032 * z * p, P(h_))
+    for a in (-.115, .115): c.drawCircle(a * z, .055 * z, .062 * z, P("#2a2f45")); c.drawCircle(a * z + math.cos(t * 2.2 + a) * .014 * z, .055 * z + math.sin(t * 2.2 + a) * .014 * z, .042 * z, P("#4a5070"))
+    bloco(c, -.09 * z, -.17 * z, .18 * z, .10 * z, u * .012, P("#35e0ff", .55 + .25 * math.sin(t * 3))); c.restore()
+
+
+def fila(c, W, H, t):
+    u, hz = ceu(c, W, H, ["#0b0524", "#3a1066", "#d1387f"], hz=H * (.80 if W > H else .62)); c.drawRect(skia.Rect.MakeLTRB(0, hz, W, H), P("#120a26")); lw = u * .62; x0 = W - lw - u * .04; y0 = hz - u * .50; bloco(c, x0, y0, lw, u * .50, u * .012, P("#2e1660")); bloco(c, x0 + u * .05, y0 + u * .17, lw * .50, u * .24, u * .008, P("#ffe2a0")); bloco(c, x0 + lw * .68, y0 + u * .17, lw * .22, u * .33, u * .008, P("#ffd0a0"))
+    for k, h_ in enumerate(("#ff4fb0", "#35e0ff", "#ffc93c")): bloco(c, x0 + u * (.075 + k * .09), y0 + u * .22, u * .065, u * .10, u * .006, P(h_))
+    p = .8 + .2 * math.sin(t * 7); txt(c, "GAMES", x0 + lw / 2, y0 + u * .12, u * .095, "#ffffff", 1, tf, "#ff4fb0"); c.drawRoundRect(skia.Rect.MakeXYWH(x0 + u * .06, y0 + u * .025, lw - u * .12, u * .12), u * .02, u * .02, traco("#ff4fb0", u * .006, p)); passo = u * .135; anda = E((t % 2.) / .7) * passo; rn = random.Random(5); n = int((x0 + lw * .7) / passo) + 2; cores = ("#35a0ff", "#ffb03a", "#2fc38a", "#e83e6b", "#8f6bff", "#ff6ec7", "#7fd0f2"); f = int(t // 2)
+    for k in range(n):
+        x = x0 + lw * .70 - (k + 1) * passo + anda; i = k + f; r = random.Random(i); h = u * (.25 + r.random() * .05); b = abs(math.sin(t * 9 + i)) * u * .008 if (t % 2.) < .7 else 0; bloco(c, x - u * .038, hz - h * .72 - b + u * .02, u * .076, h * .50, u * .03, P(cores[i % 7])); c.drawCircle(x, hz - h * .86 - b + u * .015, u * .033, P(("#f0c8a0", "#b07848", "#7a4a2a")[r.randrange(3)])); [c.drawLine(x + a * u, hz - h * .26 - b, x + a * u * 1.1, hz + u * .012, traco("#1a1030", u * .024)) for a in (-.017, .017)]
+
+
+def compra(c, W, H, t):
+    fundo(c, W, H, "#1a0f3a", "#a02a6a"); u, x, y, w, h = celular(c, W, H); cx = x + w / 2; bloco(c, x + w * .16, y + h * .10, w * .68, h * .36, u * .02, grad((x, y + h * .1), (x + w, y + h * .46), ["#ff5fa8", "#7a3df0"])); c.drawCircle(cx, y + h * .27, u * .075, P("#ffd98a")); [c.drawRect(skia.Rect.MakeXYWH(x + w * .16, y + h * (.28 + j * .045), w * .68, h * .016), P("#7a3df0")) for j in range(4)]; txt(c, "Pré-venda", cx, y + h * .55, u * .046, "#26304f"); txt(c, "R$ 449,90", cx, y + h * .645, u * .070, "#26304f"); a = 1 - .06 * math.exp(-((t - 1.6) / .12) ** 2); q = E((t - 1.75) / .25); bw = w * .76 * a; bloco(c, cx - bw / 2, y + h * .74, bw, h * .115 * a, u * .03, P("#19c39c" if q > .5 else "#e83e6b")); txt(c, "Reservado" if q > .5 else "Comprar", cx, y + h * .815, u * .048, "#ffffff")
+    k = E((t - .5) / .9); dx, dy = cx + (1 - k) * u * .5, y + h * .82 + (1 - k) * u * .3; q < 1 and (c.drawCircle(dx, dy, u * .036, P("#ffffff", .55 * (1 - q))), c.drawCircle(dx, dy, u * .036, traco("#26304f", u * .005, 1 - q)))
+
+
+def bolsa(c, W, H, t):
+    fundo(c, W, H, "#0a1626", "#163a5a"); u = min(W, H); x0, x1 = W * .10, W * .90; ym = H * (.40 if W > H else .34); [c.drawLine(x0, H * .16 + k * u * .13, x1, H * .16 + k * u * .13, traco("#ffffff", u * .002, .14)) for k in range(6 if W > H else 8)]; rn = random.Random(8); pts = []; v = 0.
+    for k in range(61): v = 0. if k == 0 else v; alvo = (0. if k < 20 else -4. * min(1, (k - 20) / 14) if k < 40 else -4. + 2.7 * min(1, (k - 40) / 14)); pts.append((x0 + (x1 - x0) * k / 60, ym - alvo * u * .072 + rn.uniform(-1, 1) * u * .010))
+    f = S((t - .2) / 3.) * 60; n = int(f)
+    for k in range(n): (a, b), (d, e) = pts[k], pts[k + 1]; c.drawLine(a, b, d, e, traco("#ff5a6a" if 20 <= k < 40 else "#2fd38a" if k >= 40 else "#9fc4ff", u * .012))
+    c.drawCircle(*pts[n], u * .020, P("#ffffff")); y = ym + u * .42
+    for m, (s, sub, h_, q) in enumerate((("quase −4%", "dia do lançamento", "#ff5a6a", E((t - 1.9) / .3)), ("+2,7%", "dia seguinte", "#2fd38a", E((t - 3.) / .3)))): x = W * ((.36, .74) if W > H else (.29, .73))[m]; txt(c, s, x, y, u * .085, h_, q); txt(c, sub, x, y + u * .06, u * .040, "#ffffff", q)
+
+
+def online(c, W, H, t):
+    fundo(c, W, H, "#0a0f35", "#2a2a8a"); u = min(W, H); cx, cy = W / 2, H * (.43 if W > H else .38); R = u * .25; c.drawCircle(cx, cy, R, brilho("#35a0ff", .6, u * .05)); c.drawCircle(cx, cy, R, grad((cx - R, cy - R), (cx + R, cy + R), ["#3aa0e8", "#1a3a9a"]))
+    for k in range(4): a = math.cos(t * .5 + k * math.pi / 4); c.drawOval(skia.Rect.MakeLTRB(cx - R * abs(a), cy - R, cx + R * abs(a), cy + R), traco("#bfe4ff", u * .004, .6))
+    for k in (-.5, 0, .5): b = R * math.sqrt(1 - k * k); c.drawLine(cx - b, cy + k * R, cx + b, cy + k * R, traco("#bfe4ff", u * .004, .6))
+    for k in range(6): a = k * 1.047 + t * .3; rx, ry = (u * .62, u * .32) if W > H else (u * .38, u * .46); x, y = cx + math.cos(a) * rx, cy + math.sin(a) * ry; c.drawLine(cx + (x - cx) * .5, cy + (y - cy) * .5, x, y, traco("#ffd34d", u * .004, .5)); g = (t * .7 + k * .3) % 1; c.drawCircle(cx + (x - cx) * (.5 + .5 * g), cy + (y - cy) * (.5 + .5 * g), u * .010, P("#ffd34d")); bloco(c, x - u * .058, y - u * .040, u * .116, u * .08, u * .012, P(("#ff6ec7", "#2fc38a", "#ffb03a")[k % 3])); bloco(c, x - u * .046, y - u * .030, u * .092, u * .06, u * .006, P("#0f1540"))
+    txt(c, "Data: ainda sem anúncio", cx, H * (.90 if W > H else .72), u * .058, "#ffffff", E((t - .8) / .4))
+
+
+def estudio(c, W, H, t):
+    fundo(c, W, H, "#141a35", "#3a4a8a"); u = min(W, H); col, lin = (6, 3) if W > H else (3, 6); dx = W / (col + .4); dy = u * .265; y0 = H * (.17 if W > H else .14); n = 0
+    for l in range(lin):
+        for k in range(col):
+            x, y = dx * (k + .7), y0 + l * dy; r = random.Random(l * 9 + k); a = E((t - .1 - n * .07) / .25); n += 1; bloco(c, x - u * .10, y + u * .135, u * .20, u * .016, u * .006, P("#8a6a4a")); bloco(c, x - u * .080, y - u * .005, u * .16, u * .105, u * .010, P("#0b1030")); bloco(c, x - u * .072, y + u * .003, u * .144, u * .089, u * .005, P(("#ff5fa8", "#35c0e8", "#ffb25a", "#7a5af0", "#2fc38a")[r.randrange(5)], a)); c.drawRect(skia.Rect.MakeXYWH(x - u * .01, y + u * .10, u * .02, u * .036), P("#0b1030"))
+            for j in range(3): b = u * (.05 + .07 * (.5 + .5 * math.sin(t * 2.2 + r.random() * 6 + j))); c.drawRect(skia.Rect.MakeXYWH(x - u * .062, y + u * (.018 + j * .024), b, u * .010), P("#ffffff", .75 * a))
+            c.drawCircle(x, y + u * .118 + math.sin(t * 2 + n) * u * .002, u * .030, P(("#2a1a14", "#5a3a20", "#1a1420")[r.randrange(3)])); bloco(c, x - u * .045, y + u * .145, u * .09, u * .07, u * .025, P(("#4a6ad0", "#c04a6a", "#3a8a6a")[r.randrange(3)]))
+
+
+def clube(c, W, H, t):
+    fundo(c, W, H, "#0d0424", "#3a0f5a"); u = min(W, H); cx = W / 2; chao = H * (.62 if W > H else .56); gx, gy, R = cx, H * (.20 if W > H else .17), u * .085; cores = ("#ff4fb0", "#35e0ff", "#ffc93c", "#8f6bff")
+    for k in range(6):
+        x = W * (.08 + .168 * k); a = math.sin(t * 1.1 + k * 1.3) * .45; L = H * .95; f = skia.Path(); f.moveTo(x, -u * .02); f.lineTo(x + math.sin(a - .07) * L, math.cos(a - .07) * L); f.lineTo(x + math.sin(a + .07) * L, math.cos(a + .07) * L); f.close(); c.drawPath(f, P(cores[k % 4], .20 + .10 * math.sin(t * 3 + k)))
+    c.drawLine(gx, 0, gx, gy - R, traco("#c9cfe0", u * .004)); c.drawCircle(gx, gy, R * 1.3, brilho("#bfe4ff", .5, u * .04)); c.drawCircle(gx, gy, R, P("#7f8bb0")); c.save(); c.clipPath(skia.Path().addCircle(gx, gy, R), True); rn = random.Random(3)
+    for l in range(8):
+        for k in range(10): z = .35 + .65 * abs(math.sin(t * 2.2 + rn.random() * 6)); c.drawRect(skia.Rect.MakeXYWH(gx - R + (k + (t * .6) % 1 - 1) * R * .25, gy - R + l * R * .25, R * .22, R * .22), P(("#ffffff", "#bfe4ff", "#ffb8e4")[(k + l) % 3], z))
+    c.restore(); pw = min(W * .80, u * 1.1); c.drawRect(skia.Rect.MakeXYWH(cx - pw / 2, chao - u * .05, pw, u * .10), P("#1c0a3a")); c.drawRect(skia.Rect.MakeXYWH(cx - pw / 2, chao - u * .05, pw, u * .008), P("#ff4fb0"))
+    for k in range(16): h = u * (.04 + .15 * abs(math.sin(t * (2.6 + k % 3 * .5) + k * .9))); c.drawRect(skia.Rect.MakeXYWH(cx - pw / 2 + (k + .2) * pw / 16, chao - u * .05 - h, pw / 16 * .6, h), P(cores[k % 4], .85))
+    rn = random.Random(6); passo = u * .13
+    for f in range(4 if W > H else 7):
+        y = chao + u * (.14 + f * .105); h_ = ("#241046", "#1d0c3a", "#160930", "#100624", "#0b041a", "#070212", "#04010c")[f]
+        for k in range(int(W / passo) + 2):
+            x = (k - .5 * (f % 2)) * passo; b = abs(math.sin(t * 4.2 + rn.random() * 1.2)) * u * .022; c.drawCircle(x, y - b, u * .036, P(h_)); bloco(c, x - u * .052, y + u * .036 - b, u * .104, u * .20, u * .03, P(h_))
+            if rn.random() < .30: [c.drawLine(x + a * u * .045, y + u * .06 - b, x + a * u * .062, y - u * .085 - b, traco(h_, u * .020)) for a in (-1, 1)]
+
+
 CENAS={"noite":(8,lambda c,W,H,t:cidade(c,W,H,t,"noite")),"sol":(8,lambda c,W,H,t:cidade(c,W,H,t,"sol")),"retro":(8,lambda c,W,H,t:cidade(c,W,H,t,"retro")),"retron":(8,lambda c,W,H,t:cidade(c,W,H,t,"retron")),"zera":(8,zera),"painel":(8,painel),"botoes":(8,botoes),"codigo":(8,codigo),"garagem":(8,garagem),
-    **{f.__name__:(8,f) for f in (terminal,estoque,tokens,contrato,medidor,cartao,cobranca,pagou,nuvem,confere,rede,torneira,moedas,praia,predios,helicoptero,ovni,registro,destranca,relogio,escudo,vanflutua,vancai,placa)}}
+    **{f.__name__:(8,f) for f in (terminal,estoque,tokens,contrato,medidor,cartao,cobranca,pagou,nuvem,confere,rede,torneira,moedas,praia,predios,helicoptero,ovni,registro,destranca,relogio,escudo,vanflutua,vancai,placa,calendario,caixa,fatia,cinema,controle,fila,compra,bolsa,online,estudio,clube)}}
 def quadro(nome,W,H,t):
     s,fn=CENAS[nome]
     if nome.startswith("retro"):

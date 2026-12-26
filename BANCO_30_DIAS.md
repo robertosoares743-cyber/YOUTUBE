@@ -65,3 +65,19 @@
   gerados; por Short: conclusão e compartilhamento. Formato sem retenção
   sai da rotação e o Mestre refaz o banco com o dado real.
 - Gate de monetização + gate GTA aprovados antes de qualquer publicação.
+
+## Execução (Claude Code)
+
+A tabela acima continua como o plano. Aqui entra o estado real de cada peça. `pronto` quer dizer montado e aprovado nas travas, ainda sem link; `publicado` só entra com link e data.
+
+| Ordem | Dia do banco | Vídeo longo + 3 Shorts | Estado | Link e data |
+|---|---|---|---|---|
+| 1 | tema quente | GTA VI: o portal para a Vice City de 2002 | pronto | |
+| 2 | tema quente | GTA VI: os carros de filme escondidos | pronto | |
+| 3 | 1 (ângulo: empresas) | Por que as empresas pagam mais pelo Claude do que pelo ChatGPT? | pronto | |
+| 4 | fora do banco | Por que o Pix incomoda os Estados Unidos? | pronto | |
+| 5 | 2 | Como GTA 6 vendeu US$ 3,79 bilhões em um dia? | pronto | |
+
+- **Folga:** 5 dias de vídeo longo, acima da meta de 3. O próximo a produzir é o dia 3 (bancos digitais no Brasil).
+- **Títulos dos Shorts:** "O número que resume", "Verdade ou exagero?" e "Em 30 segundos" valem como ângulo de cada Short, não como título fixo. Repetir as três frases 30 vezes daria 90 títulos no mesmo molde, o que a regra 5 e o `MONETIZACAO.md` proíbem. Cada Short leva título próprio.
+- **Métricas:** entram aqui depois da publicação, por formato.
