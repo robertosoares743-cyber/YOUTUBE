@@ -38,6 +38,66 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] README atualizado com o que mudou e como cada passo é acionado
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+
+### 2026-12-26 — Radar Instagram: IA, Claude, ChatGPT, tecnologia e jogos
+
+- **Origem:** pedido do Matheus ao Mestre: analisar os reels estourados no Instagram coerentes com a ideia do canal (IA, Claude, ChatGPT, tecnologia e jogos), registrar títulos de vídeo longo e Shorts, melhorias e formas de vídeo espelhadas do Instagram. Busca feita em 26/12/2026, reels em português dos últimos ~14 dias, ordenados por engajamento.
+- **Prioridade:** alta
+- **Status:** pendente
+
+**Filtro de coerência (não negociável):** o nicho do canal é documentário de histórias de negócios. IA/tecnologia/jogos só entram traduzidos para esse ângulo: como a empresa ganha dinheiro, a guerra entre concorrentes, a decisão que mudou o mercado. Tutorial de ferramenta, gameplay e "ganhe dinheiro com IA" estão fora — quebram o posicionamento e a monetização. Todo título abaixo já nasce traduzido.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Personagem animado de IA contracenando com humano** — robô laranja "Claude" resolvendo o problema de um personagem estressado ("preciso de R$ 1.000 até sexta"): 39 mil curtidas e 1,7 mil comentários num reel, e o mesmo formato repetido por outra conta com 3,6 mil curtidas. Formato espelhável: mascote/personagem recorrente do canal explicando o caso para um personagem "dono da empresa". Não copiar personagem, roteiro nem promessa de ganho.
+2. **"Você está usando X errado"** — gancho de correção direta para a câmera (4,2 mil curtidas). Espelhar como abertura de Short: "Você está lendo essa empresa errado" + um número que muda a leitura.
+3. **Equipe de agentes como funcionários** — CEO de IA comandando "funcionários" agentes; arquivo `.md` apresentado como "funcionário novo" revisor; exército de 50 agentes às 4h da manhã (meme). Espelhar: bastidores do próprio sistema como conteúdo (meta), e visual de organograma de agentes nos vídeos de guerra de empresas de IA.
+4. **Notícia de IA com consequência prática no Brasil** — Nubank conectando conta a ChatGPT/Claude/Grok ("Nubank for Agents", vários reels), IA redesenhando consumo em bancos e varejo (Times Brasil/CNBC), governo brasileiro com IA própria, Lei da IA em votação. É o material mais coerente com o canal: empresa brasileira + decisão + número.
+5. **ChatGPT/Claude "agora faz X"** — vídeo, tela compartilhada, relógio, carro. Formato de demonstração rápida com texto grande na tela. Espelhar só o ritmo (demonstração em segundos, texto na tela), nunca virar tutorial.
+6. **GTA 6 dominando jogos** — lançamento, preço no Brasil, retrospectiva "o ano em que o GTA 6 chegou", reação em tela dividida. Ângulo do canal: a máquina de dinheiro da Rockstar/Take-Two, não gameplay.
+7. **Funil de comentário** — quase todo reel viral de IA termina em "comenta PALAVRA que eu mando no direct". Não espelhar a promessa; espelhar a mecânica de CTA único e específico no Short (uma palavra, uma ação), apontando para o vídeo longo.
+
+**Alerta de fact-check:** parte dos reels é conteúdo gerado por IA com notícia inventada ou exagerada (lançamentos, valores, datas). Nenhum fato vindo de reel entra em roteiro sem confirmação em fonte primária ou jornalismo confiável, como já manda o pipeline (a04 pesquisador). Reel é sinal de pauta e de formato, nunca fonte.
+
+**Títulos candidatos — vídeo longo (10-14 min), para o a03 estrategista pontuar:**
+
+1. "A guerra silenciosa: como a Anthropic está tomando o mercado da OpenAI" (guerra de empresas)
+2. "Nubank for Agents: o banco que entregou sua conta para a IA" (a decisão) — verificar o lançamento em fonte oficial antes
+3. "Como o ChatGPT ganha dinheiro de verdade (e por que ainda perde bilhões)" (como ganha dinheiro)
+4. "GTA 6: o jogo mais caro da história e a máquina de dinheiro da Rockstar" (ascensão)
+5. "O Brasil virou o maior usuário de IA do mundo. Quem está lucrando com isso?" (mercado) — verificar o dado antes
+6. "Agentes de IA: a nova guerra dos bancos brasileiros" (guerra de empresas)
+7. "A empresa que vende a pá na corrida do ouro da IA" (Nvidia/infraestrutura, como ganha dinheiro)
+8. "Roblox e Fortnite: como jogo grátis virou império de bilhões" (como ganha dinheiro)
+
+**Títulos/ganchos candidatos — Shorts (derivados ou avulsos de descoberta):**
+
+1. "Você está lendo a OpenAI errado: ela perde dinheiro em cada conversa" (formato "usando errado")
+2. "Um arquivo de texto virou 'funcionário' nas empresas de IA" (formato .md)
+3. "Seu banco agora conversa com o ChatGPT. Isso é bom ou perigoso?" (notícia BR)
+4. "Quanto custou fazer o GTA 6? O número assusta" (número grande)
+5. "50 agentes trabalhando enquanto o dono dorme: o novo organograma" (equipe de agentes)
+6. "A IA que o governo brasileiro quer criar" (notícia BR)
+
+**Melhorias de forma espelhadas do Instagram (para a05 roteirista, a06 título/thumbnail, a08 editor, a11 reaproveitador):**
+
+- [ ] Mascote/personagem recorrente do canal como recurso visual de explicação (original, sem copiar o robô dos reels), testado primeiro em Shorts
+- [ ] Abertura de Short no formato correção direta ("Você está lendo X errado") com um número na tela nos 2 primeiros segundos
+- [ ] Texto grande na tela acompanhando a narração nos Shorts (legenda palavra a palavra, não só legenda corrida)
+- [ ] Tela dividida nos Shorts de reação a notícia: manchete/fato em cima, gráfico ou mapa próprio embaixo
+- [ ] CTA único e específico no fim do Short apontando para o vídeo longo (uma ação só)
+- [ ] Organograma visual de agentes/empresas como gráfico recorrente nos vídeos de guerra de empresas
+- [ ] Ritmo de demonstração: mostrar o fato em segundos antes de explicar (número, tela, manchete), explicação depois
+
+**Critérios de aceite:**
+
+- [ ] a03 pontuou os 8 títulos longos e registrou a ordem de prioridade com justificativa
+- [ ] Fatos dos títulos escolhidos verificados em fonte primária/jornalismo antes do roteiro (reel não é fonte)
+- [ ] Pelo menos 2 melhorias de forma acima implementadas e testadas num dry-run
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
+**Busca constante:** o Matheus autorizou em 26/12/2026 que o Mestre repita esta busca de forma recorrente e atualize este arquivo sozinho, sem pedir confirmação a cada vez. Cada atualização entra como nova entrada datada "Radar Instagram" neste arquivo, sem apagar as anteriores e sem duplicar pauta já registrada.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
