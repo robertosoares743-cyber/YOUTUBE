@@ -58,7 +58,7 @@ Escreva o título em `pautas.yaml`, com a notícia que o sustenta. Ele recebe no
 
 ### Regras de monetização
 
-Conferidas em 26/12/2026 na Ajuda do YouTube. O roteiro, o título e a capa que quebram uma delas são reprovados antes de publicar.
+A lei do canal está em `MONETIZACAO.md`. Regras conferidas em 26/12/2026 na Ajuda do YouTube. O roteiro, o título e a capa que quebram uma delas são reprovados antes de publicar.
 
 | Regra do YouTube | Como o sistema cumpre |
 |---|---|

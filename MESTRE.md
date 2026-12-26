@@ -17,7 +17,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Origem:** ideia que o Matheus viu num post do Instagram (@gurudoprompt, 24/12/2026) e mandou para o Mestre analisar. Os números do post (views/receita de um canal de referência) são declarados, sem prova — o que vale é o método, não a promessa.
 - **Prioridade:** alta
-- **Status:** feito (26/12/2026, commits `027186e`, `e94dc2d` e `b144090`, branch `claude/metodo-5-passos-418239`, ainda sem merge na `main`)
+- **Status:** feito (26/12/2026, commits `027186e`, `e94dc2d` e `b144090`)
 
 **Análise do Mestre (resumo):** este projeto já cobre quase tudo — a01 radar + a02 engenharia reversa fazem os passos 1 e 2, a06 título/thumbnail faz o 4 e a03 estrategista faz o 5. Não reconstruir nada. O ganho real é o passo 3 e a sequência encadeada (cada análise alimenta a próxima).
 
@@ -296,29 +296,47 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Dry-run do primeiro vídeo corrigido aprovado nos gates
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
-**Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` da `main` ainda traz a proibição antiga e precisa ser ajustado. O status da entrada não mudou.
+**Decisão posterior do dono (26/12/2026, na sessão do Claude Code):** segredos, easter eggs e missões de GTA voltam a valer como pauta. Isso substitui a proibição desses temas nesta entrada. Continuam fora: vazamento, trapaça, mod, música do jogo, final da história e imagem de terceiros. A regra está em `ideias.barrar`, no `config.yaml`. O `CLAUDE.md` já foi ajustado. O status da entrada não mudou.
 
 
-### 2026-12-26 — Regras de monetização: a mesma lista para o Muse e o Claude Code
+### 2026-12-26 — CORREÇÃO DE MONETIZAÇÃO: lei única do canal
 
-- **Origem:** decisão do Matheus em 26/12/2026: tudo dentro das regras de monetização, e o Muse só envia pauta que possa monetizar.
+- **Origem:** ordem do Matheus em 26/12/2026: tudo dentro da lei de
+  monetização, corrigir o que não estiver, sem perder muita qualidade.
 - **Prioridade:** máxima
-- **Status:** feito (regras lidas na Ajuda do YouTube em 26/12/2026 e postas nas travas do sistema; branch `claude/metodo-5-passos-418239`, ainda sem merge na `main`)
+- **Status:** executar
 
-**Toda pauta precisa:**
+Criado `MONETIZACAO.md` como lei do canal, referenciado no `CLAUDE.md`:
+conteúdo reutilizado sem valor original e conteúdo genérico/de molde não
+monetizam (permissão de terceiro não resolve reutilização; a regra vale para o
+canal inteiro); roteiro/pesquisa/visual originais com fontes verificadas e
+perspectiva própria; variação real entre vídeos; IA realista declarada; sem
+persona especialista em saúde/finanças/direito/política; Shorts sob a mesma
+lei; gate de monetização antes de publicar, somado ao gate GTA/Rockstar já
+existente.
 
-- ter uma pergunta só, com explicação própria: resumir ou ler notícia não monetiza ([regra](https://support.google.com/youtube/answer/1311392?hl=pt-BR));
-- trazer link de notícia de até 30 dias; reel é sinal de pauta, nunca fonte;
-- ter título e capa que o vídeo cumpre, sem isca nem troca de comentário ([regra](https://support.google.com/youtube/answer/2801973?hl=pt-BR)).
+**Ordem para o Claude Code:**
+1. Auditar fila, templates e pipeline contra o `MONETIZACAO.md`; corrigir o que
+   estiver fora (molde repetido, material de terceiro como base, IA não
+   declarada) sem baixar a qualidade de roteiro e visual.
+2. Implementar o gate de monetização em código/testes junto ao gate GTA.
+3. Relatar aqui auditoria, correções e prova em dry-run, com commit/PR.
+   Vídeo já publicado fora da regra: listar risco aqui; exclusão só por ordem
+   do Matheus.
 
-**Fica fora:**
+**Critérios de aceite:**
+- [x] Auditoria contra o `MONETIZACAO.md` relatada aqui
+- [x] Gate de monetização em código/testes
+- [ ] Dry-run aprovado nos dois gates
+- [ ] Status desta entrada atualizado aqui, com commit/PR
 
-- palavrão, violência explícita, conteúdo sexual, instrução de invasão, trapaça ou pirataria ([regra](https://support.google.com/youtube/answer/6162278?hl=pt-BR));
-- conselho de saúde, jurídico ou de investimento, e promessa de ganho;
-- cena de jogo, música ou vídeo de terceiros. Sem licença, o uso de jogo precisa ser mínimo ([regra](https://support.google.com/youtube/answer/138161?hl=pt-BR));
-- em GTA: vazamento, trapaça, mod, música, falha do jogo e final da história. Segredos, easter eggs e missões podem, com explicação e visual próprios.
+**Resposta do Claude Code (26/12/2026, commit `ebcbacc`):** o status segue `executar` porque falta o dry-run, que depende da montagem dos vídeos em outra sessão.
 
-**Como fica o combinado:** o sistema confere de novo tudo o que chegar, inclusive do Muse. O título recusado aparece em `pautas.yaml` ou no planejamento do dia, com o motivo.
+- **Auditoria:** os textos, os títulos, as capas e os créditos dos 8 roteiros já feitos passaram, incluindo os publicados "Por que o Pix incomoda os Estados Unidos?" e "Por que as empresas pagam mais pelo Claude do que pelo ChatGPT?". As imagens registradas têm licença livre, e todo envio é marcado como uso de IA. Os vídeos em si não foram assistidos.
+- **Trava em código:** `src/gates.py` reprova palavrão, violência explícita, instrução de invasão ou trapaça, falso especialista, conselho de saúde, troca de comentário, molde repetido e leitura de notícia (15 palavras seguidas iguais às da fonte). `ideias.barrar`, no `config.yaml`, faz o mesmo com a pauta.
+- **Ponto em aberto, o visual:** o `MONETIZACAO.md` pede visual próprio como base, e o `config.yaml` hoje exige ao menos 60% de foto, vídeo ou tela real (`imagem_real_min`), por decisão anterior do Matheus. São fotos de uso permitido, com narração própria, mas a proporção precisa ser decidida.
+- **GTA:** segredos, easter eggs e missões foram liberados pelo Matheus em 26/12/2026, sempre com explicação e visual próprios e sem cena do jogo.
+
 
 ---
 
