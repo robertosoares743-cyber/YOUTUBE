@@ -34,3 +34,7 @@ Leia e siga o `MONETIZACAO.md` deste repositório antes de produzir ou publicar 
 ## Auditoria de vídeos estourados (referência de forma)
 
 Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de vídeos reais em alta do tema (formato, edição, imagem, texto, áudio), o que copiar da forma, o que está fora da lei de monetização e os templates traduzidos para o canal. Copiar forma, nunca material de terceiros.
+
+## Banco de 30 dias e cadência padrão
+
+Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts)**. O banco de pautas dos próximos 30 dias está em `BANCO_30_DIAS.md`, com regras de fura-fila por tema quente e de tema compartilhado com o outro projeto (mesmo assunto, peça diferente, nunca o mesmo material). Siga o banco, marque itens feitos e registre métricas conforme o arquivo.

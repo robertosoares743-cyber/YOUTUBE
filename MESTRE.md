@@ -387,6 +387,31 @@ fora da lei de monetização e os templates traduzidos para este projeto.
 - **Pronto:** cor fixa por empresa nos gráficos de comparação (`animacao.cor_do_lado`), legenda dos Shorts com a palavra falada em destaque, um dado por tela com a fonte, uma tese só por vídeo e final com pergunta específica.
 - **Falta:** os formatos placar comparativo, corrida em gráfico, demonstração verificada, tese direta e série numerada, com um vídeo de prova de cada.
 
+
+### 2026-12-26 — Banco de 30 dias e nova cadência padrão
+
+- **Origem:** ordem do Matheus em 26/12/2026.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `BANCO_30_DIAS.md` neste repositório com a cadência padrão de 1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts),
+grade/temas dos 30 dias, regras de fura-fila por estouro do dia e de tema
+compartilhado com o outro projeto (mesmo assunto pode entrar nos dois, sempre
+como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
+`MONETIZACAO.md`.
+
+**Ordem para o Claude Code:**
+1. Adotar a cadência e o banco como fila oficial de produção/publicação.
+2. Produzir em lote adiantado quando possível, marcar itens feitos com
+   link/data e registrar métricas por formato no arquivo.
+3. Tema quente do radar fura a fila sem apagar o item empurrado.
+4. Relatar aqui o início da execução e qualquer bloqueio, com commit/PR.
+
+**Critérios de aceite:**
+- [ ] Cadência rodando a partir do banco
+- [ ] Itens marcados e métricas registradas
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

@@ -1,0 +1,67 @@
+# BANCO_30_DIAS.md — Banco de conteúdo de 30 dias (YouTube)
+
+> Montado pelo Mestre em 2026-12-26 a pedido do Matheus. **Cadência padrão:
+> 1 vídeo longo por dia + 3 Shorts por dia = 30 longos + 90 Shorts em 30 dias.**
+> Substitui a cadência anterior (2 longos/semana). Tudo dentro do
+> `MONETIZACAO.md`, do gate GTA/Rockstar e dos formatos da `AUDITORIA_VIDEOS.md`.
+
+## Regras do banco
+
+1. **Tema quente fura a fila:** se o radar trouxer estouro do dia dentro do
+   tema do canal, ele entra no dia e empurra o item planejado, sem apagar.
+2. **Mesmo tema do TikTok, peça diferente:** quando um assunto estourar nos
+   dois projetos, aqui ele vira análise/documentário com roteiro e visual
+   próprios; lá, momento contado/comentado. Nunca o mesmo vídeo, roteiro ou
+   material nos dois. Cada projeto registra no seu repositório.
+3. **Short não é corte do longo:** cada Short é peça original com gancho
+   próprio (número, fact-check ou resumo com tese), sob a mesma lei.
+4. **Verificação antes do roteiro:** número, preço e lançamento só entram com
+   fonte primária/jornalística registrada. Rumor só como tema de fact-check.
+5. **Variação anti-molde:** formato, abertura e estrutura rotacionam conforme
+   a tabela; série tem identidade, não forma idêntica em massa.
+6. Marcar cada item como feito com link/data ao publicar; item furado por
+   tema quente volta para a fila, não some.
+
+## Os 30 dias
+
+| Dia | Pilar | Vídeo longo do dia | Formato | Shorts do dia (3) |
+|---|---|---|---|---|
+| 1 | IA | Claude vs ChatGPT: a corrida pelos usuários, em gráfico | corrida em gráfico | O número que resume: Claude vs ChatGPT · Verdade ou exagero? Claude vs ChatGPT · Em 30 segundos: Claude vs ChatGPT |
+| 2 | Jogos | GTA VI como negócio: o lançamento que virou indústria | tese direta | O número que resume: GTA VI como negócio · Verdade ou exagero? GTA VI como negócio · Em 30 segundos: GTA VI como negócio |
+| 3 | Negócios | A guerra dos bancos digitais no Brasil, em números | comparativo com placar | O número que resume: A guerra dos bancos digitais no Brasil, em números · Verdade ou exagero? A guerra dos bancos digitais no Brasil, em números · Em 30 segundos: A guerra dos bancos digitais no Brasil, em números |
+| 4 | Tecnologia | O celular virou câmera, banco e documento: quem ganhou essa guerra? | documentário curto | O número que resume: O celular virou câmera, banco e documento · Verdade ou exagero? O celular virou câmera, banco e documento · Em 30 segundos: O celular virou câmera, banco e documento |
+| 5 | IA | Agentes de IA como funcionários: o que já funciona e o que é propaganda | demonstração verificada | O número que resume: Agentes de IA como funcionários · Verdade ou exagero? Agentes de IA como funcionários · Em 30 segundos: Agentes de IA como funcionários |
+| 6 | Jogos | Por que GTA VI não lançou com Online nem PC: a estratégia por trás | fact-check | O número que resume: Por que GTA VI não lançou com Online nem PC · Verdade ou exagero? Por que GTA VI não lançou com Online nem PC · Em 30 segundos: Por que GTA VI não lançou com Online nem PC |
+| 7 | Negócios | Marketplaces no Brasil: a batalha pelo frete grátis | corrida em gráfico | O número que resume: Marketplaces no Brasil · Verdade ou exagero? Marketplaces no Brasil · Em 30 segundos: Marketplaces no Brasil |
+| 8 | Tecnologia | Óculos inteligentes: o próximo celular ou o próximo fracasso? | comparativo com placar | O número que resume: Óculos inteligentes · Verdade ou exagero? Óculos inteligentes · Em 30 segundos: Óculos inteligentes |
+| 9 | IA | Você está usando a IA errado: 5 usos reais, sem milagre | série numerada | O número que resume: Você está usando a IA errado · Verdade ou exagero? Você está usando a IA errado · Em 30 segundos: Você está usando a IA errado |
+| 10 | Jogos | Roblox e Fortnite viraram plataformas: o jogo dentro do jogo | tese direta | O número que resume: Roblox e Fortnite viraram plataformas · Verdade ou exagero? Roblox e Fortnite viraram plataformas · Em 30 segundos: Roblox e Fortnite viraram plataformas |
+| 11 | Negócios | Pix mudou o Brasil: quem perdeu dinheiro com ele | documentário curto | O número que resume: Pix mudou o Brasil · Verdade ou exagero? Pix mudou o Brasil · Em 30 segundos: Pix mudou o Brasil |
+| 12 | Tecnologia | A corrida dos chips: por que um componente trava o mundo | corrida em gráfico | O número que resume: A corrida dos chips · Verdade ou exagero? A corrida dos chips · Em 30 segundos: A corrida dos chips |
+| 13 | IA | IA no banco, no varejo e no governo brasileiro: o que já mudou | demonstração verificada | O número que resume: IA no banco, no varejo e no governo brasileiro · Verdade ou exagero? IA no banco, no varejo e no governo brasileiro · Em 30 segundos: IA no banco, no varejo e no governo brasileiro |
+| 14 | Jogos | O preço do jogo novo no Brasil: R$ 449 virou o novo normal? | comparativo com placar | O número que resume: O preço do jogo novo no Brasil · Verdade ou exagero? O preço do jogo novo no Brasil · Em 30 segundos: O preço do jogo novo no Brasil |
+| 15 | Negócios | Streaming no Brasil: quantas assinaturas cabem no bolso? | tese direta | O número que resume: Streaming no Brasil · Verdade ou exagero? Streaming no Brasil · Em 30 segundos: Streaming no Brasil |
+| 16 | Tecnologia | Internet via satélite no Brasil: quem leva o interior | documentário curto | O número que resume: Internet via satélite no Brasil · Verdade ou exagero? Internet via satélite no Brasil · Em 30 segundos: Internet via satélite no Brasil |
+| 17 | IA | ChatGPT, Claude e Gemini: placar honesto por tarefa | comparativo com placar | O número que resume: ChatGPT, Claude e Gemini · Verdade ou exagero? ChatGPT, Claude e Gemini · Em 30 segundos: ChatGPT, Claude e Gemini |
+| 18 | Jogos | O fim do disco: a caixa vazia do GTA VI e o futuro do físico | fact-check | O número que resume: O fim do disco · Verdade ou exagero? O fim do disco · Em 30 segundos: O fim do disco |
+| 19 | Negócios | Delivery no Brasil: a guerra que ninguém lucra | corrida em gráfico | O número que resume: Delivery no Brasil · Verdade ou exagero? Delivery no Brasil · Em 30 segundos: Delivery no Brasil |
+| 20 | Tecnologia | Carro elétrico no Brasil: preço, bateria e realidade | comparativo com placar | O número que resume: Carro elétrico no Brasil · Verdade ou exagero? Carro elétrico no Brasil · Em 30 segundos: Carro elétrico no Brasil |
+| 21 | IA | A IA que cria vídeo: o que é real, o que é truque de edição | fact-check | O número que resume: A IA que cria vídeo · Verdade ou exagero? A IA que cria vídeo · Em 30 segundos: A IA que cria vídeo |
+| 22 | Jogos | Esports no Brasil: audiência gigante, dinheiro onde? | documentário curto | O número que resume: Esports no Brasil · Verdade ou exagero? Esports no Brasil · Em 30 segundos: Esports no Brasil |
+| 23 | Negócios | Varejo brasileiro vs. gigantes chineses: a guerra do preço | comparativo com placar | O número que resume: Varejo brasileiro vs. gigantes chineses · Verdade ou exagero? Varejo brasileiro vs. gigantes chineses · Em 30 segundos: Varejo brasileiro vs. gigantes chineses |
+| 24 | Tecnologia | 5G, fibra e satélite: a corrida pela sua conexão | corrida em gráfico | O número que resume: 5G, fibra e satélite · Verdade ou exagero? 5G, fibra e satélite · Em 30 segundos: 5G, fibra e satélite |
+| 25 | IA | Lei da IA no Brasil: o que muda para quem usa todo dia | tese direta | O número que resume: Lei da IA no Brasil · Verdade ou exagero? Lei da IA no Brasil · Em 30 segundos: Lei da IA no Brasil |
+| 26 | Jogos | GTA V, Red Dead e GTA VI: a evolução em números | corrida em gráfico | O número que resume: GTA V, Red Dead e GTA VI · Verdade ou exagero? GTA V, Red Dead e GTA VI · Em 30 segundos: GTA V, Red Dead e GTA VI |
+| 27 | Negócios | Fintechs vs. bancões: quem está ganhando o cliente jovem | comparativo com placar | O número que resume: Fintechs vs. bancões · Verdade ou exagero? Fintechs vs. bancões · Em 30 segundos: Fintechs vs. bancões |
+| 28 | Tecnologia | O relógio que virou médico: promessa e limite dos wearables | demonstração verificada | O número que resume: O relógio que virou médico · Verdade ou exagero? O relógio que virou médico · Em 30 segundos: O relógio que virou médico |
+| 29 | IA | Bastidores de um agente de IA trabalhando sozinho, sem encenação | demonstração verificada | O número que resume: Bastidores de um agente de IA trabalhando sozinho, sem encenação · Verdade ou exagero? Bastidores de um agente de IA trabalhando sozinho, sem encenação · Em 30 segundos: Bastidores de um agente de IA trabalhando sozinho, sem encenação |
+| 30 | Jogos/Negócios | O mês em que jogos, IA e negócios colidiram: retrospectiva com dados | retrospectiva | O número que resume: O mês em que jogos, IA e negócios colidiram · Verdade ou exagero? O mês em que jogos, IA e negócios colidiram · Em 30 segundos: O mês em que jogos, IA e negócios colidiram |
+
+## Produção e medição
+
+- Produzir em lote adiantado sempre que possível (meta: 3 dias de folga),
+  para tema quente não quebrar a cadência.
+- Registrar por vídeo: retenção, CTR da thumbnail, comentários e inscritos
+  gerados; por Short: conclusão e compartilhamento. Formato sem retenção
+  sai da rotação e o Mestre refaz o banco com o dado real.
+- Gate de monetização + gate GTA aprovados antes de qualquer publicação.
