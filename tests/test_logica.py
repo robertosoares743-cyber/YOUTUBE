@@ -523,6 +523,8 @@ def test_animacao_propria_entra_no_lugar_da_foto_e_fica_fora_dos_creditos(monkey
     a = a08_editor.imagem_real(None, v, True, None, 0, [])
     b = a08_editor.imagem_real(None, v, False, None, 1, [a["url"]])
     assert (a["arquivo"], b["arquivo"]) == ("retro_v.mp4", "sol.mp4")
+    with pytest.raises(ErroModulo, match="nenhuma foto livre"):  # animação já usada e sem outra opção: nunca vira cena vazia
+        a08_editor.imagem_real(None, {**v, "broll": "animação:retro"}, True, None, 2, [a["url"]])
     assert a09_publicador.creditos([a, b]) == []
     assert cenas_proprias.quadro("retro", 1920, 1080, 1.0).shape == cenas_proprias.quadro("painel", 1920, 1080, 1.0).shape == (1080, 1920, 3)
 

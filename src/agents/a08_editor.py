@@ -285,7 +285,7 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
             foto = fotos.buscar(ctx, t, vistas, deitada)
             if foto:
                 return foto
-    if termos and v["tipo"] == "foto":
+    if v["broll"].strip() and v["tipo"] == "foto":
         raise ErroModulo(f"nenhuma foto livre para '{v['broll']}': troque o termo da cena '{v['trecho'][:30]}'")
     return None
 
