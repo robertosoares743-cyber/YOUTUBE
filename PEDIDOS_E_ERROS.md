@@ -150,7 +150,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | "Poste os shorts do GTA VI e o video" | Feito para os carros em 26/12/2026, 21h35, na terceira tentativa do dia (as duas primeiras bateram no limite diário). Portal: próximo envio. |
 | 27/12: "Faça a postagem do video e 3 shorts quando pronto" | Feito em 27/12, 8h53: negócios de GTA VI, https://youtu.be/w0B9xaywdwk + 3 Shorts. |
 | 27/12: "Produza mais um video e 3 shorts sobre gta vi que esta como prioridade e poste" | Os 3 Shorts entraram na leva de 10. O longo está com roteiro e voz prontos, guardado pelo pedido seguinte. |
-| 27/12: "Verifique a fila de prioridade, sem video, somente shorts, poste 10 shorts de GTA VI que tem roteiro feito pelo muse, crie e poste" | 10 criados e aprovados nas travas; 5 no ar. O YouTube recusou o envio seguinte por limite; os outros 5 sobem assim que abrir vaga. |
+| 27/12: "Verifique a fila de prioridade, sem video, somente shorts, poste 10 shorts de GTA VI que tem roteiro feito pelo muse, crie e poste" | 10 criados e aprovados nas travas; 6 no ar. O YouTube recusou o envio seguinte por limite; os outros 4 sobem assim que abrir vaga. |
 | Refazer todos os vídeos e Shorts depois dos de GTA | Carros e negócios de GTA publicados. Portal, Claude e Pix remontados com voz nova e aprovados nas 14 travas em 26/12; saem um por dia, nesta ordem, e os seis antigos saem do canal quando o substituto subir. |
 | Upgrade em 5 passos e teste | Feito. |
 | Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |

@@ -99,7 +99,7 @@
 
 ## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" https://youtu.be/mWQrHz_40OE.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Você compra a caixa, mas o jogo não está dentro dela.
