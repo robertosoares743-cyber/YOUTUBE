@@ -124,7 +124,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-descrição | Descrição automática 100% funcional; descrição do canal sem cara de IA. | Em vigor. |
 | P-monetização | Tudo dentro da lei de monetização. | Em vigor (`MONETIZACAO.md`). |
 | P-Muse | Seguir o que o Muse escreve no GitHub e ficar de olho nas atualizações. | Em vigor. |
-| P-fila-GTA | 27/12/2026, pelo Muse (`MESTRE.md`, status `executar`): 10 longos + 30 Shorts só de GTA VI antes do banco de 30 dias (`GTA_VI_10_CONTEUDOS.md`). | Dia 1 publicado em 27/12 (https://youtu.be/w0B9xaywdwk). Próximo a produzir: dia 2. |
+| P-fila-GTA | 27/12/2026, pelo Muse (`MESTRE.md`, status `executar`): 10 longos + 30 Shorts só de GTA VI antes do banco de 30 dias (`GTA_VI_10_CONTEUDOS.md`). | Dia 1 publicado em 27/12 (https://youtu.be/w0B9xaywdwk). Dias 2 a 9: leva de 10 Shorts criada em 27/12 (situação em `GTA_VI_10_CONTEUDOS.md`). Falta produzir os longos dos dias 2 a 10 e 17 Shorts. |
 | P-github | Toda alteração, minha e do Muse, nos dois repositórios; só código funcional, sem vídeo nem chave. | Em vigor. |
 | P-navegador | Sempre o navegador do Claude. | Em vigor. |
 | P-baixar | Pode baixar o que precisar (só fonte confiável; gameplay de outro canal fica fora). | Em vigor. |
@@ -148,6 +148,8 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | Localização no mapa nos vídeos de GTA | Feito no vídeo dos carros (mapa esquemático). Ponto exato depende de gravação no console. |
 | "Poste os shorts do GTA VI e o video" | Feito para os carros em 26/12/2026, 21h35, na terceira tentativa do dia (as duas primeiras bateram no limite diário). Portal: próximo envio. |
 | 27/12: "Faça a postagem do video e 3 shorts quando pronto" | Feito em 27/12, 8h53: negócios de GTA VI, https://youtu.be/w0B9xaywdwk + 3 Shorts. |
+| 27/12: "Produza mais um video e 3 shorts sobre gta vi que esta como prioridade e poste" | Os 3 Shorts entraram na leva de 10. O longo está com roteiro e voz prontos, guardado pelo pedido seguinte. |
+| 27/12: "Verifique a fila de prioridade, sem video, somente shorts, poste 10 shorts de GTA VI que tem roteiro feito pelo muse, crie e poste" | 10 criados e aprovados nas travas; 2 no ar. O YouTube recusou o envio seguinte por limite; os outros 8 sobem assim que abrir vaga. |
 | Refazer todos os vídeos e Shorts depois dos de GTA | Carros e negócios de GTA publicados. Portal, Claude e Pix remontados com voz nova e aprovados nas 14 travas em 26/12; saem um por dia, nesta ordem, e os seis antigos saem do canal quando o substituto subir. |
 | Upgrade em 5 passos e teste | Feito. |
 | Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |

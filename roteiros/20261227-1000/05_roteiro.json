@@ -1,0 +1,1601 @@
+{
+ "tipo": "leva de Shorts",
+ "blocos": [],
+ "gancho": "",
+ "cta": "",
+ "shorts": [
+  {
+   "titulo": "GTA VI custa 54 horas de trabalho no Brasil",
+   "gancho": "GTA VI custa 54 horas de trabalho no Brasil.",
+   "narracao": "Nos Estados Unidos, são 11. A conta usa o salário mínimo de cada país. Lá, a hora paga mais. Aqui, o jogo sai por R$ 449,90. Em dólar, os dois preços são quase iguais: 81 aqui, 80 lá. O que muda é o tempo para juntar o dinheiro. No mínimo que começa em janeiro, o jogo leva um quarto do salário do mês. E o console nem entrou na conta. O preço é mundial. O salário, não. Você pagaria? Diga nos comentários.",
+   "fatos": [
+    "k_h54",
+    "k_h11",
+    "F18",
+    "F17",
+    "L_std",
+    "k_q4",
+    "k_x5",
+    "F14"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "GTA VI custa 54 horas de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "Nos Estados Unidos, são 11.",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA VI na loja oficial",
+     "texto": "ps-lista.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A conta usa o salário mínimo",
+     "foco": [
+      0.03,
+      0.24,
+      0.29,
+      0.62
+     ]
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Preço em dólar",
+     "texto": "",
+     "unidade": "US$, edição padrão",
+     "icones": [],
+     "rotulos": [
+      "Brasil",
+      "EUA"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        81.04,
+        79.99
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F17",
+      "F18"
+     ],
+     "broll": "",
+     "trecho": "Em dólar, os dois preços são",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "O que muda é o tempo",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O jogo e o salário mínimo",
+     "texto": "",
+     "unidade": "R$, valores arredondados",
+     "icones": [],
+     "rotulos": [
+      "GTA VI",
+      "Salário de janeiro"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        450,
+        1743
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "L_std",
+      "F14"
+     ],
+     "broll": "",
+     "trecho": "No mínimo que começa em janeiro,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle",
+     "trecho": "E o console nem entrou na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "O preço é mundial. O salário,",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "Todo jogo vai custar R$ 449,90 depois de GTA VI?",
+   "gancho": "Todo jogo vai custar R$ 449,90 depois de GTA VI?",
+   "narracao": "Por enquanto, isso é boato. Quando GTA VI abriu a pré-venda, os outros grandes lançamentos custavam entre R$ 349 e R$ 399. Só Mario Kart World tinha cobrado mais: R$ 500. E baixou para R$ 439,90. O que existe é um temor de que outras empresas subam o preço. Porque, perto de R$ 449,90, um jogo de R$ 399 parece barato. Então, não é o novo normal. É o novo teto. Qual jogo você acha que cobra isso primeiro?",
+   "fatos": [
+    "L_std",
+    "F22",
+    "L_mk",
+    "F20",
+    "F23"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "Todo jogo vai custar R$ 449,90",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Por enquanto, isso é boato.",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Lançamentos no Brasil",
+     "texto": "",
+     "unidade": "R$, em junho de 2026",
+     "icones": [],
+     "rotulos": [
+      "Outros, até",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        399,
+        449.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F22",
+      "L_std"
+     ],
+     "broll": "",
+     "trecho": "Quando GTA VI abriu a pré-venda,",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Mario Kart World hoje",
+     "texto": "nin-mario.jpg",
+     "unidade": "Tela do site Nintendo Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Só Mario Kart World tinha cobrado",
+     "foco": [
+      0.55,
+      0.2,
+      0.98,
+      0.68
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "trecho": "O que existe é um temor",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA VI na loja do Xbox",
+     "texto": "xb-lista.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Porque, perto de R$ 449,90, um",
+     "foco": [
+      0.24,
+      0.14,
+      0.62,
+      0.46
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0994a",
+     "trecho": "Então, não é o novo normal.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "Qual jogo você acha que cobra",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "GTA VI: pagar R$ 449,90 agora ou esperar?",
+   "gancho": "Vale pagar R$ 449,90 em GTA VI ou esperar?",
+   "narracao": "Olhe o que aconteceu com outros jogos. 007 First Light saiu em maio. Sete meses depois, está pela metade: R$ 169,97 no Xbox. Red Dead Redemption 2, da mesma Rockstar, caiu de R$ 299,90 para R$ 74,97. São 75% de desconto. Mas ele é bem mais antigo. GTA VI ainda está com o preço cheio nas lojas oficiais. Se não der para esperar, compare lojas. Na pré-venda, a média on-line saiu R$ 45 mais barata. E você, pagou ou vai esperar?",
+   "fatos": [
+    "L_std",
+    "L_bond",
+    "L_rdr",
+    "L_gtav",
+    "k_d45",
+    "F29",
+    "F10"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "Vale pagar R$ 449,90 em GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "Olhe o que aconteceu com outros",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "007 First Light na promoção",
+     "texto": "xb-bond.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "007 First Light saiu em maio.",
+     "foco": [
+      0,
+      0.02,
+      0.5,
+      0.62
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Red Dead Redemption 2 na promoção",
+     "texto": "ps-red.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Red Dead Redemption 2, da mesma",
+     "foco": [
+      0.03,
+      0.24,
+      0.38,
+      0.74
+     ]
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de desconto em Red Dead 2",
+     "texto": "75%",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "L_rdr"
+     ],
+     "broll": "",
+     "trecho": "São 75% de desconto. Mas ele",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "GTA VI ainda está com o",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Preço oficial e média on-line",
+     "texto": "",
+     "unidade": "R$, na pré-venda",
+     "icones": [],
+     "rotulos": [
+      "Oficial",
+      "Média on-line"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        449.9,
+        404.95
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "L_std",
+      "F10"
+     ],
+     "broll": "",
+     "trecho": "Se não der para esperar, compare",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "E você, pagou ou vai esperar?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "GTA VI para PC ainda não existe: cuidado com o download",
+   "gancho": "GTA VI para computador ainda não existe.",
+   "narracao": "O jogo saiu em 19 de novembro só para PlayStation 5 e Xbox Series. A Rockstar não anunciou versão de computador. Mesmo assim, apareceram instaladores falsos no GitHub, um site onde programadores guardam código. A empresa de segurança Huntress achou três campanhas desse tipo. O arquivo promete o jogo e entrega um vírus. Um deles procura senhas do navegador, carteiras de criptomoedas e o gerenciador de senhas. Se a página mandar pausar o antivírus, feche na hora. Até a Rockstar anunciar, trate todo download de GTA VI para PC como vírus. Você espera o PC ou joga no console?",
+   "fatos": [
+    "s_plat",
+    "s_pc1",
+    "s_pc2",
+    "s_pc3",
+    "s_pc4",
+    "s_pc5"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "GTA VI para computador ainda não",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA VI na loja do Xbox",
+     "texto": "xb-padrao.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O jogo saiu em 19 de",
+     "foco": [
+      0,
+      0.08,
+      0.6,
+      0.72
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "A Rockstar não anunciou versão de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "trecho": "Mesmo assim, apareceram instaladores falsos no",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servidores",
+     "trecho": "A empresa de segurança Huntress achou",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que o vírus procura",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "locked",
+      "money-bag",
+      "key"
+     ],
+     "rotulos": [
+      "Senhas do navegador",
+      "Carteiras de criptomoedas",
+      "Gerenciador de senhas"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "s_pc3"
+     ],
+     "broll": "",
+     "trecho": "O arquivo promete o jogo e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "trecho": "Se a página mandar pausar o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Até a Rockstar anunciar, trate todo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "Você espera o PC ou joga",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "Cadê o modo online de GTA VI?",
+   "gancho": "Cadê o modo online de GTA VI?",
+   "narracao": "O jogo saiu há mais de cinco semanas, e a Rockstar não falou nada dele. Antes foi mais rápido. O online de GTA V chegou duas semanas depois do jogo. O de Red Dead Redemption 2, cerca de cinco. O site Kotaku ouviu fontes que falam em meados de 2027. A Rockstar não confirma. Enquanto isso, o GTA Online antigo segue no ar. A empresa diz que ele vai muito bem. Então, dá para entender a calma. Você prefere esperar ou jogar logo, mesmo com falhas?",
+   "fatos": [
+    "s_on1",
+    "s_on2",
+    "s_on3",
+    "s_on4",
+    "s_on5",
+    "s_ksem"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "Cadê o modo online de GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "O jogo saiu há mais de",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Semanas entre o jogo e o online",
+     "texto": "",
+     "unidade": "semanas, até 27/12/2026",
+     "icones": [],
+     "rotulos": [
+      "GTA V",
+      "Red Dead Redemption 2",
+      "GTA VI, sem data"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        2,
+        5,
+        5.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_on2",
+      "s_on3",
+      "s_ksem"
+     ],
+     "broll": "",
+     "trecho": "Antes foi mais rápido. O online",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "O site Kotaku ouviu fontes que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "trecho": "A Rockstar não confirma.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle",
+     "trecho": "Enquanto isso, o GTA Online antigo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "A empresa diz que ele vai",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Você prefere esperar ou jogar logo,",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "A caixa de GTA VI vem sem o jogo dentro",
+   "gancho": "A caixa de GTA VI vem sem o jogo dentro.",
+   "narracao": "No lugar do disco, ela traz um código para baixar. E mesmo assim virou o jogo físico mais vendido de 2026 nos Estados Unidos. O que muda para você? Sem disco, não dá para emprestar nem revender depois. A vantagem pode ser o preço. Um dia depois da estreia, a caixa saía por R$ 359,92 no Mercado Livre. Na loja oficial, R$ 449,90. São R$ 90 a menos, pelo mesmo jogo. Antes de pagar, confira se o código é do seu console. Você ainda compra jogo em caixa?",
+   "fatos": [
+    "s_cx1",
+    "s_cx2",
+    "s_cx3",
+    "s_cx4",
+    "s_kr90",
+    "L_std"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0364a",
+     "trecho": "A caixa de GTA VI vem",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Na caixa de GTA VI",
+     "texto": "Um *código para baixar*, e nenhum disco.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "s_cx1"
+     ],
+     "broll": "",
+     "trecho": "No lugar do disco, ela traz",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "E mesmo assim virou o jogo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "O que muda para você? Sem",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "O preço de GTA VI na estreia",
+     "texto": "",
+     "unidade": "R$, versão de PlayStation 5",
+     "icones": [],
+     "rotulos": [
+      "Loja oficial",
+      "Caixa no Mercado Livre"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        449.9,
+        359.92
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "L_std",
+      "s_cx4"
+     ],
+     "broll": "",
+     "trecho": "A vantagem pode ser o preço.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compra pela internet",
+     "trecho": "São R$ 90 a menos, pelo",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps-lista.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Antes de pagar, confira se o",
+     "foco": [
+      0.03,
+      0.24,
+      0.29,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0495",
+     "trecho": "Você ainda compra jogo em caixa?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "GTA VI vendeu 61 milhões? O número oficial é outro",
+   "gancho": "GTA VI vendeu 61 milhões ou 32 milhões de cópias?",
+   "narracao": "Os dois números circulam, e só um é oficial. A Take-Two, dona da Rockstar, contou 32,5 milhões, só até a véspera do lançamento. Os 61 milhões são uma estimativa da Alinea, uma empresa que calcula vendas de jogos. Vale até 14 de dezembro. Um número não desmente o outro. Eles contam datas diferentes. Só que estimativa pode errar, para cima ou para baixo. A próxima conta oficial deve sair em fevereiro. Quantos milhões você acha que vai dar?",
+   "fatos": [
+    "s_n1",
+    "s_n2",
+    "s_n4",
+    "s_n3"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "GTA VI vendeu 61 milhões ou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "Os dois números circulam, e só",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0487",
+     "trecho": "A Take-Two, dona da Rockstar, contou",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Cópias de GTA VI",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "Oficial, antes da estreia",
+      "Estimativa, em dezembro"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        32.5,
+        61.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_n1",
+      "s_n2"
+     ],
+     "broll": "",
+     "trecho": "Os 61 milhões são uma estimativa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "Um número não desmente o outro.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "trecho": "Só que estimativa pode errar, para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bolsa de Nova York",
+     "trecho": "A próxima conta oficial deve sair",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Quantos milhões você acha que vai",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "A Vice City de 2002 cabe 18 vezes em GTA VI",
+   "gancho": "A Vice City de 2002 cabe 18 vezes em GTA VI.",
+   "narracao": "A conta é de um projeto de fãs que mede mapas de jogos. Em 2002, eram uns 5,6 quilômetros quadrados. Leonida, o estado onde GTA VI se passa, tem cerca de 102,6. A Rockstar não deu a área. Disse que é o dobro de GTA V. O jogo de 2002 rodava no PlayStation 2 e vendeu mais de 17 milhões de cópias. A cidade, inspirada em Miami, voltou 24 anos depois. E agora é só um pedaço do mapa. Você jogou a primeira?",
+   "fatos": [
+    "s_v1",
+    "s_v2",
+    "s_v3",
+    "s_v4",
+    "s_v5",
+    "s_ka24"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "A Vice City de 2002 cabe",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "A conta é de um projeto",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "O tamanho dos dois mapas",
+     "texto": "",
+     "unidade": "km², estimativa de fãs",
+     "icones": [],
+     "rotulos": [
+      "Vice City, 2002",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        5.6,
+        102.6
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_v1",
+      "s_v4"
+     ],
+     "broll": "",
+     "trecho": "Em 2002, eram uns 5,6 quilômetros",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "A Rockstar não deu a área.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "TV antiga",
+     "trecho": "O jogo de 2002 rodava no",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Miami de dia",
+     "trecho": "A cidade, inspirada em Miami, voltou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "E agora é só um pedaço",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_27",
+     "trecho": "Você jogou a primeira?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "Fãs já marcaram 487 segredos em GTA VI",
+   "gancho": "Os fãs já marcaram 487 segredos em GTA VI.",
+   "narracao": "Eles estão num mapa feito por fãs, a partir de 603 relatos. Mas nem todo achado tem lugar certo. Só 122 têm o ponto exato. Outros 238 têm só um ponto próximo, e 127, uma área de busca. O mais mostrado é o Pé-Grande, a criatura das florestas. Já são 329 criadores de conteúdo com o encontro gravado. Virou um segundo jogo: a caçada em grupo, fora da tela. Qual segredo você já achou?",
+   "fatos": [
+    "s_s1",
+    "s_s2",
+    "s_s3"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "Os fãs já marcaram 487 segredos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "Eles estão num mapa feito por",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Quantos têm o ponto exato",
+     "texto": "",
+     "unidade": "segredos",
+     "icones": [
+      "round-pushpin"
+     ],
+     "rotulos": [
+      "com ponto exato",
+      "marcados no mapa"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        122,
+        487
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_s1",
+      "s_s2"
+     ],
+     "broll": "",
+     "trecho": "Mas nem todo achado tem lugar",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Os outros segredos",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "round-pushpin",
+      "magnifying-glass-tilted-left"
+     ],
+     "rotulos": [
+      "238 com ponto próximo",
+      "127 com área de busca"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "s_s2"
+     ],
+     "broll": "",
+     "trecho": "Outros 238 têm só um ponto",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_03",
+     "trecho": "O mais mostrado é o Pé-Grande,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "floresta à noite",
+     "trecho": "Já são 329 criadores de conteúdo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Virou um segundo jogo: a caçada",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "Qual segredo você já achou?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "GTA VI usa IA generativa nos personagens? A resposta",
+   "gancho": "Os personagens de GTA VI usam IA generativa?",
+   "narracao": "Se você ouviu que sim, a dona do jogo diz que não. Strauss Zelnick é o chefe da Take-Two, a empresa que controla a Rockstar. Ele disse que a IA generativa não tem parte nenhuma no que a Rockstar constrói. Então, por que as pessoas na rua parecem tão vivas? Parte da resposta é animação. São mais de 600 mil para os personagens, segundo o New York Times. Red Dead Redemption 2 tinha 300 mil. Mas a empresa não foge da IA. Na empresa toda, a Take-Two diz ter centenas de testes e projetos com ela. Você notou diferença nas ruas de Leonida?",
+   "fatos": [
+    "s_ia1",
+    "s_ia2",
+    "s_ia3"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1091@0.3",
+     "trecho": "Os personagens de GTA VI usam",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "Se você ouviu que sim, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "trecho": "Strauss Zelnick é o chefe da",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Strauss Zelnick, Take-Two (tradução nossa)",
+     "texto": "A IA generativa tem participação *zero* no que a Rockstar está construindo.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "s_ia1"
+     ],
+     "broll": "",
+     "trecho": "Ele disse que a IA generativa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "Então, por que as pessoas na",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Animações dos personagens",
+     "texto": "",
+     "unidade": "mil animações",
+     "icones": [],
+     "rotulos": [
+      "Red Dead Redemption 2",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        300,
+        600
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_ia2"
+     ],
+     "broll": "",
+     "trecho": "Parte da resposta é animação. São",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Mas a empresa não foge da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "trecho": "Na empresa toda, a Take-Two diz",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "Você notou diferença nas ruas de",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "revisao": {
+  "assinatura": "6b567c42a231c15b",
+  "por": "leitura do Claude na sessão, Short a Short, contra os fatos do dossiê",
+  "correcoes": []
+ },
+ "tese": "Dez Shorts de GTA VI, um assunto por Short, da fila do Muse (dias 2 a 9).",
+ "historia": {
+  "assunto": "GTA VI",
+  "termos": [
+   "GTA"
+  ],
+  "pergunta": "O que quem joga ou quer jogar GTA VI precisa saber agora?",
+  "resposta": "Cada Short responde a uma pergunta, com fonte."
+ }
+}

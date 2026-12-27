@@ -33,6 +33,9 @@
 
 ## Dia 2 — R$ 449,90: o preço do GTA VI virou o novo normal no Brasil?
 
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI custa 54 horas de trabalho no Brasil" https://youtu.be/k9mG3BeBeOk; "Todo jogo vai custar R$ 449,90 depois de GTA VI?" (pronto, espera vaga no limite de envios do YouTube); "GTA VI: pagar R$ 449,90 agora ou esperar?" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. A tese foi ajustada ao que as fontes mostram: R$ 449,90 virou o teto, ainda não o normal.
+
 **Tese:** O brasileiro pagou, e isso ensinou o mercado inteiro a cobrar mais.
 
 **Roteiro (atos):**
@@ -51,6 +54,9 @@
 - Em 30 segundos: R$ 449,90
 
 ## Dia 3 — GTA VI no PC: o que é fato, o que é boato e o golpe do download falso
+
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI para PC ainda não existe: cuidado com o download" https://youtu.be/iXAucPk9yhY.
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Não existe data oficial, e é exatamente esse vazio que os golpistas ocupam.
 
@@ -71,6 +77,9 @@
 
 ## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
+
 **Tese:** Segurar o Online não é atraso, é desenho de negócio.
 
 **Roteiro (atos):**
@@ -89,6 +98,9 @@
 - Em 30 segundos: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
 ## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
+
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Você compra a caixa, mas o jogo não está dentro dela.
 
@@ -109,6 +121,9 @@
 
 ## Dia 6 — 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI vendeu 61 milhões? O número oficial é outro" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia. 32,5 milhões é o número oficial, só até a véspera do lançamento; 61 milhões é estimativa da Alinea até 14/12.
+
 **Tese:** Dois números circulam e só um deles é oficial.
 
 **Roteiro (atos):**
@@ -127,6 +142,9 @@
 - Em 30 segundos: 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 
 ## Dia 7 — Vice City 2002 x GTA VI: a mesma cidade, outro planeta
+
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A Vice City de 2002 cabe 18 vezes em GTA VI" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Comparar as duas Vice City mostra 24 anos de indústria.
 
@@ -147,6 +165,9 @@
 
 ## Dia 8 — Os segredos de Leonida viraram o verdadeiro jogo social
 
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Fãs já marcaram 487 segredos em GTA VI" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
+
 **Tese:** O fenômeno não é o segredo, é milhões caçando juntos.
 
 **Roteiro (atos):**
@@ -165,6 +186,9 @@
 - Em 30 segundos: Os segredos de Leonida viraram o verdadeiro jogo social
 
 ## Dia 9 — NPC com IA generativa no GTA VI: verdade ou invenção de reel?
+
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI usa IA generativa nos personagens? A resposta" (pronto, espera vaga no limite de envios do YouTube).
+> Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia. A fala é exata: a Take-Two negou IA generativa no jogo, não todo tipo de IA.
 
 **Tese:** A promessa que mais circula é a que a própria empresa negou.
 
