@@ -36,6 +36,9 @@ de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso com
 
 ### A imagem
 - [ ] 60% ou mais de imagem real em todo vídeo e Short; os primeiros 3 s (2 s no Short) são imagem real (E06, E15).
+- [ ] Máximo de realidade: cada coisa apresentada aparece em **vídeo real** dela quando o vídeo existe com direito de uso;
+      foto só quando não há vídeo, e foto genérica de banco não conta como o assunto. 60% é piso, não meta.
+      Exemplo: vídeo de GTA VI mostra gameplay real de GTA VI, dentro do gate GTA/Rockstar (P-realidade).
 - [ ] Nenhuma tela só de texto ou só de ícone. Gráfico se mexe, sobe e cai (E02).
 - [ ] Vídeo de jogo mostra o jogo sendo jogado; vídeo de IA mostra a interface real da IA citada (E15).
 - [ ] Vídeo de lugar no jogo mostra o mapa com o ponto marcado e o lugar em jogo (E16).
@@ -124,6 +127,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-apagar | Apagar e refazer sem pedir, só estes seis: `dEodAMcVuqY`, `VpBfoQVaR30`, `Nyj9YYw2a4k`, `wbfv24henfI`, `oQAblROFFLY`, `DN8SEqQJarI`. Cada um sai quando o substituto estiver pronto. | Aguardando os substitutos. |
 | P-custo | Sem faturamento no Google; teto provisório de US$ 30/mês. | Em vigor. |
 | P-mostrar | "me mostra o vídeo e os shorts quando ficar pronto." | Em vigor. |
+| P-realidade | 27/12/2026: "usuarios atualmente querem ver o maximo de realidade e vídeo real de algo apresentado"; "Exemplo disso, video real de gameplay do GTA VI". | Em vigor (`REALIDADE_VISUAL.md`, `CLAUDE.md`). Conferência manual: a trava `realidade` conta foto e vídeo igual. Dos vídeos prontos, o de negócios de GTA VI não mostra o jogo. |
 
 ### Entregas
 | Pedido | Situação |

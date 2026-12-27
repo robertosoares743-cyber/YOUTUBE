@@ -111,3 +111,28 @@ comparar e resumir — nunca como substituta do assunto.
 3. Refazer 1 vídeo longo e 3 Shorts de prova já no padrão (um de jogos dentro
    do gate, um de IA com sessão real) e relatar no `MESTRE.md` antes de escalar
    para a cadência de 1 longo + 3 Shorts/dia.
+
+## Máximo de realidade: vídeo real do que é apresentado (pedido do Matheus, 27/12/2026)
+
+> "usuarios atualmente querem ver o maximo de realidade e vídeo real de algo apresentado."
+> Exemplo dado por ele no mesmo dia: "video real de gameplay do GTA VI".
+
+1. **Tudo o que o roteiro apresenta aparece de verdade na tela, e em vídeo** (imagem em
+   movimento) sempre que o vídeo existir com direito de uso: o jogo rodando, a IA
+   respondendo, o produto funcionando, o lugar filmado.
+2. **Ordem de escolha de cada cena:** vídeo real do assunto → tela gravada real → foto real
+   do assunto → gráfico ou mapa nosso. Só se desce um degrau quando o de cima não existe ou
+   não pode ser usado, e o motivo fica anotado no roteiro.
+3. **60% é piso, não meta.** Usar o máximo de real que o assunto permitir, mantendo a parte
+   de análise nossa na tela que a monetização exige (`imagem_propria_min`).
+4. **Real é a coisa de que a fala trata.** Foto genérica de banco de imagens (sala de
+   reunião, cartão, calendário) não mostra o assunto e não substitui o vídeo dele.
+5. **Exemplo: vídeo de GTA VI mostra gameplay real de GTA VI, em vídeo**, não foto nem
+   desenho sobre o jogo. Dentro do gate GTA/Rockstar: trecho curto e comentado, de material
+   oficial ou de captura nossa, nunca de outro canal, sem música licenciada, e o vídeo fica
+   sem anúncio. É um exemplo: a regra vale igual para IA, tecnologia e negócios.
+6. Em conflito, a lei de monetização continua ganhando.
+
+**Garantia hoje:** a trava `realidade` reprova menos de 60% de imagem real e abertura com
+animação, mas conta foto e vídeo do mesmo jeito. A preferência por vídeo é conferida à mão
+na seção 1 do `PEDIDOS_E_ERROS.md` até virar trava.

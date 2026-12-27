@@ -64,3 +64,10 @@ Vale para todo vídeo e Short, de qualquer tema (pedido do Matheus, 26/12/2026):
 trava `realidade` reprova menos de 60% de imagem real ou abertura com animação.
 Imagem oficial baixada fica em `data/oficial/` (fora do Git) e entra como `oficial:nome`. Em IA, mostrar a sessão real escrevendo e
 o resultado sendo testado, sem simulação.
+
+**Máximo de realidade (pedido do Matheus, 27/12/2026):** o público hoje quer ver o máximo de
+realidade e o vídeo real do que é apresentado. Tudo o que o roteiro apresenta aparece de
+verdade na tela, e em vídeo sempre que ele existir com direito de uso; foto só quando não
+há vídeo, gráfico nosso só para explicar. 60% é piso, não meta. Exemplo dele: vídeo de
+GTA VI mostra gameplay real de GTA VI, dentro do gate GTA/Rockstar (trecho curto e
+comentado, oficial ou captura nossa, nunca de outro canal, vídeo sem anúncio).
