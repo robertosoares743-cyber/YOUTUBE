@@ -599,3 +599,35 @@ def test_analista_guarda_origem_e_busca(ctx, monkeypatch):
     r = a10_analista.executar(ctx)
     assert r["medidos"][0]["origens"] == {"YT_SEARCH": 7, "SHORTS": 5} and r["medidos"][0]["ctr"] == 4.2
     assert a16_busca.procurados(ctx.db) == [{"termo": "gta 6 carros", "views": 7}]
+
+
+def test_segunda_conta_tem_login_separado(tmp_path, monkeypatch):
+    monkeypatch.setattr(youtube, "RAIZ", tmp_path)
+    monkeypatch.setattr(youtube, "TOKEN", tmp_path / "secrets" / "token.json")
+    monkeypatch.delenv("YOUTUBE_CLIENT_SECRETS", raising=False)
+    (tmp_path / "secrets" / "outra").mkdir(parents=True)
+    (tmp_path / "secrets" / "client_secret.json").write_text("{}")
+    with pytest.raises(FaltaCredencial):
+        youtube.cliente_oauth("outra")  # não cai no arquivo do canal principal
+    novo = tmp_path / "secrets" / "outra" / "client_secret_123.json"
+    novo.write_text("{}")
+    assert youtube.cliente_oauth("outra") == novo
+    assert youtube.cliente_oauth() == tmp_path / "secrets" / "client_secret.json"
+    with pytest.raises(FaltaCredencial, match="--conta outra"):
+        youtube.credenciais(conta="outra")
+    with pytest.raises(ErroModulo):
+        youtube.pasta_conta("../fora")
+
+
+def test_conferir_recusa_a_segunda_conta_no_mesmo_canal():
+    class Falso:
+        def __init__(self, i): self.i = i
+        def channels(self): return self
+        def list(self, **k): return self
+        def execute(self):
+            return {"items": [{"id": self.i, "snippet": {"title": "T"}, "status": {}, "statistics": {}}] if self.i else []}
+    assert youtube.conferir("outra", lambda c: Falso(c or "principal"))["id"] == "outra"
+    with pytest.raises(ErroModulo, match="canal principal"):
+        youtube.conferir("outra", lambda c: Falso("mesmo"))
+    with pytest.raises(ErroModulo, match="não tem canal"):
+        youtube.conferir("outra", lambda c: Falso(None))

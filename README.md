@@ -36,7 +36,8 @@ Copy-Item .env.example .env
 | `python main.py run` | ciclo completo e publica sozinho |
 | `python main.py run --retomar ID` | continua uma execução que parou |
 | `python main.py analisar` | coleta métricas e guarda as notícias do dia |
-| `python main.py auth` | login no YouTube |
+| `python main.py auth` | login no YouTube; `--conta NOME` liga outra conta, com arquivos próprios em `secrets/NOME/` |
+| `python main.py conta` | confere o canal ligado ao login, sem publicar; aceita `--conta NOME` |
 | `python main.py chaves` | abre a janela para guardar as chaves |
 | `python main.py status` | credenciais, custos e últimos vídeos |
 
@@ -103,7 +104,7 @@ Use em tudo a conta Google dona do canal.
 1. Abra <https://console.cloud.google.com/auth/overview/personal>. O modo "Personal" serve para quem usa o próprio app: não expira em 7 dias nem mostra o aviso de app não verificado. A escolha vale para sempre naquele projeto.
 2. Crie um projeto novo, escolha **Desktop app** e clique em **Continue**.
 3. Clique em **Download JSON** antes de fechar a janela, pois o segredo não aparece de novo. Salve como `secrets/client_secret.json`.
-4. Rode `python main.py auth` e autorize no navegador com a mesma conta que criou o projeto.
+4. Rode `python main.py auth` e autorize no navegador com a mesma conta que criou o projeto. O modo "Personal" recusa qualquer outra conta Google: a segunda conta cria o próprio projeto e salva o arquivo em `secrets/NOME/`.
 5. Verifique o canal por telefone em <https://www.youtube.com/verify>, para usar thumbnail própria.
 
 Se o modo "Personal" não funcionar com o seu canal, crie outro projeto como **External** e clique em **Publish app**. Em "Testing", o login expira em 7 dias.

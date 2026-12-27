@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | auth | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | auth | conta | chaves | status"""
 import argparse
 import json
 import sys
@@ -20,7 +20,11 @@ def main():
             p.add_argument("--video", action="append", default=[], metavar="ID", help="disseca este vídeo do YouTube; a legenda fica em data/legendas/ID.txt")
     sub.add_parser("titulos", help="passo 4: combinações de título e capa publicadas, a hipótese e o CTR")
     sub.add_parser("analisar", help="coleta métricas dos vídeos publicados")
-    sub.add_parser("auth", help="login no YouTube pelo navegador")
+    p = sub.add_parser("auth", help="login no YouTube pelo navegador")
+    p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
+    p.add_argument("--link", action="store_true", help="mostra o endereço do login em vez de abrir o navegador")
+    p = sub.add_parser("conta", help="confere o canal ligado ao login, sem publicar")
+    p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
     sub.add_parser("chaves", help="abre a janela para guardar as chaves")
     sub.add_parser("status", help="credenciais, custos e últimos vídeos")
     a = ap.parse_args()
@@ -67,8 +71,11 @@ def main():
             print(json.dumps(a10_analista.executar(ctx), ensure_ascii=False, indent=2))
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
         elif a.cmd == "auth":
-            youtube.credenciais(interativo=True)
+            youtube.credenciais(interativo=True, conta=a.conta, navegador=not a.link)
             print("Login concluído.")
+        elif a.cmd == "conta":
+            c = youtube.conferir(a.conta)
+            print(f"Canal: {c['nome']} {c['endereco']}\nVídeos no canal: {c['videos']}\nVídeos com mais de 15 minutos: {c['videos_longos']}")
         elif a.cmd == "chaves":
             from src.core import chaves
             chaves.janela()[0].mainloop()

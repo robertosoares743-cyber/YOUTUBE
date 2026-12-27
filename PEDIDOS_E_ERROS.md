@@ -155,6 +155,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | Upgrade em 5 passos e teste | Feito. |
 | Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |
 | Banco de 30 dias | Em vigor; próximo é o dia 3 (bancos digitais). |
+| 27/12, 19h: "Pause o envio automatico ate segunda ordem, irei conectar tiktok e youtube da conta repositório robertosoares" | **EM VIGOR: nada é postado no YouTube até o Matheus mandar voltar.** Os três envios agendados na sessão foram cancelados; a rotina da nuvem segue desligada. Login da segunda conta separado em `secrets/roberto/` (`python main.py auth --conta roberto`, conferência com `python main.py conta --conta roberto`). O TikTok é ligado na sessão do projeto TikTok. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
