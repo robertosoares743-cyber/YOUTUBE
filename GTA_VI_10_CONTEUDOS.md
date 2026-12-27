@@ -77,7 +77,7 @@
 
 ## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" https://youtu.be/FKFs9Gba9hw.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Segurar o Online não é atraso, é desenho de negócio.
@@ -121,7 +121,7 @@
 
 ## Dia 6 — 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI vendeu 61 milhões? O número oficial é outro" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI vendeu 61 milhões? O número oficial é outro" https://youtu.be/iKxOtrOwaII.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia. 32,5 milhões é o número oficial, só até a véspera do lançamento; 61 milhões é estimativa da Alinea até 14/12.
 
 **Tese:** Dois números circulam e só um deles é oficial.
@@ -143,7 +143,7 @@
 
 ## Dia 7 — Vice City 2002 x GTA VI: a mesma cidade, outro planeta
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A Vice City de 2002 cabe 18 vezes em GTA VI" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A Vice City de 2002 cabe 18 vezes em GTA VI" https://youtu.be/CBjkOxXQxuo.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** Comparar as duas Vice City mostra 24 anos de indústria.

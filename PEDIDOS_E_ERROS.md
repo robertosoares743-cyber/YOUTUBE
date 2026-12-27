@@ -118,6 +118,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-agendar | Agendamento só depois de ele ver e aprovar; até lá, postar pela sessão. | Agendamento desligado. |
 | P-postar | "Faça postagem sozinho": o que passa nas travas é postado sem pedir. | Em vigor. |
 | P-shorts | "Cada vide com 3 shorts como regra." | Em vigor (trava `tamanho`). |
+| P-ritmo | 27/12/2026, em resposta à proposta de baixar para 2 longos por semana: "Manter 1 longo/dia". | Em vigor: 1 vídeo longo e 3 Shorts por dia. |
 | P-pauta | Postar o que está em alta em IA, jogos (easter egg, novidade, missão) e tecnologia. | Em vigor. |
 | P-nome | Nome do canal fica o mesmo. | Em vigor. |
 | P-capa | Capa chamativa, título e descrição como os grandes canais. | Em vigor. |
@@ -149,7 +150,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | "Poste os shorts do GTA VI e o video" | Feito para os carros em 26/12/2026, 21h35, na terceira tentativa do dia (as duas primeiras bateram no limite diário). Portal: próximo envio. |
 | 27/12: "Faça a postagem do video e 3 shorts quando pronto" | Feito em 27/12, 8h53: negócios de GTA VI, https://youtu.be/w0B9xaywdwk + 3 Shorts. |
 | 27/12: "Produza mais um video e 3 shorts sobre gta vi que esta como prioridade e poste" | Os 3 Shorts entraram na leva de 10. O longo está com roteiro e voz prontos, guardado pelo pedido seguinte. |
-| 27/12: "Verifique a fila de prioridade, sem video, somente shorts, poste 10 shorts de GTA VI que tem roteiro feito pelo muse, crie e poste" | 10 criados e aprovados nas travas; 2 no ar. O YouTube recusou o envio seguinte por limite; os outros 8 sobem assim que abrir vaga. |
+| 27/12: "Verifique a fila de prioridade, sem video, somente shorts, poste 10 shorts de GTA VI que tem roteiro feito pelo muse, crie e poste" | 10 criados e aprovados nas travas; 5 no ar. O YouTube recusou o envio seguinte por limite; os outros 5 sobem assim que abrir vaga. |
 | Refazer todos os vídeos e Shorts depois dos de GTA | Carros e negócios de GTA publicados. Portal, Claude e Pix remontados com voz nova e aprovados nas 14 travas em 26/12; saem um por dia, nesta ordem, e os seis antigos saem do canal quando o substituto subir. |
 | Upgrade em 5 passos e teste | Feito. |
 | Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |
@@ -162,6 +163,8 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 - Sessão real do Claude e do ChatGPT gravada (ou login) para os vídeos de IA.
 - Dizer se o formato novo ficou bom, para ligar a rotina.
 - Monetização: 1.000 inscritos + 4.000 horas (ou 10 milhões de views em Shorts em 90 dias), verificação em duas etapas e AdSense.
+  - **Muda em 01/02/2027 para canal novo** (lido em 27/12/2026 no [comunicado do YouTube](https://support.google.com/youtube/blog/451804019/updates-to-the-youtube-partner-program-new-earning-opportunities-changes-to-eligibility)): 8.000 horas qualificadas em 365 dias **ou** 20 milhões de views qualificadas de Shorts em 90 dias. O comunicado não cita mudança nos 1.000 inscritos. Visualização no feed de Shorts não conta como hora. Primeira etapa, sem anúncio (clube de membros e Super Chat), segue igual: 500 inscritos e 3.000 horas ou 3 milhões de views de Shorts em 90 dias; vale no Brasil.
+  - Vídeo com imagem da Rockstar sai sem anúncio: traz público, mas não rende com anúncio. A receita depende dos outros temas.
 
 ---
 
