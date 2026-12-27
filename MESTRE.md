@@ -595,6 +595,59 @@ produto continua fora pelo gate de direitos.
 - [ ] Itens marcados com link/data e métricas registradas
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+
+### 2026-12-27 — Radar Instagram: descoberta do Claude, IA do Piauí, empresas do interior e cidades de IA
+
+- **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 27/12/2026. Busca social do Instagram por reels de vídeo desde 22/12/2026, em português e temas do canal (tecnologia, IA/Claude/ChatGPT, jogos e negócios), ordenada por engajamento; conferência web pontual só para separar sinal verificável de afirmação de reel. Comparado com as entradas anteriores deste arquivo: nenhum padrão, pauta ou título abaixo duplica o radar de 26/12/2026 nem a fila prioritária de GTA VI.
+- **Prioridade:** média (pautas fortes, mas não furam a fila máxima dos 10 conteúdos de GTA VI nem a prova de execução)
+- **Status:** pendente
+
+**Lei aplicada:** `MONETIZACAO.md` prevalece. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, gameplay, áudio ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas, pelo menos 60% de imagem real desde a primeira cena, IA realista declarada e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Descoberta verificável com contraste de tempo** — @carolcapeloficial, 25/12/2026, 27 mil curtidas e 310 comentários: "ninguém viu em 16 anos; o Claude achou em 5 horas" um possível planeta anão de cerca de 700 km em fotos de arquivo (https://www.instagram.com/reel/DhYQ9sDyl-P/). A forma forte não é "IA milagrosa": é pedido simples → arquivo público → IA escrevendo o próprio código de busca → confirmação independente. **Verificação obrigatória antes do roteiro:** relato primário na Anthropic, registro do Minor Planet Center, trabalho/equipe do MIT e a ressalva central — por enquanto é **candidato** a planeta anão (designação provisória citada nas fontes), com diâmetro estimado de 700 a 900 km, não planeta confirmado e não é o Planeta Nove. Título e thumb não podem vender confirmação que não existe.
+2. **Mini-doc de empresa brasileira do interior, com objeto inicial improvável** — @diegobrugiolo, 24/12/2026, 8,3 mil curtidas e 190 comentários, contou a Rivelli a partir de dois adolescentes de 14 e 15 anos e 400 pintinhos (https://www.instagram.com/reel/DhWO5oCgNTz/); o mesmo tema reapareceu em @flagrantebq, 25/12/2026, 1,1 mil curtidas (https://www.instagram.com/reel/DhYboniMAu2/). O padrão se repete: @diegobrugiolo sobre a Pif Paf, 22/12/2026, 2,2 mil curtidas e 100 comentários (https://www.instagram.com/reel/DhRClSkhOGh/); @filiperuga sobre a Ypê, 24/12/2026, 4,2 mil curtidas e 370 comentários (https://www.instagram.com/reel/DhVvEPuBBft/); @desfragilizados sobre a Gazin, 25/12/2026, 1,1 mil curtidas (https://www.instagram.com/reel/DhYWhQqhwqY/). A força está em idade/objeto inicial → escala atual → mecanismo do negócio (integração vertical, distribuição, exportação, marca). **Risco de monetização:** virar série idêntica "do nada ao império" é conteúdo inautêntico; cada vídeo precisa de tese própria. **Verificação obrigatória:** fonte oficial da empresa e jornalismo confiável para datas, fundadores, faturamento e escala — na Rivelli, por exemplo, separar o início informal dos irmãos da fundação formal citada pela empresa, sem misturar os anos.
+3. **IA soberana virou produto para vender ao Estado** — @rafael.fonteles, 26/12/2026, 1,2 mil curtidas e 93 comentários, lançou o Soberano 2 no "Papo com o Gov" (https://www.instagram.com/reel/Dhbly_-yIgo/). Isto atualiza o sinal genérico do radar anterior ("IA que o governo quer criar"), sem repetir aquele título: agora há nome, lançamento e modelo de negócio para investigar — projeto SoberanIA do Piauí, execução técnica privada, acesso previsto só para órgãos contratantes em janeiro de 2027 e nenhum acesso aberto ao público por enquanto. **Verificação obrigatória:** anúncio oficial do Governo do Piauí e fontes independentes para multimodalidade, janela de contexto, base em português, quem paga, preço/contratos e desempenho. Número oficial sem benchmark independente entra na tela como anúncio de quem constrói, nunca como medição neutra; pedido de órgão interessado não é contrato nem usuário ativo.
+4. **Experimento-cidade: mesmas regras, cérebros diferentes, finais opostos** — @lilohenrique, 26/12/2026, 260 curtidas, resumiu o experimento da Emergence AI em que ChatGPT, Claude, Gemini e Grok governam cidades simuladas de 10 agentes por 15 dias (https://www.instagram.com/reel/Dha_1rfynBP/). Engajamento ainda baixo em português, mas o formato é novo para o canal: placar comparável (crimes, sobreviventes, leis votadas) com história emergente. **Verificação obrigatória:** blog/paper da Emergence AI e cobertura confiável, com as limitações na tela — modelos leves, uma execução por mundo e resultado que os próprios pesquisadores não tratam como ranking definitivo de "melhor IA". Visual nosso: mapa/tabela/log/documento do experimento, sem recriar a simulação como se fosse gameplay nosso.
+5. **Placar/torneio de modelos e fact-check de afirmação viral** — bracket de ferramentas em @fitxfearless, 22/12/2026, 490 curtidas e 25 comentários (https://www.instagram.com/reel/DhRLu2YBRWg/); placares "8 a 0" entre Claude e ChatGPT em reels majoritariamente em inglês e de baixo engajamento; e fact-check da afirmação de marca d'água invisível em texto do ChatGPT em @mr.paidsocial, 23/12/2026, 11 curtidas (https://www.instagram.com/reel/DhSyVRSh2Gv/). Não é pauta forte por si só e lista genérica de ferramentas (ex.: @samydanaoficial, 23/12/2026, 3,2 mil curtidas) fica fora por molde. Espelhar só a forma: confronto com critério declarado, teste real nosso em tela e selo do que foi verificado. Benchmark sem fonte, método ou versão do modelo não entra.
+6. **GTA VI: sinais novos registrados, mas fora desta rodada** — @thiagofinch, 24/12/2026, 6,6 mil curtidas e 39 comentários (https://www.instagram.com/reel/DhVl65ah562/); @ignbrasil, 22/12/2026, 850 curtidas e 39 comentários, sobre GTA VI no The Game Awards 2026 (https://www.instagram.com/reel/DhRLvI7REWX/); @xatakabr, 25/12/2026, 180 curtidas, afirmando neve no jogo (https://www.instagram.com/reel/DhYzqa_zGux/); @tinaraes, 25/12/2026, 50 curtidas, sobre a marca "SIXM" (https://www.instagram.com/reel/DhY712wgO22/). Não gerar título novo agora: a fila dos 10 conteúdos de GTA VI já é máxima, gameplay de terceiro não vira base e imagem da Rockstar segue com anúncios desligados. Neve, marca registrada e prêmio só voltam como pauta com fonte primária (Rockstar/Take-Two, registro de marca, premiação oficial), sem furar a fila.
+
+**Títulos candidatos — vídeo longo, para o a03 estrategista pontuar sem furar a fila GTA VI:**
+
+1. "Ele pediu o Planeta Nove ao Claude. Em 5 horas, apareceu um mundo escondido" (descoberta verificável; deixar claro que é candidato)
+2. "400 pintinhos no quintal: como dois adolescentes criaram a Rivelli" (empresa do interior; cronologia a verificar)
+3. "O Piauí quer vender IA para o Brasil: o negócio por trás do Soberano 2" (IA soberana como produto)
+4. "Deram uma cidade para cada IA. Uma terminou sem crimes, outra desabou" (experimento-cidade; modelos leves, sem ranking absoluto)
+5. "Ypê: o sabão de Amparo que virou gigante sem sair do interior" (empresa do interior; escala a verificar)
+6. "Rivelli e Pif Paf: a guerra silenciosa do frango brasileiro" (guerra de mercado; participação/exportação a verificar)
+
+**Títulos/ganchos candidatos — Shorts originais, derivados da nossa análise:**
+
+1. "Não é um planeta confirmado: é um candidato de 700 a 900 km"
+2. "400 pintinhos, 14 e 15 anos: o começo da Rivelli"
+3. "A IA brasileira que você ainda não pode usar"
+4. "0 crimes na cidade do Claude, 683 na do Gemini: o que isso prova — e o que não prova"
+5. "Placar 8 a 0 entre IAs? Antes de acreditar, olhe quem fez o teste"
+6. "A Ypê nasceu num barracão em Amparo. Como ela escalou?"
+
+**Melhorias de forma espelhadas do Instagram (para a05 roteirista, a06 título/thumbnail, a08 editor, a11 reaproveitador):**
+
+- [ ] Abertura por contraste verificável (tempo, idade ou objeto inicial) com a ressalva honesta na tela nos primeiros segundos, sem clickbait não entregue
+- [ ] Linha do tempo com documento, foto de arquivo público ou tela real e origem visível, antes da ilustração própria
+- [ ] Mapa da cadeia produtiva nas histórias de empresa do interior: onde nasce, onde processa, para onde vende
+- [ ] Tabela de regras iguais nos confrontos de IA: modelo/versão, critério, resultado e limitação do teste na mesma tela
+- [ ] Selo visual de verificação recorrente: "anúncio oficial", "teste independente" ou "candidato, não confirmado"
+- [ ] Variar tese, abertura e estrutura entre histórias de origem humilde para não virar molde em massa
+
+**Critérios de aceite:**
+
+- [ ] a03 pontuou os 6 títulos longos e registrou a ordem de prioridade sem furar a fila máxima de GTA VI
+- [ ] a04 verificou cada fato escolhido em fonte primária ou jornalismo confiável antes do roteiro; nenhum número veio só de reel
+- [ ] Cada peça aprovada tem tese própria em uma frase, pelo menos 60% de imagem real desde a primeira cena e IA realista declarada
+- [ ] Nenhum reel, gameplay, áudio ou música de terceiro usado como base; GTA/Rockstar só dentro do gate e com anúncios desligados quando houver imagem da Rockstar
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
