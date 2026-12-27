@@ -31,6 +31,7 @@ def _agrupados(itens):
     grupos = {}
     for c in itens:
         autor = re.split(r" from | - ", html.unescape(c["autor"]))[0].strip(" ,")
+        autor = re.sub(r"^No machine-readable author provided\.\s*(.+?) assumed\b.*", r"\1", autor)
         grupos.setdefault(c["licenca"], {}).setdefault(autor, []).append(c["url"].rpartition("=")[2])
     linhas = ["Fotos do Wikimedia Commons, ajustadas para a tela. Para ver a obra, ponha o número no fim de https://commons.wikimedia.org/?curid="]
     for lic, autores in sorted(grupos.items()):
@@ -59,10 +60,19 @@ def creditos(itens, curto=False):
     return linhas + outros
 
 
+def _fontes(fatos):
+    """Uma linha por fonte. As contas do canal sobre uma fonte já listada vão juntas, sem repetir o endereço."""
+    linhas = list(dict.fromkeys((f["fonte"], f["url"]) for f in fatos))
+    listadas = {u for n, u in linhas if u and not n.startswith("Conta do canal: ")}
+    contas = [n.partition(": ")[2] for n, u in linhas if n.startswith("Conta do canal: ") and u in listadas]
+    saida = [f"{n}: {u}" if u else n for n, u in linhas if not (n.startswith("Conta do canal: ") and u in listadas)]
+    return saida + (["Contas do canal, com os números dessas fontes: " + "; ".join(contas)] if contas else [])
+
+
 def metadados(ctx, entrada):
     r, p, canal, tit = entrada["roteiro"], entrada["pauta"], ctx.cfg["canal"], entrada["titulo"]
     usados = {i for b in r["blocos"] for i in b["fatos"]} | {i for b in r["blocos"] for v in b["visuais"] for i in v.get("fatos", [])}
-    fontes = list(dict.fromkeys(f"{f['fonte']}: {f['url']}" if f["url"] else f["fonte"] for f in entrada["dossie"]["fatos"] if f["id"] in usados))
+    fontes = _fontes([f for f in entrada["dossie"]["fatos"] if f["id"] in usados])
     caps = [f"{_marca(c['t'])} {c['titulo']}" for c in entrada["edicao"]["capitulos"]]
     tudo = ([tit["credito_capa"]] if tit.get("credito_capa") else []) + entrada["edicao"]["creditos"]  # cada Short leva os seus
     tag = lambda t: "#" + re.sub(r"\W", "", "".join(x[:1].upper() + x[1:] for x in t.split()))
@@ -80,7 +90,7 @@ def metadados(ctx, entrada):
     falado = " ".join(b["narracao"] for b in r["blocos"]).lower()
     citados = [x for x in p["rivais"] if x.lower() in falado]  # tag só do que o vídeo trata
     tags, soma = [], 0
-    for t in dict.fromkeys(x[:1].upper() + x[1:] for x in [p.get("pilar_nome") or PILARES[p["pilar"]], *([] if p["pilar"] == "E" else [p["empresa"], p["setor"]]), *citados, *tit.get("tags", []), "empresas", canal["nome"]]):
+    for t in dict.fromkeys(x[:1].upper() + x[1:] for x in [p.get("pilar_nome") or PILARES[p["pilar"]], *([] if p["pilar"] == "E" else [p["empresa"], p["setor"]]), *citados, *tit.get("tags", []), *([] if p["setor"] in ("jogos", "games") else ["empresas"]), canal["nome"]]):
         if soma + len(t) + 2 <= 470:
             tags.append(t)
             soma += len(t) + 2

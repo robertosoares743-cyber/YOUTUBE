@@ -749,3 +749,13 @@ def test_pacote_do_roteiro_so_tem_texto(tmp_path, roteiro, dossie):
     md = (p / "roteiro.md").read_text(encoding="utf-8")
     assert "Crescer não bastou." in md and "faltava dizer quem" in md and "https://x/2" in md and "Olhe este número." in md
     assert "descartados" not in (p / "04_dossie.json").read_text(encoding="utf-8")
+
+
+def test_descricao_junta_as_contas_do_canal_e_limpa_o_autor():
+    f = lambda n, u: {"fonte": n, "url": u}
+    linhas = a09_publicador._fontes([f("CNBC", "https://a"), f("Conta do canal: 3 menos 2", "https://a"), f("Conta do canal: 4 dividido por 2", "https://a"),
+                                     f("CNBC", "https://a"), f("Conta do canal: 5 mais 5", "https://b")])
+    assert linhas == ["CNBC: https://a", "Conta do canal: 5 mais 5: https://b", "Contas do canal, com os números dessas fontes: 3 menos 2; 4 dividido por 2"]
+    foto = {"obra": 'Foto "x"', "licenca": "CC BY 3.0", "url": "https://commons.wikimedia.org/?curid=7",
+            "autor": "No machine-readable author provided. Averette assumed (based on copyright claims)."}
+    assert a09_publicador._agrupados([foto])[1].endswith(": Averette 7")
