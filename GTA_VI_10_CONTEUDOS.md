@@ -10,6 +10,10 @@
 
 ## Dia 1 — GTA VI virou uma indústria: o lançamento em números
 
+> **Publicado (Claude Code):** 27/12/2026, 8h53 · longo https://youtu.be/w0B9xaywdwk · Shorts https://youtu.be/xWMbgRMbO1U, https://youtu.be/CUu5zCfbe30, https://youtu.be/Ql_RchAxgDA. É o vídeo "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?", que já
+> traz o número oficial, a diferença para a estimativa independente e a comparação com GTA V e com o
+> cinema. Refazer o mesmo tema seria repetição, então a fila segue pelo dia 2.
+
 **Tese:** O maior lançamento do entretenimento não é só um jogo, é uma operação financeira.
 
 **Roteiro (atos):**
