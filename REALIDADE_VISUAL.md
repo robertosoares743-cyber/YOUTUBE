@@ -172,6 +172,11 @@ Vale para tudo o que o canal cria: jogo, IA, tecnologia, empresa, produto, lugar
    26/12: imagem da Rockstar só em trecho curto e comentado, e esse vídeo sai sem anúncio.
    Fonte: https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material
 
+6. **Decisão do Matheus sobre GTA VI (27/12/2026, no chat): "Manter, sem anúncio".** Os vídeos
+   de GTA VI levam os trechos oficiais da Rockstar, curtos e comentados, e saem com os
+   anúncios desligados. Vale só para a Rockstar; outra fonte na mesma situação pede decisão
+   própria. Se a Take-Two der licença por escrito ou mudar a regra, a decisão é revista.
+
 **Garantia hoje:** as travas `direitos` e `jogabilidade` reprovam imagem de jogo de editora
 sem regra registrada ou que não aceita anúncio, e licença de foto que não serve para vídeo
 monetizado; `sem_anuncio` marca o vídeo que leva imagem de editora que só aceita uso sem

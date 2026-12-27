@@ -79,6 +79,8 @@ sempre: tem? está disponível no endereço oficial? está liberado para vídeo 
 Registrar o endereço da regra e a data da leitura. Disponível não é o mesmo que liberado:
 sem liberação para anúncio, o material não entra em vídeo com anúncio (exceção só por
 decisão registrada do Matheus, com o vídeo sem anúncio). Detalhe em `REALIDADE_VISUAL.md`.
+Decisão registrada para a Rockstar (Matheus, 27/12/2026: "Manter, sem anúncio"): vídeo de
+GTA VI leva trecho oficial curto e comentado e sai com os anúncios desligados.
 
 ## Fila prioritária GTA VI
 
