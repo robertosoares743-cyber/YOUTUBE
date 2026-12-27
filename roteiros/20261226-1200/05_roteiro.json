@@ -1,0 +1,2498 @@
+{
+ "tese": "O Pix incomoda os Estados Unidos porque tira espaço de empresas americanas, com regra feita pelo próprio dono, e pode virar modelo para outros países.",
+ "gancho": "O Pix entrou na lista de motivos dos Estados Unidos para taxar o Brasil em 25%.",
+ "historia": {
+  "assunto": "A briga dos Estados Unidos com o Pix",
+  "termos": [
+   "Pix"
+  ],
+  "pergunta": "Por que o Pix incomoda os Estados Unidos?",
+  "resposta": "Porque ele toma espaço de empresas americanas, porque quem faz a regra também é o dono e porque outros países podem copiar a ideia."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "O Pix virou alvo",
+   "narracao": "Sim, o mesmo Pix que você usa para pagar o pão. A tarifa saiu em julho e atinge certos produtos brasileiros. O comunicado oficial cita desmatamento, etanol, propriedade intelectual e, logo no começo da lista, pagamento eletrônico. E a briga ainda não acabou: a próxima audiência é em 14 de janeiro. Mas por que um pagamento brasileiro, e de graça, incomoda tanto o governo americano? A resposta passa por três pontos: quem faz a regra, quem perde dinheiro e o exemplo que o Pix dá ao mundo.",
+   "mini_gancho": "A resposta passa por três pontos: quem faz a regra, quem perde dinheiro e o exemplo que o Pix dá ao mundo.",
+   "fatos": [
+    "F1",
+    "F2",
+    "F52",
+    "F7"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "foco": [],
+     "trecho": "O Pix entrou na lista de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Casa Branca",
+     "foco": [],
+     "trecho": "Sim, o mesmo Pix que você"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Governo dos EUA (tradução nossa)",
+     "texto": "Tarifa de *25% sobre certos produtos do Brasil*, depois de um ano de investigação.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F1"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "A tarifa saiu em julho e"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "E a briga ainda não acabou:"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "Mas por que um pagamento brasileiro,"
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três pontos da briga",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "judge",
+      "credit-card",
+      "globe-showing-americas"
+     ],
+     "rotulos": [
+      "A regra",
+      "O dinheiro",
+      "O exemplo"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "A resposta passa por três pontos:"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Ponto 1: quem faz a regra",
+   "narracao": "Primeiro ponto: a regra. É daqui que sai a acusação contra o Pix. No relatório de uma investigação aberta no ano passado, os Estados Unidos dizem que o Brasil favorece o Pix, chamado de campeão nacional, e prejudica empresas americanas de pagamento. O alvo principal é o Banco Central, que criou o Pix. No Brasil, ele fiscaliza os bancos, as maquininhas e os aplicativos de pagamento. Ele faz a regra dos pagamentos e, ao mesmo tempo, é o dono do Pix. É como um juiz com time em campo. Para os americanos, isso é conflito de interesses. Visa e Mastercard, por exemplo, seguem regras escritas por quem também concorre com elas. Depois vem a obrigação. Instituição com mais de 500 mil contas no Brasil precisa oferecer o Pix, querendo ou não. E não basta oferecer. O botão do Pix tem de ficar na tela principal do aplicativo, com destaque igual ou maior que o das outras formas de pagar. Abra o aplicativo do seu banco e repare onde está o botão. Ele aparece na cara, e não é por acaso. É exigência. Por fim, o preço: para a pessoa comum, a taxa é zero. Para empresas, os bancos até podem cobrar, mas dentro de um limite. Junte tudo, e a queixa fica assim: empresas americanas são obrigadas a fazer propaganda do concorrente brasileiro, sem ganhar nada. Em junho, essa investigação terminou com uma conclusão contra o Brasil. No mês seguinte, veio a tarifa sobre os produtos brasileiros. Só que regra nenhuma vira tarifa se não houver muito dinheiro no meio.",
+   "mini_gancho": "Só que regra nenhuma vira tarifa se não houver muito dinheiro no meio.",
+   "fatos": [
+    "F3",
+    "F5",
+    "F53",
+    "F6",
+    "F7",
+    "F8",
+    "F26",
+    "F25"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédio do USTR",
+     "foco": [],
+     "trecho": "Primeiro ponto: a regra. É daqui"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Documento dos EUA (tradução nossa)",
+     "texto": "O Brasil prejudicou empresas americanas de pagamento, com políticas que favorecem *seu campeão nacional, o Pix*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "No relatório de uma investigação aberta"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "O alvo principal é o Banco"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "No Brasil, ele fiscaliza os bancos,"
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Juiz e jogador",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "soccer-ball",
+      "judge"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F5"
+     ],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "Ele faz a regra dos pagamentos"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "foco": [],
+     "trecho": "Para os americanos, isso é conflito"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Visa e Mastercard, por exemplo, seguem"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "contas: a partir daí, é obrigatório",
+     "texto": "500 mil",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F53"
+     ],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Depois vem a obrigação. Instituição com"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Documento dos EUA (tradução nossa)",
+     "texto": "Instituição com *mais de 500 mil contas* é obrigada a usar o Pix, com destaque na tela principal do aplicativo.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F53"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "E não basta oferecer. O botão"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "foco": [],
+     "trecho": "Abra o aplicativo do seu banco"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista à noite",
+     "foco": [],
+     "trecho": "Ele aparece na cara, e não"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento por aproximação|celular na mão",
+     "foco": [],
+     "trecho": "Por fim, o preço: para a"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "maquininha de cartão",
+     "foco": [],
+     "trecho": "Para empresas, os bancos até podem"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F8"
+     ],
+     "broll": "maquininha de cartão",
+     "foco": [],
+     "trecho": "Junte tudo, e a queixa fica"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F8"
+     ],
+     "broll": "celular na mão",
+     "foco": [],
+     "trecho": "são obrigadas a fazer propaganda"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "Em junho, essa investigação terminou com"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "contêineres",
+     "foco": [],
+     "trecho": "No mês seguinte, veio a tarifa"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bolsa de Nova York",
+     "foco": [],
+     "trecho": "Só que regra nenhuma vira tarifa"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Ponto 2: a taxa do cartão",
+   "narracao": "Segundo ponto: o dinheiro. E ele começa no balcão da padaria. Quando você passa o cartão, a loja não recebe o valor inteiro. Uma fatia vai para o banco que emitiu o cartão, outra para a maquininha e outra para a bandeira, dona da rede. Você não vê essa conta, porque ela chega só para o dono da loja. Em 2022, economistas do Banco Central calcularam o custo médio para o lojista: 2,2% no cartão de crédito e 0,22% no Pix. Dez vezes menos. O débito ficava no meio do caminho, com pouco mais de 1%. Numa compra de cem reais, o cartão levava uns dois reais. O Pix levava centavos. Para quem vende o dia inteiro, essa diferença paga conta. Some centenas de vendas por dia. No fim do mês, é dinheiro de verdade. Por isso, o Pix saiu da conversa entre amigos e foi para o comércio. No começo, só 6% dos Pix iam de uma pessoa para uma empresa. No ano passado, já eram 43%. E é compra pequena, daquelas que antes pediam cartão ou dinheiro trocado. De cada dez Pix, sete são de até cem reais: lanche, remédio, corrida. Cada compra dessas é uma compra em que a rede do cartão ficou de fora.",
+   "mini_gancho": "Cada compra dessas é uma compra em que a rede do cartão ficou de fora.",
+   "fatos": [
+    "F9",
+    "F51",
+    "F17",
+    "F16",
+    "F19",
+    "F7"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "foco": [],
+     "trecho": "Segundo ponto: o dinheiro. E ele"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "maquininha de cartão",
+     "foco": [],
+     "trecho": "Quando você passa o cartão, a"
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Quem fica com uma parte",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "credit-card"
+     ],
+     "rotulos": [
+      "Banco do cartão",
+      "Maquininha",
+      "Bandeira"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermercado",
+     "foco": [],
+     "trecho": "Uma fatia vai para o banco"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermercado",
+     "foco": [],
+     "trecho": "Você não vê essa conta, porque"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Quanto custa para a loja",
+     "texto": "",
+     "unidade": "% de cada venda, em média, 2022",
+     "icones": [],
+     "rotulos": [
+      "Crédito",
+      "Pix"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        2.2,
+        0.22
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F9",
+      "F51"
+     ],
+     "broll": "padaria brasileira",
+     "foco": [],
+     "trecho": "Em 2022, economistas do Banco Central"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "maquininha de cartão|cartões de crédito|pagamento por aproximação",
+     "foco": [],
+     "trecho": "O débito ficava no meio do"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F9"
+     ],
+     "broll": "moedas|maquininha de cartão",
+     "foco": [],
+     "trecho": "Numa compra de cem reais, o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "Para quem vende o dia inteiro,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "moedas|padaria brasileira",
+     "foco": [],
+     "trecho": "Some centenas de vendas por dia."
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ambulantes no Rio",
+     "foco": [],
+     "trecho": "Por isso, o Pix saiu da"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Pix de pessoas para empresas",
+     "texto": "",
+     "unidade": "% de todas as transações Pix",
+     "icones": [],
+     "rotulos": [
+      "2020",
+      "2025"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        6,
+        43
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F16",
+      "F17"
+     ],
+     "broll": "Mercado Municipal",
+     "foco": [],
+     "trecho": "No começo, só 6% dos Pix"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "padaria brasileira",
+     "foco": [],
+     "trecho": "E é compra pequena, daquelas que"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dos Pix são de até cem reais",
+     "texto": "71%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F19"
+     ],
+     "broll": "ambulantes no Rio",
+     "foco": [],
+     "trecho": "De cada dez Pix, sete são"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "foco": [],
+     "trecho": "Cada compra dessas é uma compra"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Quem perde com o Pix",
+   "narracao": "E as duas bandeiras mais conhecidas do mundo são americanas: Visa e Mastercard. Para elas, o Brasil é um prêmio e tanto: cerca de 210 milhões de pessoas. E esse prêmio mudou de mão. No primeiro semestre, o Pix fez 55,2% das transações do país. Todos os cartões juntos fizeram 30,8%. E tudo isso em menos de seis anos de Pix. Segundo a agência Reuters, o Pix apertou a receita das bandeiras, das maquininhas e até dos bancos. A lógica é simples: sem cartão na compra, não existe taxa de cartão para dividir. Um consultor do setor estima que cada 1% que foge do cartão de crédito leva embora de 200 milhões a 400 milhões de dólares em taxas. É uma estimativa, não um balanço, mas dá a medida do incômodo. Essas empresas foram reclamar em Washington, por meio de uma associação. Na audiência de setembro do ano passado, a entidade que representa Visa, Mastercard, Amazon e Apple falou em campo desigual. Mas nem todas as empresas de tecnologia americanas são contra o Pix. Outra associação disse que o problema não é o Pix existir, nem fazer sucesso. É quem manda nele. E o cartão está longe de morrer: ele parcela, dá prazo e dá milhas. O Brasil tem 262,6 milhões de cartões de crédito ativos, 6% a mais que um ano antes. Ou seja: o bolo dos pagamentos cresceu, e o Pix ficou com a maior fatia. Com a acusação na mesa, o Brasil teve de se defender.",
+   "mini_gancho": "Com a acusação na mesa, o Brasil teve de se defender.",
+   "fatos": [
+    "F20",
+    "F21",
+    "F10",
+    "F12",
+    "F15",
+    "F22",
+    "F13",
+    "F14",
+    "F27"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sede da Visa|cartões de crédito",
+     "foco": [],
+     "trecho": "E as duas bandeiras mais conhecidas"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cidade de São Paulo|Avenida Paulista",
+     "foco": [],
+     "trecho": "Para elas, o Brasil é um"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Quem faz os pagamentos no Brasil",
+     "texto": "",
+     "unidade": "% das transações, 1º semestre de 2026",
+     "icones": [],
+     "rotulos": [
+      "Pix",
+      "Todos os cartões"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        55.2,
+        30.8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F20",
+      "F21"
+     ],
+     "broll": "cidade de São Paulo",
+     "foco": [],
+     "trecho": "E esse prêmio mudou de mão."
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "E tudo isso em menos de"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Agência Reuters",
+     "texto": "O Pix *apertou a receita* de Visa, Mastercard, maquininhas e bancos.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F10"
+     ],
+     "broll": "bolsa de Nova York",
+     "foco": [],
+     "trecho": "Segundo a agência Reuters, o Pix"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "maquininha de cartão",
+     "foco": [],
+     "trecho": "A lógica é simples: sem cartão"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "a menos em taxas",
+     "texto": "até US$ 400 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F12"
+     ],
+     "broll": "sede da Visa",
+     "foco": [],
+     "trecho": "Um consultor do setor estima que"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "É uma estimativa, não um balanço,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédio do USTR",
+     "foco": [],
+     "trecho": "Essas empresas foram reclamar em Washington,"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Audiência em Washington",
+     "texto": "Um *campo desigual* para quem compete com o Pix.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F13"
+     ],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "Na audiência de setembro do ano"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servidores",
+     "foco": [],
+     "trecho": "Mas nem todas as empresas de"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Outra associação, a CCIA",
+     "texto": "O problema *não é o Pix existir*, nem o sucesso dele. É quem manda.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F27"
+     ],
+     "broll": "Washington",
+     "foco": [],
+     "trecho": "Outra associação disse que o problema"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermercado",
+     "foco": [],
+     "trecho": "E o cartão está longe de"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de cartões de crédito ativos",
+     "texto": "262,6 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F22"
+     ],
+     "broll": "cartões de crédito",
+     "foco": [],
+     "trecho": "O Brasil tem 262,6 milhões de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito|moedas",
+     "foco": [],
+     "trecho": "Ou seja: o bolo dos pagamentos"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Itamaraty",
+     "foco": [],
+     "trecho": "Com a acusação na mesa, o"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A defesa do Brasil",
+   "narracao": "A defesa do Pix tem 91 páginas e cabe numa frase. O Pix não é uma empresa disputando cliente. É uma estrada pública, em que instituição estrangeira também pode andar, se seguir a regra. Na prática, um banco de fora que atua aqui pode oferecer Pix como qualquer outro. O Banco Central diz também que não tem o objetivo de lucrar com ele. O presidente do banco, Gabriel Galípolo, usou uma comparação que ficou famosa. Culpar o Pix, para ele, é como culpar o saneamento básico por prejudicar quem tem caminhão-pipa. O caminhão perde freguês, mas ninguém acha que a solução é fechar a torneira. Quem perdeu espaço, segundo ele, foram o cheque e o dinheiro vivo. Faz sentido: muito vendedor de rua trocou o troco em moeda por um código impresso. E as críticas ao Pix seriam só uma desculpa para aplicar a tarifa. O governo brasileiro ainda cobra prova: a investigação, diz ele, não mostrou prejuízo a nenhuma empresa americana. E tem o argumento mais curioso: os Estados Unidos também lançaram o Pix deles.",
+   "mini_gancho": "E tem o argumento mais curioso: os Estados Unidos também lançaram o Pix deles.",
+   "fatos": [
+    "F28",
+    "F30",
+    "F11",
+    "F33",
+    "F32",
+    "F34",
+    "F31",
+    "F29"
+   ],
+   "visuais": [
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "na primeira defesa do Brasil",
+     "texto": "91 páginas",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F28"
+     ],
+     "broll": "Itamaraty",
+     "foco": [],
+     "trecho": "A defesa do Pix tem 91"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A frase central",
+     "texto": "O Pix não é empresa. É *infraestrutura pública*, aberta também a estrangeiros.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F30"
+     ],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "O Pix não é uma empresa"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima|prédios de escritório",
+     "foco": [],
+     "trecho": "Na prática, um banco de fora"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "O Banco Central diz também que"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Palácio do Planalto",
+     "foco": [],
+     "trecho": "O presidente do banco, Gabriel Galípolo,"
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "A comparação de Galípolo",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "potable-water",
+      "delivery-truck"
+     ],
+     "rotulos": [
+      "Água encanada",
+      "Caminhão-pipa"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F33"
+     ],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "Culpar o Pix, para ele, é"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cidade de São Paulo|feira livre brasileira",
+     "foco": [],
+     "trecho": "O caminhão perde freguês, mas ninguém"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "talão de cheques",
+     "foco": [],
+     "trecho": "Quem perdeu espaço, segundo ele, foram"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ambulantes no Rio",
+     "foco": [],
+     "trecho": "Faz sentido: muito vendedor de rua"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "porto",
+     "foco": [],
+     "trecho": "E as críticas ao Pix seriam"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A cobrança do Brasil",
+     "texto": "A investigação *não apresentou provas* de dano a empresas americanas.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F31"
+     ],
+     "broll": "contêineres",
+     "foco": [],
+     "trecho": "O governo brasileiro ainda cobra prova:"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Fed em Washington",
+     "foco": [],
+     "trecho": "E tem o argumento mais curioso:"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O Pix dos americanos",
+   "narracao": "Ele se chama FedNow e é do banco central americano. O Pix nasceu em novembro de 2020. O FedNow, em julho de 2023. A promessa é igual: o dinheiro cai na hora, a qualquer dia. O resultado, não. E a diferença é difícil até de imaginar. No ano passado inteiro, o FedNow fez 8,4 milhões de transações. O Pix, no mesmo ano, chegou perto de 80 bilhões. Para cada transação do FedNow, o Pix fez milhares. Existe também uma rede privada por lá, a RTP, lançada em 2017. Ela é maior: 128 milhões de transações em três meses. Mesmo assim, fica muito longe do Pix. E o uso também é outro. E ninguém compra pão com o FedNow. Cada transação passa de 99 mil dólares, em média. É valor de empresa, não de lanche. Por que tanta diferença? Lá, cada instituição decide como oferecer. Aqui, as grandes foram obrigadas a entrar. Para o Banco Central, foi essa regra que espalhou o Pix e baixou o custo. Com todo mundo dentro, qualquer pessoa consegue pagar qualquer outra, de qualquer banco. A regra que fez o Pix dar certo é a mesma que os americanos atacam. E é aí que entra o terceiro ponto: o exemplo.",
+   "mini_gancho": "E é aí que entra o terceiro ponto: o exemplo.",
+   "fatos": [
+    "F4",
+    "F37",
+    "F18",
+    "F39",
+    "F40",
+    "F50",
+    "F41",
+    "F49",
+    "F53"
+   ],
+   "visuais": [
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "Quem chegou primeiro",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Nov 2020",
+      "Jul 2023"
+     ],
+     "series": [],
+     "eventos": [
+      "Brasil lança o Pix",
+      "EUA lançam o FedNow"
+     ],
+     "fatos": [
+      "F4",
+      "F37"
+     ],
+     "broll": "Fed em Washington",
+     "foco": [],
+     "trecho": "Ele se chama FedNow e é"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão|pagamento por aproximação",
+     "foco": [],
+     "trecho": "A promessa é igual: o dinheiro"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "foco": [],
+     "trecho": "O resultado, não. E a diferença"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de transações do FedNow em 2025",
+     "texto": "8,4 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F37"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "No ano passado inteiro, o FedNow"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cidade de São Paulo|Avenida Paulista",
+     "foco": [],
+     "trecho": "O Pix, no mesmo ano, chegou"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermercado",
+     "foco": [],
+     "trecho": "Para cada transação do FedNow, o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bolsa de Nova York",
+     "foco": [],
+     "trecho": "Existe também uma rede privada por"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de transações da RTP em três meses",
+     "texto": "128 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F39"
+     ],
+     "broll": "servidores",
+     "foco": [],
+     "trecho": "Ela é maior: 128 milhões de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista à noite",
+     "foco": [],
+     "trecho": "E o uso também é outro."
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "por transação no FedNow, em média",
+     "texto": "US$ 99 mil",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F50"
+     ],
+     "broll": "bolsa de Nova York",
+     "foco": [],
+     "trecho": "E ninguém compra pão com o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "foco": [],
+     "trecho": "É valor de empresa, não de"
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "A diferença está na regra",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "bank",
+      "mobile-phone"
+     ],
+     "rotulos": [
+      "Lá, cada um decide",
+      "Aqui, regra para todos"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F41",
+      "F53"
+     ],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Por que tanta diferença? Lá, cada"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "Para o Banco Central, foi essa"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabos de rede|centro de dados",
+     "foco": [],
+     "trecho": "Com todo mundo dentro, qualquer pessoa"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Casa Branca",
+     "foco": [],
+     "trecho": "A regra que fez o Pix"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "comércio na Índia",
+     "foco": [],
+     "trecho": "E é aí que entra o"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Ponto 3: o exemplo do Pix",
+   "narracao": "Se o Pix funciona aqui, por que não funcionaria em outros países? Segundo Galípolo, o Brasil já assinou cooperação técnica com mais de 47 bancos centrais. Cooperação não é cópia, mas mostra quanta gente quer entender o modelo. A Índia tem o UPI, parecido com o Pix, e também entrou na mira americana. Lá também se paga pelo celular, direto de uma conta para outra. A Europa quer depender menos das bandeiras de fora, que faziam cerca de 61% dos pagamentos com cartão em 2022. A aposta deles é o euro digital, apresentado como defesa da soberania. Os Estados Unidos já compraram essa briga antes, e contra um gigante. Em 2010, eles foram à Organização Mundial do Comércio contra a China, que barrava empresas estrangeiras de pagamento. Ganharam parte do caso. A decisão saiu dois anos depois, em 2012. Com o Pix, porém, aconteceu uma coisa inédita. É a primeira vez que uma investigação desse tipo põe no centro o sistema de pagamento de outro país, segundo o centro de estudos Atlantic Council. O resultado pode servir de recado para quem pensa em fazer igual. Quem pensa em criar um sistema parecido tem motivo para acompanhar essa disputa. E o seu Pix, muda alguma coisa?",
+   "mini_gancho": "E o seu Pix, muda alguma coisa?",
+   "fatos": [
+    "F36",
+    "F42",
+    "F43",
+    "F44",
+    "F47",
+    "F48",
+    "F45"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central Europeu",
+     "foco": [],
+     "trecho": "Se o Pix funciona aqui, por"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "bancos centrais em cooperação com o Brasil",
+     "texto": "47",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F36"
+     ],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "Segundo Galípolo, o Brasil já assinou"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Palácio do Planalto",
+     "foco": [],
+     "trecho": "Cooperação não é cópia, mas mostra"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "comércio na Índia",
+     "foco": [],
+     "trecho": "A Índia tem o UPI, parecido"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "comércio na Índia",
+     "foco": [],
+     "trecho": "Lá também se paga pelo celular,"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dos cartões na área do euro",
+     "texto": "61%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F43"
+     ],
+     "broll": "Banco Central Europeu",
+     "foco": [],
+     "trecho": "A Europa quer depender menos das"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central Europeu",
+     "foco": [],
+     "trecho": "A aposta deles é o euro"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "porto",
+     "foco": [],
+     "trecho": "Os Estados Unidos já compraram essa"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Estados Unidos contra a China",
+     "texto": "Em 2010, o caso foi parar na *Organização Mundial do Comércio*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F47"
+     ],
+     "broll": "contêineres",
+     "foco": [],
+     "trecho": "Em 2010, eles foram à Organização"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Fed em Washington",
+     "foco": [],
+     "trecho": "A decisão saiu dois anos depois,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédio do USTR",
+     "foco": [],
+     "trecho": "Com o Pix, porém, aconteceu uma"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Centro de estudos Atlantic Council",
+     "texto": "É a *primeira vez* que esse tipo de investigação mira o sistema de pagamento de um país.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F45"
+     ],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "É a primeira vez que uma"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Itamaraty",
+     "foco": [],
+     "trecho": "O resultado pode servir de recado"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "foco": [],
+     "trecho": "Quem pensa em criar um sistema"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "foco": [],
+     "trecho": "E o seu Pix, muda alguma"
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "O que acontece agora",
+   "narracao": "Por enquanto, nada. O Pix continua de graça para as pessoas. E, segundo Galípolo, os Estados Unidos nem pediram para tirar o Pix das mãos do Banco Central. Ou seja: nenhuma dessas decisões mexe no aplicativo do seu banco. Quem paga a conta é quem vende para os Estados Unidos. Produto mais caro lá fora vende menos, e isso chega ao emprego aqui dentro. A investigação abriu em julho do ano passado, foi concluída em junho e virou tarifa em julho. O próximo passo é a audiência de 14 de janeiro. Na mesa, está uma cobrança extra de 10% sobre aviões prontos e uma tarifa a mais sobre o açúcar. Ou seja: a fábrica de aviões entrou na mesma briga que o Pix. E o canavial também, com todo mundo que trabalha nele. Então, por que o Pix incomoda os Estados Unidos? Porque ele toma espaço de empresas americanas, porque quem faz a regra também é o dono e porque outros países podem copiar a ideia. Para Washington, é vantagem injusta. Para Brasília, é serviço público. E, enquanto os governos brigam, o brasileiro paga. No dia 18 de dezembro, foram 331,3 milhões de Pix num único dia, um recorde. Em 24 horas, passaram pelo sistema 220,7 bilhões de reais. Um dia de Pix valeu por muitos anos de FedNow.",
+   "mini_gancho": "Um dia de Pix valeu por muitos anos de FedNow.",
+   "fatos": [
+    "F7",
+    "F35",
+    "F1",
+    "F52",
+    "F46",
+    "F23",
+    "F24",
+    "F37",
+    "F25",
+    "F26"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Para você, nada mudou",
+     "texto": "pagando",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "foco": [],
+     "trecho": "Por enquanto, nada. O Pix continua"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "foco": [],
+     "trecho": "Ou seja: nenhuma dessas decisões mexe"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "contêineres",
+     "foco": [],
+     "trecho": "Quem paga a conta é quem"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "porto",
+     "foco": [],
+     "trecho": "Produto mais caro lá fora vende"
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "A briga, passo a passo",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Jul 2025",
+      "Jun 2026",
+      "Jul 2026",
+      "Jan 2027"
+     ],
+     "series": [],
+     "eventos": [
+      "Investigação aberta",
+      "Conclusão contra o Brasil",
+      "Tarifa de 25%",
+      "Nova audiência"
+     ],
+     "fatos": [
+      "F25",
+      "F26",
+      "F1",
+      "F52"
+     ],
+     "broll": "Casa Branca",
+     "foco": [],
+     "trecho": "A investigação abriu em julho do"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Governo dos EUA (tradução nossa)",
+     "texto": "A audiência sobre a proposta será em *14 de janeiro de 2027*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F52"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "Na mesa, está uma cobrança extra"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "avião da Embraer",
+     "foco": [],
+     "trecho": "Ou seja: a fábrica de aviões"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "canavial",
+     "foco": [],
+     "trecho": "E o canavial também, com todo"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "Então, por que o Pix incomoda"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "foco": [],
+     "trecho": "Porque ele toma espaço de empresas"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "porque quem faz a regra"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "comércio na Índia|cidade de São Paulo",
+     "foco": [],
+     "trecho": "porque outros países podem copiar"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "Para Washington, é vantagem injusta. Para"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Um dia contra um ano",
+     "texto": "",
+     "unidade": "milhões de transações",
+     "icones": [],
+     "rotulos": [
+      "Pix, em 18 de dezembro",
+      "FedNow, em 2025 inteiro"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        331.3,
+        8.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F23",
+      "F37"
+     ],
+     "broll": "Avenida Paulista à noite",
+     "foco": [],
+     "trecho": "E, enquanto os governos brigam, o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista à noite|cidade de São Paulo",
+     "foco": [],
+     "trecho": "Em 24 horas, passaram pelo sistema"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "padaria brasileira",
+     "foco": [],
+     "trecho": "Um dia de Pix valeu por"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "E para você: o Pix deve"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "Conte nos comentários. E se inscreva"
+    }
+   ]
+  }
+ ],
+ "cta": "E para você: o Pix deve continuar nas mãos do Banco Central? Conte nos comentários. E se inscreva para saber o que sai da audiência de janeiro.",
+ "shorts": [
+  {
+   "titulo": "Por que o Pix entrou na tarifa dos Estados Unidos",
+   "gancho": "O Pix virou motivo para os Estados Unidos taxarem o Brasil.",
+   "narracao": "A tarifa é de 25% sobre certos produtos, e o pagamento eletrônico está na lista de motivos. A queixa: o Banco Central faz a regra e também é o dono do Pix. Um juiz com time em campo. E instituição com mais de 500 mil contas é obrigada a oferecer o Pix, com destaque. O Brasil responde que o Pix não é empresa: é infraestrutura pública, aberta até a estrangeiros. A próxima audiência é em 14 de janeiro. Quem tem razão? O vídeo completo está no canal.",
+   "fatos": [
+    "F1",
+    "F5",
+    "F53",
+    "F8",
+    "F30",
+    "F52"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Casa Branca|Washington",
+     "foco": [],
+     "trecho": "O Pix virou motivo para os"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "sobre certos produtos do Brasil",
+     "texto": "25%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F1"
+     ],
+     "broll": "porto",
+     "foco": [],
+     "trecho": "A tarifa é de 25% sobre"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "A queixa: o Banco Central faz"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Brasília",
+     "foco": [],
+     "trecho": "Um juiz com time em"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Documento dos EUA (tradução nossa)",
+     "texto": "Instituição com *mais de 500 mil contas* é obrigada a usar o Pix, com destaque na tela principal do aplicativo.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F53"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "E instituição com mais de 500"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Itamaraty",
+     "foco": [],
+     "trecho": "O Brasil responde que o Pix"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "A próxima audiência é em 14"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Casa Branca",
+     "foco": [],
+     "trecho": "Quem tem razão? O vídeo completo"
+    }
+   ]
+  },
+  {
+   "titulo": "Quem perde dinheiro quando você paga com Pix",
+   "gancho": "Quando você paga com Pix, alguém deixa de ganhar.",
+   "narracao": "Em 2022, a loja pagava em média 2,2% no cartão de crédito e 0,22% no Pix. Essa taxa é dividida entre o banco, a maquininha e a bandeira do cartão. E as maiores bandeiras são americanas: Visa e Mastercard. Hoje, o Pix faz 55,2% das transações do país. Os cartões, todos juntos, 30,8%. Agora você entende por que o Pix virou assunto em Washington. A briga inteira está no vídeo completo, aqui no canal.",
+   "fatos": [
+    "F9",
+    "F51",
+    "F20",
+    "F21",
+    "F12",
+    "F10"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento por aproximação|maquininha de cartão",
+     "foco": [],
+     "trecho": "Quando você paga com Pix, alguém"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Quanto custa para a loja",
+     "texto": "",
+     "unidade": "% de cada venda, em média, 2022",
+     "icones": [],
+     "rotulos": [
+      "Crédito",
+      "Pix"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        2.2,
+        0.22
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F9",
+      "F51"
+     ],
+     "broll": "padaria brasileira",
+     "foco": [],
+     "trecho": "Em 2022, a loja pagava em"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "foco": [],
+     "trecho": "Essa taxa é dividida entre o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sede da Visa",
+     "foco": [],
+     "trecho": "E as maiores bandeiras são americanas:"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Quem faz os pagamentos no Brasil",
+     "texto": "",
+     "unidade": "% das transações, 1º semestre de 2026",
+     "icones": [],
+     "rotulos": [
+      "Pix",
+      "Todos os cartões"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        55.2,
+        30.8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F20",
+      "F21"
+     ],
+     "broll": "cidade de São Paulo",
+     "foco": [],
+     "trecho": "Hoje, o Pix faz 55,2% das"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Casa Branca",
+     "foco": [],
+     "trecho": "Agora você entende por que o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "A briga inteira está no vídeo"
+    }
+   ]
+  },
+  {
+   "titulo": "Os Estados Unidos também têm um Pix, e ele é minúsculo",
+   "gancho": "Os Estados Unidos também têm um Pix. Só que ele é minúsculo.",
+   "narracao": "Ele se chama FedNow e é do banco central americano. No ano passado inteiro, fez 8,4 milhões de transações. O Pix fez 331,3 milhões num único dia, em 18 de dezembro. A diferença está na regra. Lá, cada instituição decide como oferecer. Aqui, as grandes são obrigadas a ter o Pix. E é justamente essa regra que os americanos atacam. Entenda a briga no vídeo completo, no canal.",
+   "fatos": [
+    "F37",
+    "F4",
+    "F18",
+    "F50",
+    "F23",
+    "F41",
+    "F53"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Fed em Washington",
+     "foco": [],
+     "trecho": "Os Estados Unidos também têm um"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Fed em Washington|Washington",
+     "foco": [],
+     "trecho": "Ele se chama FedNow e é"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de transações em 2025",
+     "texto": "8,4 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F37"
+     ],
+     "broll": "bandeira americana",
+     "foco": [],
+     "trecho": "No ano passado inteiro, fez 8,4"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Um dia contra um ano",
+     "texto": "",
+     "unidade": "milhões de transações",
+     "icones": [],
+     "rotulos": [
+      "Pix, em um dia",
+      "FedNow, em 2025"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        331.3,
+        8.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F23",
+      "F37"
+     ],
+     "broll": "Avenida Paulista à noite",
+     "foco": [],
+     "trecho": "O Pix fez 331,3 milhões num"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião|celular na mão",
+     "foco": [],
+     "trecho": "A diferença está na regra. Lá,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central em Brasília",
+     "foco": [],
+     "trecho": "Aqui, as grandes são obrigadas a"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Capitólio dos EUA",
+     "foco": [],
+     "trecho": "E é justamente essa regra que"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "foco": [],
+     "trecho": "Entenda a briga no vídeo completo,"
+    }
+   ]
+  }
+ ],
+ "revisao": {
+  "assinatura": "3d84a4525c5402e1",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 2",
+    "motivos": [
+     "A investigação era citada como 'essa investigação' sem ter sido apresentada."
+    ],
+    "antes": "Primeiro ponto: a regra. É daqui que sai a acusação contra o Pix. No documento oficial, os Estados Unidos dizem que o Brasil favorece o Pix, chamado de campeão nacional, e prejudica empresas americanas de pagamento. O alvo principal é o Banco Central, que criou o Pix. No Brasil, ele fiscaliza os bancos, as maquininhas e os aplicativos de pagamento. Ele faz a regra dos pagamentos e, ao mesmo tempo, é o dono do Pix. É como um juiz com time em campo. Para os americanos, isso é conflito de interesses. Visa e Mastercard, por exemplo, seguem regras escritas por quem também concorre com elas. Depois vem a obrigação. Instituição com mais de 500 mil contas no Brasil precisa oferecer o Pix, querendo ou não. E não basta oferecer. O botão do Pix tem de ficar na tela principal do aplicativo, com destaque igual ou maior que o das outras formas de pagar. Abra o aplicativo do seu banco e repare onde está o botão. Ele aparece na cara, e não é por acaso. É exigência. Por fim, o preço: para a pessoa comum, a taxa é zero. Para empresas, os bancos até podem cobrar, mas dentro de um limite. Junte tudo, e a queixa fica assim: empresas americanas são obrigadas a fazer propaganda do concorrente brasileiro, sem ganhar nada. Em junho, essa investigação terminou com uma conclusão contra o Brasil. No mês seguinte, veio a tarifa sobre os produtos brasileiros. Só que regra nenhuma vira tarifa se não houver muito dinheiro no meio.",
+    "depois": "Primeiro ponto: a regra. É daqui que sai a acusação contra o Pix. No relatório de uma investigação aberta no ano passado, os Estados Unidos dizem que o Brasil favorece o Pix, chamado de campeão nacional, e prejudica empresas americanas de pagamento. O alvo principal é o Banco Central, que criou o Pix. No Brasil, ele fiscaliza os bancos, as maquininhas e os aplicativos de pagamento. Ele faz a regra dos pagamentos e, ao mesmo tempo, é o dono do Pix. É como um juiz com time em campo. Para os americanos, isso é conflito de interesses. Visa e Mastercard, por exemplo, seguem regras escritas por quem também concorre com elas. Depois vem a obrigação. Instituição com mais de 500 mil contas no Brasil precisa oferecer o Pix, querendo ou não. E não basta oferecer. O botão do Pix tem de ficar na tela principal do aplicativo, com destaque igual ou maior que o das outras formas de pagar. Abra o aplicativo do seu banco e repare onde está o botão. Ele aparece na cara, e não é por acaso. É exigência. Por fim, o preço: para a pessoa comum, a taxa é zero. Para empresas, os bancos até podem cobrar, mas dentro de um limite. Junte tudo, e a queixa fica assim: empresas americanas são obrigadas a fazer propaganda do concorrente brasileiro, sem ganhar nada. Em junho, essa investigação terminou com uma conclusão contra o Brasil. No mês seguinte, veio a tarifa sobre os produtos brasileiros. Só que regra nenhuma vira tarifa se não houver muito dinheiro no meio."
+   }
+  ]
+ }
+}
