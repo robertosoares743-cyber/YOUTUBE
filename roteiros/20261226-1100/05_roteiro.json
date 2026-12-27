@@ -1,0 +1,2701 @@
+{
+ "tese": "As empresas gastam mais com o Claude porque o usam para fazer trabalho, principalmente programação, e trabalho feito consome mais do que conversa.",
+ "gancho": "O ChatGPT tem 1,2 bilhão de usuários por semana. Mas o dinheiro das empresas está indo para o Claude.",
+ "historia": {
+  "assunto": "Claude contra ChatGPT no gasto das empresas",
+  "termos": [
+   "Claude"
+  ],
+  "pergunta": "Por que as empresas pagam mais pelo Claude do que pelo ChatGPT?",
+  "resposta": "Porque elas usam o Claude para fazer trabalho, e não só para conversar, e trabalho feito gasta mais."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "O dinheiro mudou de lado",
+   "narracao": "Entre as empresas brasileiras acompanhadas pela Clara, uma fintech de cartões, o Claude foi de 8,2% para 56% do gasto com inteligência artificial. O ChatGPT caiu para 21,1%. E isso aconteceu em apenas um ano. Então, por que as empresas pagam mais pelo Claude do que pelo ChatGPT? São quatro motivos: trabalho pronto, qualidade, confiança e resultado que dá para medir. E tem também a conta, que pode sair muito mais cara do que parece.",
+   "mini_gancho": "E tem também a conta, que pode sair muito mais cara do que parece.",
+   "fatos": [
+    "F57",
+    "F1",
+    "F2"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT no celular",
+     "foco": [],
+     "trecho": "O ChatGPT tem 1,2 bilhão de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Mas o dinheiro das empresas está"
+    },
+    {
+     "tipo": "linha",
+     "acao": "",
+     "titulo": "Quem recebe o gasto com IA",
+     "texto": "",
+     "unidade": "% do gasto com IA nos cartões da Clara, Brasil",
+     "icones": [],
+     "rotulos": [
+      "Out 2025",
+      "Out 2026"
+     ],
+     "series": [
+      {
+       "nome": "Claude",
+       "valores": [
+        8.2,
+        56
+       ]
+      },
+      {
+       "nome": "ChatGPT",
+       "valores": [
+        42.8,
+        21.1
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F1",
+      "F2"
+     ],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Entre as empresas brasileiras acompanhadas pela"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo",
+     "foco": [],
+     "trecho": "E isso aconteceu em apenas um"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O Claude Code em uso",
+     "texto": "claude-code-pt.jpg",
+     "unidade": "Tela do site claude.com, tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Então, por que as empresas pagam"
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Quatro motivos",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hammer-and-wrench",
+      "bullseye",
+      "cloud",
+      "chart-increasing"
+     ],
+     "rotulos": [
+      "Trabalho pronto",
+      "Qualidade",
+      "Confiança",
+      "Resultado"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "São quatro motivos: trabalho pronto, qualidade,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora|cartão de crédito",
+     "foco": [],
+     "trecho": "E tem também a conta, que"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O tamanho da virada",
+   "narracao": "Primeiro, o tamanho da virada do Claude. A Clara emite cartão corporativo e tem mais de 45 mil empresas na base. Em março, o Claude passou o ChatGPT em valor gasto. Em abril, passou também em número de empresas pagantes. Entre as que pagam por IA, 70,9% pagam o Claude e 55,4%, o ChatGPT. E quem começa a pagar por IA agora já chega nele. Neste ano, 51,7% incluíram o Claude no primeiro mês. No ano passado, eram 5,4%. Nos Estados Unidos, a direção é a mesma. Na base da Ramp, que também emite cartão para empresas, 45,6% das empresas pagavam a dona do Claude em novembro. A dona do ChatGPT aparecia em 40,6%. E existe um gasto que não passa pelo cartão: a IA embutida nos sistemas. Ali, a dona do Claude tem 55%, e a do ChatGPT, 31%, segundo a Menlo Ventures. Um detalhe importante: a Menlo é investidora da dona do Claude. E nenhuma dessas contas mede o mercado inteiro. Contrato por fatura e plano gratuito, por exemplo, ficam fora do cartão. Mesmo assim, as três apontam para o mesmo lado. Agora, vamos aos quatro motivos, porque um puxa o outro.",
+   "mini_gancho": "Agora, vamos aos quatro motivos, porque um puxa o outro.",
+   "fatos": [
+    "F15",
+    "F11",
+    "F3",
+    "F4",
+    "F5",
+    "F17",
+    "F39",
+    "F40",
+    "F12"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório|Faria Lima",
+     "foco": [],
+     "trecho": "Primeiro, o tamanho da virada do"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento no notebook",
+     "foco": [],
+     "trecho": "A Clara emite cartão corporativo e"
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "A virada no Brasil",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Mar 2026",
+      "Abr 2026"
+     ],
+     "series": [],
+     "eventos": [
+      "Claude passa em valor gasto",
+      "Claude passa em número de empresas"
+     ],
+     "fatos": [
+      "F3"
+     ],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Em março, o Claude passou o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo",
+     "foco": [],
+     "trecho": "Entre as que pagam por IA,"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Quem já começa pelo Claude",
+     "texto": "",
+     "unidade": "% das empresas que começaram a pagar por IA",
+     "icones": [],
+     "rotulos": [
+      "2025",
+      "2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        5.4,
+        51.7
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F5"
+     ],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "E quem começa a pagar por"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Francisco",
+     "foco": [],
+     "trecho": "Nos Estados Unidos, a direção é"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Empresas pagantes nos Estados Unidos",
+     "texto": "",
+     "unidade": "% das empresas na base da Ramp, em novembro",
+     "icones": [],
+     "rotulos": [
+      "Dona do Claude",
+      "Dona do ChatGPT"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        45.6,
+        40.6
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F17"
+     ],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "Na base da Ramp, que também"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "E existe um gasto que não"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "IA embutida em sistemas",
+     "texto": "",
+     "unidade": "% do gasto das empresas dos Estados Unidos",
+     "icones": [],
+     "rotulos": [
+      "Claude",
+      "ChatGPT"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        55,
+        31
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F39"
+     ],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "Ali, a dona do Claude tem"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Um detalhe importante: a Menlo é"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "foco": [],
+     "trecho": "E nenhuma dessas contas mede o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Contrato por fatura e plano gratuito,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Mesmo assim, as três apontam para"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "Agora, vamos aos quatro motivos, porque"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Motivo 1: trabalho pronto",
+   "narracao": "O primeiro motivo é que o Claude entrou na empresa pela programação. Num chat, você pergunta e ele responde. No Claude Code, você pede e ele faz: planeja, escreve o programa, testa e corrige. Pense numa loja que precisa de um controle de estoque. Com a conversa, você recebe uma explicação de como fazer. Com o Claude Code, você recebe o controle de estoque funcionando, para revisar e usar. O primeiro economiza uma pesquisa. O segundo economiza semanas de trabalho. Quem levou isso para dentro das empresas foram os próprios programadores. Eles usavam antes de a área de compras olhar para o assunto. Na pesquisa do Stack Overflow, um site de programadores, o Claude Code foi o agente mais usado, com 66%. O Copilot, do GitHub, ficou com 59%. E programar com IA pesa na conta. Escrever um sistema inteiro gasta muito mais IA do que responder a um e-mail. Nas empresas, quem só conversa com o Claude gasta menos de 75 dólares por mês, em média. Os 5% que mais programam, 20 vezes isso. Até a NASA usou o Claude Code, para planejar o caminho de um robô em Marte. E a mesma ideia já chegou a quem não programa. O Claude Cowork lê arquivos, navega por aplicativos e executa tarefas de várias etapas. O efeito aparece nos clientes grandes. Os que gastam 100 mil dólares ou mais por ano passaram de 950 para 11.900, em doze meses. Só que fazer muito não adianta, se fizer errado.",
+   "mini_gancho": "Só que fazer muito não adianta, se fizer errado.",
+   "fatos": [
+    "F23",
+    "F24",
+    "F43",
+    "F66",
+    "F27",
+    "F25",
+    "F26",
+    "F28"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "O primeiro motivo é que o"
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Conversar ou fazer",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "memo",
+      "hammer-and-wrench"
+     ],
+     "rotulos": [
+      "Conversa: responde",
+      "Claude Code: faz"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "Num chat, você pergunta e ele"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Pense numa loja que precisa de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Com a conversa, você recebe uma"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Estoque feito com o Claude Code",
+     "texto": "sistema",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "animação:estoque|código na tela",
+     "foco": [],
+     "trecho": "Com o Claude Code, você recebe"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O aviso aparece sozinho",
+     "texto": "aviso",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "animação:relogio|calculadora",
+     "foco": [],
+     "trecho": "O primeiro economiza uma pesquisa. O"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O Claude Code no terminal",
+     "texto": "terminal-pt.jpg",
+     "unidade": "Tela do site claude.com, tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "Quem levou isso para dentro das"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Eles usavam antes de a área"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Agentes de programação mais usados",
+     "texto": "",
+     "unidade": "% de quem respondeu ao Stack Overflow",
+     "icones": [],
+     "rotulos": [
+      "Claude Code",
+      "GitHub Copilot"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        66,
+        59
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F43"
+     ],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "Na pesquisa do Stack Overflow, um"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O código por trás do estoque",
+     "texto": "codigo",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "E programar com IA pesa na"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "centro de dados|cabos de rede",
+     "foco": [],
+     "trecho": "Escrever um sistema inteiro gasta muito"
+    },
+    {
+     "tipo": "cena",
+     "acao": "balanca",
+     "titulo": "A diferença na conta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "memo",
+      "laptop"
+     ],
+     "rotulos": [
+      "Só conversa",
+      "Usa o Claude Code"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F27"
+     ],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Nas empresas, quem só conversa com"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "robô em Marte",
+     "foco": [],
+     "trecho": "Até a NASA usou o Claude"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "E a mesma ideia já chegou"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento no notebook",
+     "foco": [],
+     "trecho": "O Claude Cowork lê arquivos, navega"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Grandes clientes do Claude",
+     "texto": "",
+     "unidade": "clientes de US$ 100.000 ou mais por ano",
+     "icones": [],
+     "rotulos": [
+      "Set 2025",
+      "Set 2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        950,
+        11900
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F28"
+     ],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "O efeito aparece nos clientes grandes."
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Só que fazer muito não adianta,"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Motivo 2: acertar vale mais",
+   "narracao": "O segundo motivo é a qualidade. Quem paga pelo Claude quer acerto em trabalho difícil. Entre programadores, 75% dão prioridade à qualidade na hora de escolher o modelo. Só 38% dão prioridade ao custo. Faz sentido: um erro num sistema custa mais do que a assinatura. Imagine um aplicativo que cobra o cliente duas vezes por causa de uma linha errada. O prejuízo de um dia paga muitos meses de uma IA melhor. Por isso, os modelos mais avançados, que são os mais caros, saltaram de 35% para 63% do gasto das empresas em um ano. Na Noruega, o fundo que investe o dinheiro do petróleo comparou vários modelos. O Claude venceu em análise, em raciocínio e em não perder o fio em trabalhos longos. Isso faz diferença num contrato de centenas de páginas. Se a IA esquece o começo quando chega ao fim, a análise não serve. Agora, uma surpresa: por palavra, o Claude nem sempre é o mais caro. Token é um pedacinho de palavra. Um milhão deles custa 20 dólares no Claude Opus. No modelo mais caro da OpenAI, 40. Num mais simples dela, 10. Só que um programador com o Claude Code gasta tokens o dia inteiro. Ele lê o sistema, escreve, testa, erra e refaz, sem parar. Ou seja, a conta maior vem do quanto se usa, e não só do preço. E ninguém usa tanto assim uma ferramenta em que não confia.",
+   "mini_gancho": "E ninguém usa tanto assim uma ferramenta em que não confia.",
+   "fatos": [
+    "F44",
+    "F42",
+    "F54",
+    "F69",
+    "F70",
+    "F71"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador|código na tela",
+     "foco": [],
+     "trecho": "O segundo motivo é a qualidade."
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O que pesa na escolha",
+     "texto": "",
+     "unidade": "% dos programadores, no Stack Overflow",
+     "icones": [],
+     "rotulos": [
+      "Qualidade",
+      "Custo"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        75,
+        38
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F44"
+     ],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "Entre programadores, 75% dão prioridade à"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "foco": [],
+     "trecho": "Faz sentido: um erro num sistema"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Pedido: achar a cobrança em dobro",
+     "texto": "claude-code-pt.jpg",
+     "unidade": "Tela do site claude.com, tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "animação:cobranca|pagamento no notebook",
+     "foco": [
+      0.3,
+      0.06,
+      1,
+      0.74
+     ],
+     "trecho": "Imagine um aplicativo que cobra o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório|sala de reunião",
+     "foco": [],
+     "trecho": "O prejuízo de um dia paga"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Gasto com os modelos mais avançados",
+     "texto": "",
+     "unidade": "% do gasto das empresas com IA, Menlo Ventures",
+     "icones": [],
+     "rotulos": [
+      "2025",
+      "2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        35,
+        63
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F42"
+     ],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "Por isso, os modelos mais avançados,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Oslo",
+     "foco": [],
+     "trecho": "Na Noruega, o fundo que investe"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A escolha do fundo da Noruega",
+     "texto": "O Claude foi melhor em *análise e raciocínio*, e em não perder o fio em trabalhos longos.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F54"
+     ],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "O Claude venceu em análise, em"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa|sala de reunião",
+     "foco": [],
+     "trecho": "Isso faz diferença num contrato de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Se a IA esquece o começo"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Agora, uma surpresa: por palavra, o"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Preço da resposta",
+     "texto": "",
+     "unidade": "US$, tokens de saída",
+     "icones": [],
+     "rotulos": [
+      "Claude Opus 5.6",
+      "GPT-6.3 Astra",
+      "GPT-6.2 Sol"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        20,
+        40,
+        10
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F69",
+      "F70",
+      "F71"
+     ],
+     "broll": "calculadora",
+     "foco": [],
+     "trecho": "Token é um pedacinho de palavra."
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "Só que um programador com o"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Cada regra passa por um teste",
+     "texto": "testes",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "animação:terminal|código na tela",
+     "foco": [
+      0,
+      0,
+      0.56,
+      0.62
+     ],
+     "trecho": "Ele lê o sistema, escreve, testa,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório|Faria Lima",
+     "foco": [],
+     "trecho": "Ou seja, a conta maior vem"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "E ninguém usa tanto assim uma"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Motivo 3: confiança e contrato",
+   "narracao": "O terceiro motivo é menos visível: o Claude já estava dentro da casa do cliente. Ele é vendido nas três grandes nuvens: Amazon, Google e Microsoft. A empresa contrata no mesmo lugar onde já guarda os sistemas dela. Sem fornecedor novo para aprovar, o Claude entra mais rápido. As lojas dessas nuvens respondem por 44% da receita da Anthropic, a empresa que faz o Claude. Ela nasceu em 2021, e parte dos fundadores veio justamente da OpenAI. Um deles, Tom Brown, tinha comandado a engenharia do GPT-3, o avô do ChatGPT. E a Anthropic escolheu viver de empresa, não de anúncio. Ela diz que o Claude vai continuar sem propaganda. Já a OpenAI divide a receita dela meio a meio, entre empresas e consumidores. A Anthropic também promete, por padrão, não treinar o Claude com os dados das empresas clientes. Isso importa para quem vai colocar contrato, planilha e dado de cliente ali dentro. Nesse ponto, vale o empate: a OpenAI faz a mesma promessa. Só que a percepção conta. E ela aparece em quem lida com dinheiro. Num grupo pequeno, de 12 clientes de Wall Street, cerca de 80% escolheram o Claude em vez do ChatGPT. O motivo mais citado foi o foco da Anthropic em empresas. Falta o motivo que convence qualquer diretor: o resultado.",
+   "mini_gancho": "Falta o motivo que convence qualquer diretor: o resultado.",
+   "fatos": [
+    "F59",
+    "F60",
+    "F20",
+    "F21",
+    "F22",
+    "F62",
+    "F63",
+    "F64",
+    "F55",
+    "F56",
+    "F58"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "O terceiro motivo é menos visível:"
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Nas três grandes nuvens",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "cloud"
+     ],
+     "rotulos": [
+      "Amazon",
+      "Google",
+      "Microsoft"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F59"
+     ],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "Ele é vendido nas três grandes"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "A empresa contrata no mesmo lugar"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião|centro de dados",
+     "foco": [],
+     "trecho": "Sem fornecedor novo para aprovar, o"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "da receita vem das nuvens",
+     "texto": "44%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F60"
+     ],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "As lojas dessas nuvens respondem por"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Francisco",
+     "foco": [],
+     "trecho": "Ela nasceu em 2021, e parte"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "Um deles, Tom Brown, tinha comandado"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Dario Amodei",
+     "foco": [],
+     "trecho": "E a Anthropic escolheu viver de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Ela diz que o Claude vai"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Francisco",
+     "foco": [],
+     "trecho": "Já a OpenAI divide a receita"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "foco": [],
+     "trecho": "Também promete, por padrão, não treinar"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Isso importa para quem vai colocar"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sede da OpenAI",
+     "foco": [],
+     "trecho": "Nesse ponto, vale o empate: a"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "Só que a percepção conta. E"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "escolheram o Claude, em Wall Street",
+     "texto": "80%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F55"
+     ],
+     "broll": "bolsa de Nova York",
+     "foco": [],
+     "trecho": "Num grupo pequeno, de 12 clientes"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "O motivo mais citado foi o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião|Faria Lima",
+     "foco": [],
+     "trecho": "Falta o motivo que convence qualquer"
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Motivo 4: resultado medido",
+   "narracao": "O quarto motivo é o resultado que o Claude entrega. E o melhor exemplo você conhece: o Mercado Livre. Lá, 23 mil programadores usam o Claude Code. Em 2025, cerca de 40% do código colocado no ar foi escrito pelo Claude e revisado por uma pessoa. E o fechamento financeiro do mês ficou um terço mais curto. Na YDUQS, dona da Estácio, o ganho foi no atendimento. Com um assistente feito com o Claude, o tempo médio caiu 15%, na fase final do projeto. Quem fez foi a brasileira CI&T, com mais de 50 projetos com o Claude. Na África do Sul, o Capitec é um banco com mais de 26 milhões de clientes. As ligações de atendimento ficaram cerca de 30% mais curtas. E um engenheiro refez sozinho o site do banco, em quatro meses, até os testes. Uma pessoa só, num banco que atende milhões. É isso que chama a atenção. Num banco americano, uma tarefa de empréstimo caiu de 6 horas para 30 minutos, com uma pessoa revisando. E, na Uber, uma tarefa financeira de 15 horas caiu para 30 minutos. Um cuidado: esses números são das próprias empresas e dos seus fornecedores. Ainda assim, é esse tipo de ganho que faz o diretor aprovar a conta. E, às vezes, essa conta assusta.",
+   "mini_gancho": "E, às vezes, essa conta assusta.",
+   "fatos": [
+    "F45",
+    "F46",
+    "F47",
+    "F49",
+    "F48",
+    "F51",
+    "F50",
+    "F52",
+    "F53",
+    "F34"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "O quarto motivo é o resultado"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "E o melhor exemplo você conhece:"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "Lá, 23 mil programadores usam o"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "do código, em 2025",
+     "texto": "40%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F46"
+     ],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "Em 2025, cerca de 40% do"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "E o fechamento financeiro do mês"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "faculdade",
+     "foco": [],
+     "trecho": "Na YDUQS, dona da Estácio, o"
+    },
+    {
+     "tipo": "numero",
+     "acao": "cai",
+     "titulo": "no tempo médio de atendimento",
+     "texto": "-15%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F48"
+     ],
+     "broll": "faculdade",
+     "foco": [],
+     "trecho": "Com um assistente feito com o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Quem fez foi a brasileira CI&T,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "Na África do Sul, o Capitec"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede|central de atendimento",
+     "foco": [],
+     "trecho": "As ligações de atendimento ficaram cerca"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador|código na tela",
+     "foco": [],
+     "trecho": "E um engenheiro refez sozinho o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Uma pessoa só, num banco que"
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Uma tarefa de empréstimo",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-done",
+      "check-mark-button"
+     ],
+     "rotulos": [
+      "Antes: 6 horas",
+      "Agora: 30 minutos"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F53"
+     ],
+     "broll": "calculadora",
+     "foco": [],
+     "trecho": "Num banco americano, uma tarefa de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Uber",
+     "foco": [],
+     "trecho": "E, na Uber, uma tarefa financeira"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Um cuidado: esses números são das"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito|cartões de crédito",
+     "foco": [],
+     "trecho": "Ainda assim, é esse tipo de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora|cartões de crédito",
+     "foco": [],
+     "trecho": "E, às vezes, essa conta assusta."
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O que pesa contra",
+   "narracao": "A Uber gastou até abril todo o orçamento do Claude Code para o ano. Quem mais usava chegava a 2.000 dólares por mês. A saída foi passar o trabalho simples para modelos mais baratos. E existe um relato bem mais extremo, publicado pelo site Axios. Uma empresa não identificada teria gasto cerca de 500 milhões de dólares com o Claude em um único mês, sem limite de uso. Outro problema do Claude é o limite de uso. Teve cliente reclamando de gastar em 20 minutos a cota de cinco horas. E o Claude erra. A própria Anthropic avisa que a IA pode não seguir a instrução e entregar um resultado errado. Já a dona do ChatGPT não ficou parada. O gasto das empresas brasileiras com ela quase triplicou em um ano. E muita empresa nem escolheu um lado: 42,2% pagam os dois. 37,7% pagam só o Claude. E 20,2%, só o ChatGPT. No 1% que mais gasta com IA no Brasil, a escolha quase não existe. Ali, todas pagam o ChatGPT, e 97% pagam também o Claude. Em média, cada uma usa 7,1 ferramentas de IA. Nas outras empresas, são 2,3. E trocar é fácil. Nos Estados Unidos, 43% dos clientes do Claude vieram de outra IA. Quem chegou trocando pode trocar de novo. E nem toda pesquisa mostra o Claude na frente. Em janeiro, um estudo com grandes empresas dava 78% usando a OpenAI e 44% usando a Anthropic. Então, qual dos dois faz sentido para a sua empresa?",
+   "mini_gancho": "Então, qual dos dois faz sentido para a sua empresa?",
+   "fatos": [
+    "F31",
+    "F32",
+    "F33",
+    "F68",
+    "F29",
+    "F65",
+    "F66",
+    "F7",
+    "F35",
+    "F36",
+    "F19",
+    "F8",
+    "F38",
+    "F37",
+    "F67",
+    "F58"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Uber",
+     "foco": [],
+     "trecho": "A Uber gastou até abril todo"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "por mês, para quem mais usava",
+     "texto": "até US$ 2.000",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F32"
+     ],
+     "broll": "Uber",
+     "foco": [],
+     "trecho": "Quem mais usava chegava a 2.000"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabos de rede|centro de dados",
+     "foco": [],
+     "trecho": "A saída foi passar o trabalho"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "E existe um relato bem mais"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em um único mês, segundo um consultor",
+     "texto": "US$ 500 milhões",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F35"
+     ],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "Uma empresa não identificada teria gasto"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "painel do carro",
+     "foco": [],
+     "trecho": "Outro problema do Claude é o"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "Teve cliente reclamando de gastar em"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Aviso da própria Anthropic",
+     "texto": "Sistemas de IA podem não seguir a instrução e *entregar um resultado errado*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F29"
+     ],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "E o Claude erra. A própria"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sede da OpenAI",
+     "foco": [],
+     "trecho": "Já a dona do ChatGPT não"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT sobre dólares",
+     "foco": [],
+     "trecho": "O gasto das empresas brasileiras com"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Quem paga por qual",
+     "texto": "",
+     "unidade": "% das empresas que pagam ao menos um, Brasil",
+     "icones": [],
+     "rotulos": [
+      "Os dois",
+      "Só o Claude",
+      "Só o ChatGPT"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        42.2,
+        37.7,
+        20.2
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F8"
+     ],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "E muita empresa nem escolheu um"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "No 1% que mais gasta com"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O 1% que mais gasta com IA",
+     "texto": "",
+     "unidade": "% das empresas desse grupo, Brasil",
+     "icones": [],
+     "rotulos": [
+      "Pagam o ChatGPT",
+      "Pagam o Claude"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        100,
+        97
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F38"
+     ],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "Ali, todas pagam o ChatGPT, e"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Em média, cada uma usa 7,1"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "E trocar é fácil. Nos Estados"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Francisco",
+     "foco": [],
+     "trecho": "Quem chegou trocando pode trocar de"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "foco": [],
+     "trecho": "E nem toda pesquisa mostra o"
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Pesquisa com grandes empresas",
+     "texto": "",
+     "unidade": "% que usavam em produção, a16z, janeiro de 2026",
+     "icones": [],
+     "rotulos": [
+      "OpenAI",
+      "Anthropic"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        78,
+        44
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F65",
+      "F66"
+     ],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Em janeiro, um estudo com grandes"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "foco": [],
+     "trecho": "Então, qual dos dois faz sentido"
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "A resposta",
+   "narracao": "Por que as empresas pagam mais pelo Claude do que pelo ChatGPT? A melhor explicação é esta: elas usam o Claude para fazer trabalho, e não só para conversar. E trabalho feito gasta mais. Foi a programação que abriu a porta do Claude. A qualidade, a confiança e o resultado mantiveram essa porta aberta. Se o seu trabalho é sistema, planilha ou documento longo, comece pelo Claude. Se é dúvida rápida do dia a dia, o ChatGPT pode bastar. Nos dois casos, comece com uma tarefa só e com um limite de gasto. Escolha uma tarefa chata, que se repete toda semana e que alguém sabe conferir. E, se der para pagar os dois, use cada um no que ele faz melhor. E deixe sempre uma pessoa conferindo o resultado antes de usar. E compare o que saiu do cartão com as horas que voltaram para a equipe. No celular das pessoas, o ChatGPT ainda é gigante. Mas, dentro das empresas, a briga agora é por quem entrega o trabalho pronto.",
+   "mini_gancho": "Mas, dentro das empresas, a briga agora é por quem entrega o trabalho pronto.",
+   "fatos": [
+    "F1",
+    "F57",
+    "F27"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo",
+     "foco": [],
+     "trecho": "Por que as empresas pagam mais"
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A resposta",
+     "texto": "Porque elas usam o Claude para *fazer trabalho*, e não só para conversar. E trabalho feito gasta mais.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "A melhor explicação é esta: elas"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela|programador",
+     "foco": [],
+     "trecho": "Foi a programação que abriu a"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório|Faria Lima",
+     "foco": [],
+     "trecho": "A qualidade, a confiança e o"
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Como escolher",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "laptop",
+      "memo"
+     ],
+     "rotulos": [
+      "Sistema e planilha: Claude",
+      "Dúvida do dia: ChatGPT"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Se o seu trabalho é sistema,"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora|cartão de crédito",
+     "foco": [],
+     "trecho": "Nos dois casos, comece com uma"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "foco": [],
+     "trecho": "Escolha uma tarefa chata, que se"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "E, se der para pagar os"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião|escritório",
+     "foco": [],
+     "trecho": "E deixe sempre uma pessoa conferindo"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito|calculadora",
+     "foco": [],
+     "trecho": "E compare o que saiu do"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT no celular",
+     "foco": [],
+     "trecho": "No celular das pessoas, o ChatGPT"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Mas, dentro das empresas, a briga"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "E na sua empresa: Claude, ChatGPT"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo",
+     "foco": [],
+     "trecho": "Conte nos comentários. E se inscreva"
+    }
+   ]
+  }
+ ],
+ "cta": "E na sua empresa: Claude, ChatGPT ou os dois? Conte nos comentários. E se inscreva para entender como as empresas usam a IA.",
+ "shorts": [
+  {
+   "titulo": "Por que o Claude passou o ChatGPT nas empresas",
+   "gancho": "O Claude passou o ChatGPT no gasto das empresas brasileiras.",
+   "narracao": "Ele foi de 8,2% para 56% em um ano, nos cartões da fintech Clara. O motivo principal é a programação. Num chat, a IA responde. No Claude Code, ela planeja, escreve o programa, testa e corrige. E fazer o trabalho inteiro gasta muito mais do que conversar. Quem mais programa com o Claude gasta cerca de 20 vezes mais do que quem só conversa. Os outros três motivos estão no vídeo completo, aqui no canal.",
+   "fatos": [
+    "F1",
+    "F2",
+    "F27",
+    "F43"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O Claude Code em uso",
+     "texto": "claude-code-pt.jpg",
+     "unidade": "Tela do site claude.com, tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F1",
+      "F2"
+     ],
+     "broll": "",
+     "foco": [
+      0.3,
+      0.06,
+      1,
+      0.74
+     ],
+     "trecho": "O Claude passou o ChatGPT no"
+    },
+    {
+     "tipo": "linha",
+     "acao": "",
+     "titulo": "Quem recebe o gasto com IA",
+     "texto": "",
+     "unidade": "% do gasto com IA nos cartões da Clara, Brasil",
+     "icones": [],
+     "rotulos": [
+      "Out 2025",
+      "Out 2026"
+     ],
+     "series": [
+      {
+       "nome": "Claude",
+       "valores": [
+        8.2,
+        56
+       ]
+      },
+      {
+       "nome": "ChatGPT",
+       "valores": [
+        42.8,
+        21.1
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F1",
+      "F2"
+     ],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Ele foi de 8,2% para 56%"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "foco": [],
+     "trecho": "O motivo principal é a programação."
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O Claude Code no terminal",
+     "texto": "terminal-pt.jpg",
+     "unidade": "Tela do site claude.com, tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "foco": [],
+     "trecho": "Num chat, a IA responde. No"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "centro de dados",
+     "foco": [],
+     "trecho": "E fazer o trabalho inteiro gasta"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "o gasto de quem só conversa",
+     "texto": "20 vezes",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F27"
+     ],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Quem mais programa com o Claude"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Os outros três motivos estão no"
+    }
+   ]
+  },
+  {
+   "titulo": "Como o Mercado Livre usa o Claude",
+   "gancho": "No Mercado Livre, 23 mil programadores trabalham com o Claude.",
+   "narracao": "Em 2025, cerca de 40% do código que foi para o ar saiu dele. Mas nada entra sozinho: uma pessoa revisa antes. E não ficou só na programação. O fechamento financeiro do mês ficou um terço mais curto. Os números são da empresa e da Anthropic, dona do Claude. Por isso, leia com cuidado. Mesmo assim, eles mostram por que tanta empresa aceita pagar mais. Quer saber quando não vale a pena? Está no vídeo completo, no canal.",
+   "fatos": [
+    "F45",
+    "F46",
+    "F47"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "No Mercado Livre, 23 mil programadores"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "do código no ar em 2025",
+     "texto": "40%",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F46"
+     ],
+     "broll": "código na tela",
+     "foco": [],
+     "trecho": "Em 2025, cerca de 40% do"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Cada regra passa por um teste",
+     "texto": "testes",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "foco": [
+      0,
+      0,
+      0.56,
+      0.62
+     ],
+     "trecho": "Mas nada entra sozinho: uma pessoa"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Mercado Livre",
+     "foco": [],
+     "trecho": "E não ficou só na programação."
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "foco": [],
+     "trecho": "O fechamento financeiro do mês ficou"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "foco": [],
+     "trecho": "Os números são da empresa e"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima",
+     "foco": [],
+     "trecho": "Por isso, leia com cuidado. Mesmo"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "Quer saber quando não vale a"
+    }
+   ]
+  },
+  {
+   "titulo": "O Claude é mais caro que o ChatGPT?",
+   "gancho": "O Claude é mais caro que o ChatGPT? Depende de como você usa.",
+   "narracao": "Empresas pagam por token, que é um pedacinho de palavra. Um milhão deles custa 20 dólares no Claude Opus. No modelo mais caro da OpenAI, 40. Num mais simples, 10. Então, o que pesa é a quantidade de trabalho. Na Uber, o orçamento do Claude Code para o ano inteiro acabou em abril. Quem mais usava chegava a 2.000 dólares por mês. Por isso, comece com um limite de gasto. O vídeo completo está no canal.",
+   "fatos": [
+    "F69",
+    "F70",
+    "F71",
+    "F31",
+    "F32"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "foco": [],
+     "trecho": "O Claude é mais caro que"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "foco": [],
+     "trecho": "Empresas pagam por token, que é"
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Um milhão de tokens de resposta",
+     "texto": "",
+     "unidade": "US$, tokens de saída",
+     "icones": [],
+     "rotulos": [
+      "Claude Opus 5.6",
+      "GPT-6.3 Astra",
+      "GPT-6.2 Sol"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        20,
+        40,
+        10
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F69",
+      "F70",
+      "F71"
+     ],
+     "broll": "calculadora",
+     "foco": [],
+     "trecho": "Um milhão deles custa 20 dólares"
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Sistema feito com o Claude Code",
+     "texto": "sistema",
+     "unidade": "Dados de exemplo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "foco": [],
+     "trecho": "Então, o que pesa é a"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Uber",
+     "foco": [],
+     "trecho": "Na Uber, o orçamento do Claude"
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "por mês, para quem mais usava",
+     "texto": "até US$ 2.000",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F32"
+     ],
+     "broll": "Uber",
+     "foco": [],
+     "trecho": "Quem mais usava chegava a 2.000"
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "painel do carro",
+     "foco": [],
+     "trecho": "Por isso, comece com um limite"
+    }
+   ]
+  }
+ ],
+ "revisao": {
+  "assinatura": "c2afc18b910329e1",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 1",
+    "motivos": [
+     "Termo usado sem apresentação."
+    ],
+    "antes": "Entre as empresas brasileiras acompanhadas pela Clara, ele foi de 8,2% para 56% do gasto com inteligência artificial. O ChatGPT caiu para 21,1%. E isso aconteceu em apenas um ano. Então, por que as empresas pagam mais pelo Claude do que pelo ChatGPT? São quatro motivos: trabalho pronto, qualidade, confiança e resultado que dá para medir. E tem também a conta, que pode sair muito mais cara do que parece.",
+    "depois": "Entre as empresas brasileiras acompanhadas pela Clara, uma fintech de cartões, o Claude foi de 8,2% para 56% do gasto com inteligência artificial. O ChatGPT caiu para 21,1%. E isso aconteceu em apenas um ano. Então, por que as empresas pagam mais pelo Claude do que pelo ChatGPT? São quatro motivos: trabalho pronto, qualidade, confiança e resultado que dá para medir. E tem também a conta, que pode sair muito mais cara do que parece."
+   },
+   {
+    "onde": "bloco 2",
+    "motivos": [
+     "Termo usado sem apresentação."
+    ],
+    "antes": "Primeiro, o tamanho da virada do Claude. A Clara é uma fintech de cartão corporativo, com mais de 45 mil empresas na base. Em março, o Claude passou o ChatGPT em valor gasto. Em abril, passou também em número de empresas pagantes. Entre as que pagam por IA, 70,9% pagam o Claude e 55,4%, o ChatGPT. E quem começa a pagar por IA agora já chega nele. Neste ano, 51,7% incluíram o Claude no primeiro mês. No ano passado, eram 5,4%. Nos Estados Unidos, a direção é a mesma. Na base da Ramp, 45,6% das empresas pagavam a dona do Claude em novembro. A dona do ChatGPT aparecia em 40,6%. E existe um gasto que não passa pelo cartão: a IA embutida nos sistemas. Ali, a dona do Claude tem 55%, e a do ChatGPT, 31%, segundo a Menlo Ventures. Um detalhe importante: a Menlo é investidora da dona do Claude. E nenhuma dessas contas mede o mercado inteiro. Contrato por fatura e plano gratuito, por exemplo, ficam fora do cartão. Mesmo assim, as três apontam para o mesmo lado. Agora, vamos aos quatro motivos, porque um puxa o outro.",
+    "depois": "Primeiro, o tamanho da virada do Claude. A Clara emite cartão corporativo e tem mais de 45 mil empresas na base. Em março, o Claude passou o ChatGPT em valor gasto. Em abril, passou também em número de empresas pagantes. Entre as que pagam por IA, 70,9% pagam o Claude e 55,4%, o ChatGPT. E quem começa a pagar por IA agora já chega nele. Neste ano, 51,7% incluíram o Claude no primeiro mês. No ano passado, eram 5,4%. Nos Estados Unidos, a direção é a mesma. Na base da Ramp, que também emite cartão para empresas, 45,6% das empresas pagavam a dona do Claude em novembro. A dona do ChatGPT aparecia em 40,6%. E existe um gasto que não passa pelo cartão: a IA embutida nos sistemas. Ali, a dona do Claude tem 55%, e a do ChatGPT, 31%, segundo a Menlo Ventures. Um detalhe importante: a Menlo é investidora da dona do Claude. E nenhuma dessas contas mede o mercado inteiro. Contrato por fatura e plano gratuito, por exemplo, ficam fora do cartão. Mesmo assim, as três apontam para o mesmo lado. Agora, vamos aos quatro motivos, porque um puxa o outro."
+   },
+   {
+    "onde": "bloco 3",
+    "motivos": [
+     "Termo usado sem apresentação."
+    ],
+    "antes": "O primeiro motivo é que o Claude entrou na empresa pela programação. Num chat, você pergunta e ele responde. No Claude Code, você pede e ele faz: planeja, escreve o programa, testa e corrige. Pense numa loja que precisa de um controle de estoque. Com a conversa, você recebe uma explicação de como fazer. Com o Claude Code, você recebe o controle de estoque funcionando, para revisar e usar. O primeiro economiza uma pesquisa. O segundo economiza semanas de trabalho. Quem levou isso para dentro das empresas foram os próprios programadores. Eles usavam antes de a área de compras olhar para o assunto. Na pesquisa do Stack Overflow, o Claude Code foi o agente mais usado, com 66%. O Copilot, do GitHub, ficou com 59%. E programar com IA pesa na conta. Escrever um sistema inteiro gasta muito mais IA do que responder a um e-mail. Nas empresas, quem só conversa com o Claude gasta menos de 75 dólares por mês, em média. Os 5% que mais programam, 20 vezes isso. Até a NASA usou o Claude Code, para planejar o caminho de um robô em Marte. E a mesma ideia já chegou a quem não programa. O Claude Cowork lê arquivos, navega por aplicativos e executa tarefas de várias etapas. O efeito aparece nos clientes grandes. Os que gastam 100 mil dólares ou mais por ano passaram de 950 para 11.900, em doze meses. Só que fazer muito não adianta, se fizer errado.",
+    "depois": "O primeiro motivo é que o Claude entrou na empresa pela programação. Num chat, você pergunta e ele responde. No Claude Code, você pede e ele faz: planeja, escreve o programa, testa e corrige. Pense numa loja que precisa de um controle de estoque. Com a conversa, você recebe uma explicação de como fazer. Com o Claude Code, você recebe o controle de estoque funcionando, para revisar e usar. O primeiro economiza uma pesquisa. O segundo economiza semanas de trabalho. Quem levou isso para dentro das empresas foram os próprios programadores. Eles usavam antes de a área de compras olhar para o assunto. Na pesquisa do Stack Overflow, um site de programadores, o Claude Code foi o agente mais usado, com 66%. O Copilot, do GitHub, ficou com 59%. E programar com IA pesa na conta. Escrever um sistema inteiro gasta muito mais IA do que responder a um e-mail. Nas empresas, quem só conversa com o Claude gasta menos de 75 dólares por mês, em média. Os 5% que mais programam, 20 vezes isso. Até a NASA usou o Claude Code, para planejar o caminho de um robô em Marte. E a mesma ideia já chegou a quem não programa. O Claude Cowork lê arquivos, navega por aplicativos e executa tarefas de várias etapas. O efeito aparece nos clientes grandes. Os que gastam 100 mil dólares ou mais por ano passaram de 950 para 11.900, em doze meses. Só que fazer muito não adianta, se fizer errado."
+   },
+   {
+    "onde": "bloco 5",
+    "motivos": [
+     "Sujeito trocado: a promessa da Anthropic vinha logo depois de uma frase sobre a OpenAI e parecia ser dela."
+    ],
+    "antes": "O terceiro motivo é menos visível: o Claude já estava dentro da casa do cliente. Ele é vendido nas três grandes nuvens: Amazon, Google e Microsoft. A empresa contrata no mesmo lugar onde já guarda os sistemas dela. Sem fornecedor novo para aprovar, o Claude entra mais rápido. Essas lojas respondem por 44% da receita da Anthropic, a empresa que faz o Claude. Ela nasceu em 2021, e parte dos fundadores veio justamente da OpenAI. Um deles, Tom Brown, tinha comandado a engenharia do GPT-3, o avô do ChatGPT. E a Anthropic escolheu viver de empresa, não de anúncio. Ela diz que o Claude vai continuar sem propaganda. Já a OpenAI divide a receita meio a meio, entre empresas e consumidores. Também promete, por padrão, não treinar o Claude com os dados dos planos de empresas. Isso importa para quem vai colocar contrato, planilha e dado de cliente ali dentro. Nesse ponto, vale o empate: a OpenAI faz a mesma promessa. Só que a percepção conta. E ela aparece em quem lida com dinheiro. Num grupo pequeno, de 12 clientes de Wall Street, cerca de 80% escolheram o Claude em vez do ChatGPT. O motivo mais citado foi o foco da Anthropic em empresas. Falta o motivo que convence qualquer diretor: o resultado.",
+    "depois": "O terceiro motivo é menos visível: o Claude já estava dentro da casa do cliente. Ele é vendido nas três grandes nuvens: Amazon, Google e Microsoft. A empresa contrata no mesmo lugar onde já guarda os sistemas dela. Sem fornecedor novo para aprovar, o Claude entra mais rápido. As lojas dessas nuvens respondem por 44% da receita da Anthropic, a empresa que faz o Claude. Ela nasceu em 2021, e parte dos fundadores veio justamente da OpenAI. Um deles, Tom Brown, tinha comandado a engenharia do GPT-3, o avô do ChatGPT. E a Anthropic escolheu viver de empresa, não de anúncio. Ela diz que o Claude vai continuar sem propaganda. Já a OpenAI divide a receita dela meio a meio, entre empresas e consumidores. A Anthropic também promete, por padrão, não treinar o Claude com os dados das empresas clientes. Isso importa para quem vai colocar contrato, planilha e dado de cliente ali dentro. Nesse ponto, vale o empate: a OpenAI faz a mesma promessa. Só que a percepção conta. E ela aparece em quem lida com dinheiro. Num grupo pequeno, de 12 clientes de Wall Street, cerca de 80% escolheram o Claude em vez do ChatGPT. O motivo mais citado foi o foco da Anthropic em empresas. Falta o motivo que convence qualquer diretor: o resultado."
+   },
+   {
+    "onde": "Short 2",
+    "motivos": [
+     "A frase pedia cuidado com os números e emendava sem dizer por que eles ainda valem."
+    ],
+    "antes": "No Mercado Livre, 23 mil programadores trabalham com o Claude. Em 2025, cerca de 40% do código que foi para o ar saiu dele. Mas nada entra sozinho: uma pessoa revisa antes. E não ficou só na programação. O fechamento financeiro do mês ficou um terço mais curto. Os números são da empresa e da Anthropic, dona do Claude. Então, cuidado com eles. Mas eles mostram por que tanta empresa aceita pagar mais. Quer saber quando não vale a pena? Está no vídeo completo, no canal.",
+    "depois": "No Mercado Livre, 23 mil programadores trabalham com o Claude. Em 2025, cerca de 40% do código que foi para o ar saiu dele. Mas nada entra sozinho: uma pessoa revisa antes. E não ficou só na programação. O fechamento financeiro do mês ficou um terço mais curto. Os números são da empresa e da Anthropic, dona do Claude. Por isso, leia com cuidado. Mesmo assim, eles mostram por que tanta empresa aceita pagar mais. Quer saber quando não vale a pena? Está no vídeo completo, no canal."
+   }
+  ]
+ }
+}
