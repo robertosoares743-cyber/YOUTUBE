@@ -39,6 +39,9 @@ de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso com
 - [ ] Máximo de realidade: cada coisa apresentada aparece em **vídeo real** dela quando o vídeo existe com direito de uso;
       foto só quando não há vídeo, e foto genérica de banco não conta como o assunto. 60% é piso, não meta.
       Exemplo: vídeo de GTA VI mostra gameplay real de GTA VI, dentro do gate GTA/Rockstar (P-realidade).
+- [ ] Cada vídeo real de terceiro passou pelas três conferências, relidas neste vídeo: tem? está disponível no endereço
+      oficial da fonte? está liberado para vídeo com anúncio? Endereço da regra e data anotados. Disponível não é liberado.
+      Vale para toda fonte (jogo, IA, tecnologia, empresa), não só para a Rockstar (P-liberado).
 - [ ] Nenhuma tela só de texto ou só de ícone. Gráfico se mexe, sobe e cai (E02).
 - [ ] Vídeo de jogo mostra o jogo sendo jogado; vídeo de IA mostra a interface real da IA citada (E15).
 - [ ] Vídeo de lugar no jogo mostra o mapa com o ponto marcado e o lugar em jogo (E16).
@@ -121,6 +124,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-descrição | Descrição automática 100% funcional; descrição do canal sem cara de IA. | Em vigor. |
 | P-monetização | Tudo dentro da lei de monetização. | Em vigor (`MONETIZACAO.md`). |
 | P-Muse | Seguir o que o Muse escreve no GitHub e ficar de olho nas atualizações. | Em vigor. |
+| P-fila-GTA | 27/12/2026, pelo Muse (`MESTRE.md`, status `executar`): 10 longos + 30 Shorts só de GTA VI antes do banco de 30 dias (`GTA_VI_10_CONTEUDOS.md`). | Recebido em 27/12, 08h20. Ainda não iniciado. |
 | P-github | Toda alteração, minha e do Muse, nos dois repositórios; só código funcional, sem vídeo nem chave. | Em vigor. |
 | P-navegador | Sempre o navegador do Claude. | Em vigor. |
 | P-baixar | Pode baixar o que precisar (só fonte confiável; gameplay de outro canal fica fora). | Em vigor. |
@@ -128,6 +132,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-custo | Sem faturamento no Google; teto provisório de US$ 30/mês. | Em vigor. |
 | P-mostrar | "me mostra o vídeo e os shorts quando ficar pronto." | Em vigor. |
 | P-realidade | 27/12/2026: "usuarios atualmente querem ver o maximo de realidade e vídeo real de algo apresentado"; "Exemplo disso, video real de gameplay do GTA VI". | Em vigor (`REALIDADE_VISUAL.md`, `CLAUDE.md`). Conferência manual: a trava `realidade` conta foto e vídeo igual. Dos vídeos prontos, o de negócios de GTA VI não mostra o jogo. |
+| P-liberado | 27/12/2026: "pode-se incluir gameplay real apenas quando a fonte do video disponibilizar mostrar para nao perder monetização [...] sempre verificar se tem e se esta disponivel e liberado"; e, em seguida, "Isso não vale somente para rockstar, é uma regra para tudo que for criado" (um exemplo não é a regra inteira, E04). | Em vigor (`REALIDADE_VISUAL.md`, `CLAUDE.md`). Travas `direitos`, `jogabilidade` e `sem_anuncio` cobrem jogo e licença de foto; releitura da regra a cada vídeo é manual. Rockstar conferida em 27/12: trechos disponíveis, mas a regra escrita só aceita uso sem ganho. Aguarda decisão do Matheus: GTA VI com trecho oficial e sem anúncio, ou sem imagem da Rockstar e com anúncio. |
 
 ### Entregas
 | Pedido | Situação |

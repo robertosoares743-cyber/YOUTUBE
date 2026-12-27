@@ -72,6 +72,14 @@ há vídeo, gráfico nosso só para explicar. 60% é piso, não meta. Exemplo de
 GTA VI mostra gameplay real de GTA VI, dentro do gate GTA/Rockstar (trecho curto e
 comentado, oficial ou captura nossa, nunca de outro canal, vídeo sem anúncio).
 
+**Vídeo real só com liberação da fonte (pedido do Matheus, 27/12/2026):** vale para tudo o
+que o canal cria, não só para a Rockstar. O máximo de vídeo real do assunto entra quando a
+dona do material liberou o uso sem quebrar a monetização. Antes de cada material, conferir
+sempre: tem? está disponível no endereço oficial? está liberado para vídeo com anúncio?
+Registrar o endereço da regra e a data da leitura. Disponível não é o mesmo que liberado:
+sem liberação para anúncio, o material não entra em vídeo com anúncio (exceção só por
+decisão registrada do Matheus, com o vídeo sem anúncio). Detalhe em `REALIDADE_VISUAL.md`.
+
 ## Fila prioritária GTA VI
 
 Antes do banco de 30 dias, execute a fila de 10 conteúdos só de GTA VI em `GTA_VI_10_CONTEUDOS.md` (10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias)), dentro do `MONETIZACAO.md` e do `REALIDADE_VISUAL.md`.

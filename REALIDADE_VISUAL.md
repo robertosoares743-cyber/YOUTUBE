@@ -136,3 +136,44 @@ comparar e resumir — nunca como substituta do assunto.
 **Garantia hoje:** a trava `realidade` reprova menos de 60% de imagem real e abertura com
 animação, mas conta foto e vídeo do mesmo jeito. A preferência por vídeo é conferida à mão
 na seção 1 do `PEDIDOS_E_ERROS.md` até virar trava.
+
+## Vídeo real só com liberação da fonte, para não quebrar a monetização (pedido do Matheus, 27/12/2026)
+
+> "pode-se incluir gameplay real apenas quando a fonte do video disponibilizar mostrar para
+> nao perder monetização, ex. rockstar liberou varios trechos para marketing, sempre
+> verificar se tem e se esta disponivel e liberado."
+> "Isso não vale somente para rockstar, é uma regra para tudo que for criado, o maximo de
+> video real sobre o conteudo se for liberado para não quebrar monetização."
+
+Vale para tudo o que o canal cria: jogo, IA, tecnologia, empresa, produto, lugar.
+
+1. **Máximo de vídeo real do assunto, e só o que está liberado.** O vídeo real entra o
+   quanto o assunto pedir, desde que a dona do material tenha liberado o uso que fazemos.
+2. **Três conferências antes de cada material entrar, toda vez:**
+   - **Tem?** Existe vídeo real do assunto oferecido pela própria fonte (trecho de
+     divulgação, trailer, kit de imprensa, página oficial), ou dá para gravarmos o nosso.
+   - **Está disponível?** Sai do endereço oficial da fonte. Nunca de outro canal, nunca de cópia.
+   - **Está liberado?** A regra escrita da fonte permite uso em vídeo que ganha dinheiro.
+     Estar disponível para assistir ou baixar não é o mesmo que estar liberado para anúncio.
+3. **Registro da conferência:** endereço da regra, data da leitura e o que ela permite. Jogo
+   fica em `mostrar.jogos` no `config.yaml`; o resto, no crédito do vídeo. A regra é relida
+   a cada vídeo que usar a fonte, porque as empresas mudam a política.
+4. **O que a conferência decide:**
+   - Liberado para vídeo com anúncio: entra, sempre comentado e dentro do teto `oficial_max`.
+   - Liberado só para uso sem ganho, ou sem regra escrita: não entra em vídeo com anúncio.
+     O vídeo usa captura nossa, tela ou documento real e foto com licença comercial.
+     Exceção só por decisão do Matheus, registrada, e o vídeo fica com os anúncios desligados.
+5. **Rockstar, como exemplo (conferido na fonte em 27/12/2026):** os trechos de divulgação
+   existem e estão no site oficial. A regra escrita da Take-Two (atualizada em 10/01/2025)
+   só aceita uso não comercial, e define assim: "you don't make money through the game
+   footage" (tradução nossa: você não ganha dinheiro com a imagem do jogo). Resultado:
+   tem, está disponível, mas não está liberado para vídeo com anúncio. Licença por escrito
+   se pede em copyright@take2games.com. Até o Matheus decidir, vale o que ele já aprovou em
+   26/12: imagem da Rockstar só em trecho curto e comentado, e esse vídeo sai sem anúncio.
+   Fonte: https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material
+
+**Garantia hoje:** as travas `direitos` e `jogabilidade` reprovam imagem de jogo de editora
+sem regra registrada ou que não aceita anúncio, e licença de foto que não serve para vídeo
+monetizado; `sem_anuncio` marca o vídeo que leva imagem de editora que só aceita uso sem
+ganho. A releitura da regra a cada vídeo e a conferência de fontes que não são jogo são
+manuais (seção 1 do `PEDIDOS_E_ERROS.md`).
