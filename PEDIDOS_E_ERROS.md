@@ -102,7 +102,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 
 ---
 
-## 3. Pedidos do Matheus e situação (26/12/2026, 20h40)
+## 3. Pedidos do Matheus e situação (26/12/2026, 21h40)
 
 ### Regras permanentes
 | Ref. | Pedido | Situação |
@@ -135,12 +135,12 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | Análise dos grandes canais (conteúdo e estrutura) | Feito (`docs/`, `AUDITORIA_VIDEOS.md`). |
 | Vídeo Pix e Estados Unidos + 3 Shorts | Postado; será refeito (lista P-apagar). |
 | Vídeo Claude e ChatGPT + 3 Shorts | Postado com erro (E12, E13); roteiro corrigido, falta voz, montagem e troca. |
-| 2 vídeos e 6 Shorts de GTA VI, com easter egg, novidade ou carro escondido | Roteiros corrigidos. Carros: longo montado, Shorts montando. Portal: falta voz e montagem. **Nada postado.** |
+| 2 vídeos e 6 Shorts de GTA VI, com easter egg, novidade ou carro escondido | Carros: **publicado em 26/12/2026** (https://youtu.be/VknojXYtxHQ + 3 Shorts). Portal: remontado com voz nova, 14 travas ok, sai no próximo dia. |
 | Localização no mapa nos vídeos de GTA | Feito no vídeo dos carros (mapa esquemático). Ponto exato depende de gravação no console. |
-| "Poste os shorts do GTA VI e o video" | **Pendente**: YouTube barrou por limite diário em 26/12 (12h10 e 16h33). |
-| Refazer todos os vídeos e Shorts depois dos de GTA | Pendente, nesta ordem: carros, portal, Claude, Pix, negócios de GTA. |
+| "Poste os shorts do GTA VI e o video" | Feito para os carros em 26/12/2026, 21h35, na terceira tentativa do dia (as duas primeiras bateram no limite diário). Portal: próximo envio. |
+| Refazer todos os vídeos e Shorts depois dos de GTA | Carros feito. Pendente, nesta ordem: portal (pronto), Claude, Pix, negócios de GTA (roteiro corrigido; falta voz e montagem). |
 | Upgrade em 5 passos e teste | Feito. |
-| Itens do Muse em `MESTRE.md` | Feitos até o roteiro auditável; busca e métricas com código pronto, a subir. |
+| Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |
 | Banco de 30 dias | Em vigor; próximo é o dia 3 (bancos digitais). |
 
 ### Depende do Matheus
