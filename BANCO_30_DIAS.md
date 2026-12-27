@@ -91,6 +91,6 @@ A tabela acima continua como o plano. Aqui entra o estado real de cada peça. `p
 | 4 | fora do banco | Por que o Pix incomoda os Estados Unidos? | pronto | |
 | 5 | 2 | Como GTA 6 vendeu US$ 3,79 bilhões em um dia? | pronto | |
 
-- **Folga:** 4 dias de vídeo longo, acima da meta de 3 (o dos carros saiu primeiro, a pedido do Matheus; o portal está remontado com voz nova e roteiro em `roteiros/20261226-0900/`; Claude, Pix e negócios de GTA têm roteiro corrigido e esperam voz e montagem). A seguir: o dia 3 (bancos digitais no Brasil) e "Por que a Holanda proibiu os óculos da Meta?", aprovado para 02/01.
+- **Folga:** 4 dias de vídeo longo, acima da meta de 3 (o dos carros saiu primeiro, a pedido do Matheus; os outros quatro foram remontados com voz nova em 26/12/2026, passaram nas 14 travas e têm o roteiro em `roteiros/`: portal `0900`, Claude `1100`, Pix `1200` e negócios de GTA `1300`). A seguir: o dia 3 (bancos digitais no Brasil) e "Por que a Holanda proibiu os óculos da Meta?", aprovado para 02/01.
 - **Títulos dos Shorts:** "O número que resume", "Verdade ou exagero?" e "Em 30 segundos" valem como ângulo de cada Short, não como título fixo. Repetir as três frases 30 vezes daria 90 títulos no mesmo molde, o que a regra 5 e o `MONETIZACAO.md` proíbem. Cada Short leva título próprio.
 - **Métricas:** entram aqui depois da publicação, por formato.
