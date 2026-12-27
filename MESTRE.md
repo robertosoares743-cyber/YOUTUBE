@@ -574,6 +574,27 @@ cabem juntos sem licença escrita.
 - O a05 novo foi testado com respostas simuladas. Falta rodar com a chave para gerar o vídeo de prova.
 - A rotina da nuvem, que está desligada, grava o pacote mas ainda não o envia ao GitHub.
 
+
+### 2026-12-27 — Fila prioritária: 10 conteúdos só de GTA VI na frente da lista
+
+- **Origem:** ordem do Matheus em 27/12/2026.
+- **Prioridade:** máxima, antes do banco de 30 dias
+- **Status:** executar
+
+Criado `GTA_VI_10_CONTEUDOS.md` com 10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias), roteiro/ângulo de cada peça e
+evidência real exigida. Fila inserida na frente do `BANCO_30_DIAS.md` sem
+apagar a lista atual. Temas escolhidos pelo que está estourando e pelo que
+monetiza: negócio, preço Brasil, PC/Online como fact-check, caixa sem disco,
+guerra dos números, Vice City comparada, fenômeno dos segredos, NPC/IA como
+fact-check e retrospectiva do primeiro mês. Guia/gameplay/cutscene como
+produto continua fora pelo gate de direitos.
+
+**Critérios de aceite:**
+- [ ] Fila GTA VI executada antes do banco de 30 dias
+- [ ] Cada peça com evidência real, fonte e gates aprovados
+- [ ] Itens marcados com link/data e métricas registradas
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

@@ -1,3 +1,9 @@
+## FILA PRIORITÁRIA GTA VI — executar antes de tudo (2026-12-27)
+
+Os próximos 10 dias são só GTA VI: 10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias). Roteiros e peças em `GTA_VI_10_CONTEUDOS.md`. A lista abaixo continua depois, sem apagar nem reordenar o restante.
+
+---
+
 # BANCO_30_DIAS.md — Banco de conteúdo de 30 dias (YouTube)
 
 > Montado pelo Mestre em 2026-12-26 a pedido do Matheus. **Cadência padrão:

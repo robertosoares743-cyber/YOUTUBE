@@ -1,0 +1,199 @@
+# GTA_VI_10_CONTEUDOS.md — Fila prioritária GTA VI (YouTube)
+
+> Ordem do Matheus em 2026-12-27: 10 conteúdos só de GTA VI na frente da lista
+> atual. **10 dias: 1 vídeo longo + 3 Shorts por dia = 10 longos + 30 Shorts.**
+> O banco de 30 dias continua depois desta fila, sem apagar nada.
+> Tudo dentro do `MONETIZACAO.md`, do gate GTA/Rockstar e do
+> `REALIDADE_VISUAL.md`: jogo real na tela como evidência curta comentada,
+> nunca gameplay/guia/cutscene como produto, nunca música licenciada do rádio,
+> número só com fonte, boato só como tema de fact-check.
+
+## Dia 1 — GTA VI virou uma indústria: o lançamento em números
+
+**Tese:** O maior lançamento do entretenimento não é só um jogo, é uma operação financeira.
+
+**Roteiro (atos):**
+1. abrir com o número oficial do primeiro dia na tela e a fonte
+2. separar dado oficial da Take-Two de estimativa independente
+3. comparar com GTA V e com o cinema usando só números verificados
+4. fechar com o que isso muda no preço dos próximos jogos
+
+**Evidência real na tela:** tela de loja/preço, gráfico nosso com fonte, trecho oficial curto comentado.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: GTA VI virou uma indústria
+- Verdade ou boato? GTA VI virou uma indústria
+- Em 30 segundos: GTA VI virou uma indústria
+
+## Dia 2 — R$ 449,90: o preço do GTA VI virou o novo normal no Brasil?
+
+**Tese:** O brasileiro pagou, e isso ensinou o mercado inteiro a cobrar mais.
+
+**Roteiro (atos):**
+1. mostrar preço real nas lojas oficiais com data
+2. comparar Standard x Ultimate e o upgrade
+3. colocar o preço ao lado do salário e de outros lançamentos
+4. concluir quem ganha e quem fica de fora
+
+**Evidência real na tela:** captura real das lojas, tabela nossa, comparação de preços.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: R$ 449,90
+- Verdade ou boato? R$ 449,90
+- Em 30 segundos: R$ 449,90
+
+## Dia 3 — GTA VI no PC: o que é fato, o que é boato e o golpe do download falso
+
+**Tese:** Não existe data oficial, e é exatamente esse vazio que os golpistas ocupam.
+
+**Roteiro (atos):**
+1. mostrar plataformas oficiais e ausência de anúncio
+2. desmontar o boato do trimestre com a origem dele
+3. explicar por que cópia circulando é adaptação não autorizada
+4. alertar sobre download/beta falsos sem mostrar link de golpe
+
+**Evidência real na tela:** página oficial, linha do tempo nossa, tela de alerta própria.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: GTA VI no PC
+- Verdade ou boato? GTA VI no PC
+- Em 30 segundos: GTA VI no PC
+
+## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
+
+**Tese:** Segurar o Online não é atraso, é desenho de negócio.
+
+**Roteiro (atos):**
+1. fato: sem data oficial até agora
+2. histórico GTA V/RDR2 de lançamento em fases
+3. por que campanha primeiro protege preço e servidor
+4. o que esperar sem prometer data
+
+**Evidência real na tela:** linha do tempo, gráfico nosso, trecho oficial curto comentado.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
+- Verdade ou boato? Cadê o GTA VI Online? A estratégia de segurar o multiplayer
+- Em 30 segundos: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
+
+## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
+
+**Tese:** Você compra a caixa, mas o jogo não está dentro dela.
+
+**Roteiro (atos):**
+1. mostrar a edição física code-in-box e o que vem nela
+2. comparar com a era do disco e da revenda
+3. quem ganha com o fim do usado
+4. o que o colecionador brasileiro perde
+
+**Evidência real na tela:** foto/tela real do produto, comparação nossa.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: A caixa vazia
+- Verdade ou boato? A caixa vazia
+- Em 30 segundos: A caixa vazia
+
+## Dia 6 — 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+
+**Tese:** Dois números circulam e só um deles é oficial.
+
+**Roteiro (atos):**
+1. colocar os dois números lado a lado com origem
+2. explicar pré-venda, varejo e estimativa
+3. mostrar como manchete infla número
+4. ensinar o espectador a ler o próximo número
+
+**Evidência real na tela:** gráfico nosso com fontes, manchetes como evidência curta.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+- Verdade ou boato? 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+- Em 30 segundos: 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+
+## Dia 7 — Vice City 2002 x GTA VI: a mesma cidade, outro planeta
+
+**Tese:** Comparar as duas Vice City mostra 24 anos de indústria.
+
+**Roteiro (atos):**
+1. mesmo ângulo, duas eras, comparação comentada
+2. mapa e escala com dado verificável
+3. o que mudou no tamanho, no detalhe e no preço
+4. fechar com o que a nostalgia esconde
+
+**Evidência real na tela:** comparação lado a lado comentada, mapa esquemático nosso.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: Vice City 2002 x GTA VI
+- Verdade ou boato? Vice City 2002 x GTA VI
+- Em 30 segundos: Vice City 2002 x GTA VI
+
+## Dia 8 — Os segredos de Leonida viraram o verdadeiro jogo social
+
+**Tese:** O fenômeno não é o segredo, é milhões caçando juntos.
+
+**Roteiro (atos):**
+1. mostrar a onda de easter eggs/mapas de fã como fenômeno
+2. por que segredo segura comunidade por meses
+3. o risco de guia saturado e de spoiler
+4. nossa leitura: caça coletiva como marketing gratuito
+
+**Evidência real na tela:** tendência na tela sem copiar guia de terceiro, gráfico nosso.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: Os segredos de Leonida viraram o verdadeiro jogo social
+- Verdade ou boato? Os segredos de Leonida viraram o verdadeiro jogo social
+- Em 30 segundos: Os segredos de Leonida viraram o verdadeiro jogo social
+
+## Dia 9 — NPC com IA generativa no GTA VI: verdade ou invenção de reel?
+
+**Tese:** A promessa que mais circula é a que a própria empresa negou.
+
+**Roteiro (atos):**
+1. mostrar a alegação viral como alegação
+2. confrontar com a declaração oficial da Take-Two
+3. explicar o que NPC avançado realmente significa
+4. concluir o que dá para afirmar hoje
+
+**Evidência real na tela:** declaração oficial na tela, fact-check nosso.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: NPC com IA generativa no GTA VI
+- Verdade ou boato? NPC com IA generativa no GTA VI
+- Em 30 segundos: NPC com IA generativa no GTA VI
+
+## Dia 10 — Um mês de GTA VI: patches, prêmio e o que ainda falta
+
+**Tese:** O primeiro mês corrigiu, premiou e deixou duas perguntas abertas.
+
+**Roteiro (atos):**
+1. linha do tempo do lançamento até hoje
+2. patches e o que eles corrigiram
+3. prêmios com fonte
+4. PC e Online como perguntas abertas, sem boato como fato
+
+**Evidência real na tela:** linha do tempo nossa, fontes na tela.
+**Abertura:** real nos primeiros 3 segundos, tese dita na primeira frase.
+**Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
+
+**Shorts do dia (3, peças originais):**
+- O número que resume: Um mês de GTA VI
+- Verdade ou boato? Um mês de GTA VI
+- Em 30 segundos: Um mês de GTA VI

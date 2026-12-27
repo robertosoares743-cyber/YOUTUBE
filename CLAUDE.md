@@ -71,3 +71,7 @@ verdade na tela, e em vídeo sempre que ele existir com direito de uso; foto só
 há vídeo, gráfico nosso só para explicar. 60% é piso, não meta. Exemplo dele: vídeo de
 GTA VI mostra gameplay real de GTA VI, dentro do gate GTA/Rockstar (trecho curto e
 comentado, oficial ou captura nossa, nunca de outro canal, vídeo sem anúncio).
+
+## Fila prioritária GTA VI
+
+Antes do banco de 30 dias, execute a fila de 10 conteúdos só de GTA VI em `GTA_VI_10_CONTEUDOS.md` (10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias)), dentro do `MONETIZACAO.md` e do `REALIDADE_VISUAL.md`.
