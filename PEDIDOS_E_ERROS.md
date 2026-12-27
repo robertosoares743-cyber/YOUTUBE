@@ -156,6 +156,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | Itens do Muse em `MESTRE.md` | Feitos: roteiro auditável (falta só a prova pelo roteirista automático, que pede a chave da Claude) e busca e métricas (commit `0e12be5`). |
 | Banco de 30 dias | Em vigor; próximo é o dia 3 (bancos digitais). |
 | 27/12, 19h: "Pause o envio automatico ate segunda ordem, irei conectar tiktok e youtube da conta repositório robertosoares" | **EM VIGOR: nada é postado no YouTube até o Matheus mandar voltar.** Os três envios agendados na sessão foram cancelados; a rotina da nuvem segue desligada. Login da segunda conta separado em `secrets/roberto/` (`python main.py auth --conta roberto`, conferência com `python main.py conta --conta roberto`). O TikTok é ligado na sessão do projeto TikTok. |
+| 27/12, 20h: "Utilize pelo meu chrome, esta logado" / "tudo logado só usar" | Canal "edu santos" (@edusantos-g2l) ligado como segunda conta pelo Chrome do Matheus, com acesso próprio. Leitura do canal conferida; nada foi postado. Usar o Chrome dele valeu para ligar esta conta; no resto segue a regra do navegador do Claude (E08). Falta verificar o canal por telefone para vídeo com mais de 15 minutos e decidir o que ele vai postar: o mesmo vídeo nos dois canais põe a monetização em risco. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
