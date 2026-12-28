@@ -77,7 +77,7 @@
 
 ## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
-> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 Online: por que a Rockstar está segurando?" e 3 Shorts: "GTA VI Online não saiu em 3 de dezembro. Entenda a conta"; "Por que a estreia de GTA Online ainda pesa em GTA VI"; "SixM: o nome que a dona de GTA pediu no Natal".
+> **Publicado no Pixel Aceso (Claude Code):** 27/12/2026, 22h11 a 22h16 · longo "GTA 6 Online: por que a Rockstar está segurando?" https://youtu.be/nHWrl2deqsE · Shorts: "GTA VI Online não saiu em 3 de dezembro. Entenda a conta" https://youtu.be/B-ZFVMyAt6A; "Por que a estreia de GTA Online ainda pesa em GTA VI" https://youtu.be/qcOlKs6jdj0; "SixM: o nome que a dona de GTA pediu no Natal" https://youtu.be/N8XkIjm_AMY.
 > Roteiro e fontes em `roteiros/20261227-1500/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" https://youtu.be/FKFs9Gba9hw.
@@ -102,7 +102,7 @@
 
 ## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
 
-> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 em caixa sem disco: quem ganha com isso?" e 3 Shorts: "GTA VI: como uma caixa sem disco virou recorde"; "Em quantos discos GTA VI caberia?"; "Dá para revender GTA VI depois de terminar?".
+> **Publicado no Pixel Aceso (Claude Code):** 27/12/2026, 22h11 a 22h16 · longo "GTA 6 em caixa sem disco: quem ganha com isso?" https://youtu.be/dxeRfgjARcQ · Shorts: "GTA VI: como uma caixa sem disco virou recorde" https://youtu.be/6UtWo689oSI; "Em quantos discos GTA VI caberia?" (pronto, ficou fora pelo limite de envios do YouTube); "Dá para revender GTA VI depois de terminar?" (pronto, ficou fora pelo limite de envios do YouTube).
 > Roteiro e fontes em `roteiros/20261227-1600/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" https://youtu.be/mWQrHz_40OE.
@@ -215,7 +215,7 @@
 
 ## Dia 10 — Um mês de GTA VI: patches, prêmio e o que ainda falta
 
-> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 um mês depois: o que mudou e o que ainda falta" e 3 Shorts: "GTA VI: os defeitos mais estranhos do primeiro mês"; "O único prêmio que GTA VI perdeu"; "A missão de GTA VI que ficou fora dos consertos".
+> **Publicado no Pixel Aceso (Claude Code):** 27/12/2026, 22h11 a 22h16 · longo "GTA 6 um mês depois: o que mudou e o que ainda falta" https://youtu.be/HTMSAZ7lS60 · Shorts: "GTA VI: os defeitos mais estranhos do primeiro mês" https://youtu.be/ApM6IJXSDn4; "O único prêmio que GTA VI perdeu" https://youtu.be/1621AL8wTnA; "A missão de GTA VI que ficou fora dos consertos" https://youtu.be/Dq6w4evgVU8.
 > Roteiro e fontes em `roteiros/20261227-1400/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
 
 **Tese:** O primeiro mês corrigiu, premiou e deixou duas perguntas abertas.

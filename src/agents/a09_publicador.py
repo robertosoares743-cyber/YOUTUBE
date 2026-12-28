@@ -160,7 +160,7 @@ def executar(ctx, entrada):
     yt = youtube.canal(ctx.conta) if ctx.conta else youtube.canal()  # vídeo de um canal nunca sai pelo login de outro
     if not vid:
         vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo}, categoria)
-        ctx.db.salvar_video(ctx.video_id, youtube_id=vid, publicado=vaga or agora(), status="enviado")
+        ctx.db.salvar_video(ctx.video_id, titulo=meta["titulo"], youtube_id=vid, publicado=vaga or agora(), status="enviado")
     pendente = []
     passos = {
         "thumbnail": lambda: yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(ctx.pasta / "thumbnail.png"))).execute(),
