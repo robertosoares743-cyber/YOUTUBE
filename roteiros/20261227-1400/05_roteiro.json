@@ -1,0 +1,2852 @@
+{
+ "tese": "O primeiro mês corrigiu e premiou GTA VI, mas deixou duas perguntas abertas: o modo online e a versão de computador.",
+ "gancho": "Em 38 dias, GTA VI ganhou 137 correções e oito prêmios.",
+ "historia": {
+  "assunto": "O primeiro mês de GTA VI",
+  "termos": [
+   "GTA"
+  ],
+  "pergunta": "Depois do primeiro mês, GTA VI está pronto ou ainda está pela metade?",
+  "resposta": "A história está inteira, premiada e com 137 correções; o que falta é o online, o computador e o conserto de uma missão."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "Um mês em três números",
+   "mini_gancho": "Já chego nele.",
+   "narracao": "Nesse tempo, não ganhou uma missão nova sequer. O jogo saiu em 19 de novembro. De lá para cá, a Rockstar, a produtora da série, correu para consertar missão travada. Também subiu ao palco para receber o prêmio mais disputado dos videogames. E ficou em silêncio sobre duas perguntas que muito jogador faz. Quando chega o modo online? E a versão de computador? Então, depois do primeiro mês, GTA VI está pronto ou ainda está pela metade? A resposta passa pelos consertos, pelas notas, pelos prêmios e pelo que falta. E tem um defeito que ainda prendia jogadores depois da última atualização. Já chego nele.",
+   "fatos": [
+    "k_dias",
+    "k_soma",
+    "F35",
+    "F1",
+    "F25",
+    "F42",
+    "F33",
+    "F34",
+    "F38"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "Em 38 dias, GTA VI ganhou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Nesse tempo, não ganhou uma missão",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/lt0213@1.6",
+     "trecho": "O jogo saiu em 19 de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "De lá para cá, a Rockstar,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "Também subiu ao palco para receber",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "E ficou em silêncio sobre duas",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Duas perguntas sem resposta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "globe-showing-americas",
+      "desktop-computer"
+     ],
+     "rotulos": [
+      "Modo online",
+      "Versão de computador"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Quando chega o modo online? E",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "Então, depois do primeiro mês, GTA",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O primeiro mês de GTA VI",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "wrench",
+      "star",
+      "trophy",
+      "hourglass-not-done"
+     ],
+     "rotulos": [
+      "Consertos",
+      "Notas",
+      "Prêmios",
+      "O que falta"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A resposta passa pelos consertos, pelas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "E tem um defeito que ainda",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "GTA VI, do recorde ao primeiro conserto",
+   "mini_gancho": "Mas o pacote pesado ainda estava por vir.",
+   "narracao": "O lançamento de GTA VI foi fora do normal. No primeiro dia, as vendas somaram US$ 3,79 bilhões. Quem fez essa conta foi a Take-Two, empresa dona da Rockstar. E 32,5 milhões de cópias já estavam vendidas antes da estreia. É muita gente entrando no mesmo jogo, na mesma semana. Nos Estados Unidos, foi o maior lançamento da história em dinheiro. Em novembro, o país gastou 31% a mais com games que um ano antes. Aqui no Brasil, o efeito veio até antes da estreia. Entre outubro e novembro, as lojas on-line venderam R$ 563,1 milhões em videogames. Foi uma alta de 69% sobre o ano passado. Só que, desde 20 de novembro, a empresa não atualiza o número de vendas. O que existe é uma estimativa de fora. A consultoria Alinea Analytics fala em US$ 5,4 bilhões até 14 de dezembro. A Take-Two não confirmou. Então, vale como pista, não como placar. Com tanta gente jogando, os defeitos apareceram logo. Duas atualizações saíram antes mesmo do lançamento, em 13 e 16 de novembro. Nenhuma veio com a lista do que mudou. A primeira lista só apareceu quatro dias depois da estreia, com sete correções. Ela cuidava de travamentos e do salvamento automático, aquele que guarda o seu progresso sem você pedir. Para quem perdeu horas de jogo, era o conserto mais importante. O download não era pequeno: 603,8 megabytes no PS5 e 1,6 giga no Xbox. Outro caso era a polícia: às vezes, o jogador não se livrava do nível de procurado. E tinha até um conserto na academia do jogo. Uma das barras de levantar peso simplesmente não funcionava para ninguém. Sete consertos em quatro dias é uma resposta rápida. Mas o pacote pesado ainda estava por vir.",
+   "fatos": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F52",
+    "F51",
+    "F49",
+    "F53"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "O lançamento de GTA VI foi",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "no primeiro dia, segundo a Take-Two",
+     "texto": "US$ 3,79 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F2"
+     ],
+     "broll": "",
+     "trecho": "No primeiro dia, as vendas somaram",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Oficial e estimativa",
+     "texto": "ah-mes-1.jpg",
+     "unidade": "Tela do site AntiHype, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E 32,5 milhões de cópias já",
+     "foco": [
+      0.34,
+      0.14,
+      0.95,
+      0.7
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1091@0.3",
+     "trecho": "É muita gente entrando no mesmo",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "gastos com games nos EUA, em novembro",
+     "texto": "31% a mais",
+     "unidade": "",
+     "icones": [
+      "chart-increasing"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F52",
+      "F51"
+     ],
+     "broll": "",
+     "trecho": "Nos Estados Unidos, foi o maior",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista à noite",
+     "trecho": "Aqui no Brasil, o efeito veio",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em videogames, nas lojas on-line do Brasil",
+     "texto": "R$ 563,1 milhões",
+     "unidade": "",
+     "icones": [
+      "shopping-cart"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F49"
+     ],
+     "broll": "",
+     "trecho": "Entre outubro e novembro, as lojas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_07",
+     "trecho": "Só que, desde 20 de novembro,",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Vendas de GTA VI, em dólares",
+     "texto": "",
+     "unidade": "US$ bilhões; Take-Two e Alinea",
+     "icones": [],
+     "rotulos": [
+      "Primeiro dia",
+      "Até 14/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        3.79,
+        5.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F2",
+      "F5"
+     ],
+     "broll": "",
+     "trecho": "O que existe é uma estimativa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "A Take-Two não confirmou. Então, vale",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0487",
+     "trecho": "Com tanta gente jogando, os defeitos",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "As primeiras atualizações",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "13/11",
+      "16/11",
+      "19/11",
+      "23/11"
+     ],
+     "series": [],
+     "eventos": [
+      "Sem lista de mudanças",
+      "Sem lista de mudanças",
+      "GTA VI nas lojas",
+      "Sete correções"
+     ],
+     "fatos": [
+      "F13",
+      "F1",
+      "F14",
+      "F17"
+     ],
+     "broll": "",
+     "trecho": "Duas atualizações saíram antes mesmo do",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "A primeira lista de correções",
+     "texto": "od-7.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A primeira lista só apareceu quatro",
+     "foco": [
+      0.22,
+      0.03,
+      0.77,
+      0.5
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Travamentos e salvamento",
+     "texto": "od-7b.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ela cuidava de travamentos e do",
+     "foco": [
+      0.22,
+      0.13,
+      0.78,
+      0.52
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "game controller",
+     "trecho": "Para quem perdeu horas de jogo,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabos de rede",
+     "trecho": "O download não era pequeno: 603,8",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_17",
+     "trecho": "Outro caso era a polícia: às",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_09",
+     "trecho": "E tinha até um conserto na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_02",
+     "trecho": "Uma das barras de levantar peso",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0495",
+     "trecho": "Sete consertos em quatro dias é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_01",
+     "trecho": "Mas o pacote pesado ainda estava",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A maior atualização de GTA VI",
+   "mini_gancho": "Pouco mais de uma semana depois, a Rockstar precisou mexer de novo.",
+   "narracao": "Em 30 de novembro, GTA VI recebeu a maior atualização desde o lançamento. No PlayStation, ela chegou aos poucos, para não sobrecarregar a rede da Sony. Então, dois amigos podiam estar em versões diferentes no mesmo dia. Coloque as três listas lado a lado: sete correções na primeira, 117 na segunda e 13 na terceira. A segunda é quase o mês inteiro. Quem travou na primeira semana esperou por essa. O alvo principal era a campanha, a história que se joga sozinho. Havia problemas travando o avanço em todos os capítulos. A troca entre Jason e Lucia, os dois protagonistas, também falhava. Jason podia até perder a bolsa com as roupas dela. No capítulo 2, a hora do dia parava de andar. Imagine passar horas jogando, sempre com o mesmo sol no céu. O clima também aprontava: ficava preso, ou mudava rápido demais. Já o GPS avisava a curva cedo demais e mostrava o destino errado. E teve um defeito quase engraçado: o personagem ficava suado para sempre. A polícia também se enganava: dava nível de procurado sem nenhuma testemunha por perto. E os saltos com o carro, um dos desafios do jogo, não eram contados. Alguns desses problemas só incomodam. Outros impedem você de terminar o jogo. Se você jogou na primeira semana, é bem provável que tenha visto algum desses. Agora repare no que não está nessa lista. Não há missão nova, nem expansão da campanha. Foi serviço de oficina, e não novidade de vitrine. E o pacote grande não resolveu tudo. Pouco mais de uma semana depois, a Rockstar precisou mexer de novo.",
+   "fatos": [
+    "F18",
+    "F14",
+    "F28",
+    "F26",
+    "k_soma",
+    "k_tres",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F27",
+    "F25",
+    "F55",
+    "F56",
+    "F9"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "A maior atualização",
+     "texto": "od-maior.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Em 30 de novembro, GTA VI",
+     "foco": [
+      0.22,
+      0.03,
+      0.77,
+      0.45
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_02",
+     "trecho": "No PlayStation, ela chegou aos poucos,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_01",
+     "trecho": "Então, dois amigos podiam estar em",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Correções em cada atualização",
+     "texto": "",
+     "unidade": "correções listadas",
+     "icones": [],
+     "rotulos": [
+      "23/11",
+      "30/11",
+      "8/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        7,
+        117,
+        13
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F14",
+      "F18",
+      "F28"
+     ],
+     "broll": "",
+     "trecho": "Coloque as três listas lado a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "A segunda é quase o mês",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_06",
+     "trecho": "Quem travou na primeira semana esperou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "O alvo principal era a campanha,",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O que a atualização corrigiu",
+     "texto": "od-lista.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Havia problemas travando o avanço em",
+     "foco": [
+      0.22,
+      0.13,
+      0.78,
+      0.98
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "A troca entre Jason e Lucia,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_08",
+     "trecho": "Jason podia até perder a bolsa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "No capítulo 2, a hora do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "Imagine passar horas jogando, sempre com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_04",
+     "trecho": "O clima também aprontava: ficava preso,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Já o GPS avisava a curva",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Brian_Heder_01",
+     "trecho": "E teve um defeito quase engraçado:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_08",
+     "trecho": "A polícia também se enganava: dava",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_04",
+     "trecho": "E os saltos com o carro,",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Nem todo defeito pesa igual",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "anxious-face-with-sweat",
+      "locked"
+     ],
+     "rotulos": [
+      "Só incomoda",
+      "Trava a história"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Alguns desses problemas só incomodam. Outros",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1175",
+     "trecho": "Se você jogou na primeira semana,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0364a",
+     "trecho": "Agora repare no que não está",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O que a atualização não trouxe",
+     "texto": "As notas *não indicam* novas missões ou expansões para a campanha.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F25"
+     ],
+     "broll": "",
+     "trecho": "Não há missão nova, nem expansão",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/RIDEOUT_CUSTOMS_03",
+     "trecho": "Foi serviço de oficina, e não",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "ciclo",
+     "titulo": "O primeiro mês da Rockstar",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "warning",
+      "wrench",
+      "video-game"
+     ],
+     "rotulos": [
+      "Defeito aparece",
+      "Sai o conserto",
+      "Todo mundo joga"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E o pacote grande não resolveu",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O defeito que ficou e as duas notas",
+   "mini_gancho": "E aí chegou a noite dos prêmios.",
+   "narracao": "A atualização mais recente é de 8 de dezembro. São 13 correções. As principais mexem em três missões que não avançavam. Em uma delas, o jogo fechava bem na hora de concluir. Em outra, bastava o personagem morrer para os explosivos sumirem do furgão. Sem eles, não havia como terminar a missão. Os outros consertos são menores: personagem que aparecia invisível, ou grudado em outro. Dava até para ficar preso dentro de uma oficina. O salvamento automático também precisou de um segundo conserto. E, até 23 de dezembro, não tinha saído nada mais novo. Somando as três listas, são 137 correções em 15 dias. Com as duas de antes da estreia, foram cinco atualizações. Antes de voltar a jogar, confira se o seu console baixou a mais recente. Só que ainda faltou uma missão. Ela se chama Raul's Plan, o plano de Raul, um dos personagens da história. Em 8 de dezembro, no dia do último conserto, ainda havia gente presa nela. E a missão não aparece nas notas de atualização da Rockstar. Para quem parou ali, a história de GTA VI ainda não tem final. Então, se você parou nesse ponto, o problema não é o seu console. Talvez isso ajude a entender por que as notas do jogo são tão diferentes. O Metacritic é um site que junta as avaliações da imprensa e do público. Na média da crítica, GTA VI tem 98 de 100 no PS5. Na estreia, tinha 99. Entre os jogadores, a nota é 6,2 de 10. Na mesma régua, são 98 contra 62. É uma distância enorme para o mesmo jogo. Parte dela veio de um movimento de notas baixas em massa, logo na primeira semana. Em 23 de novembro, a nota do público era ainda menor: 5,7. De lá para cá, ela subiu. São cerca de 136 mil avaliações, e o motivo de cada uma ninguém conhece. O que dá para ver é a diferença entre quem avaliou a trabalho e quem pagou para jogar. E aí chegou a noite dos prêmios.",
+   "fatos": [
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "k_soma",
+    "k_tres",
+    "F33",
+    "F34",
+    "F6",
+    "F7",
+    "F8",
+    "F10",
+    "F11",
+    "k_us10",
+    "F57",
+    "F58",
+    "F12"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_24",
+     "trecho": "A atualização mais recente é de",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três missões que travavam",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "fork-and-knife",
+      "camera",
+      "money-bag"
+     ],
+     "rotulos": [
+      "Fully Catered",
+      "Power Play",
+      "The Cartel Heist"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F28"
+     ],
+     "broll": "",
+     "trecho": "As principais mexem em três missões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_01",
+     "trecho": "Em uma delas, o jogo fechava",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "delivery truck",
+     "trecho": "Em outra, bastava o personagem morrer",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_05",
+     "trecho": "Sem eles, não havia como terminar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Cal_Hampton_01",
+     "trecho": "Os outros consertos são menores: personagem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/RIDEOUT_CUSTOMS_01",
+     "trecho": "Dava até para ficar preso dentro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_05",
+     "trecho": "O salvamento automático também precisou de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_27",
+     "trecho": "E, até 23 de dezembro, não",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "correções em 15 dias",
+     "texto": "137",
+     "unidade": "",
+     "icones": [
+      "wrench"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_soma",
+      "k_tres"
+     ],
+     "broll": "",
+     "trecho": "Somando as três listas, são 137",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_02",
+     "trecho": "Com as duas de antes da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Cal_Hampton_02",
+     "trecho": "Antes de voltar a jogar, confira",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1152",
+     "trecho": "Só que ainda faltou uma missão.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Raul_Bautista_03",
+     "trecho": "Ela se chama Raul's Plan, o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Raul_Bautista_01",
+     "trecho": "Em 8 de dezembro, no dia",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O caso que ficou",
+     "texto": "A missão Raul's Plan *não é citada* nas notas da Rockstar.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F33"
+     ],
+     "broll": "",
+     "trecho": "E a missão não aparece nas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_11",
+     "trecho": "Para quem parou ali, a história",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_26",
+     "trecho": "Então, se você parou nesse ponto,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "arcade",
+     "trecho": "Talvez isso ajude a entender por",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "O Metacritic é um site que",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "A nota da crítica",
+     "texto": "ah-mes-3.jpg",
+     "unidade": "Tela do site AntiHype, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Na média da crítica, GTA VI",
+     "foco": [
+      0.34,
+      0.13,
+      0.95,
+      0.39
+     ]
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "As duas notas na mesma régua",
+     "texto": "",
+     "unidade": "pontos, de 0 a 100",
+     "icones": [],
+     "rotulos": [
+      "Crítica",
+      "Jogadores"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        98,
+        62
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F6",
+      "F8",
+      "k_us10"
+     ],
+     "broll": "",
+     "trecho": "Entre os jogadores, a nota é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0994a",
+     "trecho": "É uma distância enorme para o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Parte dela veio de um movimento",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "A nota dos jogadores no PS5",
+     "texto": "",
+     "unidade": "pontos, de 0 a 10",
+     "icones": [],
+     "rotulos": [
+      "23/11",
+      "18/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        5.7,
+        6.2
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F10",
+      "F8"
+     ],
+     "broll": "",
+     "trecho": "Em 23 de novembro, a nota",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "São cerca de 136 mil avaliações,",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "balanca",
+     "titulo": "Quem dá a nota",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "newspaper",
+      "video-game"
+     ],
+     "rotulos": [
+      "Imprensa",
+      "Jogadores"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O que dá para ver é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1213@4.1",
+     "trecho": "E aí chegou a noite dos",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A noite dos prêmios",
+   "mini_gancho": "Falta a parte que nenhum troféu resolve.",
+   "narracao": "O The Game Awards é a grande festa de prêmios dos videogames, em Los Angeles. A abertura já foi de GTA VI: The Weeknd e Michael McDonald cantaram músicas do jogo. O jogo concorria em nove categorias. Venceu oito. Entre elas está a principal: Jogo do Ano. Vieram também os prêmios de direção, narrativa, trilha sonora e som. E a Voz dos Jogadores, prêmio decidido pelo voto do público. Olha que curioso: no Metacritic, o público deu 6,2. No prêmio, votou para o jogo vencer. E Jogo do Ano a Rockstar nunca tinha vencido. Nem Red Dead Redemption 2, o faroeste da mesma empresa, tinha chegado lá. Manni L. Perez, que interpreta Lucia, venceu a categoria de Melhor Atuação. Só uma escapou: Direção de Arte. Ela ficou com a nova versão de The Legend of Zelda: Ocarina of Time, clássico da Nintendo. Conte também os dois prêmios de jogo mais aguardado, de 2024 e 2025. São dez troféus. Dois deles vieram antes de qualquer pessoa poder jogar. Mesmo assim, o recorde de uma noite só continua em pé. A marca é de Clair Obscur, jogo que levou nove em 2025. Repare só no contraste disso. O jogo que passou o mês na oficina também foi eleito o melhor do ano. Só que uma coisa não apaga a outra. O prêmio fala do tamanho da obra. A lista de consertos fala do estado em que ela chegou. Falta a parte que nenhum troféu resolve.",
+   "fatos": [
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F50",
+    "F54",
+    "F8"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "A noite do The Game Awards",
+     "texto": "rs-tga.jpg",
+     "unidade": "Tela do site Rolling Stone Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O The Game Awards é a",
+     "foco": [
+      0.05,
+      0.08,
+      0.65,
+      1
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "microphone",
+     "trecho": "A abertura já foi de GTA",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Oito vitórias em nove disputas",
+     "texto": "",
+     "unidade": "prêmios",
+     "icones": [
+      "trophy"
+     ],
+     "rotulos": [
+      "Vitórias",
+      "categorias disputadas"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        8,
+        9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F35"
+     ],
+     "broll": "",
+     "trecho": "O jogo concorria em nove categorias.",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Jogo do Ano: Grand Theft Auto 6",
+     "texto": "rs-tgc.jpg",
+     "unidade": "Tela do site Rolling Stone Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Entre elas está a principal: Jogo",
+     "foco": [
+      0.1,
+      0.07,
+      0.64,
+      0.52
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "Vieram também os prêmios de direção,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fila de pessoas",
+     "trecho": "E a Voz dos Jogadores, prêmio",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O público dividido",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "thumbs-down",
+      "thumbs-up"
+     ],
+     "rotulos": [
+      "Nota no Metacritic",
+      "Voto no prêmio"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Olha que curioso: no Metacritic, o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0478@2.95",
+     "trecho": "E Jogo do Ano a Rockstar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_04",
+     "trecho": "Nem Red Dead Redemption 2, o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_13",
+     "trecho": "Manni L. Perez, que interpreta Lucia,",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O único prêmio perdido",
+     "texto": "rs-tgb.jpg",
+     "unidade": "Tela do site Rolling Stone Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Só uma escapou: Direção de Arte.",
+     "foco": [
+      0.1,
+      0.14,
+      0.64,
+      0.53
+     ]
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "somando 2024 e 2025",
+     "texto": "10 troféus",
+     "unidade": "",
+     "icones": [
+      "trophy"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F36",
+      "F35"
+     ],
+     "broll": "",
+     "trecho": "Conte também os dois prêmios de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_04",
+     "trecho": "Dois deles vieram antes de qualquer",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VICE_CITY_STYLE_04",
+     "trecho": "Mesmo assim, o recorde de uma",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Troféus na mesma noite",
+     "texto": "",
+     "unidade": "troféus",
+     "icones": [],
+     "rotulos": [
+      "Clair Obscur, 2025",
+      "GTA VI, 2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        9,
+        8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F37",
+      "F35"
+     ],
+     "broll": "",
+     "trecho": "A marca é de Clair Obscur,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_02",
+     "trecho": "Repare só no contraste disso.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/ONE_EYED_WILLIE_03",
+     "trecho": "O jogo que passou o mês",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "Só que uma coisa não apaga",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Dois jeitos de medir o jogo",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "trophy",
+      "wrench"
+     ],
+     "rotulos": [
+      "O tamanho da obra",
+      "O estado na estreia"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O prêmio fala do tamanho da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_22",
+     "trecho": "Falta a parte que nenhum troféu",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "O que ainda falta em GTA VI",
+   "mini_gancho": "Não respondeu o que vem agora.",
+   "narracao": "São duas perguntas abertas, e nenhuma tem data. A primeira é o modo online, em que as pessoas jogam juntas pela internet. Em GTA V, ele abriu cerca de duas semanas depois do jogo. GTA VI já passou de cinco semanas sem ele. O site americano Kotaku ouviu fontes que falam em meados de 2027, ou depois. A Rockstar não confirmou. Enquanto isso, quem quer jogar com os amigos continua no online de GTA V. Ele segue ativo, com um evento de fim de ano até 6 de janeiro. A segunda pergunta é o computador. Também não há versão anunciada. Em GTA VI, por enquanto, as portas oficiais são duas: PS5 e Xbox Series. E aqui vale cuidado: as adaptações que circulam por aí não têm aval da Rockstar. A Take-Two já derrubou mais de 10 mil projetos desse tipo em oito dias. Uma pista sobre o futuro está no próprio mapa. A Rockstar disse que deixou áreas guardadas para o que vier depois. Dois cassinos, um zoológico e uma cidade ao norte ficam fora da história. Isso não é promessa de expansão. É espaço sobrando. Pode virar conteúdo novo, pode virar parte do online, ou pode ficar como está. A Rockstar ainda não disse. Então, GTA VI está pronto ou pela metade? A história está inteira, foi premiada e já passou por 137 correções. Pela metade está o que vem em volta dela: o online, o computador e uma saída para quem ficou preso numa missão. Se você quer só a campanha, este já é um bom momento para começar. Quem começa agora pega um jogo bem mais arrumado do que quem entrou no primeiro dia. Se quer o online, ou só joga no computador, ainda não há data para esperar. Um mês respondeu se o jogo é bom. Não respondeu o que vem agora.",
+   "fatos": [
+    "F42",
+    "F47",
+    "F59",
+    "k_g5d",
+    "F46",
+    "F48",
+    "F45",
+    "F43",
+    "F44",
+    "k_soma"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Online e computador, sem data",
+     "texto": "ah-sem.jpg",
+     "unidade": "Tela do site AntiHype, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "São duas perguntas abertas, e nenhuma",
+     "foco": [
+      0.34,
+      0.14,
+      0.95,
+      0.73
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "headphones",
+     "trecho": "A primeira é o modo online,",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Semanas de espera pelo online",
+     "texto": "",
+     "unidade": "semanas depois do lançamento",
+     "icones": [],
+     "rotulos": [
+      "GTA V",
+      "GTA VI, até agora"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        2,
+        5.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F59",
+      "k_g5d"
+     ],
+     "broll": "",
+     "trecho": "Em GTA V, ele abriu cerca",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O que diz a reportagem",
+     "texto": "Fontes falam em *meados de 2027, ou depois*. A Rockstar não confirmou.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F46"
+     ],
+     "broll": "",
+     "trecho": "O site americano Kotaku ouviu fontes",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servidores",
+     "trecho": "Enquanto isso, quem quer jogar com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Miami à noite",
+     "trecho": "Ele segue ativo, com um evento",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "computer monitors",
+     "trecho": "A segunda pergunta é o computador.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_03",
+     "trecho": "Em GTA VI, por enquanto, as",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "trecho": "E aqui vale cuidado: as adaptações",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "trecho": "A Take-Two já derrubou mais de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/mapa/Leonida_Map_Poster_Printable",
+     "trecho": "Uma pista sobre o futuro está",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_02",
+     "trecho": "A Rockstar disse que deixou áreas",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Fora da história",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hotel",
+      "lion",
+      "cityscape"
+     ],
+     "rotulos": [
+      "Dois cassinos",
+      "Um zoológico",
+      "Uma cidade ao norte"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F44"
+     ],
+     "broll": "",
+     "trecho": "Dois cassinos, um zoológico e uma",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1048",
+     "trecho": "Isso não é promessa de expansão.",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que pode virar esse espaço",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "video-game",
+      "globe-showing-americas",
+      "red-question-mark"
+     ],
+     "rotulos": [
+      "Conteúdo novo",
+      "Parte do online",
+      "Nada"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Pode virar conteúdo novo, pode virar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/lt0471",
+     "trecho": "Então, GTA VI está pronto ou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_01",
+     "trecho": "A história está inteira, foi premiada",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que ainda falta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "globe-showing-americas",
+      "desktop-computer",
+      "locked"
+     ],
+     "rotulos": [
+      "Modo online",
+      "Versão de computador",
+      "A missão travada"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Pela metade está o que vem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_03",
+     "trecho": "Se você quer só a campanha,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_01",
+     "trecho": "Quem começa agora pega um jogo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Se quer o online, ou só",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_15",
+     "trecho": "Um mês respondeu se o jogo",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "E você?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "chequered-flag",
+      "locked",
+      "video-game"
+     ],
+     "rotulos": [
+      "Terminou a história",
+      "Ficou preso",
+      "Ainda vai jogar"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E você: já terminou a história,",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "pergunta": "GTA VI está pronto ou pela metade?",
+   "abre_bloco": 1,
+   "fecha_bloco": 6
+  },
+  {
+   "pergunta": "Que defeito ficou depois da última atualização?",
+   "abre_bloco": 1,
+   "fecha_bloco": 4
+  },
+  {
+   "pergunta": "Quais são as duas perguntas em aberto?",
+   "abre_bloco": 1,
+   "fecha_bloco": 6
+  }
+ ],
+ "cta": "E você: já terminou a história, ou ficou preso em algum defeito? Conte em qual missão. E se inscreva no Pixel Aceso.",
+ "shorts": [
+  {
+   "titulo": "GTA VI: os defeitos mais estranhos do primeiro mês",
+   "gancho": "GTA VI já teve personagem suado para sempre.",
+   "narracao": "E esse nem foi o defeito mais estranho do primeiro mês. Na academia, uma barra de levantar peso não funcionava para ninguém. No capítulo 2, a hora do dia parava. O sol ficava no mesmo lugar. O clima ficava preso, ou mudava rápido demais. E, numa missão, os explosivos sumiam do furgão depois que o personagem morria. Foram três listas de conserto em 15 dias: 7, 117 e 13 correções. No total, foram 137. Qual desses defeitos você pegou?",
+   "fatos": [
+    "F23",
+    "F15",
+    "F21",
+    "F20",
+    "k_soma",
+    "k_tres",
+    "F29",
+    "F14",
+    "F18",
+    "F28"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0557a",
+     "trecho": "GTA VI já teve personagem suado",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "E esse nem foi o defeito",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_09",
+     "trecho": "Na academia, uma barra de levantar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "No capítulo 2, a hora do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "floresta à noite",
+     "trecho": "O clima ficava preso, ou mudava",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "delivery truck",
+     "trecho": "E, numa missão, os explosivos sumiam",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Correções por atualização",
+     "texto": "",
+     "unidade": "correções",
+     "icones": [],
+     "rotulos": [
+      "23/11",
+      "30/11",
+      "8/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        7,
+        117,
+        13
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F14",
+      "F18",
+      "F28"
+     ],
+     "broll": "",
+     "trecho": "Foram três listas de conserto em",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em 15 dias",
+     "texto": "137 correções",
+     "unidade": "",
+     "icones": [
+      "wrench"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_soma",
+      "k_tres"
+     ],
+     "broll": "",
+     "trecho": "No total, foram 137.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "Qual desses defeitos você pegou?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "O único prêmio que GTA VI perdeu",
+   "gancho": "GTA VI disputou nove prêmios e perdeu um.",
+   "narracao": "Foi no The Game Awards, a grande festa dos videogames. Ele levou oito, incluindo Jogo do Ano. Foi a primeira vez da Rockstar nesse prêmio. Manni L. Perez, que faz a Lucia, ganhou Melhor Atuação. O que escapou foi Direção de Arte. Ficou com a nova versão de Zelda: Ocarina of Time. Por um troféu, GTA VI não empatou com o recorde: Clair Obscur ganhou nove em 2025. Você daria Direção de Arte para qual dos dois?",
+   "fatos": [
+    "F35",
+    "F40",
+    "F38",
+    "F37",
+    "F39"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1213@4.1",
+     "trecho": "GTA VI disputou nove prêmios e",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "The Game Awards",
+     "texto": "rs-tga.jpg",
+     "unidade": "Tela do site Rolling Stone Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Foi no The Game Awards, a",
+     "foco": [
+      0.05,
+      0.08,
+      0.65,
+      1
+     ]
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Oito em nove",
+     "texto": "",
+     "unidade": "prêmios",
+     "icones": [
+      "trophy"
+     ],
+     "rotulos": [
+      "Vitórias",
+      "disputas"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        8,
+        9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F35"
+     ],
+     "broll": "",
+     "trecho": "Ele levou oito, incluindo Jogo do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_13",
+     "trecho": "Manni L. Perez, que faz a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0994a",
+     "trecho": "O que escapou foi Direção de",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Quem levou Direção de Arte",
+     "texto": "rs-tgb.jpg",
+     "unidade": "Tela do site Rolling Stone Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ficou com a nova versão de",
+     "foco": [
+      0.1,
+      0.14,
+      0.64,
+      0.53
+     ]
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Troféus na mesma noite",
+     "texto": "",
+     "unidade": "troféus",
+     "icones": [],
+     "rotulos": [
+      "Clair Obscur",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        9,
+        8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F37",
+      "F35"
+     ],
+     "broll": "",
+     "trecho": "Por um troféu, GTA VI não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Você daria Direção de Arte para",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "A missão de GTA VI que ficou fora dos consertos",
+   "gancho": "Uma missão de GTA VI ficou fora de 137 correções.",
+   "narracao": "O nome dela é Raul's Plan, o plano de Raul. Em 8 de dezembro, saiu a atualização mais recente do jogo. Ela destravou três missões. Essa não estava na lista. No mesmo dia, ainda havia jogador preso ali. E a missão não é citada nas notas da Rockstar. Até 23 de dezembro, nada mais novo tinha saído. Você passou dessa missão ou parou nela?",
+   "fatos": [
+    "k_soma",
+    "F33",
+    "F34",
+    "F28",
+    "F32"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "Uma missão de GTA VI ficou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Raul_Bautista_03",
+     "trecho": "O nome dela é Raul's Plan,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "computer monitors",
+     "trecho": "Em 8 de dezembro, saiu a",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "As três que foram consertadas",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "fork-and-knife",
+      "camera",
+      "money-bag"
+     ],
+     "rotulos": [
+      "Fully Catered",
+      "Power Play",
+      "The Cartel Heist"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F28"
+     ],
+     "broll": "",
+     "trecho": "Ela destravou três missões. Essa não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Raul_Bautista_01",
+     "trecho": "No mesmo dia, ainda havia jogador",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Nas notas da Rockstar",
+     "texto": "Raul's Plan *não aparece* em nenhuma lista.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F33"
+     ],
+     "broll": "",
+     "trecho": "E a missão não é citada",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "Até 23 de dezembro, nada mais",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "Você passou dessa missão ou parou",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "revisao": {
+  "assinatura": "b583c1d99ed7e55f",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "dava certeza sobre o motivo das notas baixas"
+    ],
+    "antes": "As notas são baixas por causa dos defeitos.",
+    "depois": "O motivo de cada uma ninguém conhece."
+   },
+   {
+    "onde": "bloco 6",
+    "motivos": [
+     "áreas vazias do mapa pareciam expansão confirmada"
+    ],
+    "antes": "O mapa já tem espaço para as expansões.",
+    "depois": "Isso não é promessa de expansão. É espaço sobrando."
+   }
+  ]
+ }
+}

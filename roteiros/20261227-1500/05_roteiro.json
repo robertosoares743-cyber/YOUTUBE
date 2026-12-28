@@ -1,0 +1,2835 @@
+{
+ "tese": "Segurar GTA VI Online não é atraso: é um desenho que protege o servidor e dá ao jogo uma segunda estreia.",
+ "gancho": "GTA VI Online não está atrasado: ele nunca teve data.",
+ "historia": {
+  "assunto": "A espera por GTA VI Online",
+  "termos": [
+   "GTA"
+  ],
+  "pergunta": "Por que a Rockstar segura o online de GTA VI?",
+  "resposta": "Porque a estreia de 2013 deu errado, a de 2018 foi em partes e uma segunda estreia pode vender de novo; não há data oficial."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "O modo que ninguém marcou",
+   "mini_gancho": "E a explicação começa pelo que já se sabe dele.",
+   "narracao": "O jogo chegou em 19 de novembro, só com a história para um jogador. Mais de cinco semanas depois, o modo em que todo mundo joga junto continua fora. E a Rockstar, a produtora da série, não anunciou nem o modo, nem o dia. Dá vontade de chamar isso de atraso, e de reclamar com a Rockstar. Só que o passado da empresa aponta para outro lado. Muita coisa muda quando se troca a palavra atraso por plano. Por que ela seguraria justo o tipo de jogo que mantém no ar desde 2013? A resposta passa por uma estreia que deu errado, por uma conta de bilhões e por um nome que surgiu na semana do Natal. Antes, um boato precisa sair do caminho. O dia 3 de dezembro circulou como a data do online. Era conta de fã. Em GTA V, o online abriu cerca de duas semanas depois do jogo. Bastou somar duas semanas a GTA VI. No dia 3, a Rockstar até anunciou uma novidade. Mas era um evento do GTA Online antigo. Ele leva neve à cidade de GTA V e vai até 6 de janeiro. O modo novo não apareceu. E a explicação começa pelo que já se sabe dele.",
+   "fatos": [
+    "F1",
+    "k_sem",
+    "F2",
+    "F15",
+    "F3",
+    "F4",
+    "F8",
+    "F7",
+    "F6",
+    "F25"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "GTA VI Online não está atrasado:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "O jogo chegou em 19 de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "Mais de cinco semanas depois, o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "E a Rockstar, a produtora da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_06",
+     "trecho": "Dá vontade de chamar isso de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_08",
+     "trecho": "Só que o passado da empresa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_22",
+     "trecho": "Muita coisa muda quando se troca",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Por que ela seguraria justo o",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três pistas",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "warning",
+      "money-bag",
+      "label"
+     ],
+     "rotulos": [
+      "Uma estreia ruim",
+      "Uma conta de bilhões",
+      "Um nome novo"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A resposta passa por uma estreia",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1033",
+     "trecho": "Antes, um boato precisa sair do",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "De onde saiu o 3 de dezembro",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "19/11",
+      "3/12"
+     ],
+     "series": [],
+     "eventos": [
+      "GTA VI chega às lojas",
+      "Data calculada por fãs"
+     ],
+     "fatos": [
+      "F1",
+      "F3"
+     ],
+     "broll": "",
+     "trecho": "O dia 3 de dezembro circulou",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "A conta dos fãs",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "video-game",
+      "calendar"
+     ],
+     "rotulos": [
+      "Estreia de GTA VI",
+      "Mais duas semanas"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F8"
+     ],
+     "broll": "",
+     "trecho": "Em GTA V, o online abriu",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/lt0028",
+     "trecho": "No dia 3, a Rockstar até",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_02",
+     "trecho": "Mas era um evento do GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_02",
+     "trecho": "Ele leva neve à cidade de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "O modo novo não apareceu. E",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O que se sabe de GTA VI Online",
+   "mini_gancho": "E a melhor resposta tem data: outubro de 2013.",
+   "narracao": "De GTA VI Online, o que existe de oficial é curto: nada anunciado e nenhuma data. Em novembro, a Take-Two, dona da Rockstar, publicou a lista dos seus lançamentos. Da Rockstar, só havia uma linha: o próprio GTA VI, para PS5 e Xbox Series. Nenhum modo online. Essa lista importa. Se o modo novo ganhar uma data, ela deve aparecer ali. Fora do oficial, existe uma reportagem. O Kotaku, site americano de jogos, ouviu várias pessoas em dezembro. Elas dizem que o modo não está pronto e pode chegar em meados de 2027, ou depois. O plano seria abrir cerca de seis meses depois do jogo, talvez como versão de teste. Guarde a palavra teste, porque ela já apareceu nessa história. E um aviso: são fontes sem nome, e a Rockstar não confirmou. Essas pessoas também negaram o boato de uma estreia no fim de dezembro. A mesma reportagem traz um motivo para a calma. GTA VI já teria tanto conteúdo para jogar sozinho que a empresa não sente pressa. Outra pista vem de um processo na Justiça. Documentos dele falam em um modo para pelo menos 32 jogadores ao mesmo tempo. Isso mostra que o online existe em alguma fase do trabalho. Não mostra quando sai. A própria Rockstar já disse que o mapa foi feito pensando no futuro. Ou seja: tem espaço para mais coisa em Leonida, o estado onde tudo acontece. Então, ninguém esqueceu o online. A pergunta é por que esperar. E a melhor resposta tem data: outubro de 2013.",
+   "fatos": [
+    "F2",
+    "F5",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F1",
+    "F46",
+    "F31",
+    "F43",
+    "F34"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Online sem data",
+     "texto": "ah-sem.jpg",
+     "unidade": "Tela do site AntiHype, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "De GTA VI Online, o que",
+     "foco": [
+      0.34,
+      0.14,
+      0.95,
+      0.73
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bolsa de Nova York",
+     "trecho": "Em novembro, a Take-Two, dona da",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Na lista da Take-Two",
+     "texto": "Da Rockstar, *só GTA VI*. Nenhum modo online ao lado.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F5"
+     ],
+     "broll": "",
+     "trecho": "Da Rockstar, só havia uma linha:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "trecho": "Essa lista importa. Se o modo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "Fora do oficial, existe uma reportagem.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "trecho": "O Kotaku, site americano de jogos,",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "O que diz a reportagem",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Nov/2026",
+      "Meados de 2027"
+     ],
+     "series": [],
+     "eventos": [
+      "GTA VI nas lojas",
+      "Online, ou depois disso"
+     ],
+     "fatos": [
+      "F1",
+      "F10"
+     ],
+     "broll": "",
+     "trecho": "Elas dizem que o modo não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_02",
+     "trecho": "O plano seria abrir cerca de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0487",
+     "trecho": "Guarde a palavra teste, porque ela",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "balanca",
+     "titulo": "O peso de cada informação",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "newspaper",
+      "check-mark-button"
+     ],
+     "rotulos": [
+      "Fonte sem nome",
+      "Anúncio oficial"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E um aviso: são fontes sem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_02",
+     "trecho": "Essas pessoas também negaram o boato",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "A mesma reportagem traz um motivo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "GTA VI já teria tanto conteúdo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "trecho": "Outra pista vem de um processo",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "é o mínimo citado no processo",
+     "texto": "32 jogadores",
+     "unidade": "",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F13"
+     ],
+     "broll": "",
+     "trecho": "Documentos dele falam em um modo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0495",
+     "trecho": "Isso mostra que o online existe",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/mapa/Leonida_Map_Poster_Printable",
+     "trecho": "A própria Rockstar já disse que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_02",
+     "trecho": "Ou seja: tem espaço para mais",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "Então, ninguém esqueceu o online. A",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Cal_Hampton_01",
+     "trecho": "E a melhor resposta tem data:",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O que GTA Online ensinou em 2013",
+   "mini_gancho": "A outra metade é dinheiro.",
+   "narracao": "GTA Online, o modo de GTA V, abriu em 1º de outubro de 2013. Foi cerca de duas semanas depois do jogo. E foi um desastre técnico. GTA V ainda era novidade, e muita gente quis entrar junto. Os servidores, os computadores que seguram as partidas, não aguentaram tanta gente. Jogadores perderam personagens, progresso, carros, imóveis e dinheiro do jogo. Pense em criar um personagem, jogar dias e encontrar a tela vazia. E a Rockstar avisou que o que sumiu não tinha como voltar. Durante a crise, ela desligou a venda de dinheiro do jogo por dinheiro de verdade. Depois, pediu desculpas do jeito que podia: 500 mil dólares do jogo na conta de quem tinha entrado. Tinha outro problema: a festa ainda não estava pronta. As missões de assalto em grupo só chegaram em março de 2015. Foram 17 meses de espera. Cinco anos depois da estreia, a Rockstar tentou de outro jeito. Foi com Red Dead Redemption 2, o faroeste da empresa, em 2018. O online dele abriu aos poucos. Primeiro, entrou quem tinha a edição especial. Depois, o resto. A ideia era não deixar todo mundo entrar de uma vez e derrubar o sistema. E a palavra teste estava na porta. Ela durou mais de cinco meses, até maio de 2019. Quem jogou o teste não perdeu nada: o progresso passou para a versão final. Esse detalhe interessa a quem pretende entrar cedo em GTA VI Online. Em dezembro de 2020, Red Dead Online ganhou até uma versão separada do jogo. Só que abrir bem não bastou. Depois, jogadores fizeram campanha para reclamar da falta de novidade no modo. Vale lembrar disso em GTA VI: a estreia é só o começo do trabalho. Agora, compare a espera de cada jogo, em semanas. Em GTA V, foram duas. Em Red Dead, cinco, até abrir para todos. GTA VI já passou das duas marcas. A cada jogo, a porta demorou mais para abrir. Isso não parece descuido. Parece uma empresa que lembra de 2013. Mas servidor é só metade da história. A outra metade é dinheiro.",
+   "fatos": [
+    "F15",
+    "F8",
+    "F39",
+    "F16",
+    "F18",
+    "F17",
+    "F40",
+    "F19",
+    "k_dezessete",
+    "F9",
+    "F20",
+    "F45",
+    "F21",
+    "k_meses",
+    "F44",
+    "k_sem",
+    "F2",
+    "F30",
+    "F31",
+    "F35",
+    "F36"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA Online na loja, até hoje",
+     "texto": "ps-on.jpg",
+     "unidade": "Tela do site PlayStation, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "GTA Online, o modo de GTA",
+     "foco": [
+      0.02,
+      0.2,
+      0.66,
+      0.78
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "Foi cerca de duas semanas depois",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fila de pessoas",
+     "trecho": "GTA V ainda era novidade, e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servidores",
+     "trecho": "Os servidores, os computadores que seguram",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que sumiu em 2013",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "man",
+      "chart-decreasing",
+      "racing-car",
+      "house",
+      "money-with-wings"
+     ],
+     "rotulos": [
+      "Personagens",
+      "Progresso",
+      "Carros",
+      "Imóveis",
+      "Dinheiro do jogo"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F16",
+      "F31"
+     ],
+     "broll": "",
+     "trecho": "Jogadores perderam personagens, progresso, carros, imóveis",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "game controller",
+     "trecho": "Pense em criar um personagem, jogar",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O aviso da Rockstar, em 2013",
+     "texto": "Personagens e níveis perdidos *não poderiam ser devolvidos*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F40",
+      "F31"
+     ],
+     "broll": "",
+     "trecho": "E a Rockstar avisou que o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "trecho": "Durante a crise, ela desligou a",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dólares do jogo, como compensação",
+     "texto": "500 mil",
+     "unidade": "",
+     "icones": [
+      "dollar-banknote"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F17"
+     ],
+     "broll": "",
+     "trecho": "Depois, pediu desculpas do jeito que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1213@4.1",
+     "trecho": "Tinha outro problema: a festa ainda",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "O começo de GTA Online",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Out/2013",
+      "Mar/2015"
+     ],
+     "series": [],
+     "eventos": [
+      "O modo abre, com falhas",
+      "Chegam os assaltos em grupo"
+     ],
+     "fatos": [
+      "F15",
+      "F31",
+      "F19"
+     ],
+     "broll": "",
+     "trecho": "As missões de assalto em grupo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_16",
+     "trecho": "Cinco anos depois da estreia, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_04",
+     "trecho": "Foi com Red Dead Redemption 2,",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "entra",
+     "titulo": "Entrada em partes, em 2018",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "ticket",
+      "door"
+     ],
+     "rotulos": [
+      "Edição especial",
+      "Todos os outros"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F45",
+      "F30"
+     ],
+     "broll": "",
+     "trecho": "O online dele abriu aos poucos.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabos de rede",
+     "trecho": "A ideia era não deixar todo",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "ou mais, em versão de teste",
+     "texto": "5 meses",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_meses",
+      "F21"
+     ],
+     "broll": "",
+     "trecho": "E a palavra teste estava na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_04",
+     "trecho": "Quem jogou o teste não perdeu",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_05",
+     "trecho": "Esse detalhe interessa a quem pretende",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Cal_Hampton_02",
+     "trecho": "Em dezembro de 2020, Red Dead",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_04",
+     "trecho": "Só que abrir bem não bastou.",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A cobrança dos jogadores",
+     "texto": "Faltou *conteúdo novo* em Red Dead Online, diziam eles.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F36"
+     ],
+     "broll": "",
+     "trecho": "Depois, jogadores fizeram campanha para reclamar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_03",
+     "trecho": "Vale lembrar disso em GTA VI:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_24",
+     "trecho": "Agora, compare a espera de cada",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Semanas entre o jogo e o online",
+     "texto": "",
+     "unidade": "semanas; GTA VI ainda sem data",
+     "icones": [],
+     "rotulos": [
+      "GTA V",
+      "Red Dead Redemption 2",
+      "GTA VI, até agora"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        2,
+        5,
+        5.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F8",
+      "F9",
+      "k_sem"
+     ],
+     "broll": "",
+     "trecho": "Em GTA V, foram duas. Em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "A cada jogo, a porta demorou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_11",
+     "trecho": "Isso não parece descuido. Parece uma",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "Mas servidor é só metade da",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A conta por trás de GTA VI Online",
+   "mini_gancho": "Mas, na semana do Natal, apareceu um sinal novo.",
+   "narracao": "Um jogo como GTA VI se vende uma vez. O que se vende dentro dele, várias. Olhe a conta da Take-Two entre julho e setembro, antes de GTA VI. De cada dez dólares que entraram, oito vieram de gastos dentro dos jogos: moeda virtual, itens extras e anúncios. Em dinheiro, foi cerca de 1,3 bilhão de dólares em três meses. É muito dinheiro chegando depois que o jogo já foi vendido. Só que é preciso cuidado com esse número. A maior parte vem de jogos de celular e de NBA 2K, o de basquete. Tudo o que leva o nome GTA foi 12,4% da receita no último ano fiscal. E a empresa não diz quanto disso é só do online. Mesmo assim, a direção é clara: o dinheiro não para na venda do jogo. E daí dá para entender o desenho do plano. Com o online no primeiro dia, seriam duas novidades disputando a mesma pessoa, na mesma semana. Separando, GTA VI ganha duas estreias. A primeira vendeu a história. A segunda pode trazer de volta quem já terminou o jogo e guardou o controle. E cada estreia vira notícia, volta para as vitrines das lojas e puxa novos compradores. E, no meio do caminho, o online antigo continua aberto, vendendo pacotes de dinheiro do jogo. A chefia da Take-Two já disse que ele segue recebendo conteúdo. Então, esperar não deixa a empresa de mãos vazias. Esta é uma leitura dos números, não uma frase da Rockstar. Mas, na semana do Natal, apareceu um sinal novo.",
+   "fatos": [
+    "F22",
+    "F23",
+    "k_oito",
+    "F47",
+    "F24",
+    "F41",
+    "F43",
+    "k_resto"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_01",
+     "trecho": "Um jogo como GTA VI se",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "trecho": "Olhe a conta da Take-Two entre",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Gastos dentro dos jogos",
+     "texto": "",
+     "unidade": "milhões de dólares, de julho a setembro de 2026",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [
+      "Dentro dos jogos",
+      "no total"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        1302.1,
+        1601.3
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F23",
+      "F22"
+     ],
+     "broll": "",
+     "trecho": "De cada dez dólares que entraram,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "moedas",
+     "trecho": "Em dinheiro, foi cerca de 1,3",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_07",
+     "trecho": "É muito dinheiro chegando depois que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1091@0.3",
+     "trecho": "Só que é preciso cuidado com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento por aproximação",
+     "trecho": "A maior parte vem de jogos",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "da receita veio de GTA",
+     "texto": "12,4%",
+     "unidade": "",
+     "icones": [
+      "chart-increasing"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F24"
+     ],
+     "broll": "",
+     "trecho": "Tudo o que leva o nome",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_03",
+     "trecho": "E a empresa não diz quanto",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Faria Lima",
+     "trecho": "Mesmo assim, a direção é clara:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0478@2.95",
+     "trecho": "E daí dá para entender o",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Tudo junto ou separado?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "collision",
+      "calendar"
+     ],
+     "rotulos": [
+      "Tudo no mesmo dia",
+      "Uma estreia de cada vez"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Com o online no primeiro dia,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "Separando, GTA VI ganha duas estreias.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_02",
+     "trecho": "A segunda pode trazer de volta",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compra pela internet",
+     "trecho": "E cada estreia vira notícia, volta",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Pacotes de dinheiro à venda",
+     "texto": "ps-on.jpg",
+     "unidade": "Tela do site PlayStation, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E, no meio do caminho, o",
+     "foco": [
+      0.02,
+      0.3,
+      0.66,
+      1
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "trecho": "A chefia da Take-Two já disse",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SQUALO_01",
+     "trecho": "Então, esperar não deixa a empresa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "Esta é uma leitura dos números,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_27",
+     "trecho": "Mas, na semana do Natal, apareceu",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Um nome novo e o futuro do RP",
+   "mini_gancho": "Sem nenhum deles, qualquer dia marcado é chute.",
+   "narracao": "Em 21 de dezembro, a Take-Two pediu no Reino Unido o registro de uma marca: SixM. Dois dias depois, fez o mesmo pedido nos Estados Unidos. Quem joga GTA no computador reconhece o som. Parece FiveM. FiveM é o programa que deixa a comunidade criar servidores próprios de GTA V. É a casa do GTA RP, em que cada um interpreta um papel: policial, médico, motorista. E é uma casa cheia. Em maio, chegou a 221.685 jogadores ao mesmo tempo na Steam, a loja de jogos de computador. A relação com a Rockstar começou mal. Em 2015, ela suspendeu contas de quem desenvolvia o programa. Em 2023, comprou o time. Em setembro, ela foi além. Anunciou apoio ao NoPixel, um dos servidores de RP mais famosos do mundo. O teste do servidor abriu em 8 de setembro, só para convidados. E publicou regras. Elas proíbem conteúdo patrocinado e a venda de moeda virtual por dinheiro de verdade. Essa parte interessa ao Brasil, onde o RP virou negócio. Em 2021, o Cidade Alta, servidor da LOUD, fez parceria com o iFood. Personagens trabalhavam como entregadores dentro do jogo. A Rockstar não cita nenhum servidor brasileiro. Mas esse tipo de acordo pode esbarrar na regra nova. Agora, o pedido da marca SixM cobre programas para modificar jogos e manter servidores. Seria o RP de GTA VI? Pode ser. Só que o pedido não cita nem GTA, nem a Rockstar. A marca ainda espera análise, e nada com esse nome foi lançado pela empresa. Então, se aparecer um link para baixar, desconfie. Para o brasileiro que vive de RP, a resposta de hoje é simples: ele continua em GTA V, no computador. Para GTA VI, a Rockstar não anunciou servidores desse tipo. Dá para acompanhar isso sem cair em boato. Existem três sinais que valem. O modo aparecer na lista da Take-Two, um anúncio no site da Rockstar, ou a abertura de um teste. Sem nenhum deles, qualquer dia marcado é chute.",
+   "fatos": [
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F48",
+    "F49",
+    "F42",
+    "F50",
+    "F51",
+    "F46",
+    "F32",
+    "F33",
+    "F38",
+    "F37"
+   ],
+   "visuais": [
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O pedido de marca",
+     "texto": "A Take-Two pediu o registro do nome *SixM*, no Reino Unido e nos Estados Unidos.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F25"
+     ],
+     "broll": "",
+     "trecho": "Em 21 de dezembro, a Take-Two",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "trecho": "Dois dias depois, fez o mesmo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "computer monitors",
+     "trecho": "Quem joga GTA no computador reconhece",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "trecho": "FiveM é o programa que deixa",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Jogadores de GTA RP",
+     "texto": "od-rp2.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "É a casa do GTA RP,",
+     "foco": [
+      0.22,
+      0.14,
+      0.78,
+      0.93
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O recorde do GTA RP",
+     "texto": "od-rp.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E é uma casa cheia. Em",
+     "foco": [
+      0.22,
+      0.03,
+      0.77,
+      0.46
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_17",
+     "trecho": "A relação com a Rockstar começou",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "De rival a dono",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "prohibited",
+      "handshake"
+     ],
+     "rotulos": [
+      "2015: contas suspensas",
+      "2023: time comprado"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F48",
+      "F49"
+     ],
+     "broll": "",
+     "trecho": "Em 2015, ela suspendeu contas de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_01",
+     "trecho": "Em setembro, ela foi além.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "centro de dados",
+     "trecho": "Anunciou apoio ao NoPixel, um dos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/DreQuan_Priest_02",
+     "trecho": "O teste do servidor abriu em",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "As regras para servidores",
+     "texto": "Proibido: *conteúdo patrocinado* e venda de moeda virtual por dinheiro real.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F32"
+     ],
+     "broll": "",
+     "trecho": "E publicou regras. Elas proíbem conteúdo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cidade de São Paulo",
+     "trecho": "Essa parte interessa ao Brasil, onde",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Em 2021, o Cidade Alta, servidor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "estrada à noite",
+     "trecho": "Personagens trabalhavam como entregadores dentro do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "A Rockstar não cita nenhum servidor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_06",
+     "trecho": "Mas esse tipo de acordo pode",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "trecho": "Agora, o pedido da marca SixM",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O que o pedido diz",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "check-mark-button",
+      "cross-mark"
+     ],
+     "rotulos": [
+      "Servidores e modificações",
+      "GTA VI ou Rockstar"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F26",
+      "F27"
+     ],
+     "broll": "",
+     "trecho": "Seria o RP de GTA VI?",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "A marca ainda espera análise, e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "trecho": "Então, se aparecer um link para",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA RP ainda sem resposta",
+     "texto": "od-rp3.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Para o brasileiro que vive de",
+     "foco": [
+      0.22,
+      0.13,
+      0.78,
+      0.92
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_02",
+     "trecho": "Para GTA VI, a Rockstar não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0994a",
+     "trecho": "Dá para acompanhar isso sem cair",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três sinais que valem",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "clipboard",
+      "megaphone",
+      "door"
+     ],
+     "rotulos": [
+      "Lista da Take-Two",
+      "Anúncio da Rockstar",
+      "Teste aberto"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F46"
+     ],
+     "broll": "",
+     "trecho": "O modo aparecer na lista da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_01",
+     "trecho": "Sem nenhum deles, qualquer dia marcado",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "Quando esperar GTA VI Online",
+   "mini_gancho": "E, se ela aprendeu com 2013, só abre quando a porta aguentar.",
+   "narracao": "Voltando à pergunta: por que segurar o online de GTA VI? Porque, em 2013, abrir cedo custou o progresso de muita gente. Porque, em 2018, a saída foi abrir em partes e chamar de teste. E porque uma segunda estreia pode vender de novo o mesmo jogo. Atraso é quando a data passa. Aqui, nenhuma data foi prometida. Isso não quer dizer que a espera agrade. Quem comprou o jogo para jogar com amigos tem razão de reclamar. E o que isso muda para você? Se comprou GTA VI só pelo online, por enquanto você tem a campanha. Se joga o GTA Online antigo, ele segue ativo, com evento até 6 de janeiro. E, se alguém vender acesso antecipado ao modo novo, fuja. Não existe acesso para vender, porque o modo nem foi anunciado. Pelo mesmo motivo, ficam sem resposta as dúvidas mais comuns. Vai ser de graça? Dá para levar o personagem antigo? Quantos jogadores por servidor? O mais provável é que GTA VI Online venha. Provável, porém, não é data. E tudo indica um começo cauteloso. Se a Rockstar repetir 2018, ele abre em partes, com cara de teste. E, se ela aprendeu com 2013, só abre quando a porta aguentar.",
+   "fatos": [
+    "F2",
+    "F10",
+    "F6",
+    "F31",
+    "F20",
+    "F50",
+    "F30"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_GANADO_RETRO_BUILD_01",
+     "trecho": "Voltando à pergunta: por que segurar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "TV antiga",
+     "trecho": "Porque, em 2013, abrir cedo custou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_04",
+     "trecho": "Porque, em 2018, a saída foi",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_01",
+     "trecho": "E porque uma segunda estreia pode",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Atraso ou plano?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "calendar",
+      "chess-pawn"
+     ],
+     "rotulos": [
+      "Atraso: a data passou",
+      "Plano: sem data marcada"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Atraso é quando a data passa.",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "balanca",
+     "titulo": "Os dois lados da espera",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "video-game",
+      "wrench"
+     ],
+     "rotulos": [
+      "Quem quer jogar agora",
+      "Quem quer sem falhas"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Isso não quer dizer que a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_04",
+     "trecho": "E o que isso muda para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_13",
+     "trecho": "Se comprou GTA VI só pelo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Miami à noite",
+     "trecho": "Se joga o GTA Online antigo,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "trecho": "E, se alguém vender acesso antecipado",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_01",
+     "trecho": "Não existe acesso para vender, porque",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Pelo mesmo motivo, ficam sem resposta",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Ainda sem resposta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "money-bag",
+      "man",
+      "globe-showing-americas"
+     ],
+     "rotulos": [
+      "O preço",
+      "O personagem antigo",
+      "Jogadores por servidor"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Vai ser de graça? Dá para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_05",
+     "trecho": "O mais provável é que GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_02",
+     "trecho": "E tudo indica um começo cauteloso.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "Se a Rockstar repetir 2018, ele",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_15",
+     "trecho": "E, se ela aprendeu com 2013,",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "E você?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done",
+      "person-running"
+     ],
+     "rotulos": [
+      "Esperar ficar estável",
+      "Entrar logo"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E você: prefere esperar por um",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "pergunta": "Por que a Rockstar segura o online?",
+   "abre_bloco": 1,
+   "fecha_bloco": 6
+  },
+  {
+   "pergunta": "Que estreia deu errado?",
+   "abre_bloco": 1,
+   "fecha_bloco": 3
+  },
+  {
+   "pergunta": "Que conta de bilhões é essa?",
+   "abre_bloco": 1,
+   "fecha_bloco": 4
+  },
+  {
+   "pergunta": "Que nome surgiu na semana do Natal?",
+   "abre_bloco": 1,
+   "fecha_bloco": 5
+  }
+ ],
+ "cta": "E você: prefere esperar por um online estável, ou entrar logo, mesmo com falhas? Responda nos comentários. E se inscreva no Pixel Aceso.",
+ "shorts": [
+  {
+   "titulo": "GTA VI Online não saiu em 3 de dezembro. Entenda a conta",
+   "gancho": "O dia 3 de dezembro nunca foi a data de GTA VI Online.",
+   "narracao": "Era uma conta de fã, feita com o passado da série. O GTA Online antigo demorou umas duas semanas para abrir. Some isso ao dia 19 de novembro, a estreia de GTA VI, e pronto: 3 de dezembro. Naquela data, a novidade foi neve no modo antigo, o de GTA V. E a data de verdade? A Rockstar ainda não deu nenhuma. Uma reportagem do Kotaku aponta para o meio de 2027, no mínimo. São fontes sem nome, então trate como pista. Quando você acha que ele abre?",
+   "fatos": [
+    "F3",
+    "F8",
+    "F4",
+    "F6",
+    "F7",
+    "F10",
+    "F2",
+    "F1"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "O dia 3 de dezembro nunca",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "trecho": "Era uma conta de fã, feita",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "A conta dos fãs",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "19/11",
+      "3/12"
+     ],
+     "series": [],
+     "eventos": [
+      "GTA VI nas lojas",
+      "Data calculada"
+     ],
+     "fatos": [
+      "F1",
+      "F3"
+     ],
+     "broll": "",
+     "trecho": "O GTA Online antigo demorou umas",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA Online, o modo antigo",
+     "texto": "ps-on.jpg",
+     "unidade": "Tela do site PlayStation, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Naquela data, a novidade foi neve",
+     "foco": [
+      0.02,
+      0.2,
+      0.66,
+      0.78
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Online sem data",
+     "texto": "ah-sem.jpg",
+     "unidade": "Tela do site AntiHype, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E a data de verdade? A",
+     "foco": [
+      0.34,
+      0.14,
+      0.95,
+      0.73
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "trecho": "Uma reportagem do Kotaku aponta para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "São fontes sem nome, então trate",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Quando você acha que ele abre?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "Por que a estreia de GTA Online ainda pesa em GTA VI",
+   "gancho": "GTA Online já apagou personagens de jogadores.",
+   "narracao": "Foi na estreia, em outubro de 2013. Os servidores não aguentaram tanta gente. Sumiram personagens, carros, imóveis e dinheiro do jogo. E a Rockstar avisou que não dava para devolver. A compensação foi de 500 mil dólares do jogo. Agora, GTA VI está nas lojas há mais de cinco semanas, sem o modo online. Depois de 2013, dá para entender a calma. Você jogou GTA Online no começo? Perdeu alguma coisa?",
+   "fatos": [
+    "F15",
+    "F39",
+    "F16",
+    "F40",
+    "F17",
+    "F18",
+    "k_sem",
+    "F31"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "GTA Online já apagou personagens de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "TV antiga",
+     "trecho": "Foi na estreia, em outubro de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servidores",
+     "trecho": "Os servidores não aguentaram tanta gente.",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que sumiu",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "man",
+      "racing-car",
+      "house",
+      "money-with-wings"
+     ],
+     "rotulos": [
+      "Personagens",
+      "Carros",
+      "Imóveis",
+      "Dinheiro"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F16"
+     ],
+     "broll": "",
+     "trecho": "Sumiram personagens, carros, imóveis e dinheiro",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O aviso, em 2013",
+     "texto": "O que foi perdido *não poderia ser devolvido*.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F40",
+      "F31"
+     ],
+     "broll": "",
+     "trecho": "E a Rockstar avisou que não",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dólares do jogo",
+     "texto": "500 mil",
+     "unidade": "",
+     "icones": [
+      "dollar-banknote"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F17"
+     ],
+     "broll": "",
+     "trecho": "A compensação foi de 500 mil",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "Agora, GTA VI está nas lojas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "Depois de 2013, dá para entender",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "Você jogou GTA Online no começo?",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "titulo": "SixM: o nome que a dona de GTA pediu no Natal",
+   "gancho": "A dona de GTA pediu o registro de um nome curioso: SixM.",
+   "narracao": "Ele lembra FiveM, o programa dos servidores de GTA RP. Esse programa já teve 221.685 jogadores ao mesmo tempo na Steam. O pedido saiu em 21 de dezembro, no Reino Unido, e no dia 23, nos Estados Unidos. Ele cobre programas para modificar jogos e manter servidores. Mas o pedido não cita GTA VI. E a Rockstar não anunciou nada com esse nome. Se aparecer um link para baixar, desconfie. Para você, é o RP de GTA VI ou só proteção de nome?",
+   "fatos": [
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F50"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "A dona de GTA pediu o",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Jogadores de GTA RP",
+     "texto": "od-rp2.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ele lembra FiveM, o programa dos",
+     "foco": [
+      0.22,
+      0.14,
+      0.78,
+      0.93
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "O recorde do GTA RP",
+     "texto": "od-rp.jpg",
+     "unidade": "Tela do site Olhar Digital, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Esse programa já teve 221.685 jogadores",
+     "foco": [
+      0.22,
+      0.03,
+      0.77,
+      0.46
+     ]
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "O pedido da marca",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "21/12",
+      "23/12"
+     ],
+     "series": [],
+     "eventos": [
+      "Reino Unido",
+      "Estados Unidos"
+     ],
+     "fatos": [
+      "F25"
+     ],
+     "broll": "",
+     "trecho": "O pedido saiu em 21 de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "código na tela",
+     "trecho": "Ele cobre programas para modificar jogos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "notebook na mesa",
+     "trecho": "Mas o pedido não cita GTA",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O que já dá para dizer",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "check-mark-button",
+      "cross-mark"
+     ],
+     "rotulos": [
+      "Marca pedida",
+      "Produto anunciado"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F27"
+     ],
+     "broll": "",
+     "trecho": "E a Rockstar não anunciou nada",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "trecho": "Se aparecer um link para baixar,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "Para você, é o RP de",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "revisao": {
+  "assinatura": "4ce9b920bac90abd",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "a leitura do canal parecia declaração da empresa"
+    ],
+    "antes": "A Rockstar segura o online para vender duas vezes.",
+    "depois": "Esta é uma leitura dos números, não uma frase da Rockstar."
+   },
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "os 81% pareciam ser de GTA"
+    ],
+    "antes": "Oito de cada dez dólares vêm de gastos dentro dos jogos.",
+    "depois": "A maior parte dele vem de jogos de celular e de NBA 2K."
+   },
+   {
+    "onde": "bloco 5",
+    "motivos": [
+     "o pedido de marca parecia anúncio do RP de GTA VI"
+    ],
+    "antes": "SixM é o RP de GTA VI.",
+    "depois": "Só que o pedido não cita nem GTA, nem a Rockstar."
+   }
+  ]
+ }
+}

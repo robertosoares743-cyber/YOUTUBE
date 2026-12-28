@@ -77,6 +77,9 @@
 
 ## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
+> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 Online: por que a Rockstar está segurando?" e 3 Shorts: "GTA VI Online não saiu em 3 de dezembro. Entenda a conta"; "Por que a estreia de GTA Online ainda pesa em GTA VI"; "SixM: o nome que a dona de GTA pediu no Natal".
+> Roteiro e fontes em `roteiros/20261227-1500/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
+
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" https://youtu.be/FKFs9Gba9hw.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
@@ -98,6 +101,9 @@
 - Em 30 segundos: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
 ## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
+
+> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 em caixa sem disco: quem ganha com isso?" e 3 Shorts: "GTA VI: como uma caixa sem disco virou recorde"; "Em quantos discos GTA VI caberia?"; "Dá para revender GTA VI depois de terminar?".
+> Roteiro e fontes em `roteiros/20261227-1600/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" https://youtu.be/mWQrHz_40OE.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
@@ -208,6 +214,9 @@
 - Em 30 segundos: NPC com IA generativa no GTA VI
 
 ## Dia 10 — Um mês de GTA VI: patches, prêmio e o que ainda falta
+
+> **Pronto para o Pixel Aceso (Claude Code), 27/12/2026, ainda não publicado:** longo "GTA 6 um mês depois: o que mudou e o que ainda falta" e 3 Shorts: "GTA VI: os defeitos mais estranhos do primeiro mês"; "O único prêmio que GTA VI perdeu"; "A missão de GTA VI que ficou fora dos consertos".
+> Roteiro e fontes em `roteiros/20261227-1400/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
 
 **Tese:** O primeiro mês corrigiu, premiou e deixou duas perguntas abertas.
 

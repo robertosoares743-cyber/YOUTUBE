@@ -1026,6 +1026,7 @@ class Palco:
         maximo = col * (6 if not self.alto else 10)
         cada = next(c for c in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000, 10**5, 10**6, 10**7, 10**8, 10**9) if total / c <= maximo)
         n, m = round(total / cada), round(parte / cada)
+        col = n if n <= col else 5 if n <= 10 else col  # poucos ícones ficam grandes, em vez de sumirem num canto
         lin = math.ceil(n / col)
         x0, y0 = self.w * (.085 if not self.alto else .08), self.h * .245
         larg, alt = self.w * (.54 if not self.alto else .84), self.h * (.50 if not self.alto else .30)
