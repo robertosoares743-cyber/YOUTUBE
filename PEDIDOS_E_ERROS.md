@@ -171,7 +171,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Pode trocar" (as 11 capas propostas) | Feito e conferido na página do canal em 28/12/2026: 2 longos e 9 Shorts. Faltam 15 Shorts sem capa própria, com proposta pronta. |
 | 28/12: "Pode enviar" (as capas dos outros 15 Shorts) | Feito e conferido na página do canal em 28/12/2026: os 24 Shorts do Império em Jogo têm capa própria. Crédito das imagens novas incluído na descrição de https://youtu.be/unrTFAGido4 e https://youtu.be/x9nVgLVqCQE. |
 | 28/12: "Pode fazer" (o publicador enviar a capa dos Shorts sozinho) | Feito: a capa sai da primeira cena, com até 4 palavras do roteiro, e vai junto com o Short. Trava nova: Short sem capa própria não é publicado. Roteiro sem `texto_capa` gera capa só com a imagem. |
-| 28/12: "Pode reenviar" (o longo do Claude, travado no processamento do YouTube) | Feito e conferido em 28/12/2026: https://youtu.be/tcQ8Aw7LiZ0 processado, com capa, legenda e playlist, e os 3 Shorts apontam para ele. O travado (https://youtu.be/M0CeHLcQS8s) segue público no canal; apagar depende do Matheus. |
+| 28/12: "Pode reenviar" (o longo do Claude, travado no processamento do YouTube) | Feito e conferido em 28/12/2026: https://youtu.be/tcQ8Aw7LiZ0 processado, com capa, legenda e playlist, e os 3 Shorts apontam para ele. O travado (https://youtu.be/M0CeHLcQS8s) foi apagado no mesmo dia, com o sim do Matheus ("Pode apagar"), sem visualizações nem comentários. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
