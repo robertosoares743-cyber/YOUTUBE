@@ -838,6 +838,33 @@ texto na tela; palavra certa por plataforma.
 - [ ] Métrica de conversão registrada quando existir
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-28 — Correções da auditoria completa (verificar item a item)
+
+- **Origem:** ordem do Matheus em 28/12/2026 após a auditoria completa do
+  Mestre nos dois projetos.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `AUDITORIA_CORRECOES.md` na raiz, referenciado no `CLAUDE.md`, com todas
+as correções dos problemas encontrados: métricas antes de lote novo, cadência
+aprovada, tema principal, ordens antigas fechadas, voz única, idioma com
+precedência, anti-molde, peça distinta por conta, realidade visual no miolo,
+travas de roteiro, manuais atualizados, registro por peça e os itens
+específicos deste projeto.
+
+**Ordem para o Claude Code:**
+1. Executar cada item do `AUDITORIA_CORRECOES.md` e verificar um a um.
+2. Registrar aqui a prova de cada item (commit, métrica, captura, arquivo).
+3. Item que depender de decisão do Matheus: `bloqueado` com a decisão exata.
+4. Só marcar esta entrada `feito` com todos os itens provados ou bloqueados
+   nomeados.
+
+**Critérios de aceite:**
+- [ ] Todos os itens executados e verificados com prova
+- [ ] Bloqueios nomeados com a decisão que falta do Matheus
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

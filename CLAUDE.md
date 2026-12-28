@@ -116,3 +116,9 @@ o dado do YouTube é +25% do tempo de exibição fora do idioma principal, em m�
 Leia e siga o `CTA_INSCRICAO.md`: um pedido só por vídeo, com motivo concreto
 ligado ao próximo conteúdo, depois de entregar valor, falado e na tela; nunca
 no começo, nunca genérico. Medir inscritos/100 views e retenção no ponto do CTA.
+
+## Correções da auditoria de 2026-12-28 (obrigatório)
+
+Leia e execute o `AUDITORIA_CORRECOES.md` item a item, verificando cada
+correção com prova registrada no `MESTRE.md`. Métricas antes de lote novo,
+cadência aprovada, tema principal, voz única, peça distinta por conta.
