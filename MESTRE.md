@@ -648,6 +648,61 @@ produto continua fora pelo gate de direitos.
 - [ ] Nenhum reel, gameplay, áudio ou música de terceiro usado como base; GTA/Rockstar só dentro do gate e com anúncios desligados quando houver imagem da Rockstar
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+### 2026-12-28 — Radar Instagram: "Jarvis" no computador, IA contra indie, império do gelo e sucessão
+
+- **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 28/12/2026. Busca social do Instagram por reels de vídeo desde 26/12/2026, em português e temas do canal (tecnologia, IA/Claude/ChatGPT, jogos e negócios), ordenada por engajamento; conferência web pontual só para separar sinal verificável de afirmação de reel. Comparado com as entradas anteriores deste arquivo: nenhum padrão, pauta ou título abaixo duplica os radares de 26 e 27/12/2026 nem a fila prioritária de GTA VI.
+- **Prioridade:** média-alta (pautas fortes e atuais, mas não furam a fila máxima dos 10 conteúdos de GTA VI nem o vídeo de prova)
+- **Status:** pendente
+
+**Lei aplicada:** `MONETIZACAO.md` prevalece. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, gameplay, áudio ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas, pelo menos 60% de imagem real desde a primeira cena, IA realista declarada e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **"Jarvis" virou teste de permissão, não só demonstração** — @jornadatop, 27/12/2026, 12 mil curtidas e 240 comentários, apresentou o ChatGPT como se tivesse "liberado o Jarvis" para o desktop (https://www.instagram.com/reel/DhcxR_xBL_l/). Em paralelo, @joaoadolfooficial, 26/12/2026, 1,6 mil curtidas e 82 comentários, viralizou com um curta de ficção em que um robô "ChatGPT em forma física" ajuda e depois assusta (https://www.instagram.com/reel/DhbhrT9Ij_P/). A pauta monetizável é o contraste verificável entre ficção e produto real: a OpenAI chama o recurso de **Skydive**, interface que vê a tela e clica/digita por comando de voz ou texto, lançada no app desktop para macOS e expandida ao Windows em 18/12/2026, só para planos Pro fora de regiões restritas e Business Premium, consumindo os limites de uso do ChatGPT/Codex (fonte primária a reler no roteiro: https://openai.com/pt-BR/index/meet-skydive/). **Verificação obrigatória antes do roteiro:** acesso real da conta do canal, plano/região, limites por plano, o que ele grava ou não grava e quais ações pedem confirmação. Sem acesso real, não simular teste nem usar a tela do reel: ou espera o acesso, ou o vídeo vira análise documental com a limitação declarada. Título não pode dizer que "liberou para todo mundo".
+2. **Debate de indústria com pergunta binária** — @felipeverisimo, 26/12/2026, 13 mil curtidas e 350 comentários, discutiu em tela dividida se a IA vai "acabar" com os jogos indie, porque gerar jogo simples ficou fácil (https://www.instagram.com/reel/DhbgW9Gx_Pj/). A forma forte é tese contra tese com critério econômico: quando produzir fica barato, o gargalo muda para descoberta, confiança, comunidade e autoria. **Verificação obrigatória:** política atual de divulgação de IA da Valve/Steam, números de lançamentos com fonte e exemplos de jogos com direitos claros. Não usar gameplay de terceiro como base; mostrar loja/documento/tela nossa e, se houver jogo citado, trecho curto comentado dentro do gate de direitos ou captura própria autorizada. Não transformar opinião de reel em fato sobre o mercado.
+3. **Império de uma commodity absurda: gelo vendido para os trópicos** — @j1m.historias, 27/12/2026, 8,3 mil curtidas e 170 comentários, contou o comércio de gelo do século XIX chegando ao Brasil (https://www.instagram.com/reel/Dhd-sAZudA0/). Isto é história de negócio pura e diferente da série de empresas do interior: Frederic Tudor combinou gelo de lago da Nova Inglaterra com serragem de serraria, criou demanda onde ela não existia e, em 1834, o navio Madagascar descarregou gelo e maçãs no Rio de Janeiro; a indústria depois foi morta pelo gelo fabricado no local. **Verificação obrigatória:** artigo acadêmico de Marc W. Herold sobre a exportação de gelo para Índia e Brasil e fontes primárias/de época para datas, toneladas, preços e o fim do comércio. Visual nosso: mapa da rota, documento, foto de arquivo público e a física do isolamento em demonstração própria — sem recriar cena histórica com IA realista sem declaração.
+4. **Sucessão e origem técnica, não "do nada ao império" outra vez** — @alvaro.pellegrino, 27/12/2026, 2,3 mil curtidas, resumiu o Grupo João Santos/Cimento Nassau (https://www.instagram.com/reel/Dhdhr6Cy2Yq/); @diegobrugiolo, 27/12/2026, 1,2 mil curtidas, contou a Tial (https://www.instagram.com/reel/DheI-ibMflD/); @gustavofaria.z, 27/12/2026, 910 curtidas, contou a origem da JBS/Friboi (https://www.instagram.com/reel/DhdGUwTtjZz/). O ângulo novo não é repetir o molde do radar de 27/12: é o que acontece depois do fundador (sucessão, dívida, recuperação judicial) e a origem técnica (fruta desperdiçada virando produto com ajuda de universidade). **Verificação obrigatória e cuidado jurídico:** na Nassau, separar fato, acusação e decisão judicial, com fonte oficial (TJPE/MPF/CADE) e direito de resposta; nada de afirmar crime sem sentença. Na Tial, corrigir a simplificação do reel: a empresa foi fundada em 1986 em Visconde do Rio Branco-MG e o fundador buscou o departamento de alimentos da UFV para aproveitar frutas — não "nasceu dentro da universidade" sem prova melhor. Na JBS, só entra se a tese for mecanismo de escala/exportação, não biografia genérica.
+5. **Placar econômico da IA: quem tem menos usuário pode faturar mais por usuário** — infográfico de usuários por IA em @asht_talks, 28/12/2026, 390 curtidas (https://www.instagram.com/reel/DhfEk3oBY70/), e reel de torneio econômico em @aitonation, 26/12/2026, 15 curtidas, afirmando que um usuário do Claude vale cerca de sete do ChatGPT, com US$ 18,16 de receita média mensal (https://www.instagram.com/reel/DhaaiS1ggGg/). Engajamento baixo, mas a pauta de negócio é forte e nova para o canal: audiência de massa contra cliente empresa/API. **Verificação obrigatória:** relatório original da Counterpoint Research do 3º trimestre de 2026 e a metodologia — receita média por usuário **não** é preço de assinatura, mistura assinatura, empresa e API, e estimativa de consultoria entra na tela como estimativa, nunca como balanço auditado. Sem a fonte original, o número não entra.
+6. **Diário de desenvolvimento: recriar a própria cidade em mundo aberto** — @_tonybrasil, 26/12/2026, 1,2 mil curtidas e 120 comentários, mostrou atualização do "Passos City", jogo de mundo aberto que recria Passos-MG (https://www.instagram.com/reel/DhapT7ku7TF/), cercado por diários menores de devs brasileiros no mesmo período. A forma espelhável é "build in public" com marco verificável: antes/depois do mapa, rua real contra rua do jogo e custo/tempo de produção declarados pelo desenvolvedor. **Verificação obrigatória:** contato e autorização do desenvolvedor, estado real do projeto, plataforma e se há captura própria autorizada. Sem autorização, não usar o gameplay dele como base; no máximo, pauta sobre o fenômeno dos jogos-cidade brasileiros com material nosso e fontes públicas.
+7. **Fora desta rodada, de propósito** — @victorbasagliacomar, 26/12/2026, 18 mil curtidas e 950 comentários, reagiu em tela dividida a fala de Luciano Hang sobre a China (https://www.instagram.com/reel/DhbLYd7uZCO/): engajamento alto, mas é reação a trecho de terceiro em tema político — formato reutilizado e risco de persona política, fora da lei. @hamza.sghir.ai, 25/12/2026, prometeu bilhões de tokens grátis via projeto no GitHub (https://www.instagram.com/reel/DhZM0zBMME3/): promessa de ganho fácil, só voltaria como fact-check de segurança com prova. @scalio.labx, 27/12/2026, 24 curtidas, afirmou que a OpenAI "conectou oficialmente" Claude e ChatGPT (https://www.instagram.com/reel/Dhdy6mbAUnP/): sem anúncio primário localizado, tratar como afirmação não verificada, nunca como notícia. Truque para "humanizar" texto e passar em detector de IA também fica fora: ensinar a enganar detector não é pauta do canal.
+
+**Títulos candidatos — vídeo longo, para o a03 estrategista pontuar sem furar a fila GTA VI:**
+
+1. "O ChatGPT ganhou as mãos: o 'Jarvis' que mexe no seu computador — e o que ele pede em troca"
+2. "Ele vendeu gelo para o Rio de Janeiro e criou um império que derreteu"
+3. "A IA vai acabar com os jogos indie? O gargalo mudou de lugar"
+4. "O rei do cimento morreu aos 101. A herança foi parar na Justiça"
+5. "Menos usuários, mais dinheiro: por que um usuário do Claude vale mais que um do ChatGPT"
+6. "Ele está recriando a própria cidade dentro de um jogo"
+
+**Títulos/ganchos candidatos — Shorts originais, derivados da nossa análise:**
+
+1. "Não liberou para todo mundo: quem pode usar o 'Jarvis' do ChatGPT hoje"
+2. "Em 1834, um navio trouxe gelo de lago para o Rio. O isolante era serragem"
+3. "Fazer jogo ficou barato. Ser descoberto, não"
+4. "A Tial não nasceu na universidade: a fruta ia para o lixo, a UFV entrou depois"
+5. "US$ 18,16 por usuário não é preço de assinatura. É outra conta"
+6. "Passos-MG em mundo aberto: a rua real contra a rua do jogo"
+
+**Melhorias de forma espelhadas do Instagram (para a05 roteirista, a06 título/thumbnail, a08 editor, a11 reaproveitador):**
+
+- [ ] Teste real com permissão na tela: mostrar o que a IA pede para acessar antes de mostrar o que ela faz, com o botão de parar visível
+- [ ] Ficção contra produto: abrir com a promessa viral e corrigir com a fonte primária nos primeiros segundos, sem clickbait não entregue
+- [ ] Mapa de rota e cadeia da commodity nas histórias de negócio histórico: origem, isolamento/transporte, porto, preço e o que matou o negócio
+- [ ] Quadro "fato / acusação / decisão" sempre que houver processo, dívida ou operação policial em história de empresa
+- [ ] Placar econômico com metodologia na mesma tela: fonte, período, o que entra na conta e o que o número não significa
+- [ ] Antes/depois verificável em diário de desenvolvimento: rua real, mapa e captura autorizada lado a lado
+
+**Critérios de aceite:**
+
+- [ ] a03 pontuou os 6 títulos longos e registrou a ordem de prioridade sem furar a fila máxima de GTA VI
+- [ ] a04 verificou cada fato escolhido em fonte primária ou jornalismo confiável antes do roteiro; nenhum número veio só de reel
+- [ ] Peça do Skydive só com acesso real e teste nosso, ou declarada como análise documental sem simulação
+- [ ] História com processo só com fato/acusação/decisão separados, fonte oficial e direito de resposta registrado
+- [ ] Cada peça aprovada tem tese própria em uma frase, pelo menos 60% de imagem real desde a primeira cena e IA realista declarada
+- [ ] Nenhum reel, gameplay, áudio ou música de terceiro usado como base; GTA/Rockstar só dentro do gate e com anúncios desligados quando houver imagem da Rockstar
+- [ ] Status desta entrada atualizado aqui, com commit/PR
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
