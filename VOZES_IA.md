@@ -38,3 +38,11 @@ sem mensalidade — e licença que não ameace a monetização.
 - Divulgar uso de IA quando a plataforma pedir; voz sintética não finge ser
   pessoa real nem especialista.
 - Registrar no pacote de cada vídeo: motor, voz e licença.
+
+## Voz padrão decidida pelo Matheus (2026-12-28)
+
+**Piper, voz `pt_BR-faber-medium`** é a voz padrão de narração deste projeto,
+decidida pelo Matheus após ouvir a amostra gerada pelo Mestre. Toda narração
+nova usa esta voz, com variação de ritmo e pausa por roteiro. Troca de voz só
+com decisão nova do Matheus registrada no `MESTRE.md`. Antes do primeiro uso
+comercial em escala, registrar no pacote a licença do dataset da voz faber.

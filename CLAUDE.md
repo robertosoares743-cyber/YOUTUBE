@@ -99,3 +99,7 @@ Leia e siga o `VOZES_IA.md`: produção com Kokoro-82M (Apache-2.0, vozes
 pt-BR pm_alex/pm_santa/pf_dora) ou Azure Speech gratuito oficial; edge-tts só
 rascunho, nunca em vídeo monetizado; uma voz fixa por canal; registrar motor,
 voz e licença no pacote do vídeo.
+
+Voz padrão de narração decidida pelo Matheus em 2026-12-28: **Piper
+`pt_BR-faber-medium`** nos dois projetos. Toda narração nova usa esta voz;
+troca só com decisão nova dele registrada no `MESTRE.md`.

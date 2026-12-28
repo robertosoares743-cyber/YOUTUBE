@@ -770,6 +770,27 @@ licença comercial: fora.
 - [ ] Nenhum vídeo monetizado com voz sem licença comercial
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-28 — Voz padrão: Piper pt_BR-faber-medium
+
+- **Origem:** decisão do Matheus em 28/12/2026, após ouvir a amostra.
+- **Prioridade:** máxima
+- **Status:** executar
+
+A voz **Piper `pt_BR-faber-medium`** é a voz padrão de narração deste projeto
+e do projeto irmão. Registrado em `VOZES_IA.md` e `CLAUDE.md`.
+
+**Ordem para o Claude Code:**
+1. Configurar o Piper com a voz `pt_BR-faber-medium` como padrão da pipeline
+   de narração; toda peça nova narra com ela.
+2. Registrar a licença do dataset da voz faber no pacote dos vídeos.
+3. Relatar aqui com commit e uma amostra gerada na pipeline real.
+
+**Critérios de aceite:**
+- [ ] Voz padrão configurada e usada nas peças novas
+- [ ] Licença da voz registrada
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
