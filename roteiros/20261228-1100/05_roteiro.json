@@ -1,0 +1,2740 @@
+{
+ "tese": "R$ 449,90 não virou o preço normal dos jogos no Brasil: virou um teto que GTA VI consegue cobrar, e que pesa quase cinco vezes mais aqui do que nos Estados Unidos.",
+ "gancho": "GTA VI custa R$ 449,90 no Brasil.",
+ "historia": {
+  "assunto": "O preço de GTA VI no Brasil",
+  "termos": [
+   "GTA"
+  ],
+  "pergunta": "R$ 449,90 virou o novo preço dos jogos no Brasil?",
+  "resposta": "Ainda não: virou o novo teto, porque os outros lançamentos custam menos, o único mais caro recuou e a promoção aparece com os meses."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "R$ 449,90 na vitrine",
+   "mini_gancho": "E ela muda conforme o país.",
+   "narracao": "No salário mínimo de janeiro, são 54 horas de trabalho por um jogo só. E tem uma parte estranha: em dólar, o brasileiro paga quase o mesmo que o americano. Em horas de trabalho, paga quase cinco vezes mais. Aí fica a dúvida que tomou conta de quem joga. R$ 449,90 virou o novo preço dos jogos no Brasil? A resposta está em quatro lugares: no salário, em quem comprou, nos outros jogos e no calendário. E um deles pode mudar a sua próxima compra, porque já tem jogo grande pela metade do preço. Tudo começa na vitrine das lojas oficiais. Na loja do PlayStation, a edição padrão de GTA VI sai por R$ 449,90. A Ultimate, com itens extras, por R$ 549,90. No Xbox, os dois preços são iguais. A diferença é de R$ 100. E ela compra extras, não compra história. A campanha inteira de Jason e Lucia, os protagonistas, já vem na edição padrão. O que a Ultimate acrescenta é um carro esportivo, armas, roupas e uma lancha. No Xbox, quem começa pela padrão pode pagar esses R$ 100 depois. O total dá no mesmo. Então, ninguém precisa decidir isso com pressa. O que pesa de verdade é o resto da conta. E ela muda conforme o país.",
+   "fatos": [
+    "L_std",
+    "L_ult",
+    "L_xb",
+    "k_h54",
+    "k_x5",
+    "F17",
+    "F18",
+    "L_bond",
+    "k_dif",
+    "F29",
+    "F31",
+    "F28"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "GTA VI custa R$ 449,90 no",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps-lista.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "No salário mínimo de janeiro, são",
+     "foco": [
+      0.03,
+      0.24,
+      0.29,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "E tem uma parte estranha: em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1213@4.1",
+     "trecho": "Em horas de trabalho, paga quase",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "Aí fica a dúvida que tomou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "R$ 449,90 virou o novo preço",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Onde está a resposta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "money-bag",
+      "shopping-cart",
+      "video-game",
+      "calendar"
+     ],
+     "rotulos": [
+      "No salário",
+      "Em quem comprou",
+      "Nos outros jogos",
+      "No calendário"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A resposta está em quatro lugares:",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "xb-bond.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E um deles pode mudar a",
+     "foco": [
+      0,
+      0.02,
+      0.5,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0364a",
+     "trecho": "Tudo começa na vitrine das lojas",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Os preços no PlayStation",
+     "texto": "ps-lista.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Na loja do PlayStation, a edição",
+     "foco": [
+      0.03,
+      0.24,
+      0.29,
+      0.62
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Os mesmos preços no Xbox",
+     "texto": "xb-lista.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "No Xbox, os dois preços são",
+     "foco": [
+      0.24,
+      0.14,
+      0.62,
+      0.46
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_02",
+     "trecho": "A diferença é de R$ 100.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "A campanha inteira de Jason e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SQUALO_02",
+     "trecho": "O que a Ultimate acrescenta é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/RIDEOUT_CUSTOMS_02",
+     "trecho": "No Xbox, quem começa pela padrão",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0487",
+     "trecho": "O total dá no mesmo. Então,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/vin/VAPID_STANIER_01",
+     "trecho": "O que pesa de verdade é",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O mesmo preço, outro peso",
+   "mini_gancho": "Só que as lojas contam outra história.",
+   "narracao": "Dá vontade de culpar o dólar. Mas, na conversão, o Brasil não está longe dos outros. O preço brasileiro de GTA VI equivale a 81 dólares. Nos Estados Unidos, são 80. No Japão, o mesmo jogo sai pelo equivalente a 62. Então, em dólar, o nosso preço é quase igual ao americano. E trocar de loja oficial não ajuda: PlayStation e Xbox cobram o mesmo. O que muda é o tempo que a pessoa leva para juntar esse dinheiro. Nos Estados Unidos, o salário mínimo federal é de US$ 7,25 por hora. Dá 11 horas de trabalho pelo jogo. Um dia puxado resolve. E vários estados de lá têm um mínimo próprio, que pode ser maior. No Brasil, a hora do mínimo sobe para R$ 8,30 em janeiro. E GTA VI passa a custar 54 horas. É mais de uma semana inteira de trabalho, sem gastar com mais nada. São quase cinco vezes mais horas, pelo mesmo jogo. Dá para olhar de outro jeito. O salário mínimo vai para R$ 1.743. Separe o preço do jogo, e um quarto do mês já foi embora. E essa conta não tem o console, nem a televisão, nem a internet. É aqui que o preço igual deixa de ser igual. Ele é o mesmo para quem recebe em dólar e para quem recebe em real. Com um peso desses, parece que o brasileiro ficou de fora do lançamento. Só que as lojas contam outra história.",
+   "fatos": [
+    "F17",
+    "F18",
+    "F19",
+    "F16",
+    "k_h11",
+    "F15",
+    "k_h54",
+    "k_x5",
+    "L_std",
+    "L_xb",
+    "F14",
+    "k_q4"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "Dá vontade de culpar o dólar.",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "GTA VI convertido em dólar",
+     "texto": "",
+     "unidade": "US$, edição padrão",
+     "icones": [],
+     "rotulos": [
+      "Japão",
+      "Estados Unidos",
+      "Brasil"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        61.96,
+        79.99,
+        81.04
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F19",
+      "F18",
+      "F17"
+     ],
+     "broll": "",
+     "trecho": "O preço brasileiro de GTA VI",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "Então, em dólar, o nosso preço",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "xb-lista.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E trocar de loja oficial não",
+     "foco": [
+      0.24,
+      0.14,
+      0.62,
+      0.46
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de parede",
+     "trecho": "O que muda é o tempo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Washington",
+     "trecho": "Nos Estados Unidos, o salário mínimo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0495",
+     "trecho": "Dá 11 horas de trabalho pelo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Miami de dia",
+     "trecho": "E vários estados de lá têm",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "moedas",
+     "trecho": "No Brasil, a hora do mínimo",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Horas de trabalho para comprar GTA VI",
+     "texto": "",
+     "unidade": "horas, pelo salário mínimo de cada país",
+     "icones": [],
+     "rotulos": [
+      "Estados Unidos",
+      "Brasil"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        11,
+        54
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "k_h11",
+      "k_h54"
+     ],
+     "broll": "",
+     "trecho": "E GTA VI passa a custar",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "quase isso, em horas de trabalho",
+     "texto": "5 vezes",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_x5"
+     ],
+     "broll": "",
+     "trecho": "São quase cinco vezes mais horas,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1152",
+     "trecho": "Dá para olhar de outro jeito.",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Um quarto do salário mínimo",
+     "texto": "",
+     "unidade": "R$, valores arredondados",
+     "icones": [],
+     "rotulos": [
+      "GTA VI",
+      "Salário de janeiro"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        450,
+        1743
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "L_std",
+      "F14"
+     ],
+     "broll": "",
+     "trecho": "O salário mínimo vai para R$",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle",
+     "trecho": "E essa conta não tem o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "É aqui que o preço igual",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_15",
+     "trecho": "Ele é o mesmo para quem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_01",
+     "trecho": "Com um peso desses, parece que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1111@4.3",
+     "trecho": "Só que as lojas contam outra",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Quem pagou e quem travou",
+   "mini_gancho": "Se o brasileiro pagou, as outras empresas copiaram o preço?",
+   "narracao": "Na estreia de GTA VI, as lojas físicas de videogame faturaram 9,5% a mais. Nos quatro primeiros dias, elas cresceram mais do que o comércio em geral. O dado é da Cielo, a empresa das maquininhas de cartão. Quer dizer que o brasileiro achou barato? Nem perto disso. A AtlasIntel, uma empresa de pesquisa, ouviu 2.146 pessoas dias antes do lançamento. Entre quem queria jogar ou estava em dúvida, 37% acharam o preço alto o bastante para desistir ou adiar. Quase 48% acharam caro, mas aceitável. E só 8,4% acharam adequado ou barato. Some os dois primeiros grupos: 85 em cada 100 acham caro. Só que achar caro e não comprar são coisas diferentes. A mesma pesquisa mostra o que cada um fez diante do preço. 31,1% já tinham comprado na pré-venda, 24,4% esperam uma versão de computador, 22,7% vão comprar depois, sem data, e 20,2% querem jogar sem comprar. Quase um em cada três, então, pagou antes mesmo de poder jogar. E a maioria dos outros não desistiu do jogo. Só procurou outro caminho. Um em cada cinco quer jogar no videogame ou na conta de outra pessoa. Sobrou isso porque emprestar o disco não dá mais. A caixa de GTA VI não traz disco. Traz um código, e ele fica preso à conta de quem usou. Não dá para revender, nem para trocar no balcão. Isso encarece o jogo sem mexer na etiqueta. Com disco, uma parte do dinheiro voltava quando você passava o jogo adiante. E quem comprou GTA VI pagou mesmo os R$ 449,90? Muita gente, não. A empresa de dados Logan acompanhou 11,9 mil vendas em lojas on-line do Brasil. O preço médio foi de R$ 404,95. São R$ 45 a menos, pelo mesmo jogo. E 68% desse dinheiro só entrou em novembro, perto da estreia. Boa parte não comprou no susto. Esperou chegar perto e procurou desconto. Guarde esse detalhe, porque ele pesa no próximo passo. Se o brasileiro pagou, as outras empresas copiaram o preço?",
+   "fatos": [
+    "F12",
+    "F13",
+    "F4",
+    "F1",
+    "F2",
+    "F3",
+    "k_c85",
+    "F5",
+    "F6",
+    "F8",
+    "F7",
+    "F30",
+    "F9",
+    "F10",
+    "L_std",
+    "k_d45",
+    "F11"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1091@0.3",
+     "trecho": "Na estreia de GTA VI, as",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermercado",
+     "trecho": "Nos quatro primeiros dias, elas cresceram",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "maquininha de cartão",
+     "trecho": "O dado é da Cielo, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "Quer dizer que o brasileiro achou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista à noite",
+     "trecho": "A AtlasIntel, uma empresa de pesquisa,",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O que os interessados acham do preço",
+     "texto": "",
+     "unidade": "% dos interessados em jogar",
+     "icones": [],
+     "rotulos": [
+      "Desiste ou adia",
+      "Caro, mas aceitável",
+      "Adequado ou barato"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        37,
+        47.9,
+        8.4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F1",
+      "F2",
+      "F3"
+     ],
+     "broll": "",
+     "trecho": "Entre quem queria jogar ou estava",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "acham GTA VI caro",
+     "texto": "85 em 100",
+     "unidade": "",
+     "icones": [
+      "shopping-cart"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_c85"
+     ],
+     "broll": "",
+     "trecho": "Some os dois primeiros grupos: 85",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222@3.45",
+     "trecho": "Só que achar caro e não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503@2.5",
+     "trecho": "A mesma pesquisa mostra o que",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O caminho de quem quer jogar",
+     "texto": "",
+     "unidade": "% dos interessados em jogar",
+     "icones": [],
+     "rotulos": [
+      "Comprou na pré-venda",
+      "Espera o computador",
+      "Compra depois",
+      "Joga sem comprar"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        31.1,
+        24.4,
+        22.7,
+        20.2
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F5",
+      "F6",
+      "F8",
+      "F7"
+     ],
+     "broll": "",
+     "trecho": "31,1% já tinham comprado na pré-venda,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0478@2.95",
+     "trecho": "Quase um em cada três, então,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "E a maioria dos outros não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "Um em cada cinco quer jogar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle",
+     "trecho": "Sobrou isso porque emprestar o disco",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Na caixa de GTA VI",
+     "texto": "Um *código de download*, sem disco para emprestar ou revender.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F30"
+     ],
+     "broll": "",
+     "trecho": "A caixa de GTA VI não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_03",
+     "trecho": "Não dá para revender, nem para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_26",
+     "trecho": "Isso encarece o jogo sem mexer",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pagamento por aproximação",
+     "trecho": "Com disco, uma parte do dinheiro",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps-padrao.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E quem comprou GTA VI pagou",
+     "foco": [
+      0,
+      0.55,
+      0.5,
+      1
+     ]
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Preço oficial e preço pago",
+     "texto": "",
+     "unidade": "R$, pré-venda para PlayStation 5",
+     "icones": [],
+     "rotulos": [
+      "Loja oficial",
+      "Média paga on-line"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        449.9,
+        404.95
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "L_std",
+      "F10"
+     ],
+     "broll": "",
+     "trecho": "A empresa de dados Logan acompanhou",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em média, nas lojas on-line",
+     "texto": "R$ 45 a menos",
+     "unidade": "",
+     "icones": [
+      "shopping-cart"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_d45"
+     ],
+     "broll": "",
+     "trecho": "São R$ 45 a menos, pelo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_04",
+     "trecho": "E 68% desse dinheiro só entrou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_01",
+     "trecho": "Boa parte não comprou no susto.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_07",
+     "trecho": "Guarde esse detalhe, porque ele pesa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_27",
+     "trecho": "Se o brasileiro pagou, as outras",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "As outras empresas copiaram?",
+   "mini_gancho": "Falta ver o que acontece depois.",
+   "narracao": "Se R$ 449,90 fosse o novo normal, os outros jogos já estariam nesse preço. Quando a pré-venda de GTA VI abriu, os grandes lançamentos chegavam aqui entre R$ 349 e R$ 399. GTA VI passou R$ 51 do mais caro deles. Só um jogo tinha ido além: Mario Kart World, da Nintendo. Ele chegou ao Brasil por R$ 500. Depois, a própria Nintendo baixou para R$ 439,90. Ou seja: o único que cobrou mais que GTA VI acabou recuando. E nem a dona de GTA VI cobra isso em tudo. A Take-Two, que controla a Rockstar, lançou Mafia: The Old Country por 50 dólares. O preço alto não virou regra. Virou privilégio de quem tem fila na porta. Só que tem gente do ramo torcendo para isso mudar. Martin Klima ajudou a fundar o estúdio de Kingdom Come, outra série de sucesso. Para ele, jogos mais caros ajudariam a pagar produções cada vez mais caras. Na opinião dele, GTA VI abre espaço para outros tentarem. Mas ele reconhece que poucas empresas topam subir o preço primeiro. GTA VI podia ter ido além, aliás. O chefe da Take-Two disse que a Rockstar poderia ter cobrado mais. Até aqui, falamos do preço no dia da estreia. Falta ver o que acontece depois.",
+   "fatos": [
+    "F22",
+    "L_std",
+    "k_s51",
+    "L_mk",
+    "F20",
+    "F26",
+    "F24",
+    "F25",
+    "F27",
+    "F23",
+    "F21"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Se R$ 449,90 fosse o novo",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Quanto custa um lançamento no Brasil",
+     "texto": "",
+     "unidade": "R$, em junho de 2026",
+     "icones": [],
+     "rotulos": [
+      "Outros, de",
+      "Outros, até",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        349,
+        399,
+        449.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F22",
+      "L_std"
+     ],
+     "broll": "",
+     "trecho": "Quando a pré-venda de GTA VI",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Mario Kart World na loja da Nintendo",
+     "texto": "nin-mario.jpg",
+     "unidade": "Tela do site Nintendo Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Só um jogo tinha ido além:",
+     "foco": []
+    },
+    {
+     "tipo": "linha",
+     "acao": "",
+     "titulo": "O preço de Mario Kart World",
+     "texto": "",
+     "unidade": "R$, no Brasil",
+     "icones": [],
+     "rotulos": [
+      "Na estreia",
+      "Dezembro"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        500,
+        439.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F20",
+      "L_mk"
+     ],
+     "broll": "",
+     "trecho": "Ele chegou ao Brasil por R$",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "nin-mario.jpg",
+     "unidade": "Tela do site Nintendo Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ou seja: o único que cobrou",
+     "foco": [
+      0.55,
+      0.2,
+      0.98,
+      0.68
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_01",
+     "trecho": "E nem a dona de GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "carro antigo|Cadillac conversível",
+     "trecho": "A Take-Two, que controla a Rockstar,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_01",
+     "trecho": "O preço alto não virou regra.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de reunião",
+     "trecho": "Só que tem gente do ramo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programador",
+     "trecho": "Martin Klima ajudou a fundar o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "escritório",
+     "trecho": "Para ele, jogos mais caros ajudariam",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "Na opinião dele, GTA VI abre",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de escritório",
+     "trecho": "Mas ele reconhece que poucas empresas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "GTA VI podia ter ido além,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "O chefe da Take-Two disse que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_06",
+     "trecho": "Até aqui, falamos do preço no",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O preço depois da estreia",
+   "mini_gancho": "Agora, sim, dá para responder.",
+   "narracao": "Lembra da pergunta? R$ 449,90 em GTA VI virou o novo normal? O calendário ajuda a responder. Olhe 007 First Light, o jogo do James Bond. Ele saiu em maio e custa R$ 339,95. Sete meses depois, está na loja do Xbox por R$ 169,97. É a metade do preço, pelo mesmo jogo. Quem esperou economiza R$ 170. E os jogos da própria Rockstar também entram em promoção. Red Dead Redemption 2, da mesma Rockstar, tem preço cheio de R$ 299,90. Na promoção deste fim de ano, sai por R$ 74,97. É um desconto de 75%. Com o dinheiro de um GTA VI, dá para comprar seis cópias dele. E o GTA anterior, GTA V? Treze anos depois da estreia, o preço cheio ainda é de R$ 198,90. Na loja do Xbox, está pela metade agora. Os três casos mostram o mesmo desenho: o preço cheio demora a cair, mas a promoção aparece. GTA VI ainda está na primeira fase. Nas duas lojas oficiais, o preço continua cheio. Isso não garante que ele vá cair igual, nem quando. É o que costuma acontecer com jogo grande, não uma promessa. Para quem quer jogar gastando menos, sobram três caminhos. O primeiro é comparar lojas, inclusive as que vendem a caixa. Na pré-venda, a média on-line ficou R$ 45 abaixo da oficial. O segundo é começar pela edição padrão. No Xbox, o extra foi anunciado à parte, por R$ 100. O terceiro é olhar o parcelamento antes de escolher a loja. Na pré-venda, a do PlayStation dividia em até quatro vezes sem juros. A do Xbox não parcelava. E existe um quarto caminho, que não custa nada: esperar. Se jogar na estreia não importa para você, o tempo trabalha a seu favor. A história de Jason e Lucia vai ser a mesma daqui a um ano. Agora, sim, dá para responder.",
+   "fatos": [
+    "L_bond",
+    "L_rdr",
+    "k_s6",
+    "L_gtav",
+    "L_std",
+    "L_xb",
+    "k_d45",
+    "k_dif",
+    "F28",
+    "F33",
+    "F32"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_22",
+     "trecho": "Lembra da pergunta? R$ 449,90 em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_04",
+     "trecho": "O calendário ajuda a responder.",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "007 First Light sete meses depois",
+     "texto": "xb-bond.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Olhe 007 First Light, o jogo",
+     "foco": [
+      0,
+      0.02,
+      0.5,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão de crédito",
+     "trecho": "É a metade do preço, pelo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1175",
+     "trecho": "E os jogos da própria Rockstar",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "Red Dead Redemption 2 em promoção",
+     "texto": "ps-red.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Red Dead Redemption 2, da mesma",
+     "foco": [
+      0.03,
+      0.24,
+      0.38,
+      0.74
+     ]
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de desconto neste fim de ano",
+     "texto": "75%",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "L_rdr"
+     ],
+     "broll": "",
+     "trecho": "É um desconto de 75%.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/RIDEOUT_CUSTOMS_01",
+     "trecho": "Com o dinheiro de um GTA",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "GTA V na loja do Xbox",
+     "texto": "xb-lista.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E o GTA anterior, GTA V?",
+     "foco": [
+      0.24,
+      0.42,
+      0.62,
+      0.74
+     ]
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O caminho dos preços",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "video-game",
+      "hourglass-not-done",
+      "shopping-cart"
+     ],
+     "rotulos": [
+      "Estreia com preço cheio",
+      "Meses de espera",
+      "Promoção"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Os três casos mostram o mesmo",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "xb-padrao.jpg",
+     "unidade": "Tela do site Xbox Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "GTA VI ainda está na primeira",
+     "foco": [
+      0,
+      0.08,
+      0.6,
+      0.72
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_04",
+     "trecho": "Isso não garante que ele vá",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_08",
+     "trecho": "É o que costuma acontecer com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_03",
+     "trecho": "Para quem quer jogar gastando menos,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/STOCK_305_03",
+     "trecho": "O primeiro é comparar lojas, inclusive",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compra pela internet",
+     "trecho": "Na pré-venda, a média on-line ficou",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps-ultimate.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O segundo é começar pela edição",
+     "foco": [
+      0,
+      0.55,
+      0.5,
+      1
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartões de crédito",
+     "trecho": "O terceiro é olhar o parcelamento",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Parcelamento na pré-venda",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "credit-card",
+      "cross-mark"
+     ],
+     "rotulos": [
+      "PlayStation: até 4 vezes",
+      "Xbox: não parcela"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F33",
+      "F32"
+     ],
+     "broll": "",
+     "trecho": "Na pré-venda, a do PlayStation dividia",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "E existe um quarto caminho, que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_GANADO_RETRO_BUILD_01",
+     "trecho": "Se jogar na estreia não importa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SQUALO_01",
+     "trecho": "A história de Jason e Lucia",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_02",
+     "trecho": "Agora, sim, dá para responder.",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "A resposta",
+   "mini_gancho": "O salário de quem compra, não.",
+   "narracao": "R$ 449,90 virou o novo preço dos jogos no Brasil? Ainda não. Virou o novo teto: um preço que GTA VI consegue cobrar, e quase ninguém mais. Quando ele chegou, os outros lançamentos custavam menos. O que cobrava mais recuou. E, com os meses, a promoção aparece. O preço da estreia funciona como um ingresso: você paga para entrar junto com todo mundo. Um jogo sem essa fila na porta precisa cobrar menos para vender. Mas um teto também muda a cabeça de quem compra. Depois de ver R$ 449,90, um jogo de R$ 399 parece até barato. Esse é o risco: não é todo jogo custar como GTA VI. É todo jogo subir um degrau, e ninguém reclamar. E quem ganha com esse preço? A Rockstar, que segue vendendo sem desconto, e as lojas, que faturaram mais na estreia. Quem tem paciência também ganha, porque pode pagar bem menos daqui a um tempo. Fica de fora quem vive de salário mínimo e queria jogar junto com todo mundo. E quem contava com o disco emprestado de um amigo. São 54 horas de trabalho aqui, contra 11 nos Estados Unidos. O preço de GTA VI é mundial. O salário de quem compra, não.",
+   "fatos": [
+    "L_std",
+    "F22",
+    "F12",
+    "k_h54",
+    "k_h11",
+    "L_mk",
+    "F20",
+    "F35"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_02",
+     "trecho": "R$ 449,90 virou o novo preço",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_04",
+     "trecho": "Virou o novo teto: um preço",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Por que não é o normal",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shopping-cart",
+      "money-bag",
+      "calendar"
+     ],
+     "rotulos": [
+      "Os outros custam menos",
+      "O mais caro recuou",
+      "A promoção aparece"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Quando ele chegou, os outros lançamentos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_24",
+     "trecho": "O preço da estreia funciona como",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_02",
+     "trecho": "Um jogo sem essa fila na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VICE_CITY_STYLE_04",
+     "trecho": "Mas um teto também muda a",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps-lista.jpg",
+     "unidade": "Tela do site PlayStation Store, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Depois de ver R$ 449,90, um",
+     "foco": [
+      0.03,
+      0.24,
+      0.29,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "skyscrapers",
+     "trecho": "Esse é o risco: não é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_01",
+     "trecho": "É todo jogo subir um degrau,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0557a",
+     "trecho": "E quem ganha com esse preço?",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bolsa de Nova York",
+     "trecho": "A Rockstar, que segue vendendo sem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "Quem tem paciência também ganha, porque",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "trecho": "Fica de fora quem vive de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_02",
+     "trecho": "E quem contava com o disco",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O mesmo jogo, em horas",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done",
+      "hourglass-done"
+     ],
+     "rotulos": [
+      "11 horas nos EUA",
+      "54 horas no Brasil"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "k_h11",
+      "k_h54"
+     ],
+     "broll": "",
+     "trecho": "São 54 horas de trabalho aqui,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_11",
+     "trecho": "O preço de GTA VI é",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "E você?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "credit-card",
+      "hourglass-not-done",
+      "cross-mark"
+     ],
+     "rotulos": [
+      "Pagou",
+      "Esperou desconto",
+      "Ficou de fora"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E você: pagou R$ 449,90, esperou desconto",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "pergunta": "R$ 449,90 virou o novo preço dos jogos no Brasil?",
+   "abre_bloco": 1,
+   "fecha_bloco": 6
+  },
+  {
+   "pergunta": "Que jogo grande já está pela metade do preço?",
+   "abre_bloco": 1,
+   "fecha_bloco": 5
+  },
+  {
+   "pergunta": "Com esse peso, o brasileiro ficou de fora?",
+   "abre_bloco": 2,
+   "fecha_bloco": 3
+  },
+  {
+   "pergunta": "As outras empresas copiaram o preço?",
+   "abre_bloco": 3,
+   "fecha_bloco": 4
+  }
+ ],
+ "cta": "E você: pagou R$ 449,90, esperou desconto ou ficou de fora? Conte nos comentários. E se inscreva no canal.",
+ "shorts": [
+  {
+   "titulo": "Quanto o brasileiro pagou mesmo por GTA VI?",
+   "gancho": "R$ 449,90 é o preço da vitrine. Na média, muita gente pagou menos por GTA VI.",
+   "narracao": "A conta reúne 11,9 mil cópias, vendidas em lojas on-line, ainda na pré-venda. Preço médio de cada uma: R$ 404,95. Dá 45 reais de folga em relação à loja do videogame. E o grosso das compras veio no fim: novembro ficou com 68% do dinheiro. Quem deixou para depois teve tempo de comparar loja. Agora, na loja do Xbox e na do PlayStation, o preço continua cheio. E você, conseguiu pagar menos que a vitrine?",
+   "fatos": [
+    "L_std",
+    "F9",
+    "F10",
+    "k_d45",
+    "F11",
+    "L_xb"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0495",
+     "trecho": "R$ 449,90 é o preço da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_24",
+     "trecho": "Na média, muita gente pagou menos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "armazém",
+     "trecho": "A conta reúne 11,9 mil cópias,",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "foi o preço médio on-line",
+     "texto": "R$ 404,95",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F10"
+     ],
+     "broll": "",
+     "trecho": "Preço médio de cada uma: R$",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "Dá 45 reais de folga em",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Quando o dinheiro entrou",
+     "texto": "",
+     "unidade": "% do faturamento",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [
+      "Em novembro",
+      "Toda a pré-venda"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        68,
+        100
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F11",
+      "cem"
+     ],
+     "broll": "",
+     "trecho": "E o grosso das compras veio",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compra on-line",
+     "trecho": "Quem deixou para depois teve tempo",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "xb.jpg",
+     "unidade": "Tela do site Xbox Brasil, 28/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Agora, na loja do Xbox e",
+     "foco": [
+      0.24,
+      0.2,
+      0.62,
+      0.62
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_02",
+     "trecho": "E você, conseguiu pagar menos que",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Pagou",
+   "destaque_capa": "R$ 405"
+  },
+  {
+   "titulo": "GTA VI Ultimate: o que vem nos R$ 100 a mais?",
+   "gancho": "A edição mais cara de GTA VI custa R$ 100 a mais. E a história é a mesma.",
+   "narracao": "Jason e Lucia aparecem do começo ao fim já na edição de R$ 449,90. Na de R$ 549,90, o que entra é enfeite e brinquedo. Tem o Grotti Cheetah, que é um belo carro. E tem a lancha para passear em Vice City. Está em dúvida? No Xbox, dá para levar a comum e pagar os R$ 100 depois. No PlayStation, a melhoria separada aparece hoje como indisponível. Você pagaria pelo carro e pela lancha?",
+   "fatos": [
+    "L_std",
+    "L_ult",
+    "k_dif",
+    "F29",
+    "F31",
+    "F28",
+    "upps"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_03",
+     "trecho": "A edição mais cara de GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "E a história é a mesma.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jogando",
+     "trecho": "Jason e Lucia aparecem do começo",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que vem a mais",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "automobile",
+      "motor-boat",
+      "t-shirt",
+      "package"
+     ],
+     "rotulos": [
+      "Carro esportivo",
+      "Lancha",
+      "Roupas",
+      "Armas"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F31"
+     ],
+     "broll": "",
+     "trecho": "Na de R$ 549,90, o que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_01",
+     "trecho": "Tem o Grotti Cheetah, que é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SQUALO_04",
+     "trecho": "E tem a lancha para passear",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "fluxo",
+     "titulo": "No Xbox, dá para depois",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shopping-cart",
+      "video-game",
+      "money-bag"
+     ],
+     "rotulos": [
+      "Leva a comum",
+      "Joga",
+      "Paga R$ 100 depois"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F28",
+      "k_dif"
+     ],
+     "broll": "",
+     "trecho": "Está em dúvida? No Xbox, dá",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps.jpg",
+     "unidade": "Tela do site PlayStation Store, 28/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "No PlayStation, a melhoria separada aparece",
+     "foco": [
+      0.03,
+      0.3,
+      0.5,
+      0.72
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão na mão",
+     "trecho": "Você pagaria pelo carro e pela",
+     "foco": []
+    }
+   ],
+   "texto_capa": "R$ 100",
+   "destaque_capa": "por quê?"
+  },
+  {
+   "titulo": "Por que GTA VI sai mais barato no Japão?",
+   "gancho": "No Japão, GTA VI custa o equivalente a R$ 344.",
+   "narracao": "Aqui, custa R$ 449,90. São mais de 100 reais de diferença, pelo mesmo jogo. Em dólar, fica assim: 62 lá, 80 nos Estados Unidos e 81 no Brasil. Não é erro de câmbio. O preço de um jogo é escolhido país por país. No Japão, a etiqueta diz 9.800 ienes, um número redondo pensado para aquele mercado. No Brasil, a etiqueta acompanhou a americana. Só que o salário daqui não acompanhou. Por R$ 344, você já teria comprado?",
+   "fatos": [
+    "F19",
+    "F17",
+    "F18",
+    "L_std",
+    "jp344",
+    "jpi",
+    "d106"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Tóquio",
+     "trecho": "No Japão, GTA VI custa o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "Aqui, custa R$ 449,90. São mais",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O mesmo jogo, em dólar",
+     "texto": "",
+     "unidade": "US$, edição padrão",
+     "icones": [],
+     "rotulos": [
+      "Japão",
+      "Estados Unidos",
+      "Brasil"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        61.96,
+        79.99,
+        81.04
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "F19",
+      "F18",
+      "F17"
+     ],
+     "broll": "",
+     "trecho": "Em dólar, fica assim: 62 lá,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_15",
+     "trecho": "Não é erro de câmbio. O",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Tóquio à noite",
+     "trecho": "No Japão, a etiqueta diz 9.800",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Duas decisões de preço",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shopping-cart",
+      "shopping-bags"
+     ],
+     "rotulos": [
+      "Japão: mais baixo",
+      "Brasil: igual aos EUA"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "F19",
+      "F17",
+      "F18"
+     ],
+     "broll": "",
+     "trecho": "No Brasil, a etiqueta acompanhou a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "feira livre brasileira",
+     "trecho": "Só que o salário daqui não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569",
+     "trecho": "Por R$ 344, você já teria",
+     "foco": []
+    }
+   ],
+   "texto_capa": "No Japão",
+   "destaque_capa": "R$ 344"
+  }
+ ],
+ "revisao": {
+  "assinatura": "220334092895f48b",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 2",
+    "motivos": [
+     "afirmava sem fonte que muita gente culpa o dólar"
+    ],
+    "antes": "Muita gente culpa o dólar.",
+    "depois": "Dá vontade de culpar o dólar."
+   },
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "a opinião de Martin Klima parecia fato do canal"
+    ],
+    "antes": "E o preço de GTA VI abre espaço para outros tentarem.",
+    "depois": "Na opinião dele, GTA VI abre espaço para outros tentarem."
+   },
+   {
+    "onde": "bloco 5",
+    "motivos": [
+     "dizia sem fonte que o desconto da Rockstar demora mais"
+    ],
+    "antes": "Com a Rockstar, o desconto também chega. Só demora mais.",
+    "depois": "E os jogos da própria Rockstar também entram em promoção."
+   },
+   {
+    "onde": "bloco 5",
+    "motivos": [
+     "faltava dizer que promoção futura não é certeza"
+    ],
+    "antes": "",
+    "depois": "Isso não garante que ele vá cair igual, nem quando."
+   },
+   {
+    "onde": "Shorts",
+    "motivos": [
+     "três Shorts novos, escritos para este vídeo, com preços relidos em 28/12/2026"
+    ],
+    "antes": "",
+    "depois": ""
+   }
+  ]
+ }
+}

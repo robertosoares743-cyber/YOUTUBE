@@ -1,0 +1,2949 @@
+{
+ "tese": "GTA VI tem um número confirmado, 32,5 milhões antes da estreia, e vários estimados, e cada um mede uma coisa diferente.",
+ "gancho": "Dizem que GTA VI vendeu 61 milhões de cópias. A dona do jogo só confirma 32 milhões e meio.",
+ "historia": {
+  "assunto": "As vendas de GTA VI",
+  "termos": [
+   "GTA"
+  ],
+  "pergunta": "Quantas cópias GTA VI vendeu de verdade?",
+  "resposta": "Confirmadas, 32,5 milhões, todas antes da estreia; estimadas, 61,8 milhões até 17 de dezembro. A próxima conta oficial sai em fevereiro."
+ },
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "Dois números para o mesmo jogo",
+   "mini_gancho": "Quem ocupou esse silêncio foram os analistas.",
+   "narracao": "Entre um número e outro, somem quase 30 milhões de cópias. É diferença demais para ser erro de digitação. E isso importa até para quem só quer jogar. Número de venda vira argumento para tudo: preço, prêmio e até briga em rede social. E o mais curioso: os dois números podem estar certos ao mesmo tempo. Então, quantas cópias GTA VI vendeu de verdade? A resposta passa por três contas: a da empresa, a dos analistas e a do próprio videogame. E, no fim, dá para ver quanto falta para ele alcançar GTA V. Comece pela única que tem carimbo. Em 20 de novembro, um dia depois da estreia, a Take-Two soltou um comunicado. É ali que estão os 32,5 milhões. Só que a frase tem um detalhe: vendidos antes do lançamento. Ou seja, é pré-venda. Quem comprou no dia da estreia, ou depois, ficou de fora. O mesmo comunicado traz um valor de dar tontura: US$ 3,79 bilhões no primeiro dia. São uns R$ 21,8 bilhões. E traz um asterisco pequeno, fácil de pular. Ele avisa que esse valor é uma estimativa da própria empresa. Depois disso, veio o silêncio. A Take-Two não atualizou a conta. Quem ocupou esse silêncio foram os analistas.",
+   "fatos": [
+    "n_of",
+    "n_a14",
+    "n_a18",
+    "n_dif",
+    "n_us",
+    "n_as",
+    "n_nof",
+    "n_fx",
+    "n_fal",
+    "n_dt",
+    "n_rs"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Dizem que GTA VI vendeu 61",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_10",
+     "trecho": "A dona do jogo só confirma",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "GTA VI, em milhões de cópias",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "Confirmado",
+      "Estimado"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        32.5,
+        61.8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_of",
+      "n_a18"
+     ],
+     "broll": "",
+     "trecho": "Entre um número e outro, somem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "recibos",
+     "trecho": "É diferença demais para ser erro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fones",
+     "trecho": "E isso importa até para quem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_24",
+     "trecho": "Número de venda vira argumento para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "E o mais curioso: os dois",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_15",
+     "trecho": "Então, quantas cópias GTA VI vendeu",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três contas diferentes",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "office-building",
+      "bar-chart",
+      "video-game"
+     ],
+     "rotulos": [
+      "A da empresa",
+      "A dos analistas",
+      "A do videogame"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A resposta passa por três contas:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "E, no fim, dá para ver",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "papel de checagem",
+     "trecho": "Comece pela única que tem carimbo.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Bolsa de Nova York",
+     "trecho": "Em 20 de novembro, um dia",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Comunicado da Take-Two (tradução nossa)",
+     "texto": "“GTA VI vendeu *32,5 milhões* de unidades *antes do lançamento*, um novo recorde.”",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_of"
+     ],
+     "broll": "",
+     "trecho": "É ali que estão os 32,5",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "Ou seja, é pré-venda. Quem comprou",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em vendas no varejo, no primeiro dia",
+     "texto": "US$ 3,79 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_us",
+      "n_rs"
+     ],
+     "broll": "",
+     "trecho": "O mesmo comunicado traz um valor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão na mão",
+     "trecho": "E traz um asterisco pequeno, fácil",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_11",
+     "trecho": "Ele avisa que esse valor é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "Depois disso, veio o silêncio. A",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "gráficos no notebook",
+     "trecho": "Quem ocupou esse silêncio foram os",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Quem mede de fora",
+   "mini_gancho": "Guarde esse detalhe, porque para a Take-Two a venda acontece antes.",
+   "narracao": "Três empresas tentam medir GTA VI pelo lado de fora: Alinea, GameDiscoverCo e Sensor Tower. Nenhuma delas enxerga o caixa da Take-Two. A Sensor Tower, por exemplo, trabalha com amostra: observa uma parte dos jogadores e calcula o resto. É parecido com pesquisa de eleição. Ela mostra o tamanho, mas não conta voto por voto. Dá até para testar a régua deles. Antes da estreia, a Sensor Tower calculou 24,58 milhões de cópias em pré-venda digital. O número oficial veio com 32,5 milhões. Faltaram 8 milhões. Só que a estimativa olhava a venda digital, e a oficial soma tudo. De novo, ninguém mentiu. Cada um contou uma coisa. E uma pesquisa quase nunca bate com a outra. No primeiro fim de semana, a Sensor Tower calculou 47,8 milhões de cópias de GTA VI. A Alinea calculou 44,9 milhões. São quase 3 milhões de cópias de distância, para o mesmo jogo, nos mesmos dias. Por isso, o jeito certo é escolher uma régua só e acompanhar. Pela Alinea, foram 44,9 milhões no primeiro fim de semana. Três dias depois, 53 milhões. Em dezembro, 57 milhões, depois 60 milhões, e 61,8 milhões no dia 17. Olhe a curva: ela dispara no começo e depois quase deita. Nos primeiros dias, 8 milhões de cópias a mais. Na última semana, menos de 2 milhões. Faz sentido. Quem estava com muita vontade comprou logo. Mesmo assim, a largada passou do esperado: a Newzoo previa 51 milhões na primeira semana. Com o tempo, as contas até se aproximam. No fim de novembro, a GameDiscoverCo chegou a 58,5 milhões, perto dos 57 milhões da Alinea. Em dinheiro, a GameDiscoverCo calculou uns R$ 28,7 bilhões até o fim de novembro. E a conta da Alinea ainda deixa de fora a cópia que está parada na loja. Guarde esse detalhe, porque para a Take-Two a venda acontece antes.",
+   "fatos": [
+    "n_nin",
+    "n_pan",
+    "n_pre",
+    "n_nz",
+    "n_of",
+    "n_p8",
+    "n_st",
+    "n_al4",
+    "n_x18",
+    "n_atab",
+    "n_a18",
+    "n_cresc",
+    "n_s1",
+    "n_inv",
+    "n_a14",
+    "n_gd",
+    "n_gdr"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Nova York de cima",
+     "trecho": "Três empresas tentam medir GTA VI",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cadeado",
+     "trecho": "Nenhuma delas enxerga o caixa da",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Amostra não é contagem",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "magnifying-glass-tilted-left"
+     ],
+     "rotulos": [
+      "Mede uma parte"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_pan"
+     ],
+     "broll": "",
+     "trecho": "A Sensor Tower, por exemplo, trabalha",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fila",
+     "trecho": "É parecido com pesquisa de eleição.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1091",
+     "trecho": "Dá até para testar a régua",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "A pré-venda de GTA VI",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "Estimativa, só digital",
+      "Oficial, tudo junto"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        24.58,
+        32.5
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_pre",
+      "n_of"
+     ],
+     "broll": "",
+     "trecho": "Antes da estreia, a Sensor Tower",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_03",
+     "trecho": "Faltaram 8 milhões. Só que a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SAFEHOUSE_VEHICLES_02",
+     "trecho": "De novo, ninguém mentiu. Cada um",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "mulher no notebook",
+     "trecho": "E uma pesquisa quase nunca bate",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "O mesmo fim de semana",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "Sensor Tower",
+      "Alinea"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        47.8,
+        44.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_st",
+      "n_al4"
+     ],
+     "broll": "",
+     "trecho": "No primeiro fim de semana, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "São quase 3 milhões de cópias",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "trecho": "Por isso, o jeito certo é",
+     "foco": []
+    },
+    {
+     "tipo": "linha",
+     "acao": "",
+     "titulo": "GTA VI na conta da Alinea",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "23/11",
+      "26/11",
+      "1º/12",
+      "10/12",
+      "17/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        44.9,
+        53,
+        57,
+        60,
+        61.8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_atab",
+      "n_a18"
+     ],
+     "broll": "",
+     "trecho": "Pela Alinea, foram 44,9 milhões no",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0994",
+     "trecho": "Olhe a curva: ela dispara no",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Quanto a conta cresceu",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "23 a 26/11",
+      "10 a 17/12"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        8.1,
+        1.8
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_s1",
+      "n_cresc"
+     ],
+     "broll": "",
+     "trecho": "Nos primeiros dias, 8 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_05",
+     "trecho": "Faz sentido. Quem estava com muita",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_06",
+     "trecho": "Mesmo assim, a largada passou do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_05",
+     "trecho": "Com o tempo, as contas até",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Na virada para dezembro",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "GameDiscoverCo",
+      "Alinea"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        58.5,
+        57
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_gd",
+      "n_atab"
+     ],
+     "broll": "",
+     "trecho": "No fim de novembro, a GameDiscoverCo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "dinheiro na mão",
+     "trecho": "Em dinheiro, a GameDiscoverCo calculou uns",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "armazém",
+     "trecho": "E a conta da Alinea ainda",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "Guarde esse detalhe, porque para a",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Vender para a loja é outra conta",
+   "mini_gancho": "E falta a conta que mais engana, a do dinheiro.",
+   "narracao": "Quando uma loja compra um lote de caixas de um jogo, a fabricante já vendeu. Mesmo que as caixas passem meses na prateleira. Isso se chama cópia enviada. A cópia que chegou à sua casa entra em outra conta. Pense numa loja que pede dez caixas e vende seis. A empresa conta dez. O analista conta seis. E os dois estão certos. Com GTA V foi assim. Seis semanas depois da estreia, a Take-Two falava em quase 29 milhões. Eram cópias enviadas às lojas. E os quase 235 milhões de GTA V, número famoso da série, seguem a mesma lógica. Se sobra caixa na loja, para a empresa já é venda. Para o analista, ainda não. Na loja digital, essa diferença some: a pessoa compra, baixa e entra na conta. Então, colocar uma conta do lado da outra exige cuidado. Uma mede o que saiu do depósito. A outra mede o que o jogador levou. E existe uma terceira, que confunde mais ainda. A Sony contou mais de 39 milhões de pessoas jogando GTA VI no PS5, em quatro dias. É mais gente, só no PlayStation, do que as cópias confirmadas no mundo inteiro. Como pode? Primeiro, porque o número confirmado parou na véspera da estreia. Segundo, porque a Sony não disse quantas cópias isso representa. Jogador não é cópia. Dois irmãos no mesmo console são dois jogadores e uma cópia só. E essa gente jogou muito: 683 milhões de horas, só no PS5. Dá mais de 17 horas para cada pessoa, em quatro dias. GTA VI ainda foi o primeiro jogo aberto em 70% dos PS5 novos. É por isso que a mesma notícia pode trazer três números diferentes sem mentir em nenhum. Por isso, diante de um número grande, a primeira pergunta é: número de quê? E falta a conta que mais engana, a do dinheiro.",
+   "fatos": [
+    "n_sh29",
+    "n_shs",
+    "n_v235",
+    "n_inv",
+    "n_s39",
+    "n_suq",
+    "n_of",
+    "n_s683",
+    "n_hj",
+    "n_s70"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "armazém 2",
+     "trecho": "Quando uma loja compra um lote",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "contêineres",
+     "trecho": "Mesmo que as caixas passem meses",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Duas vendas diferentes",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "delivery-truck",
+      "house"
+     ],
+     "rotulos": [
+      "Enviada à loja",
+      "Levada por você"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_shs",
+      "n_inv"
+     ],
+     "broll": "",
+     "trecho": "Isso se chama cópia enviada. A",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_06",
+     "trecho": "Pense numa loja que pede dez",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Brian_Heder_04",
+     "trecho": "A empresa conta dez. O analista",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503",
+     "trecho": "Com GTA V foi assim.",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de GTA V enviados às lojas",
+     "texto": "29 milhões",
+     "unidade": "",
+     "icones": [
+      "delivery-truck"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_sh29",
+      "n_shs"
+     ],
+     "broll": "",
+     "trecho": "Seis semanas depois da estreia, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_01",
+     "trecho": "E os quase 235 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "loja de discos",
+     "trecho": "Se sobra caixa na loja, para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabo de rede",
+     "trecho": "Na loja digital, essa diferença some:",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "contêineres no porto",
+     "trecho": "Então, colocar uma conta do lado",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_02",
+     "trecho": "Uma mede o que saiu do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cabos",
+     "trecho": "E existe uma terceira, que confunde",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de jogadores no PS5 em quatro dias",
+     "texto": "39 milhões",
+     "unidade": "",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_s39"
+     ],
+     "broll": "",
+     "trecho": "A Sony contou mais de 39",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "É mais gente, só no PlayStation,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de bolso",
+     "trecho": "Primeiro, porque o número confirmado parou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_02",
+     "trecho": "Segundo, porque a Sony não disse",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Jogador não é cópia",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "people-hugging",
+      "video-game"
+     ],
+     "rotulos": [
+      "Dois jogadores",
+      "Uma cópia"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_suq"
+     ],
+     "broll": "",
+     "trecho": "Jogador não é cópia. Dois irmãos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_06",
+     "trecho": "E essa gente jogou muito: 683",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio",
+     "trecho": "Dá mais de 17 horas para",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dos PS5 novos estrearam com GTA VI",
+     "texto": "70%",
+     "unidade": "",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_s70"
+     ],
+     "broll": "",
+     "trecho": "GTA VI ainda foi o primeiro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/DreQuan_Priest_04",
+     "trecho": "É por isso que a mesma",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_03",
+     "trecho": "Por isso, diante de um número",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "recibos",
+     "trecho": "E falta a conta que mais",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A conta do dinheiro não fecha",
+   "mini_gancho": "Com as réguas separadas, dá para montar o placar.",
+   "narracao": "Para ter uma ideia, GTA V fez pouco mais de US$ 800 milhões no primeiro dia. GTA VI fez US$ 3,79 bilhões, quase cinco vezes mais. Parece fácil transformar isso em cópias: divida pelo preço e pronto. Se todo mundo tivesse levado a edição de 80 dólares, seriam 47 milhões de cópias. Com a de 100 dólares, 38 milhões. São mais de 9 milhões de diferença, só por trocar o preço. É como olhar só o caixa de um restaurante e tentar adivinhar quantas pessoas almoçaram. Sem saber o que cada mesa pediu, a conta não sai. E nenhuma das duas serve, porque as pessoas compraram edições diferentes. Na pré-venda, a Sensor Tower estima que 82% escolheram a edição de 100 dólares. Com essa mistura, a conta fica perto de 39 milhões. Só que o preço também muda de país para país. No Brasil, a edição padrão sai por R$ 449,90. No Japão, custa menos do que nos Estados Unidos. Então 39 milhões é um palpite feito na calculadora. Não é resposta. Para acertar, seria preciso saber quantas pessoas levaram cada edição, em cada país. Esse dado, só a Take-Two e as lojas têm. E tem outra confusão nesse valor. Os US$ 3,79 bilhões são o que os jogadores gastaram nas lojas. O que chega à Take-Two é outra coisa, porque a loja fica com a parte dela. Dá para ver isso na previsão da própria empresa. Para o trimestre inteiro, ela espera no máximo 3 bilhões e meio de dólares. O varejo passou disso num dia só. Não é fracasso, nem erro. São duas réguas. Com as réguas separadas, dá para montar o placar.",
+   "fatos": [
+    "n_us",
+    "n_v800",
+    "n_v47",
+    "n_d80",
+    "n_df10",
+    "n_u82",
+    "n_u18",
+    "n_mix",
+    "n_q3",
+    "n_br",
+    "n_jp",
+    "n_eu",
+    "n_inv"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_08",
+     "trecho": "Para ter uma ideia, GTA V",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Vendas no primeiro dia",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "GTA V",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        0.8,
+        3.79
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_v800",
+      "n_us"
+     ],
+     "broll": "",
+     "trecho": "GTA VI fez US$ 3,79 bilhões,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compra on-line",
+     "trecho": "Parece fácil transformar isso em cópias:",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "O mesmo dinheiro, duas respostas",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "Tudo a US$ 80",
+      "Tudo a US$ 100"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        47.4,
+        37.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_d80"
+     ],
+     "broll": "",
+     "trecho": "Se todo mundo tivesse levado a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "São mais de 9 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Boobie_Ike_02",
+     "trecho": "É como olhar só o caixa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "mulher no notebook",
+     "trecho": "Sem saber o que cada mesa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/GROTTI_CHEETAH_04",
+     "trecho": "E nenhuma das duas serve, porque",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "da pré-venda foi da edição mais cara",
+     "texto": "82%",
+     "unidade": "",
+     "icones": [
+      "shopping-cart"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_u82"
+     ],
+     "broll": "",
+     "trecho": "Na pré-venda, a Sensor Tower estima",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/SQUALO_03",
+     "trecho": "Com essa mistura, a conta fica",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "compras à noite",
+     "trecho": "Só que o preço também muda",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ps.jpg",
+     "unidade": "Tela do site PlayStation Store, 28/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "No Brasil, a edição padrão sai",
+     "foco": [
+      0.03,
+      0.3,
+      0.4,
+      0.72
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_04",
+     "trecho": "Então 39 milhões é um palpite",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_26",
+     "trecho": "Para acertar, seria preciso saber quantas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sala de servidores",
+     "trecho": "Esse dado, só a Take-Two e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_03",
+     "trecho": "E tem outra confusão nesse valor.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "prédios de baixo",
+     "trecho": "Os US$ 3,79 bilhões são o",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "fluxo",
+     "titulo": "O caminho do dinheiro",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "man",
+      "shopping-cart",
+      "office-building"
+     ],
+     "rotulos": [
+      "Jogador paga",
+      "Loja fica com parte",
+      "Empresa recebe"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O que chega à Take-Two é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pregão",
+     "trecho": "Dá para ver isso na previsão",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Duas réguas de dinheiro",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "Lojas, em um dia",
+      "Take-Two, no trimestre"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        3.79,
+        3.5
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_us",
+      "n_q3"
+     ],
+     "broll": "",
+     "trecho": "Para o trimestre inteiro, ela espera",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "Não é fracasso, nem erro. São",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_02",
+     "trecho": "Com as réguas separadas, dá para",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O placar que dá para montar",
+   "mini_gancho": "Agora, sim, dá para responder.",
+   "narracao": "Primeiro, os videogames. De cada quatro cópias de GTA VI, três estão no PS5. São 46,8 milhões no PlayStation e 14,6 milhões no Xbox, na estimativa da Alinea. Dá três no PS5 para cada uma no Xbox. Por isso, quando a Sony solta um número, ela está falando de três quartos do público. Segundo, a velocidade. GTA VI chegou a 60 milhões em 21 dias, pela mesma estimativa. GTA V precisou de 869 dias. São dois anos e quatro meses para fazer o mesmo. Parece que a corrida acabou. Não acabou. Porque falta o terceiro ponto do placar: o topo. GTA V soma quase 235 milhões de cópias. GTA VI está em um quarto do caminho. Faltam uns 173 milhões, quase três vezes tudo o que ele já vendeu. No ritmo da última semana, levaria quase dois anos. E esse ritmo é de fim de ano. Depois das festas, a venda costuma esfriar. Os primeiros andares foram de elevador. Daqui em diante, é de escada. E GTA V teve ajuda: passou por três gerações de videogame e ganhou versão de computador. GTA VI, por enquanto, só existe no PS5 e no Xbox Series. Alcançar GTA V, então, não é corrida de um mês. É de anos. Mas existe um sinal de fôlego. Mais de 11 milhões de pessoas já passaram de 100 horas no jogo, também por estimativa. Em menos de um mês, isso dá umas quatro horas por dia. Gente que joga tanto costuma ficar por perto. Agora, sim, dá para responder.",
+   "fatos": [
+    "n_apl",
+    "n_apc",
+    "n_q34",
+    "n_x3",
+    "n_d21",
+    "n_d869",
+    "n_a2",
+    "n_x41",
+    "n_v235",
+    "n_a18",
+    "n_q26",
+    "n_fal",
+    "n_h100",
+    "n_h4",
+    "n_x28",
+    "n_v3",
+    "n_so2",
+    "n_gd12",
+    "n_rit",
+    "n_cresc"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "PlayStation 5",
+     "trecho": "Primeiro, os videogames. De cada quatro",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "GTA VI em cada videogame",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "PS5",
+      "Xbox Series"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        46.8,
+        14.6
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_apl"
+     ],
+     "broll": "",
+     "trecho": "São 46,8 milhões no PlayStation e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle azul",
+     "trecho": "Dá três no PS5 para cada",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "Por isso, quando a Sony solta",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "Segundo, a velocidade. GTA VI chegou",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Dias até 60 milhões de cópias",
+     "texto": "",
+     "unidade": "dias",
+     "icones": [],
+     "rotulos": [
+      "GTA VI",
+      "GTA V"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        21,
+        869
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_d21",
+      "n_d869"
+     ],
+     "broll": "",
+     "trecho": "GTA V precisou de 869 dias.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_01",
+     "trecho": "Parece que a corrida acabou. Não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "Porque falta o terceiro ponto do",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "GTA VI perto de GTA V",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [
+      "GTA VI, estimado",
+      "GTA V, enviado às lojas"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        61.8,
+        235
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_a18",
+      "n_v235"
+     ],
+     "broll": "",
+     "trecho": "GTA V soma quase 235 milhões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "Faltam uns 173 milhões, quase três",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "No ritmo de dezembro",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done"
+     ],
+     "rotulos": [
+      "Quase dois anos"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_rit"
+     ],
+     "broll": "",
+     "trecho": "No ritmo da última semana, levaria",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_16",
+     "trecho": "E esse ritmo é de fim",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_04",
+     "trecho": "Os primeiros andares foram de elevador.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "PS5 de lado",
+     "trecho": "E GTA V teve ajuda: passou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_01",
+     "trecho": "GTA VI, por enquanto, só existe",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_05",
+     "trecho": "Alcançar GTA V, então, não é",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de jogadores com mais de 100 horas",
+     "texto": "11 milhões",
+     "unidade": "",
+     "icones": [
+      "stopwatch"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_h100"
+     ],
+     "broll": "",
+     "trecho": "Mas existe um sinal de fôlego.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_02",
+     "trecho": "Em menos de um mês, isso",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_18",
+     "trecho": "Gente que joga tanto costuma ficar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_27",
+     "trecho": "Agora, sim, dá para responder.",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "A resposta",
+   "mini_gancho": "Isso já é recorde, e esse tem assinatura.",
+   "narracao": "Quantas cópias GTA VI vendeu de verdade? Com carimbo, 32,5 milhões, todas antes da estreia. Por estimativa, quase 62 milhões até 17 de dezembro. Um número parou na véspera. O outro continuou contando. Os dois cabem na mesma história. Até a empresa falar de novo, o número maior precisa andar com uma palavra: estimativa. Dá para dizer assim: 32,5 milhões confirmados, e mais de 60 milhões estimados. Enquanto isso, dá para usar uma regra simples. Viu 32,5 milhões? É oficial, mas parou no tempo. Viu mais de 60 milhões? É recente, mas é estimativa. E a próxima conta oficial tem data: o balanço da Take-Two, no começo de fevereiro. Quando sair, faça três perguntas. É cópia comprada, cópia enviada ou jogador? Com GTA V, a empresa falou em cópia enviada às lojas. Se repetir o costume, o número pode vir maior do que o dos analistas, e ninguém terá errado. E, se vier menor, olhe primeiro a régua, antes de falar em fracasso. Isso vale para qualquer jogo, não só para GTA VI. E desconfie da manchete que mistura tudo. Já teve página dizendo que os 32,5 milhões saíram no dia da estreia. O comunicado diz que foi antes dela. Quem ganha com número inflado é quem vive de clique. O jogo nem precisa disso. GTA VI abriu a porta com 32 milhões e meio de cópias vendidas. Isso já é recorde, e esse tem assinatura.",
+   "fatos": [
+    "n_of",
+    "n_a18",
+    "n_fev",
+    "n_fv2",
+    "n_rec",
+    "n_err",
+    "n_as",
+    "n_fx",
+    "n_d21",
+    "n_shs",
+    "n_v235"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/VAPID_BUGGY_04",
+     "trecho": "Quantas cópias GTA VI vendeu de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "Por estimativa, quase 62 milhões até",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "Dois números, duas datas",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Até 18 de novembro",
+      "Até 17 de dezembro"
+     ],
+     "series": [],
+     "eventos": [
+      "32,5 milhões, confirmado",
+      "61,8 milhões, estimado"
+     ],
+     "fatos": [
+      "n_of",
+      "n_a18"
+     ],
+     "broll": "",
+     "trecho": "Um número parou na véspera. O",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_17",
+     "trecho": "Até a empresa falar de novo,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "iMac",
+     "trecho": "Dá para dizer assim: 32,5 milhões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "papel de checagem",
+     "trecho": "Enquanto isso, dá para usar uma",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_04",
+     "trecho": "Viu 32,5 milhões? É oficial, mas",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "Como ler a manchete",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "office-building",
+      "bar-chart"
+     ],
+     "rotulos": [
+      "Oficial, mas antigo",
+      "Recente, mas estimado"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Viu mais de 60 milhões? É",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_03",
+     "trecho": "E a próxima conta oficial tem",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Número de quê?",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shopping-cart",
+      "delivery-truck",
+      "video-game"
+     ],
+     "rotulos": [
+      "Cópia comprada",
+      "Cópia enviada",
+      "Jogador"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Quando sair, faça três perguntas. É",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_04",
+     "trecho": "Com GTA V, a empresa falou",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "balanca",
+     "titulo": "Fevereiro pode surpreender",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "delivery-truck",
+      "bar-chart"
+     ],
+     "rotulos": [
+      "Enviadas às lojas",
+      "Conta dos analistas"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_shs",
+      "n_v235"
+     ],
+     "broll": "",
+     "trecho": "Se repetir o costume, o número",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio na rua",
+     "trecho": "E, se vier menor, olhe primeiro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_22",
+     "trecho": "Isso vale para qualquer jogo, não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "celular na mão",
+     "trecho": "E desconfie da manchete que mistura",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Bolsa de Nova York 2",
+     "trecho": "Já teve página dizendo que os",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_19",
+     "trecho": "O comunicado diz que foi antes",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/DreQuan_Priest_03",
+     "trecho": "Quem ganha com número inflado é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/ult/WYMAN_CAR_COLLECTION_02",
+     "trecho": "GTA VI abriu a porta com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_07",
+     "trecho": "Isso já é recorde, e esse",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jogando",
+     "trecho": "E você, está nessa conta? Comprou,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_13",
+     "trecho": "Conte nos comentários. E se inscreva",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "loops": [
+  {
+   "pergunta": "Quantas cópias GTA VI vendeu de verdade?",
+   "abre_bloco": 1,
+   "fecha_bloco": 6
+  },
+  {
+   "pergunta": "Quanto falta para alcançar GTA V?",
+   "abre_bloco": 1,
+   "fecha_bloco": 5
+  },
+  {
+   "pergunta": "Por que, para a Take-Two, a venda acontece antes?",
+   "abre_bloco": 2,
+   "fecha_bloco": 3
+  },
+  {
+   "pergunta": "Por que a conta do dinheiro engana?",
+   "abre_bloco": 3,
+   "fecha_bloco": 4
+  }
+ ],
+ "cta": "E você, está nessa conta? Comprou, vai comprar ou passou longe? Conte nos comentários. E se inscreva no canal.",
+ "shorts": [
+  {
+   "titulo": "GTA VI fez em 21 dias o que GTA V levou 869",
+   "gancho": "GTA V precisou de 869 dias. GTA VI fez igual em 21.",
+   "narracao": "Estamos falando de 60 milhões de cópias vendidas, na estimativa da Alinea. Para sentir o tamanho: o antigo demorou dois anos e quatro meses. O novo não chegou nem a um mês. São umas 41 vezes mais rápido. E olha que GTA V teve versão de computador em parte desse caminho. GTA VI fez isso só com PS5 e Xbox Series. Falta o resto da escada. GTA V já soma quase 235 milhões. Em quantos anos o novo alcança o antigo?",
+   "fatos": [
+    "n_d21",
+    "n_d869",
+    "n_a2",
+    "n_x41",
+    "n_v3",
+    "n_so2",
+    "n_v235"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_05",
+     "trecho": "GTA V precisou de 869 dias.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "GTA VI fez igual em 21.",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Dias até 60 milhões",
+     "texto": "",
+     "unidade": "dias",
+     "icones": [],
+     "rotulos": [
+      "GTA VI",
+      "GTA V"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        21,
+        869
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_d21",
+      "n_d869"
+     ],
+     "broll": "",
+     "trecho": "Estamos falando de 60 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio de bolso",
+     "trecho": "Para sentir o tamanho: o antigo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "O novo não chegou nem a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "computador de mesa",
+     "trecho": "E olha que GTA V teve",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Só dois videogames",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [
+      "PS5 e Xbox Series"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_so2"
+     ],
+     "broll": "",
+     "trecho": "GTA VI fez isso só com",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_05",
+     "trecho": "Falta o resto da escada. GTA",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Lucia_Caminos_02",
+     "trecho": "Em quantos anos o novo alcança",
+     "foco": []
+    }
+   ],
+   "texto_capa": "21 dias",
+   "destaque_capa": "contra 869"
+  },
+  {
+   "titulo": "De cada quatro GTA VI vendidos, três são de PS5",
+   "gancho": "GTA VI saiu para dois videogames, mas a venda não ficou meio a meio.",
+   "narracao": "De cada quatro cópias, três foram parar num PlayStation 5. A Alinea estima 46,8 milhões no PS5 e 14,6 milhões no Xbox. São uns 32 milhões de cópias de vantagem. Parte disso vem de quem estreou o videogame junto com o jogo. A Sony contou: em 70% dos PS5 novos, GTA VI foi o primeiro jogo aberto. Isso não quer dizer que o jogo seja pior no Xbox. Quer dizer que tem mais gente do outro lado para jogar. Em qual dos dois você está jogando?",
+   "fatos": [
+    "n_apl",
+    "n_apc",
+    "n_q34",
+    "n_x3",
+    "n_d32",
+    "n_s70"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_and_Lucia_03",
+     "trecho": "GTA VI saiu para dois videogames,",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Onde estão as cópias",
+     "texto": "",
+     "unidade": "de cada 4 cópias",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [
+      "No PS5",
+      "No total"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        3,
+        4
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_q34"
+     ],
+     "broll": "",
+     "trecho": "De cada quatro cópias, três foram",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "PS5 de lado",
+     "trecho": "A Alinea estima 46,8 milhões no",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "São uns 32 milhões de cópias",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle azul",
+     "trecho": "Parte disso vem de quem estreou",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dos PS5 novos começaram por GTA VI",
+     "texto": "70%",
+     "unidade": "",
+     "icones": [
+      "video-game"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_s70"
+     ],
+     "broll": "",
+     "trecho": "A Sony contou: em 70% dos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jogando",
+     "trecho": "Isso não quer dizer que o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_03",
+     "trecho": "Quer dizer que tem mais gente",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Jason_Duval_04",
+     "trecho": "Em qual dos dois você está",
+     "foco": []
+    }
+   ],
+   "texto_capa": "3 em 4",
+   "destaque_capa": "PS5"
+  },
+  {
+   "titulo": "Quanto o jogador gastou com GTA VI em um dia?",
+   "gancho": "GTA VI vendeu US$ 3,79 bilhões num dia. Não tente dividir pelo preço.",
+   "narracao": "Pela edição de 80 dólares, a conta dá 47 milhões de cópias. Pela de 100, dá 38 milhões. E as duas estão erradas, porque ninguém sabe quanta gente levou cada edição. Existe uma pista: na pré-venda, 82% teriam escolhido a mais cara. Mesmo assim, o preço muda em cada país, e o valor do dia é estimativa da própria empresa. Cópia confirmada, com todas as letras, só tem uma: 32,5 milhões, antes do lançamento. O resto é conta de guardanapo. Você chutaria quantas cópias?",
+   "fatos": [
+    "n_us",
+    "n_as",
+    "n_d80",
+    "n_u82",
+    "n_mix",
+    "n_of"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986@2",
+     "trecho": "GTA VI vendeu US$ 3,79 bilhões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculadora",
+     "trecho": "Não tente dividir pelo preço.",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "A conta que não fecha",
+     "texto": "",
+     "unidade": "milhões de cópias",
+     "icones": [],
+     "rotulos": [
+      "A US$ 80",
+      "A US$ 100"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        47.4,
+        37.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "n_d80"
+     ],
+     "broll": "",
+     "trecho": "Pela edição de 80 dólares, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_13",
+     "trecho": "E as duas estão erradas, porque",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cartão na mão",
+     "trecho": "Existe uma pista: na pré-venda, 82%",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Por que não dá certo",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shopping-cart",
+      "globe-showing-americas",
+      "memo"
+     ],
+     "rotulos": [
+      "Duas edições",
+      "Preço por país",
+      "Valor estimado"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "n_as"
+     ],
+     "broll": "",
+     "trecho": "Mesmo assim, o preço muda em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_26",
+     "trecho": "Cópia confirmada, com todas as letras,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "recibos",
+     "trecho": "O resto é conta de guardanapo.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Cal_Hampton_02",
+     "trecho": "Você chutaria quantas cópias?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "US$ 3,79 bi",
+   "destaque_capa": "cópias?"
+  }
+ ],
+ "revisao": {
+  "assinatura": "3808e296f0181813",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 2",
+    "motivos": [
+     "duas contagens diferentes ficavam com a mesma data"
+    ],
+    "antes": "No fim de novembro, 53 milhões",
+    "depois": "Três dias depois, 53 milhões"
+   },
+   {
+    "onde": "bloco 6",
+    "motivos": [
+     "a fonte só prova um caso"
+    ],
+    "antes": "a empresa sempre falou em cópia enviada",
+    "depois": "a empresa falou em cópia enviada"
+   },
+   {
+    "onde": "bloco 6",
+    "motivos": [
+     "'isso' não dizia o quê"
+    ],
+    "antes": "E isso tem data",
+    "depois": "E a próxima conta oficial tem data: o balanço"
+   }
+  ]
+ }
+}

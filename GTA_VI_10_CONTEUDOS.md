@@ -36,6 +36,9 @@
 
 ## Dia 2 — R$ 449,90: o preço do GTA VI virou o novo normal no Brasil?
 
+> **Publicado no Império em Jogo (Claude Code):** 28/12/2026, 14h27 · longo "GTA 6 a R$ 449,90: esse é o novo preço dos jogos?" https://youtu.be/TgB7yXl9iRI · Shorts novos: "Quanto o brasileiro pagou mesmo por GTA VI?" https://youtu.be/H1qPU9fKWQQ; "GTA VI Ultimate: o que vem nos R$ 100 a mais?" https://youtu.be/-fOvegvBIro; "Por que GTA VI sai mais barato no Japão?" https://youtu.be/PT84rU6kYyE.
+> Roteiro e fontes em `roteiros/20261228-1100/`.
+
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI custa 54 horas de trabalho no Brasil" https://youtu.be/k9mG3BeBeOk; "Todo jogo vai custar R$ 449,90 depois de GTA VI?" https://youtu.be/IeYeUPoMyd8; "GTA VI: pagar R$ 449,90 agora ou esperar?" https://youtu.be/gXirjXwEYPc.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. A tese foi ajustada ao que as fontes mostram: R$ 449,90 virou o teto, ainda não o normal.
 
@@ -57,6 +60,9 @@
 - Em 30 segundos: R$ 449,90
 
 ## Dia 3 — GTA VI no PC: o que é fato, o que é boato e o golpe do download falso
+
+> **Publicado no Império em Jogo (Claude Code):** 28/12/2026, 14h34 · longo "GTA 6 no PC: o que é fato, boato e golpe" https://youtu.be/PxaaMtp7M18 · Shorts novos: "Quanto tempo um GTA demora para chegar ao PC?" https://youtu.be/c3e71NqaEqo; "GTA VI falso para PC se entrega pelo tamanho" https://youtu.be/M9dT4df12z8; "Abriu um GTA VI falso no PC? Faça nesta ordem" https://youtu.be/vJzb_FzCW3I.
+> Roteiro e fontes em `roteiros/20261228-1200/`.
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI para PC ainda não existe: cuidado com o download" https://youtu.be/iXAucPk9yhY.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
@@ -129,6 +135,9 @@
 - Em 30 segundos: A caixa vazia
 
 ## Dia 6 — 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+
+> **Publicado no Império em Jogo (Claude Code):** 28/12/2026, 14h40 · longo "Quantas cópias GTA 6 vendeu de verdade?" https://youtu.be/izSxlBJNZk0 · Shorts novos: "GTA VI fez em 21 dias o que GTA V levou 869" https://youtu.be/nehrP5ju7Ig; "De cada quatro GTA VI vendidos, três são de PS5" https://youtu.be/eCzQVvPqcDU; "Quanto o jogador gastou com GTA VI em um dia?" https://youtu.be/FO9Ev0Z2Zo4.
+> Roteiro e fontes em `roteiros/20261228-1300/`.
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI vendeu 61 milhões? O número oficial é outro" https://youtu.be/iKxOtrOwaII.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia. 32,5 milhões é o número oficial, só até a véspera do lançamento; 61 milhões é estimativa da Alinea até 14/12.
