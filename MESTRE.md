@@ -648,6 +648,30 @@ produto continua fora pelo gate de direitos.
 - [ ] Nenhum reel, gameplay, áudio ou música de terceiro usado como base; GTA/Rockstar só dentro do gate e com anúncios desligados quando houver imagem da Rockstar
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
+
+### 2026-12-28 — Thumbnail/foto do vídeo: assunto real, nunca foto genérica
+
+- **Origem:** ordem do Matheus em 28/12/2026, após ver capas genéricas sem
+  sentido nos vídeos.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `THUMBNAIL.md` na raiz, referenciado no `CLAUDE.md`: capa mostra o
+assunto real (GTA VI com imagem de GTA VI, IA com tela real, streamer com rosto
+real), texto de no máximo 3-4 palavras, um foco dominante, teste de miniatura,
+primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
+
+**Ordem para o Claude Code:**
+1. Aplicar a regra em toda peça nova e na fila ainda não publicada.
+2. Auditar as capas já publicadas, listar as genéricas/sem relação e corrigir
+   as que a plataforma permitir trocar, relatando aqui.
+3. Incluir a conferência da thumbnail no checklist de publicação.
+
+**Critérios de aceite:**
+- [ ] Regra aplicada nas peças novas e na fila
+- [ ] Auditoria das capas publicadas relatada aqui
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
