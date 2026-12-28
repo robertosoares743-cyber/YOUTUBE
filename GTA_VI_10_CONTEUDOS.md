@@ -205,7 +205,7 @@
 
 ## Dia 9 — NPC com IA generativa no GTA VI: verdade ou invenção de reel?
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI usa IA generativa nos personagens? A resposta" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI usa IA generativa nos personagens? A resposta" (publicado no Império em Jogo em 28/12/2026: https://youtu.be/bMzp80DHSjQ).
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia. A fala é exata: a Take-Two negou IA generativa no jogo, não todo tipo de IA.
 
 **Tese:** A promessa que mais circula é a que a própria empresa negou.

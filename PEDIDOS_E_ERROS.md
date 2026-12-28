@@ -176,6 +176,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Crie 10 shorts sobre GTA VI e poste automatico" | 10 de 10 criados. Iam ser agendados 3 por dia, mas o Matheus pediu "Pode postar já": todos publicados no Império em Jogo em 28/12/2026. Cada um com capa própria e fontes; links em `BANCO_30_DIAS.md`. |
 | 28/12: "Pode desligar" (os anúncios dos 10 Shorts de GTA VI) | Não há o que desligar: conferido no Studio em 28/12/2026, o canal ainda não está no Programa de Parcerias (17 de 500 inscritos para a primeira etapa, 1.000 para anúncios) e o Short não tem a opção de anúncio. **Pendente para quando o canal entrar:** deixar desligados os anúncios de todo vídeo com imagem da Rockstar. |
 | 28/12: "Verifique a fila que o muse passou, faça 3 videos longos e 9 shorts" e "Quando pronto pode postar" | 3 de 3 longos e 9 de 9 Shorts publicados no Império em Jogo: dias 2, 3 e 6 da fila de GTA VI, os primeiros sem vídeo no Pixel Aceso. O longo do dia 2 foi aproveitado da outra sessão, com preços relidos e capa nova; o resto é novo. Links em `BANCO_30_DIAS.md`. |
+| 28/12: "Pode postar" (o Short de IA em GTA VI, o único pronto e fora do ar) | Feito no Império em Jogo em 28/12/2026: https://youtu.be/bMzp80DHSjQ, com capa própria. Ele também esperava vaga no Pixel Aceso; sai daquela fila para a mesma peça não ir aos dois canais. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
