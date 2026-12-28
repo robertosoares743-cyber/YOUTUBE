@@ -724,13 +724,21 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 
 **Critérios de aceite:**
 - [ ] Regra aplicada nas peças novas e na fila
-- [ ] Auditoria das capas publicadas relatada aqui
+- [x] Auditoria das capas publicadas relatada aqui
 - [ ] Status desta entrada atualizado aqui, com commit
 
 **Resposta do Claude Code (28/12/2026):** o status segue `executar`. A regra chegou com um envio em andamento no Império em Jogo; ele foi pausado e retomado só com o que passa nela.
 - Capa trocada: "GTA VI esconde um portal para a Vice City de 2002" (https://youtu.be/hawkj5n03ko) usava um hotel real de Miami e agora usa imagem oficial de GTA VI.
 - Segurados, porque o primeiro quadro é foto genérica: "O Claude é mais caro que o ChatGPT?" (cartão sobre teclado), "Quem perde dinheiro quando você paga com Pix" (pagamento por aproximação) e "Os Estados Unidos também têm um Pix" (estátua de águia).
-- Refeitos e publicados no mesmo dia, a pedido do Matheus: https://youtu.be/rV2XQ8WE3Lk (telas e logos do Claude e do ChatGPT), https://youtu.be/tQEjoJ16XB8 (tela real da Área Pix de um banco) e https://youtu.be/s_RgniaGE9U (logo do FedNow sobre a sede do banco central americano e logo do Pix). Falta a auditoria das capas publicadas antes de 28/12.
+- Refeitos e publicados no mesmo dia, a pedido do Matheus: https://youtu.be/rV2XQ8WE3Lk (telas e logos do Claude e do ChatGPT), https://youtu.be/tQEjoJ16XB8 (tela real da Área Pix de um banco) e https://youtu.be/s_RgniaGE9U (logo do FedNow sobre a sede do banco central americano e logo do Pix).
+
+**Auditoria das capas (28/12/2026):** 14 vídeos publicados antes de 28/12 no Império em Jogo (2 longos e 12 Shorts). Nenhuma capa foi trocada ainda; espera o sim do Matheus.
+- **Causa nos Shorts:** todos abrem com imagem do assunto, mas na página do canal o YouTube mostra um quadro que ele mesmo escolhe no meio do vídeo. Primeiro quadro certo não basta: é preciso enviar a capa.
+- **Longos:** trocar https://youtu.be/w0B9xaywdwk (foto real de Miami, sem nada de GTA VI) e https://youtu.be/VknojXYtxHQ (carro real do filme, sem imagem do jogo).
+- **Shorts a trocar (9):** https://youtu.be/S4_SSNdgU5o (desenho de van), https://youtu.be/xWMbgRMbO1U (frutas de supermercado), https://youtu.be/FKFs9Gba9hw (prédios genéricos), https://youtu.be/iXAucPk9yhY (lista com ícones), e só gráfico em https://youtu.be/Ql_RchAxgDA, https://youtu.be/k9mG3BeBeOk, https://youtu.be/CBjkOxXQxuo, https://youtu.be/iKxOtrOwaII e https://youtu.be/mWQrHz_40OE.
+- **Passam (3):** https://youtu.be/HO-Sxo4kqA8, https://youtu.be/pJ8MPh2VwBc e https://youtu.be/CUu5zCfbe30, com imagem oficial de GTA VI.
+- **Shorts de 28/12 com o mesmo problema (10 de 12):** https://youtu.be/1myixrJNSQg, https://youtu.be/ca-r_EdVr58, https://youtu.be/unrTFAGido4, https://youtu.be/x9nVgLVqCQE, https://youtu.be/rV2XQ8WE3Lk, https://youtu.be/tQEjoJ16XB8, https://youtu.be/s_RgniaGE9U, https://youtu.be/EunOhMwgGcE, https://youtu.be/IeYeUPoMyd8 e https://youtu.be/gXirjXwEYPc.
+- **Dá para corrigir sem repostar:** o YouTube aceita capa 9:16 em Short publicado, pelo Studio no computador, com a conta verificada ([Ajuda do YouTube](https://support.google.com/youtube/answer/72431?hl=en), lida em 28/12/2026). As 11 capas novas dos vídeos anteriores a 28/12 estão prontas.
 - No ar e fora da regra: Short "O ovo de Páscoa de verdade em GTA VI" (https://youtu.be/1myixrJNSQg), que abre com ovos coloridos. Entrou antes da pausa; trocar exige refazer e postar de novo.
 - Falta: auditar as capas publicadas antes de 28/12, refazer a abertura desses quatro Shorts e pôr a conferência no checklist.
 
