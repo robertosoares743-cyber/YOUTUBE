@@ -815,6 +815,29 @@ completo traduzido, voz com licença, medição por idioma.
 - [ ] Métricas por idioma registradas aqui
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-28 — CTA de inscrição/seguidor em toda peça
+
+- **Origem:** pergunta e ordem do Matheus em 28/12/2026; análise do Mestre.
+- **Prioridade:** alta
+- **Status:** executar
+
+Criado `CTA_INSCRICAO.md` na raiz, referenciado no `CLAUDE.md`: um pedido só,
+com motivo concreto, após entrega de valor, falado e na tela; longo com CTA no
+meio após a grande entrega + tela final; curto com CTA como última frase ou
+texto na tela; palavra certa por plataforma.
+
+**Ordem para o Claude Code:**
+1. Incluir o CTA no roteiro e na edição de toda peça nova, no padrão do arquivo.
+2. Registrar no pacote: posição do CTA e, quando houver dado, inscritos/100
+   views e retenção no ponto do pedido.
+3. Relatar aqui com commit e peça de prova.
+
+**Critérios de aceite:**
+- [ ] CTA no padrão em toda peça nova
+- [ ] Métrica de conversão registrada quando existir
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

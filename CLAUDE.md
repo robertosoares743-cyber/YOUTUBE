@@ -110,3 +110,9 @@ Leia e siga o `INTERNACIONAL.md`: legenda revisada e áudio em inglês (depois
 espanhol) nos temas que viajam, com título/descrição/thumbnail traduzidos,
 voz com licença comercial e medição por idioma. Sem promessa de multiplicador:
 o dado do YouTube é +25% do tempo de exibição fora do idioma principal, em média.
+
+## CTA de inscrição/seguidor (obrigatório)
+
+Leia e siga o `CTA_INSCRICAO.md`: um pedido só por vídeo, com motivo concreto
+ligado ao próximo conteúdo, depois de entregar valor, falado e na tela; nunca
+no começo, nunca genérico. Medir inscritos/100 views e retenção no ponto do CTA.
