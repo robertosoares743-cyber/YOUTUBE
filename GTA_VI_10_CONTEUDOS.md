@@ -33,7 +33,7 @@
 
 ## Dia 2 — R$ 449,90: o preço do GTA VI virou o novo normal no Brasil?
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI custa 54 horas de trabalho no Brasil" https://youtu.be/k9mG3BeBeOk; "Todo jogo vai custar R$ 449,90 depois de GTA VI?" (pronto, espera vaga no limite de envios do YouTube); "GTA VI: pagar R$ 449,90 agora ou esperar?" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "GTA VI custa 54 horas de trabalho no Brasil" https://youtu.be/k9mG3BeBeOk; "Todo jogo vai custar R$ 449,90 depois de GTA VI?" https://youtu.be/IeYeUPoMyd8; "GTA VI: pagar R$ 449,90 agora ou esperar?" https://youtu.be/gXirjXwEYPc.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. A tese foi ajustada ao que as fontes mostram: R$ 449,90 virou o teto, ainda não o normal.
 
 **Tese:** O brasileiro pagou, e isso ensinou o mercado inteiro a cobrar mais.
@@ -171,7 +171,7 @@
 
 ## Dia 8 — Os segredos de Leonida viraram o verdadeiro jogo social
 
-> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Fãs já marcaram 487 segredos em GTA VI" (pronto, espera vaga no limite de envios do YouTube).
+> **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Fãs já marcaram 487 segredos em GTA VI" https://youtu.be/EunOhMwgGcE.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
 
 **Tese:** O fenômeno não é o segredo, é milhões caçando juntos.

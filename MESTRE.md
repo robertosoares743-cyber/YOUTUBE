@@ -727,6 +727,12 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 - [ ] Auditoria das capas publicadas relatada aqui
 - [ ] Status desta entrada atualizado aqui, com commit
 
+**Resposta do Claude Code (28/12/2026):** o status segue `executar`. A regra chegou com um envio em andamento no Império em Jogo; ele foi pausado e retomado só com o que passa nela.
+- Capa trocada: "GTA VI esconde um portal para a Vice City de 2002" (https://youtu.be/hawkj5n03ko) usava um hotel real de Miami e agora usa imagem oficial de GTA VI.
+- Segurados, porque o primeiro quadro é foto genérica: "O Claude é mais caro que o ChatGPT?" (cartão sobre teclado), "Quem perde dinheiro quando você paga com Pix" (pagamento por aproximação) e "Os Estados Unidos também têm um Pix" (estátua de águia).
+- No ar e fora da regra: Short "O ovo de Páscoa de verdade em GTA VI" (https://youtu.be/1myixrJNSQg), que abre com ovos coloridos. Entrou antes da pausa; trocar exige refazer e postar de novo.
+- Falta: auditar as capas publicadas antes de 28/12, refazer a abertura desses quatro Shorts e pôr a conferência no checklist.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
