@@ -51,6 +51,7 @@ de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso com
 
 ### A embalagem
 - [ ] Capa com foto chamativa; título e descrição na técnica dos grandes canais (P-capa).
+- [ ] Capa e primeiro quadro mostram o assunto real, reconhecível em miniatura (`THUMBNAIL.md`). Todo Short recebe capa própria 1080x1920 logo depois de postado.
 - [ ] Descrição do vídeo é do vídeo; descrição do canal é do canal, sem citar empresa de um vídeo (E05).
 - [ ] Descrição automática completa: resumo, capítulos, fontes, créditos, aviso educativo (P-descrição).
 - [ ] Tudo em português do Brasil, inclusive o que aparece na tela; inglês entra traduzido e com fonte (E18).
@@ -168,6 +169,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Refaça e poste" (os 3 Shorts segurados) | Feito, no ar no Império em Jogo em 28/12/2026. Só a primeira cena mudou; narração e resto do vídeo são os mesmos. Aberturas novas: Claude x ChatGPT (https://youtu.be/rV2XQ8WE3Lk), tela real da Área Pix (https://youtu.be/tQEjoJ16XB8) e FedNow x Pix (https://youtu.be/s_RgniaGE9U), com imagens livres creditadas na descrição. |
 | 28/12: "Pode auditar" (capas publicadas antes de 28/12) | Feito: 11 de 14 fora da regra, detalhe em `MESTRE.md`. Regra nova: todo Short recebe capa 9:16 própria depois de postado, porque o YouTube alterna sozinho entre três quadros do vídeo. |
 | 28/12: "Pode trocar" (as 11 capas propostas) | Feito e conferido na página do canal em 28/12/2026: 2 longos e 9 Shorts. Faltam 15 Shorts sem capa própria, com proposta pronta. |
+| 28/12: "Pode enviar" (as capas dos outros 15 Shorts) | Feito e conferido na página do canal em 28/12/2026: os 24 Shorts do Império em Jogo têm capa própria. Crédito das imagens novas incluído na descrição de https://youtu.be/unrTFAGido4 e https://youtu.be/x9nVgLVqCQE. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.

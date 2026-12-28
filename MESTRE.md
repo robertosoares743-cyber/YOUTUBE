@@ -709,7 +709,7 @@ produto continua fora pelo gate de direitos.
 - **Origem:** ordem do Matheus em 28/12/2026, após ver capas genéricas sem
   sentido nos vídeos.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (28/12/2026)
 
 Criado `THUMBNAIL.md` na raiz, referenciado no `CLAUDE.md`: capa mostra o
 assunto real (GTA VI com imagem de GTA VI, IA com tela real, streamer com rosto
@@ -723,11 +723,11 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 3. Incluir a conferência da thumbnail no checklist de publicação.
 
 **Critérios de aceite:**
-- [ ] Regra aplicada nas peças novas e na fila
+- [x] Regra aplicada nas peças novas e na fila
 - [x] Auditoria das capas publicadas relatada aqui
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Status desta entrada atualizado aqui, com commit
 
-**Resposta do Claude Code (28/12/2026):** o status segue `executar`. A regra chegou com um envio em andamento no Império em Jogo; ele foi pausado e retomado só com o que passa nela.
+**Resposta do Claude Code (28/12/2026):** A regra chegou com um envio em andamento no Império em Jogo; ele foi pausado e retomado só com o que passa nela.
 - Capa trocada: "GTA VI esconde um portal para a Vice City de 2002" (https://youtu.be/hawkj5n03ko) usava um hotel real de Miami e agora usa imagem oficial de GTA VI.
 - Segurados, porque o primeiro quadro é foto genérica: "O Claude é mais caro que o ChatGPT?" (cartão sobre teclado), "Quem perde dinheiro quando você paga com Pix" (pagamento por aproximação) e "Os Estados Unidos também têm um Pix" (estátua de águia).
 - Refeitos e publicados no mesmo dia, a pedido do Matheus: https://youtu.be/rV2XQ8WE3Lk (telas e logos do Claude e do ChatGPT), https://youtu.be/tQEjoJ16XB8 (tela real da Área Pix de um banco) e https://youtu.be/s_RgniaGE9U (logo do FedNow sobre a sede do banco central americano e logo do Pix).
@@ -742,7 +742,7 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 
 **Capas trocadas (28/12/2026), com o sim do Matheus:** as 11 da lista acima (2 longos e 9 Shorts), enviadas pela API oficial e conferidas na página pública do canal. As antigas ficaram guardadas.
 - **Correção da auditoria:** sem capa própria, o YouTube alterna entre três quadros automáticos do Short, e a imagem muda a cada carregamento. A lista acima descreve um desses quadros. Nenhum Short sem capa própria está garantido, nem os 3 que constavam como aprovados.
-- **Falta:** 15 Shorts sem capa própria (os 3 aprovados e os 12 de 28/12). As capas estão prontas e esperam o sim do Matheus.
+- **Shorts restantes:** os outros 15 receberam capa própria no mesmo dia, com o sim do Matheus. Os 24 Shorts do canal estão com capa própria, conferidos na página pública. A conferência da capa entrou na lista de publicação do `PEDIDOS_E_ERROS.md`. O envio da capa do Short ainda é manual: o publicador (`a09_publicador.py`) só envia a do vídeo longo.
 - **Como fazer daqui em diante:** `thumbnails().set` com imagem 1080x1920 funciona em Short e vira a capa vertical dele.
 - No ar e fora da regra: Short "O ovo de Páscoa de verdade em GTA VI" (https://youtu.be/1myixrJNSQg), que abre com ovos coloridos. Entrou antes da pausa; trocar exige refazer e postar de novo.
 - Falta: auditar as capas publicadas antes de 28/12, refazer a abertura desses quatro Shorts e pôr a conferência no checklist.
