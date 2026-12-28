@@ -96,6 +96,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | E20 | 26/12 | "achei os videos feitos sem roteiro, verifique" | Roteiro só no notebook, e os de GTA eram fatos colados, sem fio. | História primeiro, tela depois; roteiro guardado no GitHub. | Trava `revisao`, `src/pacote.py`, `roteiros/<id>/`. |
 | E21 | 26/12 | (achado por mim na revisão) | Ficha na tela afirmava algo que eu já tinha tirado da fala por falta de fonte; promessa de uma empresa atribuída a outra. | O que sai da fala sai da tela; conferir quem disse o quê. | Trava `fatos` cobre a fala. **A tela é manual.** |
 | E22 | 26/12 | (limite do YouTube, duas vezes) | Tentei enviar mais do que o canal novo aceita por dia. | Longo primeiro, depois Shorts; parou no limite, retoma no dia seguinte sem insistir. | `a09_publicador` retoma de onde parou. |
+| E23 | 28/12 | (achado por mim no Studio) | As capas dos 10 Shorts novos foram aceitas pela API, mas a página do canal mostrava um quadro qualquer: entraram antes de o YouTube terminar de processar. Eu tinha dito que estavam certas olhando só a versão horizontal. | Capa de Short só entra depois do processamento, e a conferência é na página pública do canal. | `a09_publicador` espera o processamento (`test_capa_do_short_espera_o_youtube_processar`). |
 
 ### O que está por trás dos erros
 
@@ -173,6 +174,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Pode fazer" (o publicador enviar a capa dos Shorts sozinho) | Feito: a capa sai da primeira cena, com até 4 palavras do roteiro, e vai junto com o Short. Trava nova: Short sem capa própria não é publicado. Roteiro sem `texto_capa` gera capa só com a imagem. |
 | 28/12: "Pode reenviar" (o longo do Claude, travado no processamento do YouTube) | Feito e conferido em 28/12/2026: https://youtu.be/tcQ8Aw7LiZ0 processado, com capa, legenda e playlist, e os 3 Shorts apontam para ele. O travado (https://youtu.be/M0CeHLcQS8s) foi apagado no mesmo dia, com o sim do Matheus ("Pode apagar"), sem visualizações nem comentários. |
 | 28/12: "Crie 10 shorts sobre GTA VI e poste automatico" | 10 de 10 criados. Iam ser agendados 3 por dia, mas o Matheus pediu "Pode postar já": todos publicados no Império em Jogo em 28/12/2026. Cada um com capa própria e fontes; links em `BANCO_30_DIAS.md`. |
+| 28/12: "Pode desligar" (os anúncios dos 10 Shorts de GTA VI) | Não há o que desligar: conferido no Studio em 28/12/2026, o canal ainda não está no Programa de Parcerias (17 de 500 inscritos para a primeira etapa, 1.000 para anúncios) e o Short não tem a opção de anúncio. **Pendente para quando o canal entrar:** deixar desligados os anúncios de todo vídeo com imagem da Rockstar. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.

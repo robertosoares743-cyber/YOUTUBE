@@ -1,6 +1,6 @@
 # Dez Shorts novos de GTA VI
 
-Publicados no Império em Jogo em 28/12/2026. Têm imagem oficial da Rockstar: anúncios devem ficar desligados no Studio.
+Publicados no Império em Jogo em 28/12/2026. Têm imagem oficial da Rockstar: anúncios devem ficar desligados quando o canal entrar no Programa de Parcerias.
 
 ## 1. A Anitta está em GTA VI: veja como ouvir
 

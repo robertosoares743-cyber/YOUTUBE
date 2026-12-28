@@ -783,7 +783,7 @@ def test_toda_marca_se_desenha_com_letras_proprias():
         assert "<" in m["simbolo"]() and all(marca.palavra(*m[k])[1] > 0 for k in ("nome", "sub"))
 
 
-def _canal_falso(monkeypatch, recusa=()):
+def _canal_falso(monkeypatch, recusa=(), processando=()):
     """YouTube de mentira: guarda o que seria enviado e recusa a capa dos vídeos pedidos."""
     from types import SimpleNamespace as N
 
@@ -798,7 +798,9 @@ def _canal_falso(monkeypatch, recusa=()):
             capas.append((videoId, media_body._filename.replace("\\", "/").rsplit("/", 1)[-1]))
         return N(execute=execute)
     yt = N(thumbnails=lambda: N(set=capa), captions=lambda: N(insert=lambda **k: ok()), playlistItems=lambda: N(insert=lambda **k: ok()),
-           videos=lambda: N(list=lambda **k: ok({"items": [{"status": {"privacyStatus": "public", "uploadStatus": "uploaded"}}]})))
+           videos=lambda: N(list=lambda **k: ok({"items": [{"status": {"privacyStatus": "public", "uploadStatus": "uploaded"},
+                                                                 "processingDetails": {"processingStatus": "processing" if k["id"] in processando else "succeeded"}}]})))
+    monkeypatch.setattr(a09_publicador, "time", N(monotonic=iter(range(0, 10**6, 400)).__next__, sleep=lambda s: None))
     enviados = []
     monkeypatch.setattr(a09_publicador.youtube, "canal", lambda *a: yt)
     monkeypatch.setattr(a09_publicador, "_playlist", lambda *a: "p")
@@ -832,6 +834,18 @@ def test_capa_recusada_vira_pendencia_e_a_retomada_so_envia_o_que_falta(ctx, mon
     (ctx.pasta / "short3_capa.jpg").write_bytes(b"x")
     assert a09_publicador.executar(ctx, entrada)["pendente"] == []
     assert enviados == [] and capas == [("s1", "short1_capa.jpg"), ("s3", "short3_capa.jpg")]
+
+
+def test_capa_do_short_espera_o_youtube_processar(ctx, monkeypatch):
+    """Capa enviada antes do fim do processamento some da página do canal (28/12/2026)."""
+    entrada = _publicavel(ctx)
+    capas, _ = _canal_falso(monkeypatch, processando=("s2",))
+    r = a09_publicador.executar(ctx, entrada)
+    assert [v for v, _ in capas] == ["longo", "s1", "s3"]
+    assert r["pendente"] == ["capa do short 2: o YouTube ainda não terminou de processar o vídeo"]
+    capas, enviados = _canal_falso(monkeypatch)
+    assert a09_publicador.executar(ctx, entrada)["pendente"] == []
+    assert enviados == [] and capas == [("s2", "short2_capa.jpg")]
 
 
 def test_short_sem_capa_propria_nao_passa(ctx, roteiro):

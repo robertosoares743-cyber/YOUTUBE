@@ -1,6 +1,7 @@
 """Agente 9: metadados e envio pela API oficial. Só declara publicado o que a API confirmar."""
 import html
 import re
+import time
 from datetime import datetime, timedelta, timezone
 
 from .. import gates
@@ -135,6 +136,18 @@ def _enviar(yt, arquivo, titulo, descricao, tags, status, categoria="27"):
     return r["id"]
 
 
+def _processado(yt, sid, limite=600, pausa=10):
+    """Espera o YouTube terminar de processar o vídeo; antes disso, ele troca a capa vertical por um quadro qualquer."""
+    fim = time.monotonic() + limite
+    while True:
+        itens = yt.videos().list(part="processingDetails", id=sid).execute().get("items", [])
+        if itens and itens[0].get("processingDetails", {}).get("processingStatus") == "succeeded":
+            return True
+        if time.monotonic() >= fim:
+            return False
+        time.sleep(pausa)
+
+
 def _capa_do_short(ctx, yt, s, feito):
     """Envia a capa vertical do Short e devolve a pendência, ou None. Ao retomar, não repete a que já entrou."""
     from googleapiclient.errors import HttpError
@@ -145,9 +158,11 @@ def _capa_do_short(ctx, yt, s, feito):
     motivo = "arquivo da capa não encontrado"
     if arq and arq.exists():
         try:
-            yt.thumbnails().set(videoId=feito["id"], media_body=MediaFileUpload(str(arq), mimetype="image/jpeg")).execute()
-            feito["capa"] = True
-            return None
+            if _processado(yt, feito["id"]):
+                yt.thumbnails().set(videoId=feito["id"], media_body=MediaFileUpload(str(arq), mimetype="image/jpeg")).execute()
+                feito["capa"] = True
+                return None
+            motivo = "o YouTube ainda não terminou de processar o vídeo"
         except HttpError as e:
             motivo = e.reason
     ctx.aviso(f"Publicador: capa do short {feito['n']} não foi aplicada ({motivo})")
@@ -214,7 +229,8 @@ def executar(ctx, entrada):
             feito = {"n": n, "id": sid, "link": f"https://youtu.be/{sid}"}
             shorts.append(feito)
             ctx.salvar("09_shorts", shorts)
-        if falta := _capa_do_short(ctx, yt, s, feito):
+    for n, s in enumerate(entrada["shorts"], 1):  # só depois de todos os envios: enquanto isso, os primeiros já processam
+        if falta := _capa_do_short(ctx, yt, s, next(x for x in shorts if x["n"] == n)):
             pendente.append(falta)
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])
