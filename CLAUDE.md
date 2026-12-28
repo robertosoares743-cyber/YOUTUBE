@@ -85,3 +85,10 @@ GTA VI leva trecho oficial curto e comentado e sai com os anúncios desligados.
 ## Fila prioritária GTA VI
 
 Antes do banco de 30 dias, execute a fila de 10 conteúdos só de GTA VI em `GTA_VI_10_CONTEUDOS.md` (10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias)), dentro do `MONETIZACAO.md` e do `REALIDADE_VISUAL.md`.
+
+## Thumbnail e foto do vídeo (obrigatório)
+
+Leia e siga o `THUMBNAIL.md`: a capa mostra o assunto real do vídeo,
+reconhecível em 1 segundo em miniatura — GTA VI com imagem de GTA VI, IA com a
+tela real, streamer com o rosto real. Foto genérica ou sem relação com o tema
+está proibida; nenhum vídeo publica sem passar no teste de miniatura.
