@@ -16,7 +16,7 @@ VISUAL = llm.obj(
     eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
 BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
                 fatos=llm.lista(llm.TXT))
-SHORT = llm.obj(titulo=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT))
+SHORT = llm.obj(titulo=llm.TXT, texto_capa=llm.TXT, destaque_capa=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT))
 HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
 LOOP = llm.obj(pergunta=llm.TXT, abre_bloco={"type": "integer"}, fecha_bloco={"type": "integer"})
 REVISAO = llm.obj(desvios=llm.lista(llm.obj(onde=llm.TXT, trecho=llm.TXT, motivo=llm.TXT)))
@@ -104,6 +104,8 @@ O fio da história. Quem assiste só sabe o que a voz já contou:
 - Cada frase nasce da anterior: por isso, só que, então, enquanto isso. Fato solto, sem ligação, fica de fora.
 - "Ele", "ela", "isso" e "lá" só com um dono claro na frase anterior. Item de lista segue sempre a mesma ordem de informação.
 - Cada Short se entende sozinho, sem o vídeo longo.
+- Capa do Short: "texto_capa" e "destaque_capa" somam de 1 a 4 palavras, dizem o assunto sem repetir o título e o vídeo cumpre o que elas prometem.
+  O destaque é o número ou a palavra mais forte e pode ficar vazio. Número na capa é número da narração.
 - Dica prática também é afirmação: só entra se um fato a confirma."""
 
 SISTEMA_TELA = f"""Você dirige a imagem de um vídeo em português brasileiro cuja narração já está pronta e aprovada. Não mude nenhuma palavra dela:

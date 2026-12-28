@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import skia
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 from . import marca
 from .core.erros import ErroModulo
@@ -1449,3 +1449,20 @@ def capa(destino, paleta, texto, destaque, foto=None, icone="", layout=0, selo="
     q = _simbolo()
     c.drawImageRect(q, skia.Rect.MakeXYWH(1280 - 112 if esq else 30, 24, 82, 82 * q.height() / q.width()), AMOSTRA, skia.Paint())
     Image.fromarray(p.quadro[..., :3]).save(destino, optimize=True)
+
+
+def capa_vertical(destino, paleta, texto, destaque, foto):
+    """Capa 1080x1920 do Short: a imagem real da abertura e até 4 palavras. O texto fica no miolo 4:5, que é o que a página inicial mostra."""
+    p = Palco((1080, 1920), paleta)
+    with Image.open(foto) as im:  # o quadro da cena já vem no tamanho certo: ampliar de novo cortaria a tela mostrada
+        p.quadro[..., :3] = np.asarray(ImageOps.fit(im.convert("RGB"), (1080, 1920), Image.LANCZOS))
+    p.quadro[..., 3] = 255
+    p.tela.notifyContentWillChange(skia.Surface.kDiscard_ContentChangeMode)
+    itens = [(s, h) for s, h in ((texto, "#ffffff"), (destaque, AMARELO)) if s.strip()]
+    if itens:
+        p.c.drawRect(skia.Rect.MakeWH(1080, 1920), skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [skia.Point(0, 800), skia.Point(0, 1420)], [cor("#04060a", a).toColor() for a in (0, .88)])))
+    y = 1560
+    for s, h in reversed(itens):  # de baixo para cima
+        y -= p.chamada(s, 540, y, 230, h, 1, "c", 920) * 1.18
+    Image.fromarray(p.quadro[..., :3]).save(destino, quality=90)  # o YouTube recusa capa pesada; em JPG fica longe do limite

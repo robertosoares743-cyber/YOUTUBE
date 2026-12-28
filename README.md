@@ -231,7 +231,7 @@ Para criar outra, copie a estrutura de `demos/notas`.
 | Busca | `a16_busca` | `06_busca.json` |
 | Voz | `a07_voz` | `07_voz.json`, `narracao.wav` |
 | Edição | `a08_editor` | `longo.mp4`, `longo.srt` |
-| Shorts e carrossel | `a11_reaproveitador` | `short1.mp4` a `short3.mp4`, `carrossel.md` |
+| Shorts e carrossel | `a11_reaproveitador` | `short1.mp4` a `short3.mp4`, `short1_capa.jpg` a `short3_capa.jpg`, `carrossel.md` |
 | Publicação | `a09_publicador` | `09_metadados.json`, `11_publicacao.json` |
 
 Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar ID`. Roteiros de versões antigas precisam ser refeitos: as cenas mudaram de formato.
@@ -246,6 +246,7 @@ Para refazer uma etapa, apague o JSON dela e os seguintes, depois use `--retomar
 - **Molde de retenção:** confere a quantidade e o tamanho dos blocos e exige curiosidade que atravesse de um bloco para outro.
 - **Cópia:** compara o roteiro com a legenda do vídeo de referência, se ela estiver na máquina, e reprova 8 palavras seguidas iguais.
 - **Título e capa:** as 4 combinações citam o assunto, usam números do dossiê e não apelam para isca enganosa.
+- **Capa dos Shorts:** cada Short tem capa própria de 1080x1920, com até 4 palavras (`texto_capa` e `destaque_capa` no roteiro) sobre a imagem da primeira cena. O publicador envia a capa junto; a que for recusada aparece em `pendente`.
 - **Similaridade:** compara com títulos do nicho e com roteiros anteriores do canal.
 - **Técnico:** resolução, duração, áudio, thumbnail e metadados.
 

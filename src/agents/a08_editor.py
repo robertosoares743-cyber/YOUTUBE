@@ -290,6 +290,17 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
     return None
 
 
+def fundo_da_capa(pedido):
+    """Quadro limpo da primeira cena, sem legenda nem chamada, para virar a capa do Short."""
+    v = pedido["visual"]
+    v = {**v, "titulo": "", "texto": ""} if v["tipo"] == "foto" else v  # na tela e no documento, "texto" é o que aparece
+    q = min(pedido["quadros"], 3 * pedido["fps"])
+    meio = q * 3 // 5  # no começo a cena ainda está entrando e no fim ela já se apaga
+    animacao.gravar({**pedido, "visual": v, "estilo": "", "origem": "", "quadros": q, "saida": "capa.mp4"})
+    ffmpeg(["-i", "capa.mp4", "-vf", f"select=eq(n\\,{meio})", "-frames:v", "1", "capa.png"], cwd=pedido["pasta"])
+    return "capa.png"
+
+
 def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
     pasta = ctx.pasta / f"cenas_{nome}"
     pasta.mkdir(exist_ok=True)
@@ -349,7 +360,8 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
             "[f][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
             "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
-    return {"arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
+    fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa(pedidos[0])}"} if vertical else {}
+    return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
             "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1), "creditos": creditos}
 
 

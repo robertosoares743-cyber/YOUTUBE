@@ -34,7 +34,7 @@ def test_video_e_short(ctx, roteiro, dossie, monkeypatch, pilar):
              "F": {"tipo": "documento", "titulo": "Balanço", "texto": "A receita *chegou a R$ 38 bilhões* em 2024."}}[pilar]
     roteiro["blocos"][0]["visuais"][0]["broll"] = "mercado"
     roteiro["blocos"][1]["visuais"] = [extra]
-    roteiro["shorts"] = [{**roteiro["shorts"][0], "visuais": [extra]}]
+    roteiro["shorts"] = [{**roteiro["shorts"][0], "visuais": [extra], "texto_capa": "Vendeu", "destaque_capa": "R$ 38 bi"}]
     combo = {"paleta": "marinho_laranja", "ritmo": "medio"}
     base = {"roteiro": roteiro, "dossie": dossie, "combo": combo, "titulo": {"escolhido": "Título", "abertura_descricao": "A loja vendeu mais do que nunca naquele ano. E mesmo assim perdeu.",
                                                                     "hashtags": ["negócios", "IA", "varejo"], "tags": ["como empresas ganham dinheiro"] * 2},
@@ -42,6 +42,9 @@ def test_video_e_short(ctx, roteiro, dossie, monkeypatch, pilar):
     base["voz"] = a07_voz.executar(ctx, roteiro)
     base["edicao"] = a08_editor.executar(ctx, base)
     shorts = a11_reaproveitador.executar(ctx, base)["shorts"]
+    assert gates.capas_dos_shorts(ctx.pasta, shorts, roteiro) == []
+    with Image.open(ctx.pasta / shorts[0]["fundo_capa"]) as im:  # a primeira cena à vista, e não entrando ou se apagando
+        assert im.size == (1080, 1920) and np.asarray(im.convert("L")).max() > 150
     meta = a09_publicador.metadados(ctx, base)
     animacao.capa(ctx.pasta / "thumbnail.png", combo["paleta"], "Cresceu e perdeu", "R$ 38 bi", str(img))
     longo = ff.sondar(ctx.pasta / "longo.mp4")

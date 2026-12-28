@@ -781,3 +781,87 @@ def test_toda_marca_se_desenha_com_letras_proprias():
     from src import marca
     for m in marca.MARCAS.values():
         assert "<" in m["simbolo"]() and all(marca.palavra(*m[k])[1] > 0 for k in ("nome", "sub"))
+
+
+def _canal_falso(monkeypatch, recusa=()):
+    """YouTube de mentira: guarda o que seria enviado e recusa a capa dos vídeos pedidos."""
+    from types import SimpleNamespace as N
+
+    from googleapiclient.errors import HttpError
+    capas, ids = [], iter(["longo", "s1", "s2", "s3"])
+    ok = lambda r=None: N(execute=lambda: r or {})
+
+    def capa(videoId, media_body):
+        def execute():
+            if videoId in recusa:
+                raise HttpError(N(status=403, reason="forbidden"), b'{"error": {"message": "canal sem capa liberada"}}')
+            capas.append((videoId, media_body._filename.replace("\\", "/").rsplit("/", 1)[-1]))
+        return N(execute=execute)
+    yt = N(thumbnails=lambda: N(set=capa), captions=lambda: N(insert=lambda **k: ok()), playlistItems=lambda: N(insert=lambda **k: ok()),
+           videos=lambda: N(list=lambda **k: ok({"items": [{"status": {"privacyStatus": "public", "uploadStatus": "uploaded"}}]})))
+    enviados = []
+    monkeypatch.setattr(a09_publicador.youtube, "canal", lambda *a: yt)
+    monkeypatch.setattr(a09_publicador, "_playlist", lambda *a: "p")
+    monkeypatch.setattr(a09_publicador, "_enviar", lambda y, arq, *a: enviados.append(arq.name) or next(ids))
+    return capas, enviados
+
+
+def _publicavel(ctx, capas=3):
+    (ctx.pasta / "thumbnail.png").write_bytes(b"x")
+    (ctx.pasta / "longo.srt").write_text("x")
+    for n in range(1, capas + 1):
+        (ctx.pasta / f"short{n}_capa.jpg").write_bytes(b"x")
+    return {"metadados": {"titulo": "T", "descricao": "D", "tags": []}, "pauta": {"pilar": "F"},
+            "shorts": [{"arquivo": f"short{n}.mp4", "capa": f"short{n}_capa.jpg", "titulo": f"S{n}"} for n in (1, 2, 3)]}
+
+
+def test_cada_short_publicado_recebe_a_propria_capa(ctx, monkeypatch):
+    capas, _ = _canal_falso(monkeypatch)
+    r = a09_publicador.executar(ctx, _publicavel(ctx))
+    assert capas == [("longo", "thumbnail.png"), ("s1", "short1_capa.jpg"), ("s2", "short2_capa.jpg"), ("s3", "short3_capa.jpg")]
+    assert r["pendente"] == [] and all(s["capa"] for s in ctx.ler("09_shorts"))
+
+
+def test_capa_recusada_vira_pendencia_e_a_retomada_so_envia_o_que_falta(ctx, monkeypatch):
+    entrada = _publicavel(ctx, capas=2)
+    capas, enviados = _canal_falso(monkeypatch, recusa=("s1",))
+    r = a09_publicador.executar(ctx, entrada)
+    assert len(enviados) == 4 and capas[1:] == [("s2", "short2_capa.jpg")]  # uma capa recusada não segura os outros Shorts
+    assert [p.split(":")[0] for p in r["pendente"]] == ["capa do short 1", "capa do short 3"]
+    capas, enviados = _canal_falso(monkeypatch)
+    (ctx.pasta / "short3_capa.jpg").write_bytes(b"x")
+    assert a09_publicador.executar(ctx, entrada)["pendente"] == []
+    assert enviados == [] and capas == [("s1", "short1_capa.jpg"), ("s3", "short3_capa.jpg")]
+
+
+def test_short_sem_capa_propria_nao_passa(ctx, roteiro):
+    from PIL import Image
+    shorts = [{"capa": f"c{n}.jpg"} for n in range(3)]
+    for n in range(3):
+        Image.new("RGB", (1080, 1920)).save(ctx.pasta / f"c{n}.jpg")
+    assert gates.capas_dos_shorts(ctx.pasta, shorts, roteiro) == []
+    Image.new("RGB", (1280, 720)).save(ctx.pasta / "c0.jpg")
+    roteiro["shorts"][1].update(texto_capa="uma capa com", destaque_capa="cinco palavras")
+    del shorts[2]["capa"]
+    assert gates.capas_dos_shorts(ctx.pasta, shorts, roteiro) == ["short 1: capa fora de 1080x1920", "short 2: capa com mais de 4 palavras", "short 3 sem capa própria"]
+
+
+def test_numero_da_capa_do_short_precisa_de_fonte(roteiro, dossie):
+    assert gates.fatos(roteiro, dossie) == []
+    roteiro["shorts"][0].update(texto_capa="Receita de", destaque_capa="R$ 99 bi")
+    assert any("short 1" in e for e in gates.fatos(roteiro, dossie))
+
+
+def test_capa_do_short_mostra_a_foto_e_o_texto_no_miolo(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    from src import animacao
+    Image.new("RGB", (900, 1600), (30, 120, 200)).save(tmp_path / "f.png")
+    animacao.capa_vertical(tmp_path / "c.jpg", "marinho_laranja", "Sem o", "disco?", str(tmp_path / "f.png"))
+    animacao.capa_vertical(tmp_path / "s.jpg", "marinho_laranja", "", "", str(tmp_path / "f.png"))
+    com, sem = (np.asarray(Image.open(tmp_path / x).convert("RGB")).astype(int) for x in ("c.jpg", "s.jpg"))
+    assert com.shape == (1920, 1080, 3) and abs(sem - (30, 120, 200)).max() < 12  # sem texto, só a foto
+    amarelo = np.argwhere((com[..., 0] > 220) & (com[..., 1] > 180) & (com[..., 2] < 90))
+    assert len(amarelo) > 5000 and amarelo[:, 0].min() > 285 and amarelo[:, 0].max() < 1635 and amarelo[:, 1].min() > 40 and amarelo[:, 1].max() < 1040
+    assert (tmp_path / "c.jpg").stat().st_size < 2_000_000

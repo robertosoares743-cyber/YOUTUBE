@@ -742,7 +742,7 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 
 **Capas trocadas (28/12/2026), com o sim do Matheus:** as 11 da lista acima (2 longos e 9 Shorts), enviadas pela API oficial e conferidas na página pública do canal. As antigas ficaram guardadas.
 - **Correção da auditoria:** sem capa própria, o YouTube alterna entre três quadros automáticos do Short, e a imagem muda a cada carregamento. A lista acima descreve um desses quadros. Nenhum Short sem capa própria está garantido, nem os 3 que constavam como aprovados.
-- **Shorts restantes:** os outros 15 receberam capa própria no mesmo dia, com o sim do Matheus. Os 24 Shorts do canal estão com capa própria, conferidos na página pública. A conferência da capa entrou na lista de publicação do `PEDIDOS_E_ERROS.md`. O envio da capa do Short ainda é manual: o publicador (`a09_publicador.py`) só envia a do vídeo longo.
+- **Shorts restantes:** os outros 15 receberam capa própria no mesmo dia, com o sim do Matheus. Os 24 Shorts do canal estão com capa própria, conferidos na página pública. A conferência da capa entrou na lista de publicação do `PEDIDOS_E_ERROS.md`. A capa de cada Short agora é criada e enviada pelo sistema (`a11_reaproveitador.py` e `a09_publicador.py`), e Short sem capa própria não passa nas travas.
 - **Como fazer daqui em diante:** `thumbnails().set` com imagem 1080x1920 funciona em Short e vira a capa vertical dele.
 - No ar e fora da regra: Short "O ovo de Páscoa de verdade em GTA VI" (https://youtu.be/1myixrJNSQg), que abre com ovos coloridos. Entrou antes da pausa; trocar exige refazer e postar de novo.
 - Falta: auditar as capas publicadas antes de 28/12, refazer a abertura desses quatro Shorts e pôr a conferência no checklist.

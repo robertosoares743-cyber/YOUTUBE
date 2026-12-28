@@ -135,6 +135,25 @@ def _enviar(yt, arquivo, titulo, descricao, tags, status, categoria="27"):
     return r["id"]
 
 
+def _capa_do_short(ctx, yt, s, feito):
+    """Envia a capa vertical do Short e devolve a pendência, ou None. Ao retomar, não repete a que já entrou."""
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+    if feito.get("capa"):
+        return None
+    arq = ctx.pasta / s["capa"] if s.get("capa") else None
+    motivo = "arquivo da capa não encontrado"
+    if arq and arq.exists():
+        try:
+            yt.thumbnails().set(videoId=feito["id"], media_body=MediaFileUpload(str(arq), mimetype="image/jpeg")).execute()
+            feito["capa"] = True
+            return None
+        except HttpError as e:
+            motivo = e.reason
+    ctx.aviso(f"Publicador: capa do short {feito['n']} não foi aplicada ({motivo})")
+    return f"capa do short {feito['n']}: {motivo}"
+
+
 def _playlist(yt, nome):
     req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
     while req:
@@ -183,16 +202,20 @@ def executar(ctx, entrada):
             ctx.aviso(f"Publicador: {nome} não foi aplicado ({e.reason})")
     shorts = ctx.ler("09_shorts") or []
     for n, s in enumerate(entrada["shorts"], 1):
-        if any(x["n"] == n for x in shorts):
-            continue
-        st = dict(status)
-        if vaga:
-            horas = ctx.cfg["publicacao"]["horas_shorts"]
-            h, m = map(int, horas[(n - 1) % len(horas)].split(":"))
-            st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=1)).replace(hour=h, minute=m).astimezone(timezone.utc).isoformat()
-        sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts",
-                      descricao_short(ctx, s, meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo}, categoria)
-        shorts.append({"n": n, "id": sid, "link": f"https://youtu.be/{sid}"})
+        feito = next((x for x in shorts if x["n"] == n), None)
+        if not feito:
+            st = dict(status)
+            if vaga:
+                horas = ctx.cfg["publicacao"]["horas_shorts"]
+                h, m = map(int, horas[(n - 1) % len(horas)].split(":"))
+                st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=1)).replace(hour=h, minute=m).astimezone(timezone.utc).isoformat()
+            sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts",
+                          descricao_short(ctx, s, meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo}, categoria)
+            feito = {"n": n, "id": sid, "link": f"https://youtu.be/{sid}"}
+            shorts.append(feito)
+            ctx.salvar("09_shorts", shorts)
+        if falta := _capa_do_short(ctx, yt, s, feito):
+            pendente.append(falta)
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])
     if not itens:

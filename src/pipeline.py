@@ -132,6 +132,7 @@ def _checar(ctx, d):
                                            [v["texto"] or "" for v in anteriores]),
         "tecnico": gates.tecnico(ctx.cfg, longo, ff.volume_medio(ctx.pasta / "longo.mp4"), shorts,
                                  ctx.pasta / "thumbnail.png", titulo["texto_thumbnail"], d["09_metadados"]),
+        "capas": gates.capas_dos_shorts(ctx.pasta, d["08_shorts"]["shorts"], r),
     }
     ctx.salvar("10_gates", resultado)
     return resultado

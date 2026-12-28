@@ -41,7 +41,7 @@ def _trechos(r):
         yield f"bloco {n}", f"{b['narracao']} {b['mini_gancho']}", b["fatos"], b.get("visuais", [])
     yield "CTA", r["cta"], None, []
     for n, s in enumerate(r["shorts"], 1):
-        yield f"short {n}", f"{s['titulo']} {s['gancho']} {s['narracao']}", s["fatos"], s.get("visuais", [])
+        yield f"short {n}", f"{s['titulo']} {s.get('texto_capa', '')} {s.get('destaque_capa', '')} {s['gancho']} {s['narracao']}", s["fatos"], s.get("visuais", [])
 
 
 def fatos(r, dossie):
@@ -241,6 +241,21 @@ def tamanho(cfg, r, com_tela=True):
         erros.append(f"precisa de {cfg['shorts']['por_video']} shorts")
     if len(r["blocos"]) < 3 or com_tela and any(not b["visuais"] for b in r["blocos"]):
         erros.append("precisa de ao menos 3 blocos, todos com visuais")
+    return erros
+
+
+def capas_dos_shorts(pasta, shorts, roteiro):
+    """Todo Short sai com capa própria: sem ela, o YouTube alterna entre quadros do meio do vídeo (THUMBNAIL.md)."""
+    erros = []
+    for n, (s, r) in enumerate(zip(shorts, roteiro["shorts"]), 1):
+        if len(f"{r.get('texto_capa', '')} {r.get('destaque_capa', '')}".split()) > 4:
+            erros.append(f"short {n}: capa com mais de 4 palavras")
+        if not s.get("capa") or not (pasta / s["capa"]).exists():
+            erros.append(f"short {n} sem capa própria")
+            continue
+        with Image.open(pasta / s["capa"]) as im:
+            if im.size != (1080, 1920):
+                erros.append(f"short {n}: capa fora de 1080x1920")
     return erros
 
 

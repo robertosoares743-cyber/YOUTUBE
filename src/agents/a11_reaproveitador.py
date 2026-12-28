@@ -1,4 +1,5 @@
 """Agente 11: Shorts verticais e texto de carrossel."""
+from .. import animacao
 from . import a08_editor
 
 
@@ -6,7 +7,9 @@ def executar(ctx, entrada):
     r, saida = entrada["roteiro"], []
     for n, (s, voz) in enumerate(zip(r["shorts"], entrada["voz"]["shorts"]), 1):
         video = a08_editor.montar(ctx, f"short{n}", [{"visuais": s["visuais"]}], voz, entrada["combo"], entrada["dossie"], (1080, 1920))
-        saida.append({**video, "titulo": s["titulo"], "gancho": s["gancho"], "duracao": voz["duracao"]})
+        capa = f"short{n}_capa.jpg"
+        animacao.capa_vertical(ctx.pasta / capa, entrada["combo"]["paleta"], s.get("texto_capa", ""), s.get("destaque_capa", ""), str(ctx.pasta / video["fundo_capa"]))
+        saida.append({**video, "capa": capa, "titulo": s["titulo"], "gancho": s["gancho"], "duracao": voz["duracao"]})
     linhas = [f"# {entrada['titulo']['escolhido']}", "", f"**{r['tese']}**", ""]
     linhas += [f"{n}. **{b['titulo']}**: {b['mini_gancho']}" for n, b in enumerate(r["blocos"], 1)]
     linhas += ["", ctx.cfg["canal"]["aviso"]]
