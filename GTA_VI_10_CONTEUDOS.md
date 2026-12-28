@@ -8,6 +8,9 @@
 > nunca gameplay/guia/cutscene como produto, nunca música licenciada do rádio,
 > número só com fonte, boato só como tema de fact-check.
 
+> **Leva extra (Claude Code), 28/12/2026:** 10 Shorts novos publicados no Império em Jogo, fora dos temas dos 10 dias: As Tartarugas Ninja estão no esgoto de GTA VI, A Anitta está em GTA VI: veja como ouvir, O carro assassino de Stephen King está em GTA VI, Onde achar o Pé-Grande em GTA VI, GTA VI cabe no seu console? Faça a conta, O farol assombrado de GTA VI esconde um navio, Nade para longe e um cachorro salva você em GTA VI, Este hotel de GTA VI existe de verdade em Miami, O DeLorean não existe em GTA VI. O que há no lugar, GTA VI leva 80 horas para terminar.
+> Links em `BANCO_30_DIAS.md`, roteiro e fontes em `roteiros/20261228-1000/`.
+
 ## Dia 1 — GTA VI virou uma indústria: o lançamento em números
 
 > **Publicado (Claude Code):** 27/12/2026, 8h53 · longo https://youtu.be/w0B9xaywdwk · Shorts https://youtu.be/xWMbgRMbO1U, https://youtu.be/CUu5zCfbe30, https://youtu.be/Ql_RchAxgDA. É o vídeo "Como GTA 6 vendeu US$ 3,79 bilhões em um dia?", que já

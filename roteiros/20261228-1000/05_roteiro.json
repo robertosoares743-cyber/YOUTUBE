@@ -1,0 +1,1625 @@
+{
+ "tipo": "leva de Shorts",
+ "blocos": [],
+ "gancho": "",
+ "cta": "",
+ "shorts": [
+  {
+   "titulo": "A Anitta está em GTA VI: veja como ouvir",
+   "gancho": "A Anitta está em GTA VI, mas você não vai cruzar com ela na rua.",
+   "narracao": "Ela só aparece no rádio do carro, como a Doutora Nita. É um programa de conselhos sobre relacionamento, com o humor adulto da série. E em alguns trechos ela fala em português mesmo, no meio de Vice City. Para ouvir, entre num carro, segure a seta para a esquerda e escolha a rádio The Wipe. É uma rádio só de conversa, e o programa dela é um dos que passam ali. O Brasil aparece também na música. Tem Sepultura, Azymuth e Cristina Camargo nas outras rádios. Qual brasileiro ficou faltando nesse rádio?",
+   "fatos": [
+    "g_a1",
+    "g_a2",
+    "g_a3",
+    "g_a5",
+    "g_a6",
+    "g_a7"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Anitta no palco",
+     "trecho": "A Anitta está em GTA VI,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503",
+     "trecho": "Ela só aparece no rádio do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "microfone",
+     "trecho": "É um programa de conselhos sobre",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_09",
+     "trecho": "E em alguns trechos ela fala",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Como ouvir a Anitta",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "automobile",
+      "video-game",
+      "radio"
+     ],
+     "rotulos": [
+      "Entre num carro",
+      "Segure a seta esquerda",
+      "Escolha The Wipe"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_a5",
+      "g_a6"
+     ],
+     "broll": "",
+     "trecho": "Para ouvir, entre num carro, segure",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "rádio do carro",
+     "trecho": "É uma rádio só de conversa,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0769",
+     "trecho": "O Brasil aparece também na música.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0520",
+     "trecho": "Qual brasileiro ficou faltando nesse rádio?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Anitta no",
+   "destaque_capa": "GTA VI"
+  },
+  {
+   "titulo": "As Tartarugas Ninja estão no esgoto de GTA VI",
+   "gancho": "Quatro tartarugas e um rato dividem uma pizza no esgoto de GTA VI.",
+   "narracao": "Sim, são as Tartarugas Ninja, com o Mestre Splinter do lado. O lugar fica no norte do mapa: um esgoto ao sul do lago Tallaloko, perto da cidade de Millport. Mas tem hora certa. Vá depois das dez da noite, no relógio do jogo. De dia, sobram só as caixas de pizza vazias. Olhe de longe, com o binóculo ou a câmera. Se você chegar perto, o grupo vai embora. Depois, procure uma rachadura na parede do esgoto. Dali sai uma gosma verde. Quem viu o desenho sabe o que aquela gosma faz. Qual das quatro era a sua preferida?",
+   "fatos": [
+    "g_t1",
+    "g_t2",
+    "g_t3",
+    "g_t4",
+    "g_t5",
+    "g_t6"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "tartaruga",
+     "trecho": "Quatro tartarugas e um rato dividem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_05",
+     "trecho": "Sim, são as Tartarugas Ninja, com",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "of_s_tartarugas",
+     "unidade": "Arte do canal sobre o mapa oficial do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_t1"
+     ],
+     "broll": "",
+     "trecho": "O lugar fica no norte do",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1119",
+     "trecho": "Mas tem hora certa. Vá depois",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pizza",
+     "trecho": "De dia, sobram só as caixas",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Chegou perto, eles somem",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "turtle"
+     ],
+     "rotulos": [
+      "Olhe de longe"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_t6"
+     ],
+     "broll": "",
+     "trecho": "Olhe de longe, com o binóculo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "esgoto",
+     "trecho": "Depois, procure uma rachadura na parede",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_08",
+     "trecho": "Quem viu o desenho sabe o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "Qual das quatro era a sua",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Tartarugas no",
+   "destaque_capa": "GTA VI"
+  },
+  {
+   "titulo": "O farol assombrado de GTA VI esconde um navio",
+   "gancho": "Tem um farol assombrado em GTA VI, e ele guarda um navio fantasma.",
+   "narracao": "Ele fica na ponta norte da ilha Little Hardin, lá no nordeste do mapa. Vá de barco, e só de noite. No topo, dois faroleiros mortos há muito tempo ainda brigam. Na casa em ruínas ao lado, um diário cai da chaminé e conta como os dois perderam a cabeça. Agora vem a parte ruim: mergulhar a leste do farol. A neblina fecha, e o motor do barco apaga sozinho. Lá embaixo há um barco afundado, um esqueleto e a Faca Amaldiçoada. Pegou a faca? Suba o farol de novo e olhe o mar com o binóculo. O navio surge no horizonte e some na névoa. Você iria sem companhia?",
+   "fatos": [
+    "g_f1",
+    "g_f2",
+    "g_f3",
+    "g_f4",
+    "g_f5",
+    "g_f6",
+    "g_f7",
+    "g_f8"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "farol à noite",
+     "trecho": "Tem um farol assombrado em GTA",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "of_s_farol",
+     "unidade": "Arte do canal sobre o mapa oficial do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_f1"
+     ],
+     "broll": "",
+     "trecho": "Ele fica na ponta norte da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_02",
+     "trecho": "No topo, dois faroleiros mortos há",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "O diário dos faroleiros",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "open-book"
+     ],
+     "rotulos": [
+      "Cai da chaminé"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_f3"
+     ],
+     "broll": "",
+     "trecho": "Na casa em ruínas ao lado,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "naufrágio",
+     "trecho": "Agora vem a parte ruim: mergulhar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_07",
+     "trecho": "A neblina fecha, e o motor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_04",
+     "trecho": "Lá embaixo há um barco afundado,",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "A ordem do mistério",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "open-book",
+      "anchor",
+      "telescope"
+     ],
+     "rotulos": [
+      "Leia o diário",
+      "Ache a faca",
+      "Volte ao farol"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_f3",
+      "g_f6",
+      "g_f8"
+     ],
+     "broll": "",
+     "trecho": "Pegou a faca? Suba o farol",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "navio na névoa",
+     "trecho": "O navio surge no horizonte e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1207",
+     "trecho": "Você iria sem companhia?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "O farol",
+   "destaque_capa": "assombrado"
+  },
+  {
+   "titulo": "Onde achar o Pé-Grande em GTA VI",
+   "gancho": "Dá para encontrar o Pé-Grande logo no primeiro capítulo de GTA VI.",
+   "narracao": "Vá para a estrada a sudeste do lago Cottonmouth, logo ao sul de Hamlet. Key Lento fica do outro lado da água. Dirija devagar, de preferência à noite, e procure um cervo morto na beira da estrada. Aumente o som, porque o rosnado vem antes do bicho. Ouviu? Aperte os dois analógicos juntos. O modo Foco mostra de onde veio. Aí deixe o carro. Quem vai atrás dirigindo perde o rastro. No mato, há um boneco de madeira com chifres, amarrado numa árvore. Salve o jogo e chegue perto. O que vem depois é melhor você ver. Você teria coragem de ir a pé?",
+   "fatos": [
+    "g_p1",
+    "g_p2",
+    "g_p3",
+    "g_p4",
+    "g_p5",
+    "g_p6"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_03",
+     "trecho": "Dá para encontrar o Pé-Grande logo",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "of_s_pegrande",
+     "unidade": "Arte do canal sobre o mapa oficial do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_p1"
+     ],
+     "broll": "",
+     "trecho": "Vá para a estrada a sudeste",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Grassrivers_08",
+     "trecho": "Dirija devagar, de preferência à noite,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "mata na neblina",
+     "trecho": "Aumente o som, porque o rosnado",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Como seguir o Pé-Grande",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "headphone",
+      "video-game",
+      "paw-prints"
+     ],
+     "rotulos": [
+      "Ouça o rosnado",
+      "Aperte os dois analógicos",
+      "Siga a pé"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_p3",
+      "g_p4"
+     ],
+     "broll": "",
+     "trecho": "Ouviu? Aperte os dois analógicos juntos.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_04",
+     "trecho": "Aí deixe o carro. Quem vai",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "O sinal no meio do mato",
+     "texto": "Um boneco de madeira *com chifres*, amarrado numa árvore.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_p5"
+     ],
+     "broll": "",
+     "trecho": "No mato, há um boneco de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_05",
+     "trecho": "Salve o jogo e chegue perto.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Everglades",
+     "trecho": "Você teria coragem de ir a",
+     "foco": []
+    }
+   ],
+   "texto_capa": "O Pé-Grande",
+   "destaque_capa": "existe"
+  },
+  {
+   "titulo": "Nade para longe e um cachorro salva você em GTA VI",
+   "gancho": "Perdido no mar em GTA VI? Um cachorro vem buscar você de jet ski.",
+   "narracao": "O nome dele é Cool Dog, e ele chega de colete salva-vidas. Para chamar, leve um barco até o mar aberto. Gambit Bay, ao lado de Key Lento, já serve. Depois, pule e nade para longe. Fique longe de ilhas e de outros barcos. Uns cinco minutos depois, você ouve um latido. Suba e deixe que ele pilota. Se der certo, a viagem acaba numa ilha cheia de cachorros. Brinque com eles. Um dos cachorros mostra um dinheiro escondido, cerca de 1.200 dólares do jogo. Os fãs lembraram de Loosy, um cachorro de verdade que anda de jet ski na Flórida. Seu cachorro toparia o passeio?",
+   "fatos": [
+    "g_c1",
+    "g_c2",
+    "g_c3",
+    "g_c4",
+    "g_c5",
+    "g_c6",
+    "g_c7"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_05",
+     "trecho": "Perdido no mar em GTA VI?",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cachorro de colete",
+     "trecho": "O nome dele é Cool Dog,",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "of_s_cachorro",
+     "unidade": "Arte do canal sobre o mapa oficial do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_c7"
+     ],
+     "broll": "",
+     "trecho": "Para chamar, leve um barco até",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1550@0.1",
+     "trecho": "Fique longe de ilhas e de",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "O resgate",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "dog-face"
+     ],
+     "rotulos": [
+      "Cerca de 5 minutos"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_c1"
+     ],
+     "broll": "",
+     "trecho": "Uns cinco minutos depois, você ouve",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jet ski",
+     "trecho": "Suba e deixe que ele pilota.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Leonida_Keys_01",
+     "trecho": "Se der certo, a viagem acaba",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "dólares do jogo",
+     "texto": "1.200",
+     "unidade": "dólares do jogo",
+     "icones": [
+      "money-with-wings"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_c5"
+     ],
+     "broll": "",
+     "trecho": "Brinque com eles. Um dos cachorros",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cachorro nadando",
+     "trecho": "Os fãs lembraram de Loosy, um",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Mount_Kalaga_National_Park_06",
+     "trecho": "Seu cachorro toparia o passeio?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Cachorro",
+   "destaque_capa": "de jet ski"
+  },
+  {
+   "titulo": "O carro assassino de Stephen King está em GTA VI",
+   "gancho": "O carro assassino de Stephen King está escondido em GTA VI.",
+   "narracao": "Ele se chama Christine: um Plymouth Fury de 1958 que, no filme, se conserta sozinho. No livro é pior. O espírito do antigo dono mora no carro. No jogo, a cópia fica na fazenda de Butter Collins, no norte de Leonard County. Procure a garagem pequena, na frente da casa. Os faróis são vermelhos, e a placa entrega tudo. Está escrito P05 ESD. Leia o cinco como S e o zero como O. Dá possessed, possuído em inglês. Quem viu o filme reconhece na hora. Você deixaria esse carro na sua garagem?",
+   "fatos": [
+    "g_k1",
+    "g_k2",
+    "g_k3",
+    "g_k4",
+    "g_k5"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Christine",
+     "trecho": "O carro assassino de Stephen King",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Plymouth Fury",
+     "trecho": "Ele se chama Christine: um Plymouth",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Port_Gellhorn_01",
+     "trecho": "No livro é pior. O espírito",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "of_s_christine",
+     "unidade": "Arte do canal sobre o mapa oficial do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_k1"
+     ],
+     "broll": "",
+     "trecho": "No jogo, a cópia fica na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1222a",
+     "trecho": "Os faróis são vermelhos, e a",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "s_christine.jpg",
+     "unidade": "Arte do canal, sem imagens do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_k2"
+     ],
+     "broll": "",
+     "trecho": "Está escrito P05 ESD. Leia o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Plymouth Fury 2",
+     "trecho": "Quem viu o filme reconhece na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Ambrosia_04",
+     "trecho": "Você deixaria esse carro na sua",
+     "foco": []
+    }
+   ],
+   "texto_capa": "O carro",
+   "destaque_capa": "assassino"
+  },
+  {
+   "titulo": "O DeLorean não existe em GTA VI. O que há no lugar",
+   "gancho": "Pode parar de procurar: não existe DeLorean em GTA VI.",
+   "narracao": "O que a Rockstar escondeu foi uma piada. Um Blista prata, com a placa FLX PWRD. A placa brinca com o capacitor de fluxo, a peça que faz o carro do filme viajar no tempo. E se você acelerar até 88 milhas por hora, uns 142 quilômetros por hora? Nada. Nem um raio. O número, aliás, não tem ciência nenhuma. O filme escolheu 88 porque era fácil de lembrar. Onde está o carro? Numa mansão. Só que os relatos discordam sobre qual. Se você achou, conte em qual delas.",
+   "fatos": [
+    "g_l1",
+    "g_l2",
+    "g_l3",
+    "g_l4",
+    "g_l5",
+    "g_l6",
+    "g_kkmh"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "DeLorean 2",
+     "trecho": "Pode parar de procurar: não existe",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "s_futuro.jpg",
+     "unidade": "Arte do canal, sem imagens do jogo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_l2"
+     ],
+     "broll": "",
+     "trecho": "O que a Rockstar escondeu foi",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "A placa FLX PWRD",
+     "texto": "Movido a *fluxo*: a piada com o capacitor de fluxo do filme.",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_l2",
+      "g_l6"
+     ],
+     "broll": "",
+     "trecho": "A placa brinca com o capacitor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0777",
+     "trecho": "E se você acelerar até 88",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0752",
+     "trecho": "Nada. Nem um raio.",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "milhas por hora",
+     "texto": "88",
+     "unidade": "milhas por hora, cerca de 142 km/h",
+     "icones": [
+      "calendar"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_l3",
+      "g_l5"
+     ],
+     "broll": "painel antigo",
+     "trecho": "O número, aliás, não tem ciência",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_02",
+     "trecho": "Onde está o carro? Numa mansão.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_26",
+     "trecho": "Se você achou, conte em qual",
+     "foco": []
+    }
+   ],
+   "texto_capa": "DeLorean em",
+   "destaque_capa": "GTA VI?"
+  },
+  {
+   "titulo": "GTA VI cabe no seu console? Faça a conta",
+   "gancho": "GTA VI pode ocupar até 212 GB do seu console.",
+   "narracao": "E o console nunca tem o espaço todo da caixa, porque o sistema usa uma parte. No primeiro PlayStation 5, o jogo leva 32 por cento do espaço livre. No Xbox Series S de 512, 58 por cento. Ou seja: no Series S, mais da metade é de um jogo só. E isso com o console vazio, sem nenhum outro jogo instalado. Baixar também demora. Com internet de 100 mega, são quase cinco horas sem parar. Então libere espaço antes e deixe baixando de noite. Qual jogo você apagaria primeiro?",
+   "fatos": [
+    "g_e1",
+    "g_e2",
+    "g_e3",
+    "g_kps5",
+    "g_kxs",
+    "g_knet"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "PlayStation 5",
+     "trecho": "GTA VI pode ocupar até 212",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0528",
+     "trecho": "E o console nunca tem o",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Quanto GTA VI ocupa",
+     "texto": "",
+     "unidade": "% do espaço livre para jogos",
+     "icones": [],
+     "rotulos": [
+      "PlayStation 5",
+      "Xbox Series S, 512 GB"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        32,
+        58
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "g_kps5",
+      "g_kxs"
+     ],
+     "broll": "",
+     "trecho": "No primeiro PlayStation 5, o jogo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0986",
+     "trecho": "Ou seja: no Series S, mais",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "controle na mesa",
+     "trecho": "E isso com o console vazio,",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "para baixar tudo",
+     "texto": "4,7 h",
+     "unidade": "com internet de 100 mega",
+     "icones": [
+      "calendar"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_knet"
+     ],
+     "broll": "cabo de rede",
+     "trecho": "Baixar também demora. Com internet de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "PS5 de lado",
+     "trecho": "Então libere espaço antes e deixe",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jogando",
+     "trecho": "Qual jogo você apagaria primeiro?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "212 GB:",
+   "destaque_capa": "cabe?"
+  },
+  {
+   "titulo": "GTA VI leva 80 horas para terminar",
+   "gancho": "Terminar GTA VI leva cerca de 80 horas.",
+   "narracao": "O número é de Rob Nelson, um dos chefes da Rockstar North. Foi numa partida dele, com a história toda e uma parte do que é opcional. É muito mais do que antes. A história de GTA V pedia umas 30 horas, e a de Red Dead Redemption 2, até 60. Agora coloque isso na sua rotina. Com duas horas por noite, são 40 dias seguidos, sem falhar nenhum. E para fazer cem por cento? Os relatos falam em cerca de 200 horas. No mesmo ritmo, dá 100 dias. Você só acaba em abril. Com quantas horas você está?",
+   "fatos": [
+    "g_h1",
+    "g_h2",
+    "g_h3",
+    "g_k40",
+    "g_k100"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1569a",
+     "trecho": "Terminar GTA VI leva cerca de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0503",
+     "trecho": "O número é de Rob Nelson,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "relógio",
+     "trecho": "Foi numa partida dele, com a",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Horas para terminar",
+     "texto": "",
+     "unidade": "horas, valores aproximados",
+     "icones": [],
+     "rotulos": [
+      "GTA V",
+      "Red Dead Redemption 2",
+      "GTA VI"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        30,
+        60,
+        80
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "g_h1",
+      "g_h2"
+     ],
+     "broll": "",
+     "trecho": "É muito mais do que antes.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "jogando",
+     "trecho": "Agora coloque isso na sua rotina.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1127",
+     "trecho": "Com duas horas por noite, são",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol1111",
+     "trecho": "E para fazer cem por cento?",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "jogando 2 horas por dia",
+     "texto": "100 dias",
+     "unidade": "jogando 2 horas por dia",
+     "icones": [
+      "calendar"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_k100"
+     ],
+     "broll": "",
+     "trecho": "No mesmo ritmo, dá 100 dias.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/ol0512",
+     "trecho": "Com quantas horas você está?",
+     "foco": []
+    }
+   ],
+   "texto_capa": "80 horas",
+   "destaque_capa": "de jogo"
+  },
+  {
+   "titulo": "Este hotel de GTA VI existe de verdade em Miami",
+   "gancho": "Este hotel é de verdade, e você passa por ele em GTA VI.",
+   "narracao": "É o Colony, na praia de Miami. No jogo, ele ganhou outro nome: Cortez. E não é a primeira vez. No Vice City de 2002, a Rockstar tirou uma letra e deixou Colon Hotel. Os vizinhos também mudaram. O Victor virou Dixon, e o Breakwater virou Boardwalk. Agora, a parte triste. O prédio da Lucia lembra o Belmar, que ficava em Miami. Ele foi demolido em 2022, e o terreno segue vazio. Hoje, só dá para visitar dentro do jogo. Que lugar do Brasil merecia estar em GTA?",
+   "fatos": [
+    "g_m1",
+    "g_m2",
+    "g_m3",
+    "g_m4",
+    "g_m5"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Colony Hotel",
+     "trecho": "Este hotel é de verdade, e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Colony Hotel 2",
+     "trecho": "É o Colony, na praia de",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "Um hotel, três nomes",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Miami",
+      "2002",
+      "2026"
+     ],
+     "series": [],
+     "eventos": [
+      "Colony Hotel",
+      "Colon Hotel, em Vice City",
+      "Cortez, em GTA VI"
+     ],
+     "fatos": [
+      "g_m1",
+      "g_m2"
+     ],
+     "broll": "",
+     "trecho": "E não é a primeira vez.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/jogo/on0180b",
+     "trecho": "Os vizinhos também mudaram. O Victor",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Miami de cima",
+     "trecho": "Agora, a parte triste. O prédio",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "quebra",
+     "titulo": "O Belmar, em Miami",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "building-construction"
+     ],
+     "rotulos": [
+      "Demolido em 2022"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "g_m4",
+      "g_m5"
+     ],
+     "broll": "",
+     "trecho": "Ele foi demolido em 2022, e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "oficial:gta6/cap/Vice_City_03",
+     "trecho": "Hoje, só dá para visitar dentro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "South Beach",
+     "trecho": "Que lugar do Brasil merecia estar",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Este hotel",
+   "destaque_capa": "existe"
+  }
+ ],
+ "revisao": {
+  "assinatura": "11015d7ce7530a3b",
+  "por": "leitura do Claude na sessão, Short a Short, contra os fatos do dossiê",
+  "correcoes": []
+ }
+}

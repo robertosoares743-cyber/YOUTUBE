@@ -1,0 +1,786 @@
+{
+ "empresa": "GTA VI",
+ "resumo": "Dez Shorts novos de GTA VI: segredos com lugar, Brasil no jogo e contas para quem joga.",
+ "fatos": [
+  {
+   "id": "g_a1",
+   "texto": "Anitta participa só da programação de áudio de GTA VI, sem ponto no mapa.",
+   "trecho": "A participação acontece na programação de áudio, sem uma missão ou ponto específico para encontrar a artista pelo mapa",
+   "fonte": "Game Overdrive, 19/11/2026",
+   "url": "https://gameoverdrive.com.br/como-encontrar-anitta-gta-6-ouvir-podcast-dra-nita/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_a2",
+   "texto": "O programa Ask Dr. Nita fala de sexo e relacionamentos.",
+   "trecho": "programa de conversas sobre sexo e relacionamentos",
+   "fonte": "Game Overdrive, 19/11/2026",
+   "url": "https://gameoverdrive.com.br/como-encontrar-anitta-gta-6-ouvir-podcast-dra-nita/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_a3",
+   "texto": "Em alguns trechos, Anitta fala em português.",
+   "trecho": "Em alguns trechos, a cantora fala em português",
+   "fonte": "Game Overdrive, 19/11/2026",
+   "url": "https://gameoverdrive.com.br/como-encontrar-anitta-gta-6-ouvir-podcast-dra-nita/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_a5",
+   "texto": "Para ouvir, é preciso entrar num carro e segurar a esquerda do direcional.",
+   "trecho": "Entre em um carro e mantenha pressionado o lado esquerdo do direcional",
+   "fonte": "Game Overdrive, 19/11/2026",
+   "url": "https://gameoverdrive.com.br/como-encontrar-anitta-gta-6-ouvir-podcast-dra-nita/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_a6",
+   "texto": "A The Wipe é uma emissora de conversas.",
+   "trecho": "A The Wipe é uma emissora de conversas, e o Ask Dr. Nita é uma das atrações da programação",
+   "fonte": "Game Overdrive, 19/11/2026",
+   "url": "https://gameoverdrive.com.br/como-encontrar-anitta-gta-6-ouvir-podcast-dra-nita/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_a7",
+   "texto": "Sepultura, Azymuth e Cristina Camargo estão nas rádios do jogo.",
+   "trecho": "Sepultura, Azymuth e Cristina Camargo nas rádios",
+   "fonte": "Game Overdrive, 18/11/2026",
+   "url": "https://gameoverdrive.com.br/gta-6-referencias-brasil/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t1",
+   "texto": "As Tartarugas Ninja estão no esgoto de East Lummox County, ao sul do lago Tallaloko.",
+   "trecho": "The Teenage Mutant Ninja Turtles Easter egg is in the East Lummox County sewers, just south of Lake Tallaloko",
+   "fonte": "Vice, 2026",
+   "url": "https://www.vice.com/en/article/gta-6-tmnt-easter-egg-location/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t2",
+   "texto": "O melhor é ir depois das 10 da noite, na hora do jogo.",
+   "trecho": "we recommend going after 10 PM in-game to see the turtles and Splinter",
+   "fonte": "Vice, 2026",
+   "url": "https://www.vice.com/en/article/gta-6-tmnt-easter-egg-location/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    10.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t3",
+   "texto": "São quatro tartarugas e um rato dividindo uma pizza.",
+   "trecho": "four turtles and a rat sharing a late-night pizza",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-teenage-mutant-ninja-turtles-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t4",
+   "texto": "De dia, só ficam duas caixas de pizza vazias.",
+   "trecho": "During the day, you'll only find a couple of empty pizza box",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-teenage-mutant-ninja-turtles-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t5",
+   "texto": "Há uma rachadura na parede do esgoto com gosma verde.",
+   "trecho": "you'll see a crack in the sewer wall with green ooze",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-teenage-mutant-ninja-turtles-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_t6",
+   "texto": "Para observar, é melhor manter distância.",
+   "trecho": "keep some distance and use your camera to zoom in",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-teenage-mutant-ninja-turtles-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f1",
+   "texto": "O farol fica na ponta norte da ilha Little Hardin, em Leonard County.",
+   "trecho": "The haunted lighthouse is at the northern tip of Little Hardin Island in Leonard County",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f2",
+   "texto": "Dois faroleiros fantasmas brigam no topo do farol.",
+   "trecho": "you'll see two ghostly lighthouse keepers fighting and shoving each other",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f3",
+   "texto": "Um diário azul cai da chaminé da casa em ruínas.",
+   "trecho": "a blue journal drops out of the chimney",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f4",
+   "texto": "Perto do lugar, fica tudo coberto de neblina, e o motor do barco desliga.",
+   "trecho": "If you're in a boat, it'll suddenly shut off and won't start again",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f5",
+   "texto": "No fundo há um barco de madeira afundado com um esqueleto dentro.",
+   "trecho": "You'll find a sunken wooden boat with a skeleton inside",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f6",
+   "texto": "A Faca Amaldiçoada fica com o esqueleto.",
+   "trecho": "Take a close look at the skeleton and grab the Cursed Knife",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f7",
+   "texto": "O navio fantasma aparece e some.",
+   "trecho": "You'll see the Ghost Ship. Get a good look before it fades away",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-lighthouse-ghost-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_f8",
+   "texto": "No farol, o binóculo mostra o navio antes que ele suma na neblina.",
+   "trecho": "you can spot the ghost ship in the ocean before it disappears into the fog",
+   "fonte": "PowerPyx, 2026",
+   "url": "https://www.powerpyx.com/gta-6-ghost-ship-easter-egg-walkthrough/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p1",
+   "texto": "A estrada fica no lado sudeste do lago Cottonmouth, logo ao sul de Hamlet.",
+   "trecho": "side of Cottonmouth Lake, just south of Hamlet and across the water from Key Lento",
+   "fonte": "Neon Lights Media, 2026",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-bigfoot-skunk-ape-location",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p2",
+   "texto": "O melhor é dirigir devagar, de noite, e procurar um cervo morto na beira da estrada.",
+   "trecho": "Drive it slowly, ideally at night, and look for a dead deer on the roadside",
+   "fonte": "Neon Lights Media, 2026",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-bigfoot-skunk-ape-location",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p3",
+   "texto": "O bicho rosna antes de aparecer.",
+   "trecho": "The Skunk Ape growls before you ever see it",
+   "fonte": "Neon Lights Media, 2026",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-bigfoot-skunk-ape-location",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p4",
+   "texto": "Os dois analógicos ligam o modo Foco, que aponta para o barulho.",
+   "trecho": "for Focus mode, which points you at the noise",
+   "fonte": "Neon Lights Media, 2026",
+   "url": "https://www.neonlightsmedia.com/blog/gta-6-bigfoot-skunk-ape-location",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p5",
+   "texto": "Um boneco de madeira com chifres fica amarrado numa árvore.",
+   "trecho": "a human-shaped figure with antlers, tied to a tree",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-bigfoot-location-how-to-find-the-skunk-ape",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_p6",
+   "texto": "Dá para achar desde o começo do Capítulo 1.",
+   "trecho": "available early in Chapter 1",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/gta-6/articles/gta-6-bigfoot-location-how-to-find-the-skunk-ape",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    1.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c1",
+   "texto": "O cachorro aparece depois de uns cinco minutos na água.",
+   "trecho": "After around five minutes, you should hear barking in the distance",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c2",
+   "texto": "É preciso ficar longe de outros barcos e ilhas.",
+   "trecho": "Make sure you're far from other boats and islands",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c3",
+   "texto": "Ele chega de jet ski, com colete salva-vidas.",
+   "trecho": "jacket shows up on a jet ski to rescue you",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c4",
+   "texto": "A ilha é cheia de cachorros.",
+   "trecho": "A whole pack of dogs lives there",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c5",
+   "texto": "Um dos cachorros leva a um dinheiro escondido de cerca de US$ 1.200 do jogo.",
+   "trecho": "one of the dogs will lead you to some hidden cash worth around $1,200",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    1200.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c6",
+   "texto": "Cool Dog lembra Loosy, um cachorro real que anda de jet ski em Fort Lauderdale, na Flórida.",
+   "trecho": "a real-life dog who rides jet skis around Fort Lauderdale",
+   "fonte": "Dexerto, 2026",
+   "url": "https://www.dexerto.com/wikis/gta-6/easter-eggs/jet-ski-dog/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_c7",
+   "texto": "Ele já apareceu em Gambit Bay.",
+   "trecho": "The dog has shown up as close as Gambit Bay",
+   "fonte": "NoobFeed, 2026",
+   "url": "https://www.noobfeed.com/articles/gta-6-jet-ski-dog-easter-egg",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_k1",
+   "texto": "O carro fica na fazenda de Butter Collins, no norte de Leonard County, numa garagem pequena.",
+   "trecho": "At Butter Collins’ farmhouse in North Leonard County, check the small garage across from the house",
+   "fonte": "Zero1, 01/12/2026",
+   "url": "https://zero1.gg/features/7-cars-to-look-for-while-exploring-leonida",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_k2",
+   "texto": "A placa P05 ESD lembra possessed, possuído em inglês, e os faróis são vermelhos.",
+   "trecho": "The red headlights and P05 ESD license plate, which spells out “possessed,” are references to Christine",
+   "fonte": "Zero1, 01/12/2026",
+   "url": "https://zero1.gg/features/7-cars-to-look-for-while-exploring-leonida",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_k3",
+   "texto": "Christine é um Plymouth Fury de 1958, do livro de Stephen King e do filme de 1983.",
+   "trecho": "the supernatural 1958 Plymouth Fury from Stephen King’s horror novel and John Carpenter’s 1983 film adaptation",
+   "fonte": "Zero1, 01/12/2026",
+   "url": "https://zero1.gg/features/7-cars-to-look-for-while-exploring-leonida",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    1958.0,
+    1983.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_k4",
+   "texto": "No filme, Christine se conserta sozinha.",
+   "trecho": "Arnie returns to the garage alone and witnesses Christine repairing herself",
+   "fonte": "Wikipédia, Christine",
+   "url": "https://en.wikipedia.org/wiki/Christine_(1983_film)",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_k5",
+   "texto": "No livro, o carro é possuído pelo espírito do antigo dono.",
+   "trecho": "made it clear that the car was possessed by the evil spirit of its previous owner",
+   "fonte": "Wikipédia, Christine",
+   "url": "https://en.wikipedia.org/wiki/Christine_(1983_film)",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l1",
+   "texto": "Não existe DeLorean em GTA VI.",
+   "trecho": "There’s no DeLorean in GTA 6",
+   "fonte": "Duuro, 09/12/2026",
+   "url": "https://duuro.net/blog/gta-6-movie-cars",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l2",
+   "texto": "A homenagem é um Blista prata com a placa FLX PWRD.",
+   "trecho": "is a silver Dinka Blista with the plate FLX PWRD, a wink at the flux capacitor",
+   "fonte": "Duuro, 09/12/2026",
+   "url": "https://duuro.net/blog/gta-6-movie-cars",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l3",
+   "texto": "Chegar a 88 milhas por hora não faz nada.",
+   "trecho": "Hitting 88 mph does nothing",
+   "fonte": "Duuro, 09/12/2026",
+   "url": "https://duuro.net/blog/gta-6-movie-cars",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    88.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l4",
+   "texto": "Os relatos discordam sobre a mansão em que ele aparece.",
+   "trecho": "Reports disagree on which mansion it’s at",
+   "fonte": "Duuro, 09/12/2026",
+   "url": "https://duuro.net/blog/gta-6-movie-cars",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l5",
+   "texto": "A velocidade da viagem no tempo foi escolhida por ser fácil de lembrar.",
+   "trecho": "was chosen as the time travel speed because it was easy to remember",
+   "fonte": "Wikipédia, a máquina do tempo",
+   "url": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_l6",
+   "texto": "O capacitor de fluxo é a peça que faz o carro viajar no tempo.",
+   "trecho": "a component that allows the car to travel to the past or future",
+   "fonte": "Wikipédia, a máquina do tempo",
+   "url": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_e1",
+   "texto": "GTA VI ocupa até 212 GB, segundo a Rockstar.",
+   "trecho": "Rockstar Games has confirmed the max file size as 212GB",
+   "fonte": "GamesRadar, 2026",
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-gb-size/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    212.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_e2",
+   "texto": "O console original da Sony tem 667 GB livres para jogos.",
+   "trecho": "825 GB of built-in solid-state storage , of which 667 GB is available to the user for game installation",
+   "fonte": "Wikipédia, PlayStation 5",
+   "url": "https://en.wikipedia.org/wiki/PlayStation_5",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    667.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_e3",
+   "texto": "O Xbox Series S de 512 GB tem 364 GB livres.",
+   "trecho": "The Series S includes a 512 GB SSD (364 GB available)",
+   "fonte": "Wikipédia, Xbox Series X e S",
+   "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    512.0,
+    364.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_h1",
+   "texto": "Rob Nelson, um dos chefes da Rockstar North, levou cerca de 80 horas numa partida recente.",
+   "trecho": "According to Rockstar North co-studio head Rob Nelson, one of his recent playthroughs of Grand Theft Auto VI lasted around 80 hours and included the entire campaign alongside some optional content",
+   "fonte": "Vice, 27/08/2026",
+   "url": "https://www.vice.com/en/article/gta-6-how-long-to-complete-80-hours/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    80.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_h2",
+   "texto": "A história de GTA V leva cerca de 30 horas, e a de Red Dead Redemption 2, até 60.",
+   "trecho": "story takes around 30 hours to beat, while Red Dead Redemption 2 can take up to 60 hours",
+   "fonte": "TechRadar, 2026",
+   "url": "https://techradar.com/gaming/gta-6-will-be-a-massive-game-and-rockstars-longest-yet-as-the-studio-confirms-it-can-take-up-to-80-hours-to-beat",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    30.0,
+    2.0,
+    60.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_h3",
+   "texto": "Fazer 100% do jogo pode levar cerca de 200 horas, segundo relatos.",
+   "trecho": "completing 100% of the game could take you approximately 200 hours",
+   "fonte": "Beebom, 2026",
+   "url": "https://beebom.com/how-long-to-beat-gta-6/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    100.0,
+    200.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_m1",
+   "texto": "O Colony Hotel, em Miami, virou Cortez em GTA VI.",
+   "trecho": "One of the more memorable structures is the historic Colony Hotel, renamed \"Cortez,\"",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/articles/gta-6/how-gta-6-s-leonida-compares-to-real-life-florida-locations",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_m2",
+   "texto": "No Vice City de 2002, ele se chamava Colon Hotel.",
+   "trecho": "In the 2002 classic, GTA Vice City, the Colony Hotel went by a more crude rebrand, titled the \"Colon Hotel\"",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/articles/gta-6/how-gta-6-s-leonida-compares-to-real-life-florida-locations",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    2002.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_m3",
+   "texto": "O Hotel Victor virou Dixon, e o Breakwater virou Boardwalk.",
+   "trecho": "renamed them to their fictitious counterparts, the Hotel Dixon and the Hotel Boardwalk, respectively",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/articles/gta-6/how-gta-6-s-leonida-compares-to-real-life-florida-locations",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_m4",
+   "texto": "O prédio da Lucia lembra o Belmar, demolido em 2022.",
+   "trecho": "The real property in Miami was demolished in 2022",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/articles/gta-6/how-gta-6-s-leonida-compares-to-real-life-florida-locations",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [
+    2022.0
+   ],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_m5",
+   "texto": "O terreno do Belmar está vazio há anos.",
+   "trecho": "it's been sitting as an empty lot for the past several years",
+   "fonte": "GTABase, 2026",
+   "url": "https://www.gtabase.com/articles/gta-6/how-gta-6-s-leonida-compares-to-real-life-florida-locations",
+   "tipo": "noticia",
+   "acusacao": false,
+   "valores": [],
+   "verificado": true,
+   "metodo": "trecho conferido na página"
+  },
+  {
+   "id": "g_kps5",
+   "texto": "No PlayStation 5 original, 212 de 667 GB são 32%.",
+   "trecho": "",
+   "valores": [
+    32
+   ],
+   "fonte": "Conta do canal: 212 dividido por 667",
+   "url": "https://en.wikipedia.org/wiki/PlayStation_5",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  },
+  {
+   "id": "g_kxs",
+   "texto": "No Xbox Series S, 212 de 364 GB são 58%.",
+   "trecho": "",
+   "valores": [
+    58
+   ],
+   "fonte": "Conta do canal: 212 dividido por 364",
+   "url": "https://en.wikipedia.org/wiki/Xbox_Series_X_and_Series_S",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  },
+  {
+   "id": "g_knet",
+   "texto": "A 100 mega, 212 GB levam cerca de 4,7 horas para baixar.",
+   "trecho": "",
+   "valores": [
+    100,
+    4.7,
+    5
+   ],
+   "fonte": "Conta do canal: 212 GB vezes 8, dividido por 100 megabits por segundo",
+   "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-gb-size/",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  },
+  {
+   "id": "g_k40",
+   "texto": "80 horas, a 2 horas por dia, são 40 dias.",
+   "trecho": "",
+   "valores": [
+    2,
+    40
+   ],
+   "fonte": "Conta do canal: 80 dividido por 2",
+   "url": "https://www.vice.com/en/article/gta-6-how-long-to-complete-80-hours/",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  },
+  {
+   "id": "g_k100",
+   "texto": "200 horas, a 2 horas por dia, são 100 dias.",
+   "trecho": "",
+   "valores": [
+    2,
+    100
+   ],
+   "fonte": "Conta do canal: 200 dividido por 2",
+   "url": "https://beebom.com/how-long-to-beat-gta-6/",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  },
+  {
+   "id": "g_kkmh",
+   "texto": "88 milhas por hora são cerca de 142 km/h.",
+   "trecho": "",
+   "valores": [
+    142
+   ],
+   "fonte": "Conta do canal: 88 vezes 1,609",
+   "url": "https://en.wikipedia.org/wiki/DeLorean_time_machine",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conta com fatos do dossiê"
+  }
+ ],
+ "descartados": []
+}
