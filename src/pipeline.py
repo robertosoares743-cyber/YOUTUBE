@@ -47,10 +47,24 @@ def apelido(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
-def contexto(dry_run=True, video_id=None):
+def contexto(dry_run=True, video_id=None, conta=None):
+    """O ciclo de um canal. Com `conta`, usa o nome e a marca dela, e o projeto guarda de quem é."""
     cfg = carregar()
-    return Contexto(cfg=cfg, db=Banco(RAIZ / "data" / "imperio.db"),
-                    video_id=video_id or datetime.now().strftime("%Y%m%d-%H%M"), dry_run=dry_run)
+    ctx = Contexto(cfg=cfg, db=Banco(RAIZ / "data" / "imperio.db"),
+                   video_id=video_id or datetime.now().strftime("%Y%m%d-%H%M"), dry_run=dry_run, raiz=RAIZ)
+    guardada = RAIZ / "output" / ctx.video_id / "conta.json"
+    dona = json.loads(guardada.read_text(encoding="utf-8"))["conta"] if guardada.exists() else None
+    if conta and dona and conta != dona:
+        raise ErroModulo(f"o projeto {ctx.video_id} é da conta {dona}, não da {conta}")
+    if conta and not dona:
+        if conta not in cfg.get("contas", {}):
+            raise ErroModulo(f"conta desconhecida: {conta}. Cadastre em \"contas\", no config.yaml")
+        ctx.salvar("conta", {"conta": conta})
+    ctx.conta = conta or dona
+    if ctx.conta:
+        cfg["canal"] = {**cfg["canal"], **cfg["contas"][ctx.conta]}
+    os.environ["CANAL_MARCA"] = cfg["canal"].get("marca", "imperio")
+    return ctx
 
 
 def _etapa(ctx, feitos, nome, fn):

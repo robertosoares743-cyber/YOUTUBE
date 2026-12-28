@@ -759,3 +759,25 @@ def test_descricao_junta_as_contas_do_canal_e_limpa_o_autor():
     foto = {"obra": 'Foto "x"', "licenca": "CC BY 3.0", "url": "https://commons.wikimedia.org/?curid=7",
             "autor": "No machine-readable author provided. Averette assumed (based on copyright claims)."}
     assert a09_publicador._agrupados([foto])[1].endswith(": Averette 7")
+
+
+def test_cada_conta_tem_nome_e_marca_proprios(tmp_path, monkeypatch):
+    from src import marca, pipeline
+    monkeypatch.setenv("CANAL_MARCA", "imperio")
+    monkeypatch.setattr(pipeline, "RAIZ", tmp_path)
+    monkeypatch.setattr(pipeline, "Banco", lambda c: None)
+    padrao = pipeline.contexto(True, "a")
+    assert padrao.conta is None and padrao.cfg["canal"]["nome"] == "Império em Jogo" and marca.atual() is marca.MARCAS["imperio"]
+    pixel = pipeline.contexto(True, "b", conta="roberto")
+    assert pixel.cfg["canal"]["nome"] == "Pixel Aceso" and pixel.cfg["canal"]["aviso"] and marca.atual() is marca.MARCAS["pixel"]
+    pipeline.contexto(True, "a")
+    assert marca.atual() is marca.MARCAS["imperio"]
+    assert pipeline.contexto(True, "b").conta == "roberto"  # o projeto lembra de quem é
+    with pytest.raises(ErroModulo):
+        pipeline.contexto(True, "c", conta="ninguem")
+
+
+def test_toda_marca_se_desenha_com_letras_proprias():
+    from src import marca
+    for m in marca.MARCAS.values():
+        assert "<" in m["simbolo"]() and all(marca.palavra(*m[k])[1] > 0 for k in ("nome", "sub"))

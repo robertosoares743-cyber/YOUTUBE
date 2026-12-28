@@ -14,6 +14,7 @@ class Contexto:
     dry_run: bool = True
     raiz: Path = RAIZ
     avisos: list = field(default_factory=list)
+    conta: str | None = None  # outro canal, com login em secrets/<conta>/ e marca em config.yaml
 
     @property
     def pasta(self):

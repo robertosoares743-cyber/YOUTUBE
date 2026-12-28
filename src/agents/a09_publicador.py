@@ -157,7 +157,7 @@ def executar(ctx, entrada):
     anteriores = len([v for v in ctx.db.enviados() if v["id"] != ctx.video_id])
     status, vaga = privacidade(ctx, anteriores)
     fixo = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]}
-    yt = youtube.canal()
+    yt = youtube.canal(ctx.conta) if ctx.conta else youtube.canal()  # vídeo de um canal nunca sai pelo login de outro
     if not vid:
         vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo}, categoria)
         ctx.db.salvar_video(ctx.video_id, youtube_id=vid, publicado=vaga or agora(), status="enviado")

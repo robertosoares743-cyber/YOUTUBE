@@ -4,6 +4,10 @@ canal:
   regiao: BR
   fuso: America/Sao_Paulo
   aviso: "Conteúdo educativo, não é recomendação de investimento."
+  marca: imperio
+
+contas:                       # outros canais do dono: login em secrets/<conta>/, e só o que muda em relação a "canal"
+  roberto: {nome: "Pixel Aceso", marca: pixel}
 
 video:
   duracao_min_s: 600

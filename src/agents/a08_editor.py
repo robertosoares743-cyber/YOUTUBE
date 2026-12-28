@@ -273,7 +273,7 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
     if v["tipo"] == "foto":
         for nome in nossas:
             if f"canal:{nome}" not in usadas[-LONGE:] and (arq := cenas_proprias.arquivo(nome, vertical)):
-                return {"arquivo": arq, "obra": "Animação", "autor": "Império em Jogo", "licenca": "própria", "url": f"canal:{nome}"}
+                return {"arquivo": arq, "obra": "Animação", "autor": "arte do próprio canal", "licenca": "própria", "url": f"canal:{nome}"}
     if v["tipo"] in ("foto", "numero"):
         for t in termos:
             filme = broll(ctx, t, vertical, pasta / f"b{n:03d}.mp4")

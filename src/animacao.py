@@ -271,13 +271,13 @@ def _logo_medido(arq, w, h):
 
 
 @lru_cache(None)
-def _marca(nome, tinta_=""):
-    """Símbolo ("coroa") ou palavra da marca, já como imagem nítida e reutilizável."""
-    if nome == "coroa":
-        x, y, larg, alt = marca.COROA
-        corpo, k = marca.coroa(), 1.4
+def _marca(nome, tinta_="", vao=16):
+    """Símbolo de uma marca (a chave dela em marca.MARCAS) ou palavra, já como imagem nítida e reutilizável."""
+    if nome in marca.MARCAS:
+        x, y, larg, alt = marca.MARCAS[nome]["caixa"]
+        corpo, k = marca.MARCAS[nome]["simbolo"](), 1.4
     else:
-        corpo, larg = marca.palavra(nome, tinta_, 16 if nome == "IMPÉRIO" else 58)
+        corpo, larg = marca.palavra(nome, tinta_, vao)
         x, y, alt, k = 0, -40, 142, 2.6
     s = skia.Surface(round(larg * k), round(alt * k))
     c = s.getCanvas()
@@ -287,6 +287,10 @@ def _marca(nome, tinta_=""):
     dom.setContainerSize(skia.Size(larg, alt))
     dom.render(c)
     return s.makeImageSnapshot()
+
+
+def _simbolo():
+    return _marca(next(k for k, m in marca.MARCAS.items() if m is marca.atual()))
 
 
 CINZA = skia.ColorFilters.Matrix([.25, .45, .1, 0, 0, .25, .45, .1, 0, 0, .25, .45, .1, 0, 0, 0, 0, 0, 1, 0])
@@ -917,24 +921,23 @@ class Palco:
                 self.c.drawString(p, x0 + 65 * u + x, y, f, tinta("#16181d", e))
 
     def abertura(self, v, t, d):
-        """Entrada do canal: a cidade sobe, a coroa pousa e entram o nome e o título do episódio."""
-        c, u, w, h = self.c, self.u, self.w, self.h
+        """Entrada do canal: a cidade sobe, o símbolo pousa e entram o nome e o título do episódio."""
+        c, u, w, h, m = self.c, self.u, self.w, self.h, marca.atual()
         c.drawRect(skia.Rect.MakeLTRB(-w, -h, 2 * w, 2 * h), skia.Paint(Shader=skia.GradientShader.MakeLinear(
-            [(0, 0), (w, h)], [cor(x).toColor() for x in ("#12062e", "#5a1f9c", "#12062e")])))
+            [(0, 0), (w, h)], [cor(x).toColor() for x in m["fundo"]])))
         self.luz(self.cx, h * .42, 900 * u * (1 + .04 * math.sin(t * 2)), .8 * prog(t, 0, .6))
         for x in range(-6, 24):
             c.drawLine(x * 120 * u - t * 14 * u, -h, x * 120 * u - t * 14 * u, 2 * h, traco("#ffffff", 1.5 * u, .05))
         rnd = random.Random(8)
         for k in range(20):
-            self._predio((k * 118 - 200) * u, h * rnd.uniform(.83, .89), 96 * u, "#2a1160", suave(prog(t, .02 * k, .7)), k)
-        lados = (("#2f6bff", .79), ("#12b8a6", .73), ("#ff4d6d", .67)), (("#7a4dff", .75), ("#2f6bff", .68), ("#ffb52e", .61))
-        for lado, grupo in enumerate(lados):
+            self._predio((k * 118 - 200) * u, h * rnd.uniform(.83, .89), 96 * u, m["longe"], suave(prog(t, .02 * k, .7)), k)
+        for lado, grupo in enumerate(m["predios"]):
             for k, (tom, topo) in enumerate(grupo):
                 self._predio(w * (.055 if lado == 0 else .735) + k * 134 * u, h * topo, 104 * u, tom, mola(prog(t, .15 + .14 * k + .1 * lado, .7)), 40 + k + 9 * lado)
-        q = _marca("coroa")
+        q = _simbolo()
         ch = 330 * u
         cl = ch * q.width() / q.height()
-        nome, sub = _marca("IMPÉRIO", "#ffffff"), _marca("EM JOGO", "#ffb52e")
+        nome, sub = _marca(*m["nome"]), _marca(*m["sub"])
         lh = 196 * u
         nl, sl = lh * nome.width() / nome.height(), 128 * u * sub.width() / sub.height()
         x0 = self.cx - (cl + 50 * u + nl) / 2
@@ -1442,6 +1445,6 @@ def capa(destino, paleta, texto, destaque, foto=None, icone="", layout=0, selo="
     for (s_, h), k in zip(itens, tams):
         y += k * 1.14
         p.chamada(s_, x, y - k * .16, k, h, 1, "e" if esq else "d")
-    q = _marca("coroa")
+    q = _simbolo()
     c.drawImageRect(q, skia.Rect.MakeXYWH(1280 - 112 if esq else 30, 24, 82, 82 * q.height() / q.width()), AMOSTRA, skia.Paint())
     Image.fromarray(p.quadro[..., :3]).save(destino, optimize=True)
