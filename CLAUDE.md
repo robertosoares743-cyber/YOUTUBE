@@ -92,3 +92,10 @@ Leia e siga o `THUMBNAIL.md`: a capa mostra o assunto real do vídeo,
 reconhecível em 1 segundo em miniatura — GTA VI com imagem de GTA VI, IA com a
 tela real, streamer com o rosto real. Foto genérica ou sem relação com o tema
 está proibida; nenhum vídeo publica sem passar no teste de miniatura.
+
+## Voz de narração (obrigatório)
+
+Leia e siga o `VOZES_IA.md`: produção com Kokoro-82M (Apache-2.0, vozes
+pt-BR pm_alex/pm_santa/pf_dora) ou Azure Speech gratuito oficial; edge-tts só
+rascunho, nunca em vídeo monetizado; uma voz fixa por canal; registrar motor,
+voz e licença no pacote do vídeo.

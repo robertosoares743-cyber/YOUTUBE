@@ -747,6 +747,29 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 - No ar e fora da regra: Short "O ovo de Páscoa de verdade em GTA VI" (https://youtu.be/1myixrJNSQg), que abre com ovos coloridos. Entrou antes da pausa; trocar exige refazer e postar de novo.
 - Falta: auditar as capas publicadas antes de 28/12, refazer a abertura desses quatro Shorts e pôr a conferência no checklist.
 
+
+### 2026-12-28 — Vozes de IA gratuitas: Kokoro em produção, edge-tts só rascunho
+
+- **Origem:** ordem do Matheus em 28/12/2026; análise externa do Mestre.
+- **Prioridade:** alta
+- **Status:** executar
+
+Criado `VOZES_IA.md` na raiz, referenciado no `CLAUDE.md`. Produção: Kokoro-82M
+(Apache-2.0, comercial, CPU, vozes pt-BR) ou Azure Speech gratuito oficial.
+edge-tts sem termos comerciais: só rascunho. ElevenLabs grátis, XTTS e F5 sem
+licença comercial: fora.
+
+**Ordem para o Claude Code:**
+1. Instalar o Kokoro e gerar amostras das vozes pt-BR com o mesmo roteiro de
+   teste para o Matheus escolher a voz fixa do canal.
+2. Trocar qualquer uso de edge-tts em vídeo monetizado pela rota oficial.
+3. Registrar motor/voz/licença no pacote de cada vídeo e relatar aqui.
+
+**Critérios de aceite:**
+- [ ] Amostras geradas e voz do canal escolhida pelo Matheus
+- [ ] Nenhum vídeo monetizado com voz sem licença comercial
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
