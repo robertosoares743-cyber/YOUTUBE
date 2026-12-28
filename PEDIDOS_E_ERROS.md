@@ -165,6 +165,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Poste 3 shorts disponiveis" | Pixel Aceso, tentado às 7h46: o YouTube recusou por limite de envios e nenhum subiu. Esperam a vaga: "Em quantos discos GTA VI caberia?", "Dá para revender GTA VI depois de terminar?" e "GTA VI usa IA generativa nos personagens? A resposta" (da leva de 10, nunca postado). |
 | 28/12: "Pode postar todos os videos e shorts disponiveis no imperio em jogo" | Império em Jogo: 3 longos e 9 Shorts no ar em 28/12/2026, sem bater no limite (links em `BANCO_30_DIAS.md`). 3 Shorts prontos ficaram segurados porque abrem com foto genérica (`THUMBNAIL.md`): "O Claude é mais caro que o ChatGPT?", "Quem perde dinheiro quando você paga com Pix" e "Os Estados Unidos também têm um Pix, e ele é minúsculo". |
 | 28/12: "lá vai ser postado para os canais dele, aqui para os meus, por isso duas sessões" | Regra: uma sessão cuida do Império em Jogo e a outra do Pixel Aceso; nenhuma posta no canal da outra nem usa o login dela. |
+| 28/12: "Refaça e poste" (os 3 Shorts segurados) | Feito, no ar no Império em Jogo em 28/12/2026. Só a primeira cena mudou; narração e resto do vídeo são os mesmos. Aberturas novas: Claude x ChatGPT (https://youtu.be/rV2XQ8WE3Lk), tela real da Área Pix (https://youtu.be/tQEjoJ16XB8) e FedNow x Pix (https://youtu.be/s_RgniaGE9U), com imagens livres creditadas na descrição. |
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.
