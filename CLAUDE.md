@@ -103,3 +103,10 @@ voz e licença no pacote do vídeo.
 Voz padrão de narração decidida pelo Matheus em 2026-12-28: **Piper
 `pt_BR-faber-medium`** nos dois projetos. Toda narração nova usa esta voz;
 troca só com decisão nova dele registrada no `MESTRE.md`.
+
+## Internacionalização (obrigatório)
+
+Leia e siga o `INTERNACIONAL.md`: legenda revisada e áudio em inglês (depois
+espanhol) nos temas que viajam, com título/descrição/thumbnail traduzidos,
+voz com licença comercial e medição por idioma. Sem promessa de multiplicador:
+o dado do YouTube é +25% do tempo de exibição fora do idioma principal, em média.

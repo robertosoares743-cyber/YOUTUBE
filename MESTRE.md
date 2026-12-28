@@ -791,6 +791,30 @@ e do projeto irmão. Registrado em `VOZES_IA.md` e `CLAUDE.md`.
 - [ ] Licença da voz registrada
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-28 — Legenda e áudio em inglês (internacionalização)
+
+- **Origem:** pergunta e ordem do Matheus em 28/12/2026; análise do Mestre
+  com os números publicados pelo YouTube.
+- **Prioridade:** alta
+- **Status:** executar
+
+Criado `INTERNACIONAL.md` na raiz, referenciado no `CLAUDE.md`. Veredito: abre
+mercado sem garantir 3-5x (média do YouTube: +25% do tempo de exibição fora do
+idioma principal); inglês primeiro, espanhol depois; tema que viaja, pacote
+completo traduzido, voz com licença, medição por idioma.
+
+**Ordem para o Claude Code:**
+1. Implementar na pipeline: legenda .srt revisada pt-BR/en, narração em inglês
+   com voz licenciada, título/descrição/thumbnail traduzidos.
+2. Aplicar primeiro nos temas globais com retenção provada; relatar aqui o
+   acesso aos recursos necessários e as métricas por idioma quando existirem.
+
+**Critérios de aceite:**
+- [ ] Pipeline internacional funcionando em peça de prova
+- [ ] Métricas por idioma registradas aqui
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
