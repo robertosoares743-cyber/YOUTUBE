@@ -163,3 +163,8 @@ reembalagem do catálogo e leitura de outlier.
 Leia e siga o `ESTUDO_MELHORIAS.md`: pauta/embalagem, roteiro, imagem/
 animação, áudio, edição, publicação/leitura e trava de monetização, na ordem
 de implantação dele.
+
+## Nunca estático (obrigatório)
+
+Leia e siga o `NUNCA_ESTATICO.md`: nenhuma cena parada, movimento com função
+em todo o vídeo, desenho demonstrativo e 3D quando não há imagem real.

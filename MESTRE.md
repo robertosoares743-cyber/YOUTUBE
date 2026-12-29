@@ -1200,6 +1200,28 @@ etapas.
 - [ ] Vídeos de prova entregues para julgamento
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — Nunca estático (NUNCA_ESTATICO.md)
+
+- **Origem:** leitura do Matheus verificada fora e aprovação dele em
+  29/12/2026.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `NUNCA_ESTATICO.md` na raiz, referenciado no `CLAUDE.md`: nenhuma cena
+parada, quatro famílias de movimento, mapa por tema do leque, travas de
+qualidade e teste de estilo com o mesmo roteiro.
+
+**Ordem para o Claude Code:**
+1. Aplicar na pipeline e provar com vídeo de prova para o Matheus julgar.
+2. Rodar o teste de estilo (mesmo roteiro, dois estilos) e registrar o dado.
+3. Provar item a item aqui; decisão do Matheus vira `bloqueado` nomeado.
+
+**Critérios de aceite:**
+- [ ] Vídeo de prova nunca estático, entregue para julgamento
+- [ ] Teste de estilo registrado com métrica
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
