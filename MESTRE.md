@@ -46,7 +46,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 | 28/12 | CTA de inscrição/seguidor em toda peça | feito em parte; peça de prova no ar em 29/12/2026 (https://youtu.be/L7KpQJyHzbo); falta medir |
 | 28/12 | Correções da auditoria completa (verificar item a item) | feito (28/12/2026): 10 itens provados e 5 com bloqueio nomeado |
 | 29/12 | Sem regra de nicho: leque amplo de temas | feito (29/12/2026); fila proposta espera a escolha do Matheus |
-| 29/12 | Recriar descrições, bio e logo sem nicho fechado | redigido; bloqueado na aplicação: falta o sim do Matheus |
+| 29/12 | Recriar descrições, bio e logo sem nicho fechado | feito no Império em Jogo (29/12/2026); Pixel Aceso é da outra sessão |
 | 29/12 | Radar Instagram (leque amplo): último craque, salário, Golf e lenda | pendente; pautas incluídas na fila proposta |
 
 ---
@@ -1010,7 +1010,7 @@ Peça própria por projeto: nenhuma destas repete vídeo do Pixel Aceso ou do Ti
 - **Origem:** ordem do Matheus em 29/12/2026, na sequência da retirada das
   regras de nicho (`TEMAS_AMPLOS.md`).
 - **Prioridade:** máxima
-- **Status:** bloqueado na aplicação (29/12/2026, commit `3079845`): tudo redigido, falta o sim do Matheus para mudar a página pública
+- **Status:** bloqueado na aplicação (29/12/2026, commit `3079845`): tudo redigido, falta o sim do Matheus para mudar a página pública. **Atualização de 29/12/2026: feito no Império em Jogo.** O Matheus disse "Pode aplicar"; descrição, palavras-chave e banner novos estão no ar, lidos de volta pela API do YouTube. Avatar mantido. Falta só o Pixel Aceso, que é da outra sessão
 
 **Ordem para o Claude Code:** corrigir tudo que ainda apresenta o canal/conta
 como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):

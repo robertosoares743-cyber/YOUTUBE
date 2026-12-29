@@ -1,6 +1,6 @@
 # Página do canal sem nicho fechado — proposta de 29/12/2026
 
-Situação: **redigido, esperando o sim do Matheus**. Nada disto foi aplicado no YouTube.
+Situação: **aplicado no Império em Jogo em 29/12/2026**, com o sim do Matheus na sessão ("Pode aplicar"). Descrição, palavras-chave e banner lidos de volta pela API do YouTube depois da troca; o banner no ar foi baixado e conferido.
 
 ## Descrição do canal
 
