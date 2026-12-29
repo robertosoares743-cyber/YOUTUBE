@@ -151,3 +151,9 @@ arquivo ou outro manual limitar tema por nicho, esta decisão prevalece.
 Leia e siga o `MELHORIA_SISTEMA.md`: métricas antes de lote novo, identidade
 pelo formato, trava de monetização por peça, cadência aprovada, tema amplo com
 filtro, internacionalização onde viaja, uma frente de cada vez.
+
+## O que diferencia quem bate milhões (obrigatório)
+
+Leia e siga o `MILHOES.md`: demanda provada, embalagem antes do roteiro,
+gancho que confirma a promessa, formatos fixos reconhecíveis, satisfação,
+reembalagem do catálogo e leitura de outlier.

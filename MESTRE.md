@@ -1140,6 +1140,31 @@ não por chute. Cota prioriza tema global monetizável com retenção provada;
 - [ ] Métrica por idioma registrada aqui
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — O que diferencia quem bate milhões (MILHOES.md)
+
+- **Origem:** verificação pedida pelo Matheus e aprovação dele em 29/12/2026.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `MILHOES.md` na raiz, referenciado no `CLAUDE.md`: demanda provada
+(outlier), embalagem antes do roteiro, gancho que confirma a promessa,
+formatos fixos reconhecíveis, satisfação, reembalagem do catálogo e leitura
+de outlier.
+
+**Ordem para o Claude Code:**
+1. Aplicar na fila e na pipeline: pauta com evidência de demanda, embalagem
+   decidida antes do roteiro, formato da casa nomeado por peça.
+2. Reembalar vídeos do catálogo com embalagem fraca, com antes/depois.
+3. Registrar leitura de outlier de qualquer vídeo 3x acima da média.
+4. Provar item a item aqui; decisão do Matheus vira `bloqueado` nomeado.
+
+**Critérios de aceite:**
+- [ ] Pipeline com embalagem antes do roteiro, provado
+- [ ] Formatos da casa definidos e usados, com prova
+- [ ] Reembalagem do catálogo registrada com métrica
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
