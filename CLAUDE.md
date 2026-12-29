@@ -168,3 +168,8 @@ de implantação dele.
 
 Leia e siga o `NUNCA_ESTATICO.md`: nenhuma cena parada, movimento com função
 em todo o vídeo, desenho demonstrativo e 3D quando não há imagem real.
+
+## Faltas e correções (obrigatório)
+
+Leia e siga o `FALTAS_E_CORRECOES.md`: as 12 faltas comparadas aos vídeos de
+IA mais estourados, cada uma com a correção, provadas item a item.

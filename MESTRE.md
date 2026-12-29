@@ -1222,6 +1222,26 @@ qualidade e teste de estilo com o mesmo roteiro.
 - [ ] Teste de estilo registrado com métrica
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — Faltas e correções (FALTAS_E_CORRECOES.md)
+
+- **Origem:** pesquisa completa pedida pelo Matheus e aprovação dele em
+  29/12/2026.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `FALTAS_E_CORRECOES.md` na raiz, referenciado no `CLAUDE.md`: 12 faltas
+comparadas aos vídeos de IA mais estourados, cada uma com a correção.
+
+**Ordem para o Claude Code:**
+1. Corrigir falta por falta, provando cada uma aqui com vídeo de prova ou
+   métrica antes de escalar.
+2. Item que depender de decisão do Matheus: `bloqueado` nomeando a decisão.
+
+**Critérios de aceite:**
+- [ ] 12 correções provadas item a item
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
