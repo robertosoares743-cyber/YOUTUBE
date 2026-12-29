@@ -221,3 +221,10 @@ def conferir(r, real_min=.6, telas=None):
     if icone > MAX_ICONES:
         e.append(f"{icone:.0%} do vídeo é só ícone; o limite é {MAX_ICONES:.0%}")
     return e
+
+
+def foto_e_video(r, eh_video):
+    """Por peça: parte da fala sobre foto real e sobre vídeo real, contadas em separado (AUDITORIA_CORRECOES.md, item 9)."""
+    video = lambda v: imagem_real(v) and eh_video(v)
+    foto = lambda v: imagem_real(v) and not eh_video(v)
+    return [(onde[2:], _parte(x, foto), _parte(x, video)) for onde, x in _pecas(r)]

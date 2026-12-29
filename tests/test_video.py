@@ -50,7 +50,7 @@ def test_video_e_short(ctx, roteiro, dossie, monkeypatch, pilar):
     longo = ff.sondar(ctx.pasta / "longo.mp4")
     assert abs(longo["duracao"] - base["voz"]["longo"]["duracao"] - ctx.cfg["video"]["abertura_s"]) < 0.3
     d = meta["descricao"]
-    assert d.startswith("A loja vendeu") and "CC BY 4.0" in d and "#IA" in d and ("fictícios" in d) == (pilar == "E")
+    assert d.startswith(roteiro["cta"] + "\n\nA loja vendeu") and "CC BY 4.0" in d and "#IA" in d and ("fictícios" in d) == (pilar == "E")
     base["edicao"]["capitulos"] = [{"t": 60 * n, "titulo": f"Parte {n}"} for n in range(3)]  # o vídeo de teste é curto demais para capítulos
     meta = a09_publicador.metadados(ctx, base)
     ctx.cfg["video"]["duracao_min_s"] = 5

@@ -11,6 +11,7 @@ from src.agents import a07_voz
 def test_voz_real(ctx):
     texto = "Em 2025, a receita foi de 29,2 bilhões de reais. Era o prazo."
     r = a07_voz.narrar(ctx, [texto], "amostra")
-    assert r["provedor"] == "local" and len(r["frases"]) == 2 and 4 < r["duracao"] < 12
+    assert r["provedor"] == "piper" and r["voz"] == "pt_BR-faber-medium" and r["licenca"].startswith("CC0")
+    assert len(r["frases"]) == 2 and 4 < r["duracao"] < 12
     with wave.open(str(ctx.pasta / "amostra.wav")) as w:
-        assert w.getframerate() == 44100
+        assert w.getframerate() == 22050

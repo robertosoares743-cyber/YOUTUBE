@@ -1,5 +1,9 @@
 """Escreve números por extenso: vozes que rodam na própria máquina tropeçam em '17,3' e 'R$'."""
 import re
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
 
 _ATE19 = ("zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze "
           "dezesseis dezessete dezoito dezenove").split()
@@ -93,3 +97,26 @@ def por_extenso(t):
     t = re.sub(rf"({_NUM})\s*%", lambda m: _numero(m[1]) + " por cento", t)
     t = re.sub(r"\b1º(?=\s+de\b)", "primeiro", t)
     return re.sub(rf"(?<![\w,.])({_NUM})(?!\w)(\s+[a-zà-ú]+)?", _solto, t)
+
+
+ESTRANHA = re.compile(r"[kwy]|th|sh|ck|oo|ee|ph|ll|tt|[bcdfgjkpqtvx]$", re.I)  # letras e finais que o português não tem
+PALAVRA = re.compile(r"[A-Za-zÀ-ú][A-Za-zÀ-ú0-9'’-]*")
+
+
+@lru_cache
+def conferidas(arq=None):
+    """Dicionário de pronúncia: palavra em minúsculas -> grafia que a voz lê certo ('' quando ela já lê bem)."""
+    arq = Path(arq) if arq else Path(__file__).resolve().parents[2] / "pronuncia.yaml"
+    return {str(k).lower(): v or "" for k, v in (yaml.safe_load(arq.read_text(encoding="utf-8")) or {}).items()} if arq.exists() else {}
+
+
+def suspeitas(texto, dic=None):
+    """Palavras que a voz em português pode ler errado e ainda não foram conferidas. Sigla curta em maiúsculas é soletrada, não entra."""
+    dic = conferidas() if dic is None else dic
+    return sorted({w for w in PALAVRA.findall(texto) if ESTRANHA.search(w) and not (w.isupper() and len(w) <= 5) and w.lower() not in dic})
+
+
+def falavel(texto, dic=None):
+    """Troca cada palavra conferida pela grafia que a voz lê certo. Vale só para a voz, nunca para a legenda."""
+    dic = conferidas() if dic is None else dic
+    return PALAVRA.sub(lambda m: dic.get(m[0].lower()) or m[0], texto)

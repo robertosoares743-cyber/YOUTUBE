@@ -16,7 +16,8 @@ from ..direcao import falas
 from ..core import custos
 from ..core.config import env
 from ..core.erros import ErroModulo, FaltaCredencial
-from ..core.fala import por_extenso
+from ..core.config import RAIZ
+from ..core.fala import falavel, por_extenso
 
 SAPI = r"""
 $ErrorActionPreference = 'Stop'
@@ -77,6 +78,54 @@ def _local(ctx, textos, pasta):
         shutil.copyfile(guardada(t), pasta / f"{n:04d}.wav")
 
 
+VOZES = "https://huggingface.co/rhasspy/piper-voices/resolve/main"  # repositório oficial das vozes do Piper
+LICENCAS = {  # licença do conjunto de dados de cada voz, lida no MODEL_CARD oficial; voz fora daqui não narra
+    "pt_BR-faber-medium": "CC0 (domínio público), conferida em 28/12/2026 em huggingface.co/rhasspy/piper-voices, pt/pt_BR/faber/medium/MODEL_CARD",
+    "en_US-joe-medium": "CC0 (domínio público), conferida em 28/12/2026 em huggingface.co/rhasspy/piper-voices, en/en_US/joe/medium/MODEL_CARD",
+}
+
+
+def modelo_piper(voz):
+    """Arquivo da voz em data/vozes/. Baixa do repositório oficial só na primeira vez."""
+    if voz not in LICENCAS:
+        raise ErroModulo(f"a voz {voz} não tem licença registrada em a07_voz.LICENCAS: confira o MODEL_CARD antes de usar")
+    lingua, nome, qualidade = voz.split("-")
+    pasta = RAIZ / "data" / "vozes"
+    pasta.mkdir(parents=True, exist_ok=True)
+    for arq in (f"{voz}.onnx", f"{voz}.onnx.json"):
+        if not (pasta / arq).exists():
+            try:
+                r = requests.get(f"{VOZES}/{lingua[:2]}/{lingua}/{nome}/{qualidade}/{arq}", timeout=600)
+                r.raise_for_status()
+            except requests.RequestException as e:
+                raise ErroModulo(f"não consegui baixar a voz {voz} ({type(e).__name__})") from e
+            (pasta / f"{arq}.parte").write_bytes(r.content)
+            (pasta / f"{arq}.parte").replace(pasta / arq)
+    return pasta / f"{voz}.onnx"
+
+
+def _piper(ctx, textos, pasta, voz=None, preparar=None):
+    """Voz padrão do canal (decisão do dono em 28/12/2026): Piper pt_BR-faber-medium, na própria máquina, sem chave nem custo."""
+    cfg = ctx.cfg["voz"]
+    voz = voz or cfg["piper_voz"]
+    preparar = preparar or (lambda t: por_extenso(falavel(t)))
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+        tts = PiperVoice.load(str(modelo_piper(voz)))
+    except ErroModulo:
+        raise
+    except Exception as e:
+        raise ErroModulo(f"A voz Piper não carregou: {type(e).__name__}: {str(e)[:200]}") from e
+    ajuste = SynthesisConfig(length_scale=1 / cfg["piper_velocidade"])
+    guardada = lambda t: pasta / (hashlib.sha1("|".join(map(str, (voz, cfg["piper_velocidade"], preparar(t)))).encode()).hexdigest()[:20] + ".frase")
+    for n, t in enumerate(textos):  # cada frase fica guardada pelo que ela diz: mudar uma linha só regrava essa linha
+        if not guardada(t).exists():
+            som = np.concatenate([c.audio_int16_array for c in tts.synthesize(preparar(t), ajuste)])
+            _gravar(pasta / f"{n:04d}.wav", som.astype(np.int16), tts.config.sample_rate)
+            shutil.copyfile(pasta / f"{n:04d}.wav", guardada(t))
+        shutil.copyfile(guardada(t), pasta / f"{n:04d}.wav")
+
+
 def _google(ctx, textos, pasta):
     cfg = ctx.cfg["voz"]
     total = sum(map(len, textos))
@@ -113,8 +162,19 @@ def _ler(arq):
         return w.getframerate(), np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
 
 
-def narrar(ctx, blocos, nome):
-    """blocos: lista de textos. Devolve o áudio e o tempo de cada frase."""
+def ficha(cfg, prov=None, voz=None):
+    """Motor, voz e licença da narração: vai para o pacote de cada vídeo (VOZES_IA.md)."""
+    v, prov = cfg["voz"], prov or cfg["voz"]["provedor"]
+    if prov == "piper":
+        voz = voz or v["piper_voz"]
+        return {"motor": "Piper", "voz": voz, "licenca": LICENCAS.get(voz, "não registrada")}
+    return {"local": {"motor": "Supertonic", "voz": f"{v['local_modelo']} {v['local_voz']}", "licenca": "código MIT; modelo OpenRAIL-M"},
+            "google": {"motor": "Google Cloud Text-to-Speech", "voz": v["google_voz"], "licenca": "serviço pago, uso comercial pelos termos"},
+            "sapi": {"motor": "Windows SAPI", "voz": v["sapi_voz"], "licenca": "voz do sistema: só rascunho"}}[prov]
+
+
+def narrar(ctx, blocos, nome, voz=None, preparar=None):
+    """blocos: lista de textos. Devolve o áudio e o tempo de cada frase. voz e preparar: faixa em outro idioma, sempre pelo Piper."""
     textos, donos = [], []
     for n, b in enumerate(blocos):
         for f in frases(b):
@@ -127,7 +187,11 @@ def narrar(ctx, blocos, nome):
         prov = "google" if env("GOOGLE_TTS_API_KEY") else "local"
     if prov == "sapi":
         ctx.aviso("Narração com a voz do Windows, que soa robótica")
-    {"google": _google, "local": _local, "sapi": _sapi}[prov](ctx, textos, pasta)
+    if voz:
+        prov = "piper"
+        _piper(ctx, textos, pasta, voz, preparar)
+    else:
+        {"piper": _piper, "google": _google, "local": _local, "sapi": _sapi}[prov](ctx, textos, pasta)
     pausa, partes, t, linhas = ctx.cfg["voz"]["pausa_s"], [], 0.0, []
     for n, texto in enumerate(textos):
         taxa, som = _ler(pasta / f"{n:04d}.wav")
@@ -142,7 +206,7 @@ def narrar(ctx, blocos, nome):
         t += dur + int(extra * taxa) / taxa
     audio = np.concatenate(partes)
     _gravar(ctx.pasta / f"{nome}.wav", audio, taxa)
-    return {"provedor": prov, "arquivo": f"{nome}.wav", "duracao": round(len(audio) / taxa, 3), "frases": linhas}
+    return {"provedor": prov, **ficha(ctx.cfg, prov, voz), "arquivo": f"{nome}.wav", "duracao": round(len(audio) / taxa, 3), "frases": linhas}
 
 
 def executar(ctx, roteiro):

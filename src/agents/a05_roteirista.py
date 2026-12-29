@@ -91,6 +91,11 @@ Regras de conteúdo:
 - O vídeo precisa poder ter anúncio: nada de palavrão, violência descrita em detalhe, instrução para invadir conta, trapacear em
   jogo ou piratear, nem conselho de saúde, jurídico ou de investimento. Golpe e falha de segurança entram pelo lado da proteção.
 - O CTA nunca oferece algo em troca de comentário ou inscrição.
+- Pedido ao público (CTA_INSCRICAO.md): um pedido só no vídeo longo, o de inscrição, sempre com motivo concreto. Ele entra duas vezes:
+  no meio, logo depois da primeira grande entrega (até 40 palavras: o que a pessoa já recebeu e o que ganha se inscrevendo), e em
+  "cta", até 35 palavras, ligado ao próximo vídeo ("Se inscreva: no próximo vídeo, ..."). Nunca nos primeiros 30 segundos, nunca
+  "curta, comente e se inscreva", nunca "para mais conteúdo". Sem pedir comentário, curtida ou compartilhamento no longo.
+- Em cada Short, no máximo um pedido, e só na última frase. Inscrição em Short também leva motivo concreto.
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.
@@ -117,7 +122,8 @@ Direção visual. A base do vídeo é imagem REAL: foto, vídeo filmado e tela d
 A voz explica; a tela mostra. Texto na tela é rótulo, nunca frase.
 - Cada item de "visuais" é uma cena animada. "trecho" traz as 3 a 6 palavras exatas da narração em que ela entra,
   em ordem. A primeira cena do vídeo usa as primeiras palavras do gancho; a de cada bloco, as da primeira frase.
-  No último bloco, inclua cenas para o CTA. Em Shorts, conte gancho e narração juntos.
+  No último bloco, inclua cenas para o CTA. O pedido de inscrição aparece escrito na tela na mesma hora em que é falado
+  (no bloco do meio e no último): uma cena com "Inscreva-se" e o motivo no "titulo" ou no "texto". Em Shorts, conte gancho e narração juntos.
 - Troque de cena quando muda a ideia: de {direcao.MIN_PALAVRAS} a {direcao.MAX_PALAVRAS} palavras por cena; gráfico pode ficar até {direcao.MAX_GRAFICO}.
 - Nunca repita o mesmo par tipo e ação em cenas seguidas. "titulo" tem até 7 palavras e pode ficar vazio.
 - Os primeiros 30 segundos mostram, nesta ordem: o número ou objeto do choque, o que está em jogo, para onde a história vai.

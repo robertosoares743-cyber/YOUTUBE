@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | auth | conta | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | registro | auth | conta | chaves | status"""
 import argparse
 import json
 import sys
@@ -20,6 +20,7 @@ def main():
             p.add_argument("--video", action="append", default=[], metavar="ID", help="disseca este vídeo do YouTube; a legenda fica em data/legendas/ID.txt")
     sub.add_parser("titulos", help="passo 4: combinações de título e capa publicadas, a hipótese e o CTR")
     sub.add_parser("analisar", help="coleta métricas dos vídeos publicados")
+    sub.add_parser("registro", help="grava REGISTRO_PECAS.md: cada peça no ar, com conta, formato, verificação e métricas")
     p = sub.add_parser("auth", help="login no YouTube pelo navegador")
     p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
     p.add_argument("--link", action="store_true", help="mostra o endereço do login em vez de abrir o navegador")
@@ -70,6 +71,12 @@ def main():
             a01_radar.noticias(ctx)
             print(json.dumps(a10_analista.executar(ctx), ensure_ascii=False, indent=2))
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
+        elif a.cmd == "registro":
+            from src import registro
+            ctx = pipeline.contexto()
+            nomes = [c["nome"] for c in ctx.cfg.get("contas", {}).values()]
+            d = registro.coletar(youtube.canal(), youtube.analytics(), ctx.cfg["canal"]["nome"], registro.de_outras_contas(ctx.raiz, nomes))
+            print(f"{len(d['pecas'])} peças em {registro.gravar(ctx.raiz, d).name}")
         elif a.cmd == "auth":
             youtube.credenciais(interativo=True, conta=a.conta, navegador=not a.link)
             print("Login concluído.")

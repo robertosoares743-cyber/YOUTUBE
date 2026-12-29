@@ -24,15 +24,36 @@ def _md(video_id, titulo, r, dossie):
     return "\n".join(l) + "\n"
 
 
-def gravar(raiz, video_id, titulo, roteiro, dossie, gates):
+def guardados(raiz, fora=None):
+    """Cada roteiro guardado: (conta ou None, título, tudo o que a voz diz, textos de capa). Serve à conferência entre contas."""
+    saida = []
+    for arq in sorted((raiz / "roteiros").glob("*/05_roteiro.json")):
+        if arq.parent.name == fora:
+            continue
+        r = json.loads(arq.read_text(encoding="utf-8"))
+        ficha = json.loads(f.read_text(encoding="utf-8")) if (f := arq.parent / "peca.json").exists() else {}
+        md = (arq.parent / "roteiro.md").read_text(encoding="utf-8").splitlines()[:1] if (arq.parent / "roteiro.md").exists() else []
+        texto = " ".join([*(b["narracao"] for b in r.get("blocos", [])), *(f"{s['gancho']} {s['narracao']}" for s in r.get("shorts", []))])
+        capas = [(ficha.get("capa") or {}).get("longo", ""), *(f"{s.get('texto_capa', '')} {s.get('destaque_capa', '')}".strip() for s in r.get("shorts", []))]
+        saida.append((ficha.get("conta"), md[0].lstrip("# ") if md else arq.parent.name, texto, [c for c in capas if c]))
+    return saida
+
+
+def gravar(raiz, video_id, titulo, roteiro, dossie, gates, ficha=None):
     pasta, tmp = raiz / "roteiros" / video_id, raiz / "roteiros" / f".{video_id}"
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     limpo = {**{k: v for k, v in dossie.items() if k in ("empresa", "resumo", "aconteceu")},
              "fatos": [{k: f[k] for k in FATO if k in f} for f in dossie["fatos"]]}
-    for nome, dados in (("04_dossie", limpo), ("05_roteiro", roteiro), ("10_gates", gates)):
+    for nome, dados in (("04_dossie", limpo), ("05_roteiro", roteiro), ("10_gates", gates), *([("peca", ficha)] if ficha else [])):
         (tmp / f"{nome}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (tmp / "roteiro.md").write_text(_md(video_id, titulo, roteiro, dossie), encoding="utf-8")
+    md = _md(video_id, titulo, roteiro, dossie)
+    if ficha:  # conta, voz com licença e onde entra o pedido de inscrição (VOZES_IA.md, CTA_INSCRICAO.md, AUDITORIA_CORRECOES.md)
+        v, c = ficha["voz"], ficha["cta"]
+        linhas = [f"- **Conta:** {ficha['conta']}", f"- **Voz:** {v['motor']}, {v['voz']}. Licença: {v['licenca']}",
+                  f"- **Pedido de inscrição:** no meio, bloco(s) {', '.join(map(str, c['meio'])) or 'nenhum'}; na chamada final: {'sim' if c['final'] else 'não'}"]
+        md = md.replace("\n\n## Vídeo longo", "\n" + "\n".join(linhas) + "\n\n## Vídeo longo", 1)
+    (tmp / "roteiro.md").write_text(md, encoding="utf-8")
     shutil.rmtree(pasta, ignore_errors=True)
     tmp.rename(pasta)
     return pasta

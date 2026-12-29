@@ -5,6 +5,7 @@ import unicodedata
 
 from PIL import Image
 
+from .core.fala import suspeitas
 from .core.numeros import casa, dispensado, extrair
 from .variacao import DIMENSOES, diferencas, trio
 
@@ -343,3 +344,136 @@ def tecnico(cfg, longo, volume, shorts, thumb, texto_thumb, meta):
     if cfg["canal"]["aviso"] not in meta["descricao"]:
         erros.append("falta o aviso educativo na descrição")
     return erros
+
+# ---- Correções da auditoria de 28/12/2026 (AUDITORIA_CORRECOES.md) ----
+
+def pronuncia(r, dic=None):
+    """E13: palavra estrangeira ou de marca só vai para a voz depois de conferida em pronuncia.yaml."""
+    erros = []
+    for onde, texto, _, _ in _trechos(r):
+        if novas := suspeitas(texto, dic):
+            erros.append(f"{onde}: pronúncia não conferida de {', '.join(novas)}: confira a fonética e inclua em pronuncia.yaml")
+    return erros
+
+
+def tela(r):
+    """E21: frase afirmada na tela precisa de fato, como a fala. Rótulo curto não é afirmação."""
+    erros = []
+    for onde, _, _, visuais in _trechos(r):
+        for v in visuais:
+            if v["tipo"] in ("documento", "numero") and len(v["texto"].split()) >= 4 and not v["fatos"]:
+                erros.append(f"{onde}: a tela afirma '{v['texto'][:50]}' sem fato que a sustente")
+    return erros
+
+
+PEDIDOS = {"inscrição": r"\binscrev\w+|\bse inscreve\b|\bsiga o canal\b|\bsegue o canal\b",
+           "comentário": r"\bcoment\w+|\bconte (?:aqui |pra gente |para a gente )?n[oa]s?\b|\bescrev[ae] (?:aqui|n[oa]s)\b",
+           "curtida": r"\bcurt[ae]\b|\blike\b|\bjoinha\b", "compartilhamento": r"\bcompartilh\w+|\bmande para\b|\benvie para\b",
+           "aviso": r"sininho|ative as notifica"}
+GENERICO = r"para mais (?:conte[úu]dos?|v[íi]deos)|mais v[íi]deos (?:como|assim)|n[ãa]o (?:se )?esque[çc]a de"
+MOTIVO = r"pr[óo]xim[oa]|amanh[ãa]|parte (?:dois|2|tr[êe]s|3)|semana que vem|continua[çc][ãa]o|vem a[íi]|vai sair|\bsai\b|em breve|toda semana|todo dia"
+
+
+def _pedidos(texto):
+    return {nome for nome, rx in PEDIDOS.items() if re.search(rx, texto, re.I)}
+
+
+def _frases(texto):
+    return [f for f in re.split(r"(?<=[.!?…])\s+", texto.strip()) if f]
+
+
+def cta(r):
+    """CTA_INSCRICAO.md: um pedido só, com motivo, depois de entregar valor, falado e na tela. Nunca no começo, nunca genérico."""
+    erros, blocos = [], r["blocos"]
+    na_tela = lambda b: any(re.search(PEDIDOS["inscrição"], " ".join([v["titulo"], v["texto"], *v["rotulos"]]), re.I) for v in b["visuais"])
+    if blocos:
+        if _pedidos(r["gancho"] + " " + " ".join(blocos[0]["narracao"].split()[:75])):
+            erros.append("pedido ao público nos primeiros 30 segundos: ele só entra depois de entregar valor")
+        tudo = " ".join([*(b["narracao"] for b in blocos), r["cta"]])
+        tipos = _pedidos(tudo)
+        if tipos - {"inscrição"}:
+            erros.append(f"o vídeo longo faz mais de um pedido ({', '.join(sorted(tipos))}): fique só com a inscrição")
+        meio = [b for b in blocos[1:-1] if _pedidos(b["narracao"]) & {"inscrição"}]
+        if len(blocos) >= 3 and not meio:
+            erros.append("falta o pedido de inscrição no meio, logo depois da primeira grande entrega")
+        for b in meio:
+            if sum(len(f.split()) for f in _frases(b["narracao"]) if _pedidos(f)) > 40:
+                erros.append(f"pedido de inscrição do bloco '{b['titulo']}' passa de 15 segundos")
+            if not na_tela(b):
+                erros.append(f"o pedido de inscrição do bloco '{b['titulo']}' é falado e não aparece na tela")
+        if "inscrição" not in _pedidos(r["cta"]) or not re.search(MOTIVO, r["cta"], re.I):
+            erros.append("a chamada final precisa pedir a inscrição com motivo concreto, ligado ao próximo vídeo")
+        if len(r["cta"].split()) > 35:
+            erros.append("chamada final longa demais: até 35 palavras")
+        if not na_tela(blocos[-1]):
+            erros.append("a chamada final é falada e não aparece na tela do último bloco")
+        if re.search(GENERICO, tudo, re.I):
+            erros.append("pedido genérico: diga o que a pessoa ganha, nunca 'para mais conteúdo'")
+    for n, s in enumerate(r["shorts"], 1):
+        frases = _frases(s["narracao"])
+        tipos = _pedidos(s["narracao"])
+        if len(tipos) > 1:
+            erros.append(f"short {n}: mais de um pedido ({', '.join(sorted(tipos))})")
+        if _pedidos(s["gancho"]) or any(_pedidos(f) for f in frases[:-1]):
+            erros.append(f"short {n}: o pedido só pode ser a última frase")
+        if "inscrição" in tipos and not re.search(MOTIVO, frases[-1], re.I):
+            erros.append(f"short {n}: pedido de inscrição sem motivo concreto")
+        if re.search(GENERICO, s["narracao"], re.I):
+            erros.append(f"short {n}: pedido genérico")
+    return erros
+
+
+def posicao_cta(r):
+    """Onde o pedido de inscrição entra, para o registro da peça."""
+    meio = [n for n, b in enumerate(r["blocos"], 1) if 1 < n < len(r["blocos"]) and "inscrição" in _pedidos(b["narracao"])]
+    return {"meio": meio, "final": "inscrição" in _pedidos(r["cta"]), "shorts": [n for n, s in enumerate(r["shorts"], 1) if _pedidos(s["narracao"])]}
+
+
+def _forma(titulo):
+    """A fórmula de um título: o que vem antes dos dois-pontos, quando tem cara de etiqueta fixa."""
+    antes, sep, _ = titulo.partition(":")
+    return _sem_acento(antes) if sep and 2 <= len(antes.split()) <= 5 else None
+
+
+def _sem_acento(t):
+    return "".join(c for c in unicodedata.normalize("NFKD", t.lower().strip()) if not unicodedata.combining(c))
+
+
+def formula(titulos, anteriores):
+    """Anti-molde: nenhum título repete a etiqueta de outro (ex.: 'O número que resume: ...'), nem dois Shorts da mesma peça abrem iguais."""
+    erros, vistas = [], {_forma(t): t for t in anteriores if _forma(t)}
+    for t in titulos:
+        f = _forma(t)
+        if f and f in vistas:
+            erros.append(f"título em molde repetido ('{t.partition(':')[0]}:'), já usado em: {vistas[f]}")
+        if f:
+            vistas[f] = t
+    abre = [" ".join(_sem_acento(t).split()[:3]) for t in titulos]
+    erros += [f"dois títulos da mesma peça começam iguais: '{a}'" for a in sorted({a for a in abre if abre.count(a) > 1 and len(a.split()) == 3})]
+    return erros
+
+
+def entre_contas(cfg, conta, titulos, textos, capas, pecas, roteiros):
+    """A mesma peça nunca sai em duas contas: confere título, capa e roteiro contra o que as outras contas já publicaram.
+
+    pecas: registro das peças no ar (REGISTRO_PECAS.json). roteiros: [(conta ou None, título, texto, textos de capa)] guardados em roteiros/."""
+    erros, limite = [], cfg["gates"]["similaridade_max"]
+    alheios = [p["titulo"] for p in pecas if p["conta"] != conta] + [t for c, t, _, _ in roteiros if c and c != conta]
+    for meu in titulos:
+        erros += [f"título de '{meu}' parecido demais com peça de outra conta: {t}" for t in alheios if parecidos(meu, t) > limite]
+    for c, t, texto, capas_dele in roteiros:
+        if c == conta:
+            continue
+        for meu in textos:
+            j = _janelas(meu)
+            if j and len(j & _janelas(texto)) / len(j) > .1:
+                erros.append(f"roteiro repete trechos da peça '{t}'" + (f", da conta {c}" if c else ""))
+        if c:
+            erros += [f"capa '{x}' igual à da peça '{t}', da conta {c}" for x in capas if x and _sem_acento(x) in map(_sem_acento, capas_dele)]
+    return list(dict.fromkeys(erros))
+
+
+def movimento(partes, minimo):
+    """REALIDADE_VISUAL.md: vídeo real sempre que ele existir; foto só quando não há vídeo. partes: [(onde, parte em foto, parte em vídeo, há vídeo do assunto)]."""
+    return [f"só {video:.0%} de {onde} é vídeo real (foto: {foto:.0%}); com vídeo oficial do assunto disponível, o mínimo é {minimo:.0%}"
+            for onde, foto, video, ha in partes if ha and video < minimo]

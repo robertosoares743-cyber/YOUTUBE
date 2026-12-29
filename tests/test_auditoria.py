@@ -1,0 +1,165 @@
+"""Travas e registros que nasceram das correções da auditoria de 28/12/2026 (AUDITORIA_CORRECOES.md)."""
+import copy
+import json
+from types import SimpleNamespace as N
+
+import pytest
+
+from src import direcao, gates, pacote, registro
+from src.agents import a07_voz, a09_publicador
+from src.core import fala
+from src.core.erros import ErroModulo
+
+DIC = {"rockstar": "Róquistar", "take-two": "Têik Tu", "internet": ""}
+
+
+def test_palavra_estrangeira_so_passa_depois_de_conferida(roteiro):
+    roteiro["blocos"][1]["narracao"] += " A Rockstar pertence à Take-Two, diz a Bloomberg."
+    erros = gates.pronuncia(roteiro, DIC)
+    assert len(erros) == 1 and "Bloomberg" in erros[0] and "Rockstar" not in erros[0]
+    assert gates.pronuncia(roteiro, {**DIC, "bloomberg": "Blúmberg"}) == []
+
+
+def test_voz_le_a_grafia_conferida_e_sigla_curta_nao_e_suspeita():
+    assert fala.falavel("A Rockstar e a Take-Two na internet.", DIC) == "A Róquistar e a Têik Tu na internet."
+    assert fala.suspeitas("O PIX, a CVM e o GTA no Kotaku", DIC) == ["Kotaku"]
+    assert "rockstar" in fala.conferidas() and fala.suspeitas("A Rockstar lançou GTA VI no PlayStation e no Xbox.") == []
+
+
+def test_frase_na_tela_precisa_de_fato(roteiro):
+    v = roteiro["blocos"][1]["visuais"][0]
+    v.update(tipo="documento", texto="A empresa prometeu devolver o dinheiro a todos", fatos=[])
+    assert "sem fato" in gates.tela(roteiro)[0]
+    v["fatos"] = ["F2"]
+    assert gates.tela(roteiro) == []
+    v.update(texto="Só um rótulo", fatos=[])
+    assert gates.tela(roteiro) == []
+
+
+def _com_cta(roteiro):
+    r = copy.deepcopy(roteiro)
+    r["blocos"][1]["narracao"] += " Se isso já ajudou, se inscreva: amanhã sai a conta completa."
+    r["cta"] = "Se inscreva: no próximo vídeo, a empresa que fez o caminho contrário."
+    for b in (r["blocos"][1], r["blocos"][2]):
+        b["visuais"].append({**b["visuais"][0], "tipo": "cena", "titulo": "Inscreva-se: amanhã tem a conta completa", "series": [], "rotulos": [], "fatos": []})
+    return r
+
+
+def test_pedido_de_inscricao_no_padrao_passa(roteiro):
+    r = _com_cta(roteiro)
+    assert gates.cta(r) == []
+    assert gates.posicao_cta(r) == {"meio": [2], "final": True, "shorts": []}
+
+
+def test_pedido_generico_no_comeco_ou_em_dobro_reprova(roteiro):
+    assert any("falta o pedido de inscrição no meio" in e for e in gates.cta(roteiro))  # o roteiro antigo, só com pergunta no fim
+    r = _com_cta(roteiro)
+    r["gancho"] += " Já se inscreva no canal."
+    assert any("primeiros 30 segundos" in e for e in gates.cta(r))
+    r = _com_cta(roteiro)
+    r["cta"] = "Conte nos comentários e se inscreva para mais conteúdo."
+    erros = " | ".join(gates.cta(r))
+    assert "mais de um pedido" in erros and "motivo concreto" in erros and "genérico" in erros
+    r = _com_cta(roteiro)
+    r["blocos"][1]["visuais"].pop()
+    assert any("não aparece na tela" in e for e in gates.cta(r))
+
+
+def test_short_faz_um_pedido_so_e_na_ultima_frase(roteiro):
+    r = _com_cta(roteiro)
+    r["shorts"][0]["narracao"] = "Mande para um amigo. A receita foi de R$ 38 bilhões em 2024."
+    r["shorts"][1]["narracao"] += " Comente e se inscreva: amanhã tem mais."
+    r["shorts"][2]["narracao"] += " Se inscreva no canal."
+    erros = gates.cta(r)
+    assert any(e.startswith("short 1: o pedido só pode ser a última frase") for e in erros)
+    assert any(e.startswith("short 2: mais de um pedido") for e in erros)
+    assert any(e.startswith("short 3: pedido de inscrição sem motivo") for e in erros)
+
+
+def test_titulo_em_molde_repetido_reprova():
+    antigos = ["O número que resume: GTA VI como negócio", "Por que o Pix incomoda os Estados Unidos?"]
+    assert "molde repetido" in gates.formula(["O número que resume: o Pix"], antigos)[0]
+    assert gates.formula(["Quanto custa GTA VI no Japão?", "GTA VI: pagar agora ou esperar?"], antigos) == []
+    assert "começam iguais" in gates.formula(["Verdade ou exagero sobre o Pix", "Verdade ou exagero sobre a IA"], [])[0]
+
+
+def test_mesma_peca_nao_sai_em_duas_contas(ctx):
+    pecas = [{"conta": "Pixel Aceso", "titulo": "GTA 6 Online: por que a Rockstar está segurando?"},
+             {"conta": "Império em Jogo", "titulo": "Por que o Pix incomoda os Estados Unidos?"}]
+    texto = "Em novembro a Take-Two publicou a lista dos seus lançamentos e da Rockstar só havia uma linha no documento inteiro, o próprio jogo."
+    guardados = [("Pixel Aceso", "GTA 6 Online", texto, ["Cadê o online"]), (None, "Roteiro antigo", "outro assunto " * 20, [])]
+    eu = "Império em Jogo"
+    assert gates.entre_contas(ctx.cfg, eu, ["Preço de GTA VI no Brasil"], ["texto novo " * 30], ["R$ 449"], pecas, guardados) == []
+    erros = gates.entre_contas(ctx.cfg, eu, ["GTA 6 Online: por que a Rockstar está segurando tanto?"], [texto], ["Cadê o online"], pecas, guardados)
+    assert len(erros) == 3 and "outra conta" in erros[0] and "repete trechos" in erros[1] and "capa" in erros[2]
+    assert gates.entre_contas(ctx.cfg, eu, ["Por que o Pix incomoda os Estados Unidos?"], ["x"], [], pecas, []) == []  # a própria conta não conta
+
+
+def test_foto_e_video_reais_contam_em_separado(roteiro):
+    for n, b in enumerate(roteiro["blocos"]):
+        b["visuais"] = [{**b["visuais"][0], "tipo": "foto", "broll": "oficial:jogo/cena" if n == 0 else "prédio", "trecho": ""}]
+    roteiro["shorts"] = []
+    (onde, foto, video), = direcao.foto_e_video(roteiro, lambda v: v["broll"].startswith("oficial:"))
+    assert onde == "vídeo" and 0 < video < foto and abs(foto + video - 1) < 1e-9
+    assert "vídeo real" in gates.movimento([("vídeo", .9, .05, True)], .15)[0]
+    assert gates.movimento([("vídeo", .9, .05, False), ("Short 1", .5, .4, True)], .15) == []  # sem vídeo do assunto, foto basta
+
+
+def test_cadencia_segura_o_segundo_longo_do_dia(ctx):
+    a09_publicador.cadencia(ctx, 0, "2026-12-29")
+    with pytest.raises(ErroModulo, match="cadência"):
+        a09_publicador.cadencia(ctx, 1, "2026-12-29")
+    ctx.cfg["publicacao"]["lote_extra"] = {"dia": "2026-12-29", "longos": 2, "ordem": "pode postar os três"}
+    a09_publicador.cadencia(ctx, 2, "2026-12-29")
+    with pytest.raises(ErroModulo):
+        a09_publicador.cadencia(ctx, 1, "2026-12-30")  # a ordem vale só para o dia dela
+
+
+def test_video_recusado_pelo_youtube_volta_a_privado():
+    mudou = []
+    yt = lambda st: N(videos=lambda: N(list=lambda **k: N(execute=lambda: {"items": [{"status": st}]}),
+                                        update=lambda **k: N(execute=lambda: mudou.append(k["body"]))))
+    assert a09_publicador.verificar(yt({"uploadStatus": "processed"}), "v", lambda *a: True) == {"processado": True, "situacao": "processed"}
+    with pytest.raises(ErroModulo, match="recusou"):
+        a09_publicador.verificar(yt({"uploadStatus": "rejected", "rejectionReason": "copyright"}), "v", lambda *a: True)
+    assert mudou == [{"id": "v", "status": {"privacyStatus": "private"}}]
+
+
+def test_ficha_da_voz_traz_motor_voz_e_licenca(ctx):
+    f = a07_voz.ficha(ctx.cfg)
+    assert f["motor"] == "Piper" and f["voz"] == "pt_BR-faber-medium" and f["licenca"].startswith("CC0")
+    with pytest.raises(ErroModulo, match="licença"):
+        a07_voz.modelo_piper("pt_BR-desconhecida-medium")
+
+
+def _video(vid, titulo, dur, views, status="processed"):
+    return {"id": vid, "snippet": {"title": titulo, "publishedAt": "2026-12-28T17:00:00Z", "thumbnails": {"maxres": {}}},
+            "status": {"uploadStatus": status, "privacyStatus": "public"}, "contentDetails": {"duration": dur}, "statistics": {"viewCount": str(views)}}
+
+
+def test_registro_por_peca_traz_conta_formato_verificacao_e_metricas(tmp_path):
+    a = registro.peca(_video("a" * 11, "GTA VI custa caro? #Shorts", "PT38S", 200), "Império em Jogo", {"views": 100, "retencao": 60.0, "inscritos": 2})
+    b = registro.peca(_video("b" * 11, "Por que o Pix incomoda os Estados Unidos?", "PT10M44S", 50), "Império em Jogo")
+    c = registro.peca(_video("c" * 11, "GTA 6 Online", "PT10M", 7, "rejected"), "Pixel Aceso")
+    assert (a["formato"], a["tema"], a["duracao_s"], a["verificacao"]) == ("Short", "GTA VI", 38, "ok")
+    assert (b["formato"], b["tema"], b["duracao_s"]) == ("longo", "negócios e tecnologia", 644) and c["verificacao"].startswith("rejected")
+    linha = next(r for r in registro.resumo([a, b, c]) if r["grupo"] == "Short")
+    assert linha["retencao"] == 60.0 and linha["inscritos_100"] == 2.0 and linha["medidas"] == 1
+    d = {"canal": {"conta": "Império em Jogo", "inscritos": 19, "views": 250, "monetizado": False}, "medido_ate": "2026-12-26", "pecas": [a, b, c]}
+    registro.gravar(tmp_path, d, "28/12/2026, 21h00")
+    texto = (tmp_path / "REGISTRO_PECAS.md").read_text(encoding="utf-8")
+    assert "Faltam 981 inscritos" in texto and "1 de 2 peças (50%)" in texto and "| Pixel Aceso | longo |" in texto
+    assert registro.hoje(registro.pecas(tmp_path), "Império em Jogo", "longo", "2026-12-28") == 1
+    assert registro.hoje(registro.pecas(tmp_path), "Império em Jogo", "longo", "2026-12-29") == 0
+
+
+def test_pacote_guarda_conta_voz_e_pedido_de_inscricao(tmp_path, roteiro, dossie, ctx):
+    r = _com_cta(roteiro)
+    ficha = {"conta": "Império em Jogo", "voz": a07_voz.ficha(ctx.cfg), "cta": gates.posicao_cta(r), "capa": {"longo": "Cresceu e perdeu", "shorts": []}}
+    pasta = pacote.gravar(tmp_path, "20261229-0900", "Título", r, dossie, {}, ficha)
+    md = (pasta / "roteiro.md").read_text(encoding="utf-8")
+    assert "- **Conta:** Império em Jogo" in md and "Piper, pt_BR-faber-medium. Licença: CC0" in md and "bloco(s) 2" in md
+    assert json.loads((pasta / "peca.json").read_text(encoding="utf-8"))["conta"] == "Império em Jogo"
+    (conta, titulo, texto, capas), = pacote.guardados(tmp_path)
+    assert (conta, titulo, capas) == ("Império em Jogo", "Título", ["Cresceu e perdeu"]) and "R$ 38 bilhões" in texto
+    assert pacote.guardados(tmp_path, fora="20261229-0900") == []

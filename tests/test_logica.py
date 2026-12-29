@@ -804,6 +804,7 @@ def _canal_falso(monkeypatch, recusa=(), processando=()):
     enviados = []
     monkeypatch.setattr(a09_publicador.youtube, "canal", lambda *a: yt)
     monkeypatch.setattr(a09_publicador, "_playlist", lambda *a: "p")
+    monkeypatch.setattr(a09_publicador, "pagina_publica", lambda *a: None)  # sem rede nos testes
     monkeypatch.setattr(a09_publicador, "_enviar", lambda y, arq, *a: enviados.append(arq.name) or next(ids))
     return capas, enviados
 

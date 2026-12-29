@@ -3,8 +3,11 @@ import html
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-from .. import gates
+import requests
+
+from .. import gates, registro
 from ..core import youtube
 from ..core.db import agora
 from ..core.erros import ErroModulo
@@ -78,10 +81,10 @@ def metadados(ctx, entrada):
     tudo = ([tit["credito_capa"]] if tit.get("credito_capa") else []) + entrada["edicao"]["creditos"]  # cada Short leva os seus
     tag = lambda t: "#" + re.sub(r"\W", "", "".join(x[:1].upper() + x[1:] for x in t.split()))
     marcas = [tag(h) for h in tit.get("hashtags") or [p["empresa"], p["setor"], "negócios"]][:3]
-    corpo = [tit.get("abertura_descricao") or r["tese"], ""]
+    corpo = [r["cta"], "", tit.get("abertura_descricao") or r["tese"], ""]  # convite na primeira linha (CTA_INSCRICAO.md)
     if p["pilar"] == "E":
         corpo += ["IA na prática: sistema construído e testado de verdade, com empresas e valores fictícios.", ""]
-    corpo += [r["cta"], "", "Capítulos", *caps, "", "Fontes"]
+    corpo += ["Capítulos", *caps, "", "Fontes"]
     fim = ["", canal["aviso"], AVISO_IA, MARCAS, "", " ".join(marcas)]
     texto = lambda n, curto: "\n".join(corpo + fontes[:n] + ["", "Créditos", *creditos(tudo, curto), ILUSTRACOES] + fim)
     n = len(fontes)
@@ -114,6 +117,40 @@ def privacidade(ctx, enviados):
     ocupadas = {v["publicado"] for v in ctx.db.enviados()}
     vaga = next(v for v in calendario(ctx.cfg, 20) if v not in ocupadas)
     return {"privacyStatus": "private", "publishAt": vaga}, vaga
+
+
+def cadencia(ctx, ja_no_dia, dia):
+    """Cadência aprovada: 1 longo e 3 Shorts por dia. Acima disso, só com ordem nova do dono registrada em publicacao.lote_extra."""
+    pub = ctx.cfg["publicacao"]
+    extra = pub.get("lote_extra") or {}
+    teto = pub["longos_por_dia"] + (extra.get("longos", 0) if str(extra.get("dia")) == dia else 0)
+    if ja_no_dia >= teto:
+        raise ErroModulo(f"cadência: {ja_no_dia} vídeo(s) longo(s) já publicados em {dia} e o aprovado é {teto} por dia. "
+                         "Lote acima disso só com ordem nova do Matheus registrada em publicacao.lote_extra (dia, longos, ordem)")
+
+
+def verificar(yt, vid, esperar=None):
+    """A verificação do próprio YouTube: vídeo recusado ou com processamento falho volta a privado e o ciclo para."""
+    pronto = (esperar or _processado)(yt, vid)
+    st = (yt.videos().list(part="status", id=vid).execute().get("items") or [{}])[0].get("status", {})
+    recusa = st.get("rejectionReason") or ("falha no processamento" if st.get("uploadStatus") in ("failed", "rejected") else None)
+    if recusa:
+        yt.videos().update(part="status", body={"id": vid, "status": {"privacyStatus": "private"}}).execute()
+        raise ErroModulo(f"o YouTube recusou o vídeo {vid} ({recusa}): ele ficou privado e nada mais foi publicado")
+    return {"processado": bool(pronto), "situacao": st.get("uploadStatus", "desconhecida")}
+
+
+def pagina_publica(vid, titulo):
+    """Conferência na página pública depois de publicar: o que o público vê bate com o que foi enviado?"""
+    try:
+        r = requests.get("https://www.youtube.com/oembed", params={"url": f"https://www.youtube.com/watch?v={vid}", "format": "json"}, timeout=20)
+    except requests.RequestException as e:
+        return f"página pública sem resposta ({type(e).__name__})"
+    if r.status_code in (401, 403):
+        return None  # privado ou agendado: ainda não há página pública para conferir
+    if not r.ok:
+        return f"página pública respondeu {r.status_code}"
+    return None if r.json().get("title") == titulo else f"título na página pública difere do enviado: {r.json().get('title')}"
 
 
 def _enviar(yt, arquivo, titulo, descricao, tags, status, categoria="27"):
@@ -193,6 +230,8 @@ def executar(ctx, entrada):
     fixo = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]}
     yt = youtube.canal(ctx.conta) if ctx.conta else youtube.canal()  # vídeo de um canal nunca sai pelo login de outro
     if not vid:
+        dia = datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"])).date().isoformat()
+        cadencia(ctx, registro.hoje(registro.pecas(ctx.raiz), ctx.cfg["contas"][ctx.conta]["nome"] if ctx.conta else ctx.cfg["canal"]["nome"], "longo", dia), dia)
         vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo}, categoria)
         ctx.db.salvar_video(ctx.video_id, titulo=meta["titulo"], youtube_id=vid, publicado=vaga or agora(), status="enviado")
     pendente = []
@@ -215,6 +254,9 @@ def executar(ctx, entrada):
         except HttpError as e:
             pendente.append(f"{nome}: {e.reason}")
             ctx.aviso(f"Publicador: {nome} não foi aplicado ({e.reason})")
+    verificacao = verificar(yt, vid)  # antes dos Shorts: vídeo recusado para o ciclo aqui
+    if not verificacao["processado"]:
+        pendente.append("verificação: o YouTube ainda não terminou de processar o vídeo longo")
     shorts = ctx.ler("09_shorts") or []
     for n, s in enumerate(entrada["shorts"], 1):
         feito = next((x for x in shorts if x["n"] == n), None)
@@ -238,4 +280,5 @@ def executar(ctx, entrada):
         raise ErroModulo(f"Envio não confirmado: o YouTube não encontrou o vídeo {vid}")
     st = itens[0]["status"]
     return {"simulado": False, "youtube_id": vid, "link": f"https://youtu.be/{vid}", "privacidade": st["privacyStatus"],
-            "processamento": st["uploadStatus"], "agendado_para": vaga, "shorts": shorts, "pendente": pendente}
+            "processamento": st["uploadStatus"], "agendado_para": vaga, "shorts": shorts,
+            "verificacao": verificacao, "pendente": pendente + ([p] if (p := pagina_publica(vid, meta["titulo"])) else [])}

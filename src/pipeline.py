@@ -6,7 +6,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import direcao, gates, pacote, relatorio, variacao
+from . import direcao, gates, pacote, registro, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
@@ -99,6 +99,22 @@ def _legenda_de_referencia(ctx, plano):
     return a14_anatomia.ler_legenda(arq) if arq else []
 
 
+def nome_da_conta(ctx):
+    return ctx.cfg["contas"][ctx.conta]["nome"] if ctx.conta else ctx.cfg["canal"]["nome"]
+
+
+def _eh_video(ctx, v):
+    """A cena usa vídeo oficial (e não foto)? Imagem de banco não entra na conta: só se sabe na edição."""
+    b = v.get("broll", "")
+    return b.startswith("oficial:") and (ctx.raiz / "data" / "oficial" / (b[8:].split("@")[0].split("|")[0] + ".mp4")).exists()
+
+
+def _ha_video(ctx, r):
+    """Existe vídeo oficial baixado do assunto desta peça? Vale o pacote (a pasta) de qualquer imagem oficial citada no roteiro."""
+    pacotes = {v["broll"][8:].split("/")[0] for x in (*r["blocos"], *r["shorts"]) for v in x["visuais"] if v.get("broll", "").startswith("oficial:")}
+    return any(next((ctx.raiz / "data" / "oficial" / p).rglob("*.mp4"), None) for p in pacotes)
+
+
 def _checar(ctx, d):
     r, radar = d["05_roteiro"], d["01_radar"]
     fora = {ctx.video_id, *((ctx.ler("03_estrategia") or {}).get("escolhida", {}).get("substitui") or [])}  # vídeo refeito não concorre com o antigo
@@ -112,6 +128,7 @@ def _checar(ctx, d):
     shorts = [ff.sondar(ctx.pasta / s["arquivo"]) for s in d["08_shorts"]["shorts"]]
     texto = " ".join(b["narracao"] for b in r["blocos"])
     titulo = d["06_titulo"]
+    conta, pecas = nome_da_conta(ctx), registro.pecas(ctx.raiz)
     resultado = {
         "fatos": gates.fatos(r, d["04_dossie"]),
         "portugues": gates.portugues([d["06_titulo"]["escolhido"], *(x for b in [*r["blocos"], *r["shorts"]] for x in re.split(r"(?<=[.!?]) ", b["narracao"])),
@@ -133,6 +150,16 @@ def _checar(ctx, d):
         "tecnico": gates.tecnico(ctx.cfg, longo, ff.volume_medio(ctx.pasta / "longo.mp4"), shorts,
                                  ctx.pasta / "thumbnail.png", titulo["texto_thumbnail"], d["09_metadados"]),
         "capas": gates.capas_dos_shorts(ctx.pasta, d["08_shorts"]["shorts"], r),
+        "pronuncia": gates.pronuncia(r),
+        "tela": gates.tela(r),
+        "cta": gates.cta(r),
+        "formula": gates.formula([titulo["escolhido"], *(s["titulo"] for s in r["shorts"])], [p["titulo"] for p in pecas]),
+        "contas": gates.entre_contas(ctx.cfg, conta, [titulo["escolhido"], *(s["titulo"] for s in r["shorts"])],
+                                     [texto, *(f"{s['gancho']} {s['narracao']}" for s in r["shorts"])],
+                                     [titulo["texto_thumbnail"], *(f"{s.get('texto_capa', '')} {s.get('destaque_capa', '')}".strip() for s in r["shorts"])],
+                                     pecas, pacote.guardados(ctx.raiz, ctx.video_id)),
+        "movimento": gates.movimento([(onde, foto, video, _ha_video(ctx, r)) for onde, foto, video in direcao.foto_e_video(r, lambda v: _eh_video(ctx, v))],
+                                     ctx.cfg["video"]["video_real_min"]),
     }
     ctx.salvar("10_gates", resultado)
     return resultado
@@ -228,7 +255,10 @@ def _executar(ctx, d):
     falhas = [m for lista in d["10_gates"].values() for m in lista]
     if falhas:
         raise GateReprovado(falhas)
-    pacote.gravar(ctx.raiz, ctx.video_id, base["titulo"]["escolhido"], base["roteiro"], dossie, d["10_gates"])
+    ficha = {"conta": nome_da_conta(ctx), "voz": a07_voz.ficha(ctx.cfg, base["voz"]["longo"]["provedor"]), "cta": gates.posicao_cta(base["roteiro"]),
+             "capa": {"longo": base["titulo"]["texto_thumbnail"], "shorts": [f"{s.get('texto_capa', '')} {s.get('destaque_capa', '')}".strip() for s in base["roteiro"]["shorts"]]},
+             "imagem_real": [{"peca": onde, "foto": round(f, 2), "video": round(v, 2)} for onde, f, v in direcao.foto_e_video(base["roteiro"], lambda v: _eh_video(ctx, v))]}
+    pacote.gravar(ctx.raiz, ctx.video_id, base["titulo"]["escolhido"], base["roteiro"], dossie, d["10_gates"], ficha)
     if ctx.dry_run:
         d["11_publicacao"] = {"simulado": True}
         ctx.db.salvar_video(ctx.video_id, status="pronto (dry-run)")
