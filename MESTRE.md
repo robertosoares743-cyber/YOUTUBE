@@ -972,6 +972,39 @@ proibição de boato/difamação continuam valendo.
 - [ ] Fila ampla proposta com fonte por pauta
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — Recriar descrições, bio e logo sem nicho fechado
+
+- **Origem:** ordem do Matheus em 29/12/2026, na sequência da retirada das
+  regras de nicho (`TEMAS_AMPLOS.md`).
+- **Prioridade:** máxima
+- **Status:** executar
+
+**Ordem para o Claude Code:** corrigir tudo que ainda apresenta o canal/conta
+como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
+
+1. **Descrição do canal/conta:** recriar sem listar só alguns nichos. Texto
+   amplo: tudo que o Brasil discute, com fato, número e prova na tela —
+   figuras públicas, futebol, jogos, IA, negócios, famosos e o assunto do
+   momento. Manter cadência prometida só se for a cadência real aprovada.
+2. **Bio curta** (perfil): uma linha ampla, sem nicho fechado, com o formato
+   como identidade.
+3. **Logo/avatar e banner/capa do canal:** se a arte fala ou mostra só alguns
+   nichos (ex.: só jogo, só podcast), recriar arte ampla e legível em
+   miniatura, mantendo a identidade visual do canal. Registrar antes/depois.
+4. **Descrições padrão de vídeo, hashtags fixas, playlists e destaques:**
+   remover o que prende o canal a nicho fechado; playlist por tema continua,
+   promessa de canal de um tema só, não.
+5. **Manuais e config:** varrer `CLAUDE.md`, manuais e config atrás de texto
+   de nicho fechado que contradiga o `TEMAS_AMPLOS.md` e corrigir no corpo.
+6. Aplicar nas duas contas/canais do projeto, cada uma com sua identidade,
+   sem copiar descrição idêntica entre elas.
+
+**Critérios de aceite:**
+- [ ] Descrição, bio, logo/banner recriados e aplicados, com antes/depois
+- [ ] Descrições padrão, hashtags, playlists e manuais sem nicho fechado
+- [ ] Status desta entrada atualizado aqui, com commit e prova
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
