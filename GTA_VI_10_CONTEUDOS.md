@@ -8,6 +8,10 @@
 > nunca gameplay/guia/cutscene como produto, nunca música licenciada do rádio,
 > número só com fonte, boato só como tema de fact-check.
 
+> **Situação da fila em 28/12/2026 (auditoria do Mestre):** dias 1, 2, 3 e 6 completos no Império em Jogo; dias 4, 5 e 10
+> publicados no Pixel Aceso; dias 7, 8 e 9 sem o longo. A ordem "antes de tudo" deixou de valer: nova peça de GTA VI
+> espera a decisão do Matheus sobre a proporção GTA sem receita × tema que paga (`MESTRE.md`, auditoria, item 13).
+
 > **Leva extra (Claude Code), 28/12/2026:** 10 Shorts novos publicados no Império em Jogo, fora dos temas dos 10 dias: As Tartarugas Ninja estão no esgoto de GTA VI, A Anitta está em GTA VI: veja como ouvir, O carro assassino de Stephen King está em GTA VI, Onde achar o Pé-Grande em GTA VI, GTA VI cabe no seu console? Faça a conta, O farol assombrado de GTA VI esconde um navio, Nade para longe e um cachorro salva você em GTA VI, Este hotel de GTA VI existe de verdade em Miami, O DeLorean não existe em GTA VI. O que há no lugar, GTA VI leva 80 horas para terminar.
 > Links em `BANCO_30_DIAS.md`, roteiro e fontes em `roteiros/20261228-1000/`.
 
@@ -33,6 +37,7 @@
 - O número que resume: GTA VI virou uma indústria
 - Verdade ou boato? GTA VI virou uma indústria
 - Em 30 segundos: GTA VI virou uma indústria
+- _Dia completo neste canal: as três linhas acima ficaram só como histórico do plano. Os títulos publicados estão no bloco do começo do dia._
 
 ## Dia 2 — R$ 449,90: o preço do GTA VI virou o novo normal no Brasil?
 
@@ -58,6 +63,7 @@
 - O número que resume: R$ 449,90
 - Verdade ou boato? R$ 449,90
 - Em 30 segundos: R$ 449,90
+- _Dia completo neste canal: as três linhas acima ficaram só como histórico do plano. Os títulos publicados estão no bloco do começo do dia._
 
 ## Dia 3 — GTA VI no PC: o que é fato, o que é boato e o golpe do download falso
 
@@ -83,6 +89,7 @@
 - O número que resume: GTA VI no PC
 - Verdade ou boato? GTA VI no PC
 - Em 30 segundos: GTA VI no PC
+- _Dia completo neste canal: as três linhas acima ficaram só como histórico do plano. Os títulos publicados estão no bloco do começo do dia._
 
 ## Dia 4 — Cadê o GTA VI Online? A estratégia de segurar o multiplayer
 
@@ -91,6 +98,7 @@
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "Cadê o modo online de GTA VI?" https://youtu.be/FKFs9Gba9hw.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
+> **Peça distinta por conta (28/12/2026):** o longo deste dia saiu no Pixel Aceso. No Império em Jogo ele não se repete; só entra se for outra peça (tese, roteiro, título e capa diferentes), e a trava `contas` confere isso.
 
 **Tese:** Segurar o Online não é atraso, é desenho de negócio.
 
@@ -105,9 +113,10 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
-- Verdade ou boato? Cadê o GTA VI Online? A estratégia de segurar o multiplayer
-- Em 30 segundos: Cadê o GTA VI Online? A estratégia de segurar o multiplayer
+- Duas semanas, cinco semanas e agora: a espera pelo Online em uma linha do tempo
+- O GTA Online antigo ainda rende: por isso a pressa é pequena
+- O que a Rockstar disse e o que é só fonte anônima
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._
 
 ## Dia 5 — A caixa vazia: GTA VI sem disco e o fim do jogo físico
 
@@ -116,6 +125,7 @@
 
 > **Leva de Shorts (Claude Code):** desde 27/12/2026 · "A caixa de GTA VI vem sem o jogo dentro" https://youtu.be/mWQrHz_40OE.
 > Longo ainda não publicado: o Matheus pediu só Shorts nesta leva. Faltam 2 Shorts do dia.
+> **Peça distinta por conta (28/12/2026):** o longo deste dia saiu no Pixel Aceso. No Império em Jogo ele não se repete; só entra se for outra peça (tese, roteiro, título e capa diferentes), e a trava `contas` confere isso.
 
 **Tese:** Você compra a caixa, mas o jogo não está dentro dela.
 
@@ -130,9 +140,10 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: A caixa vazia
-- Verdade ou boato? A caixa vazia
-- Em 30 segundos: A caixa vazia
+- Abra a caixa: o que vem dentro no lugar do disco
+- Emprestar e revender: o que acaba junto com o disco
+- R$ 359 na caixa, R$ 449 na loja: de onde vem a diferença
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._
 
 ## Dia 6 — 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 
@@ -158,6 +169,7 @@
 - O número que resume: 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 - Verdade ou boato? 61 milhões ou 32 milhões? A guerra dos números do GTA VI
 - Em 30 segundos: 61 milhões ou 32 milhões? A guerra dos números do GTA VI
+- _Dia completo neste canal: as três linhas acima ficaram só como histórico do plano. Os títulos publicados estão no bloco do começo do dia._
 
 ## Dia 7 — Vice City 2002 x GTA VI: a mesma cidade, outro planeta
 
@@ -177,9 +189,10 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: Vice City 2002 x GTA VI
-- Verdade ou boato? Vice City 2002 x GTA VI
-- Em 30 segundos: Vice City 2002 x GTA VI
+- Uma rua de Vice City em 2002 e a mesma rua hoje
+- O mapa de 2002 dentro do mapa novo, em escala
+- O que o jogo de 2002 custava, em dinheiro de hoje
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._
 
 ## Dia 8 — Os segredos de Leonida viraram o verdadeiro jogo social
 
@@ -199,9 +212,10 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: Os segredos de Leonida viraram o verdadeiro jogo social
-- Verdade ou boato? Os segredos de Leonida viraram o verdadeiro jogo social
-- Em 30 segundos: Os segredos de Leonida viraram o verdadeiro jogo social
+- Quantos segredos os fãs já marcaram, e quem conta
+- O segredo que levou mais tempo para ser achado
+- Por que a Rockstar esconde coisas e não avisa ninguém
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._
 
 ## Dia 9 — NPC com IA generativa no GTA VI: verdade ou invenção de reel?
 
@@ -221,14 +235,16 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: NPC com IA generativa no GTA VI
-- Verdade ou boato? NPC com IA generativa no GTA VI
-- Em 30 segundos: NPC com IA generativa no GTA VI
+- A frase exata da Take-Two sobre IA, na tela
+- De onde saiu o boato do personagem com IA
+- IA no estúdio e IA dentro do jogo: a diferença
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._
 
 ## Dia 10 — Um mês de GTA VI: patches, prêmio e o que ainda falta
 
 > **Publicado no Pixel Aceso (Claude Code):** 27/12/2026, 22h11 a 22h16 · longo "GTA 6 um mês depois: o que mudou e o que ainda falta" https://youtu.be/HTMSAZ7lS60 · Shorts: "GTA VI: os defeitos mais estranhos do primeiro mês" https://youtu.be/ApM6IJXSDn4; "O único prêmio que GTA VI perdeu" https://youtu.be/1621AL8wTnA; "A missão de GTA VI que ficou fora dos consertos" https://youtu.be/Dq6w4evgVU8.
 > Roteiro e fontes em `roteiros/20261227-1400/`. São peças próprias do segundo canal; o Império em Jogo fica de lado até novo pedido.
+> **Peça distinta por conta (28/12/2026):** o longo deste dia saiu no Pixel Aceso. No Império em Jogo ele não se repete; só entra se for outra peça (tese, roteiro, título e capa diferentes), e a trava `contas` confere isso.
 
 **Tese:** O primeiro mês corrigiu, premiou e deixou duas perguntas abertas.
 
@@ -243,6 +259,7 @@
 **Fechamento:** pergunta específica ligada à tese, sem prometer continuação falsa.
 
 **Shorts do dia (3, peças originais):**
-- O número que resume: Um mês de GTA VI
-- Verdade ou boato? Um mês de GTA VI
-- Em 30 segundos: Um mês de GTA VI
+- O que cada atualização do primeiro mês mexeu
+- O prêmio que GTA VI levou, e o que ele não levou
+- As três perguntas que a Rockstar ainda não respondeu
+- _Ângulos reescritos em 28/12/2026 (auditoria, item 7): as três fórmulas iguais em todos os dias saíram. Número só entra com a fonte._

@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | registro | auth | conta | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | registro | internacional | auth | conta | chaves | status"""
 import argparse
 import json
 import sys
@@ -20,6 +20,11 @@ def main():
             p.add_argument("--video", action="append", default=[], metavar="ID", help="disseca este vídeo do YouTube; a legenda fica em data/legendas/ID.txt")
     sub.add_parser("titulos", help="passo 4: combinações de título e capa publicadas, a hipótese e o CTR")
     sub.add_parser("analisar", help="coleta métricas dos vídeos publicados")
+    p = sub.add_parser("internacional", help="legenda e narração em outro idioma de uma peça pronta (INTERNACIONAL.md)")
+    p.add_argument("--retomar", metavar="ID", required=True, help="a execução da peça")
+    p.add_argument("--peca", default="longo", help="longo, short1, short2 ou short3")
+    p.add_argument("--idioma", default="en")
+    p.add_argument("--enviar", metavar="YOUTUBE_ID", help="envia a legenda e o título/descrição traduzidos a este vídeo")
     sub.add_parser("registro", help="grava REGISTRO_PECAS.md: cada peça no ar, com conta, formato, verificação e métricas")
     p = sub.add_parser("auth", help="login no YouTube pelo navegador")
     p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
@@ -71,6 +76,17 @@ def main():
             a01_radar.noticias(ctx)
             print(json.dumps(a10_analista.executar(ctx), ensure_ascii=False, indent=2))
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
+        elif a.cmd == "internacional":
+            from src import internacional
+            ctx = pipeline.contexto(True, a.retomar)
+            voz = ctx.ler("07_voz") or {}
+            voz = voz.get("longo") if a.peca == "longo" else (voz.get("shorts") or [None] * 9)[int(a.peca[5:]) - 1]
+            if not voz:
+                raise ErroModulo(f"a narração de {a.peca} não está em output/{a.retomar}/07_voz.json")
+            r = internacional.gerar(ctx, a.peca, voz, a.idioma)
+            print(json.dumps(r, ensure_ascii=False, indent=2))
+            if a.enviar:
+                print(internacional.enviar(youtube.canal(), a.enviar, ctx.ler(f"{a.peca}.{a.idioma}"), ctx.pasta / r["legenda"], a.idioma))
         elif a.cmd == "registro":
             from src import registro
             ctx = pipeline.contexto()

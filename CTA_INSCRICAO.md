@@ -35,3 +35,13 @@ só, com motivo, depois de entregar valor**:
 - Tela final: próximo vídeo + botão de inscrição. Descrição: convite na
   primeira linha. Comentário fixado com pergunta + convite quando o tema gera
   dúvida.
+
+## Aplicado no sistema (Claude Code, 28/12/2026)
+
+- O roteirista (`a05_roteirista.py`) recebe a regra no pedido. A trava `cta` (`src/gates.py`) reprova: mais de um
+  pedido na mesma fala, pedido nos 30 segundos iniciais, pedido genérico ("para mais conteúdo"), pedido sem motivo
+  ligado ao próximo vídeo, pedido que não aparece na tela, longo sem o pedido no meio ou na chamada final, e Short
+  com mais de um pedido ou com pedido fora da última frase.
+- A descrição publicada começa pela chamada final. O pacote guarda a posição do pedido (`peca.json`, campo `cta`).
+- Inscritos por 100 visualizações, por formato e tema: `REGISTRO_PECAS.md`. Retenção no ponto exato do pedido a API
+  não entrega por peça: vem do gráfico do YouTube Studio.

@@ -4,7 +4,9 @@
 |---|---|---|
 | Fluent Emoji, © Microsoft Corporation | `src/icones.json` | MIT (texto abaixo) |
 | Malha dos estados, IBGE | `src/brasil.json`, simplificada | uso livre com citação da fonte |
-| Voz Supertonic 3, Supertone | baixada na instalação | código MIT; modelo OpenRAIL-M, que exige avisar que o áudio é gerado por máquina |
+| Voz Piper `pt_BR-faber-medium` (narração, desde 28/12/2026) | baixada na primeira narração para `data/vozes/` | voz: CC0, domínio público, lida em 28/12/2026 no MODEL_CARD de huggingface.co/rhasspy/piper-voices; programa Piper (`piper-tts`): GPL-3, só executado, não redistribuído |
+| Voz Piper `en_US-joe-medium` (versão em inglês) | baixada no primeiro uso | voz: CC0, mesma fonte e data. Não usar `en_US-ryan` nem `hfc_*`: uso não comercial |
+| Voz Supertonic 3, Supertone (usada até 28/12/2026; fora de uso) | baixada na instalação | código MIT; modelo OpenRAIL-M, que exige avisar que o áudio é gerado por máquina |
 | skia-python e Skia | dependência | BSD de 3 cláusulas |
 | Logos de empresas | baixados por vídeo do Wikimedia Commons | só domínio público, CC0 ou CC BY; crédito na descrição do vídeo |
 | Fotos | baixadas por vídeo do Wikimedia Commons, a maior parte da coleção do Unsplash guardada lá | só domínio público, CC0 ou CC BY; crédito na descrição do vídeo |

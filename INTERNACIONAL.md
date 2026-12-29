@@ -28,7 +28,7 @@ idiomas vale mais que espalhar em dez.
 
 - Tradução é adaptação, não tradução palavra por palavra: gancho, exemplos e
   referências ajustados ao público; números e fatos conferidos de novo.
-- Voz em inglês com a mesma regra de licença do `VOZES_IA.md` (Kokoro tem
+- Voz em inglês com a mesma regra de licença do `VOZES_IA.md` (em uso: Piper `en_US-joe-medium`, CC0; Kokoro tem
   vozes em inglês com Apache-2.0; Piper idem por voz). Nada de clone de voz
   de pessoa real.
 - Legenda revisada (arquivo próprio .srt/.vtt), não só automática: legenda
@@ -53,3 +53,19 @@ idiomas vale mais que espalhar em dez.
 - **Metadados:** título, descrição e thumbnail em inglês por idioma.
 - Começar pelos vídeos de tema global (GTA, IA, comparações) e pelo catálogo
   que já tem retenção provada; tema só brasileiro fica só em português.
+
+## Aplicado no sistema (Claude Code, 28/12/2026)
+
+- **Precedência:** pt-BR é o padrão e nunca é substituído. Inglês é versão a mais da mesma peça, só em tema que
+  viaja (`config.yaml`, `internacional.temas`) e com retenção provada.
+- **Comando:** `python main.py internacional --retomar ID --peca short3 --idioma en [--enviar ID_DO_YOUTUBE]`.
+  A tradução revisada fica em `output/ID/<peça>.en.json` (título, descrição, texto da capa e uma frase para cada
+  frase da narração). Saem `<peça>.en.srt` e `<peça>.en.wav`, com a duração exata da peça.
+- **Travas:** tradução com número diferente do original, com frases a mais ou a menos, ou frase que não cabe no
+  tempo da original é recusada. Voz: Piper `en_US-joe-medium` (CC0).
+- **O que a API oficial envia:** legenda revisada e título/descrição no idioma. **O que só entra pelo YouTube
+  Studio > Idiomas:** a faixa de áudio (pede os recursos avançados do canal) e a capa por idioma.
+- **Peça de prova:** Short "A van que flutua em GTA VI" (https://youtu.be/S4_SSNdgU5o), o de maior retenção
+  medida (86%). Legenda em inglês e título "The floating van hidden in GTA VI" no ar desde 28/12/2026.
+  A narração em inglês está pronta em `output/20261226-1000/short3.en.wav` e espera o envio pelo Studio.
+- **Medição por idioma:** o relatório do YouTube leva de 2 a 3 dias; entra no `REGISTRO_PECAS.md` quando existir.

@@ -1,6 +1,9 @@
-## FILA PRIORITÁRIA GTA VI — executar antes de tudo (2026-12-27)
+## Fila de GTA VI de 27/12/2026: situação em 28/12/2026
 
-Os próximos 10 dias são só GTA VI: 10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias). Roteiros e peças em `GTA_VI_10_CONTEUDOS.md`. A lista abaixo continua depois, sem apagar nem reordenar o restante.
+A fila de 10 dias de GTA VI (`GTA_VI_10_CONTEUDOS.md`) deixou de ser "antes de tudo". Neste canal saíram completos
+os dias 1, 2, 3 e 6; os dias 4, 5 e 10 saíram no Pixel Aceso e não se repetem aqui; os dias 7, 8 e 9 têm só Shorts.
+GTA VI já é 84% do que o canal publicou e não rende anúncio. **Nova peça de GTA VI e a ordem deste banco esperam a
+decisão do Matheus sobre a proporção** (proposta no `MESTRE.md`, auditoria, item 13). A lista abaixo segue inteira.
 
 ---
 
@@ -21,6 +24,10 @@ Os próximos 10 dias são só GTA VI: 10 longos + 30 Shorts de GTA VI (1 longo +
    material nos dois. Cada projeto registra no seu repositório.
 3. **Short não é corte do longo:** cada Short é peça original com gancho
    próprio (número, fact-check ou resumo com tese), sob a mesma lei.
+   **Sem fórmula fixa (auditoria de 28/12/2026):** "O número que resume",
+   "Verdade ou exagero?" e "Em 30 segundos" saíram da tabela. Cada Short tem
+   ângulo próprio; o título final nasce do fato verificado. A trava `formula`
+   reprova título que repete a etiqueta de um título já publicado ou do mesmo lote.
 4. **Verificação antes do roteiro:** número, preço e lançamento só entram com
    fonte primária/jornalística registrada. Rumor só como tema de fact-check.
 5. **Variação anti-molde:** formato, abertura e estrutura rotacionam conforme
@@ -32,36 +39,36 @@ Os próximos 10 dias são só GTA VI: 10 longos + 30 Shorts de GTA VI (1 longo +
 
 | Dia | Pilar | Vídeo longo do dia | Formato | Shorts do dia (3) |
 |---|---|---|---|---|
-| 1 | IA | Claude vs ChatGPT: a corrida pelos usuários, em gráfico | corrida em gráfico | O número que resume: Claude vs ChatGPT · Verdade ou exagero? Claude vs ChatGPT · Em 30 segundos: Claude vs ChatGPT |
-| 2 | Jogos | GTA VI como negócio: o lançamento que virou indústria | tese direta | O número que resume: GTA VI como negócio · Verdade ou exagero? GTA VI como negócio · Em 30 segundos: GTA VI como negócio |
-| 3 | Negócios | A guerra dos bancos digitais no Brasil, em números | comparativo com placar | O número que resume: A guerra dos bancos digitais no Brasil, em números · Verdade ou exagero? A guerra dos bancos digitais no Brasil, em números · Em 30 segundos: A guerra dos bancos digitais no Brasil, em números |
-| 4 | Tecnologia | O celular virou câmera, banco e documento: quem ganhou essa guerra? | documentário curto | O número que resume: O celular virou câmera, banco e documento · Verdade ou exagero? O celular virou câmera, banco e documento · Em 30 segundos: O celular virou câmera, banco e documento |
-| 5 | IA | Agentes de IA como funcionários: o que já funciona e o que é propaganda | demonstração verificada | O número que resume: Agentes de IA como funcionários · Verdade ou exagero? Agentes de IA como funcionários · Em 30 segundos: Agentes de IA como funcionários |
-| 6 | Jogos | Por que GTA VI não lançou com Online nem PC: a estratégia por trás | fact-check | O número que resume: Por que GTA VI não lançou com Online nem PC · Verdade ou exagero? Por que GTA VI não lançou com Online nem PC · Em 30 segundos: Por que GTA VI não lançou com Online nem PC |
-| 7 | Negócios | Marketplaces no Brasil: a batalha pelo frete grátis | corrida em gráfico | O número que resume: Marketplaces no Brasil · Verdade ou exagero? Marketplaces no Brasil · Em 30 segundos: Marketplaces no Brasil |
-| 8 | Tecnologia | **Por que a Holanda proibiu os óculos da Meta?** (aprovado pelo Matheus) | documentário curto | O número que resume: os óculos da Meta na Holanda · Verdade ou exagero? os óculos da Meta na Holanda · Em 30 segundos: os óculos da Meta na Holanda |
-| 9 | IA | Você está usando a IA errado: 5 usos reais, sem milagre | série numerada | O número que resume: Você está usando a IA errado · Verdade ou exagero? Você está usando a IA errado · Em 30 segundos: Você está usando a IA errado |
-| 10 | Jogos | **Se o Roblox é grátis, quem paga a conta?** (aprovado pelo Matheus) | corrida em gráfico | O número que resume: de onde vem o dinheiro do Roblox · Verdade ou exagero? de onde vem o dinheiro do Roblox · Em 30 segundos: de onde vem o dinheiro do Roblox |
-| 11 | Negócios | Pix mudou o Brasil: quem perdeu dinheiro com ele | documentário curto | O número que resume: Pix mudou o Brasil · Verdade ou exagero? Pix mudou o Brasil · Em 30 segundos: Pix mudou o Brasil |
-| 12 | Tecnologia | **Por que a Nvidia agora quer ter a própria IA?** (aprovado pelo Matheus) | tese direta | O número que resume: a Nvidia fazendo IA · Verdade ou exagero? a Nvidia fazendo IA · Em 30 segundos: a Nvidia fazendo IA |
-| 13 | IA | **O que a IA pode fazer com sua conta do Nubank?** (aprovado pelo Matheus) | fact-check | O número que resume: a IA na conta do Nubank · Verdade ou exagero? a IA na conta do Nubank · Em 30 segundos: a IA na conta do Nubank |
-| 14 | Jogos | O preço do jogo novo no Brasil: R$ 449 virou o novo normal? | comparativo com placar | O número que resume: O preço do jogo novo no Brasil · Verdade ou exagero? O preço do jogo novo no Brasil · Em 30 segundos: O preço do jogo novo no Brasil |
-| 15 | Negócios | Streaming no Brasil: quantas assinaturas cabem no bolso? | tese direta | O número que resume: Streaming no Brasil · Verdade ou exagero? Streaming no Brasil · Em 30 segundos: Streaming no Brasil |
-| 16 | Tecnologia | Internet via satélite no Brasil: quem leva o interior | documentário curto | O número que resume: Internet via satélite no Brasil · Verdade ou exagero? Internet via satélite no Brasil · Em 30 segundos: Internet via satélite no Brasil |
-| 17 | IA | ChatGPT, Claude e Gemini: placar honesto por tarefa | comparativo com placar | O número que resume: ChatGPT, Claude e Gemini · Verdade ou exagero? ChatGPT, Claude e Gemini · Em 30 segundos: ChatGPT, Claude e Gemini |
-| 18 | Jogos | O fim do disco: a caixa vazia do GTA VI e o futuro do físico | fact-check | O número que resume: O fim do disco · Verdade ou exagero? O fim do disco · Em 30 segundos: O fim do disco |
-| 19 | Negócios | Delivery no Brasil: a guerra que ninguém lucra | corrida em gráfico | O número que resume: Delivery no Brasil · Verdade ou exagero? Delivery no Brasil · Em 30 segundos: Delivery no Brasil |
-| 20 | Tecnologia | Carro elétrico no Brasil: preço, bateria e realidade | comparativo com placar | O número que resume: Carro elétrico no Brasil · Verdade ou exagero? Carro elétrico no Brasil · Em 30 segundos: Carro elétrico no Brasil |
-| 21 | IA | A IA que cria vídeo: o que é real, o que é truque de edição | fact-check | O número que resume: A IA que cria vídeo · Verdade ou exagero? A IA que cria vídeo · Em 30 segundos: A IA que cria vídeo |
-| 22 | Jogos | Esports no Brasil: audiência gigante, dinheiro onde? | documentário curto | O número que resume: Esports no Brasil · Verdade ou exagero? Esports no Brasil · Em 30 segundos: Esports no Brasil |
-| 23 | Negócios | Varejo brasileiro vs. gigantes chineses: a guerra do preço | comparativo com placar | O número que resume: Varejo brasileiro vs. gigantes chineses · Verdade ou exagero? Varejo brasileiro vs. gigantes chineses · Em 30 segundos: Varejo brasileiro vs. gigantes chineses |
-| 24 | Tecnologia | 5G, fibra e satélite: a corrida pela sua conexão | corrida em gráfico | O número que resume: 5G, fibra e satélite · Verdade ou exagero? 5G, fibra e satélite · Em 30 segundos: 5G, fibra e satélite |
-| 25 | IA | Lei da IA no Brasil: o que muda para quem usa todo dia | tese direta | O número que resume: Lei da IA no Brasil · Verdade ou exagero? Lei da IA no Brasil · Em 30 segundos: Lei da IA no Brasil |
-| 26 | Jogos | GTA V, Red Dead e GTA VI: a evolução em números | corrida em gráfico | O número que resume: GTA V, Red Dead e GTA VI · Verdade ou exagero? GTA V, Red Dead e GTA VI · Em 30 segundos: GTA V, Red Dead e GTA VI |
-| 27 | Negócios | Fintechs vs. bancões: quem está ganhando o cliente jovem | comparativo com placar | O número que resume: Fintechs vs. bancões · Verdade ou exagero? Fintechs vs. bancões · Em 30 segundos: Fintechs vs. bancões |
-| 28 | Tecnologia | O relógio que virou médico: promessa e limite dos wearables | demonstração verificada | O número que resume: O relógio que virou médico · Verdade ou exagero? O relógio que virou médico · Em 30 segundos: O relógio que virou médico |
-| 29 | IA | Bastidores de um agente de IA trabalhando sozinho, sem encenação | demonstração verificada | O número que resume: Bastidores de um agente de IA trabalhando sozinho, sem encenação · Verdade ou exagero? Bastidores de um agente de IA trabalhando sozinho, sem encenação · Em 30 segundos: Bastidores de um agente de IA trabalhando sozinho, sem encenação |
-| 30 | Jogos/Negócios | O mês em que jogos, IA e negócios colidiram: retrospectiva com dados | retrospectiva | O número que resume: O mês em que jogos, IA e negócios colidiram · Verdade ou exagero? O mês em que jogos, IA e negócios colidiram · Em 30 segundos: O mês em que jogos, IA e negócios colidiram |
+| 1 | IA | Claude vs ChatGPT: a corrida pelos usuários, em gráfico | corrida em gráfico | Quantas pessoas usam cada um, lado a lado · O que o plano pago de cada um entrega a mais · Qual dos dois o brasileiro abre mais? |
+| 2 | Jogos | GTA VI como negócio: o lançamento que virou indústria | tese direta | Um jogo ou uma empresa inteira? · De onde vem o dinheiro depois do dia do lançamento · O que a Take-Two prometeu ao investidor |
+| 3 | Negócios | A guerra dos bancos digitais no Brasil, em números | comparativo com placar | Conta grátis: de onde o banco tira o lucro? · O cliente que tem conta em três bancos · Quem cresceu e quem encolheu, em uma tela |
+| 4 | Tecnologia | O celular virou câmera, banco e documento: quem ganhou essa guerra? | documentário curto | O que saiu da sua carteira e entrou no celular · Sem bateria, sem documento: e agora? · A empresa que fica com uma fatia de cada pagamento |
+| 5 | IA | Agentes de IA como funcionários: o que já funciona e o que é propaganda | demonstração verificada | A tarefa que o agente termina sozinho, mostrada · Onde o agente ainda erra, com o erro na tela · Demissão por IA: o que a notícia disse de fato |
+| 6 | Jogos | Por que GTA VI não lançou com Online nem PC: a estratégia por trás | fact-check | Online depois: o que a Rockstar já fez antes · PC sem data: o que é fato e o que é boato · Quanto vale esperar, para a empresa |
+| 7 | Negócios | Marketplaces no Brasil: a batalha pelo frete grátis | corrida em gráfico | Frete grátis: quem paga a entrega? · O mesmo produto em três lojas, no mesmo dia · A regra do frete que mudou e pouca gente viu |
+| 8 | Tecnologia | **Por que a Holanda proibiu os óculos da Meta?** (aprovado pelo Matheus) | documentário curto | O que os óculos gravam sem ninguém perceber · A decisão holandesa em uma frase, com a fonte · Vale no Brasil? O que diz a lei daqui |
+| 9 | IA | Você está usando a IA errado: 5 usos reais, sem milagre | série numerada | O pedido vago e o pedido bom, lado a lado · O erro que faz a IA inventar resposta · Uma tarefa de 1 hora feita de outro jeito |
+| 10 | Jogos | **Se o Roblox é grátis, quem paga a conta?** (aprovado pelo Matheus) | corrida em gráfico | Robux: o caminho do real até o criador · Quem fica com cada fatia do que a criança gasta · Jogo grátis, empresa bilionária: a conta |
+| 11 | Negócios | Pix mudou o Brasil: quem perdeu dinheiro com ele | documentário curto | A tarifa que o Pix apagou · O dia em que o Pix parou: o que travou · Quem ainda cobra por transferência, e por quê |
+| 12 | Tecnologia | **Por que a Nvidia agora quer ter a própria IA?** (aprovado pelo Matheus) | tese direta | Vender chip ou vender IA: o que dá mais? · O cliente da Nvidia que virou concorrente · Uma placa de vídeo, do jogo ao data center |
+| 13 | IA | **O que a IA pode fazer com sua conta do Nubank?** (aprovado pelo Matheus) | fact-check | O que a IA do banco pode e não pode mover · Cada Pix pede sua aprovação: veja a tela · Golpe com voz falsa: como o banco tenta barrar |
+| 14 | Jogos | O preço do jogo novo no Brasil: R$ 449 virou o novo normal? | comparativo com placar | R$ 449 em horas de salário mínimo · O mesmo jogo em cinco países · Lançamento ou promoção: a conta de esperar |
+| 15 | Negócios | Streaming no Brasil: quantas assinaturas cabem no bolso? | tese direta | A soma de todas as assinaturas num mês · Plano com anúncio: quanto você economiza de fato · O que acontece quando a senha deixa de ser dividida |
+| 16 | Tecnologia | Internet via satélite no Brasil: quem leva o interior | documentário curto | A antena no sítio: quanto custa instalar · Onde a fibra não chega, no mapa · Chuva derruba? O teste e o limite dele |
+| 17 | IA | ChatGPT, Claude e Gemini: placar honesto por tarefa | comparativo com placar | Mesma pergunta, três respostas, uma tela · A tarefa em que cada um vai mal · Grátis contra pago: o que muda na prática |
+| 18 | Jogos | O fim do disco: a caixa vazia do GTA VI e o futuro do físico | fact-check | Caixa sem disco: o que você compra de fato · Dá para revender? A resposta curta · O console sem leitor e o que ele muda |
+| 19 | Negócios | Delivery no Brasil: a guerra que ninguém lucra | corrida em gráfico | Para onde vai cada real do seu pedido · O entregador, o restaurante e o aplicativo: quem fica com quanto · Por que a taxa de entrega subiu |
+| 20 | Tecnologia | Carro elétrico no Brasil: preço, bateria e realidade | comparativo com placar | O preço de entrada, em parcelas reais · Trocar a bateria: quanto custa e quando · Recarga na estrada: o mapa do que existe |
+| 21 | IA | A IA que cria vídeo: o que é real, o que é truque de edição | fact-check | Vídeo de IA ou edição? Três sinais na imagem · O que o modelo ainda não consegue fazer · O aviso que a plataforma exige de quem publica |
+| 22 | Jogos | Esports no Brasil: audiência gigante, dinheiro onde? | documentário curto | Estádio cheio, prêmio pequeno: a conta · De onde vem o salário de um jogador profissional · O time brasileiro que fechou, e por quê |
+| 23 | Negócios | Varejo brasileiro vs. gigantes chineses: a guerra do preço | comparativo com placar | A blusa de R$ 30 e o imposto dentro dela · O que a loja brasileira responde ao preço chinês · Quanto tempo leva e quem entrega |
+| 24 | Tecnologia | 5G, fibra e satélite: a corrida pela sua conexão | corrida em gráfico | 5G no celular: onde ele existe de verdade · Fibra ou satélite na mesma rua · A velocidade contratada e a que chega |
+| 25 | IA | Lei da IA no Brasil: o que muda para quem usa todo dia | tese direta | O que a lei obriga o aplicativo a avisar · IA de alto risco: o que entra nessa lista · Quando a lei começa a valer, com a fonte |
+| 26 | Jogos | GTA V, Red Dead e GTA VI: a evolução em números | corrida em gráfico | Doze anos entre um GTA e outro, numa linha do tempo · O orçamento de cada jogo, lado a lado · O que Red Dead ensinou para GTA VI |
+| 27 | Negócios | Fintechs vs. bancões: quem está ganhando o cliente jovem | comparativo com placar | A primeira conta de quem tem 18 anos · Cartão sem anuidade: quem paga a conta? · O que o banco grande copiou da fintech |
+| 28 | Tecnologia | O relógio que virou médico: promessa e limite dos wearables | demonstração verificada | O relógio avisa, o médico decide: a diferença · A medida que o relógio erra, e quando · Quem pode ver os seus dados de saúde |
+| 29 | IA | Bastidores de um agente de IA trabalhando sozinho, sem encenação | demonstração verificada | O agente trabalhando, sem corte · O momento em que ele pede permissão · O que ele fez errado, e o conserto |
+| 30 | Jogos/Negócios | O mês em que jogos, IA e negócios colidiram: retrospectiva com dados | retrospectiva | A notícia do mês que juntou os três temas · O número que mais mudou em 30 dias · O que ficou sem resposta para o mês que vem |
 
 ## Voltam para a fila
 
@@ -84,6 +91,7 @@ mesma empresa (jogo pode voltar antes, com outra pauta):
   gerados; por Short: conclusão e compartilhamento. Formato sem retenção
   sai da rotação e o Mestre refaz o banco com o dado real.
 - Gate de monetização + gate GTA aprovados antes de qualquer publicação.
+- Antes de lote novo: `python main.py registro` e leitura da tabela (auditoria de 28/12/2026, item 1).
 
 ## Execução (Claude Code)
 
@@ -104,5 +112,7 @@ A tabela acima continua como o plano. Aqui entra o estado real de cada peça. `p
 
 - **Folga em 28/12/2026:** nenhum vídeo longo pronto; os três que restavam foram ao ar neste dia.
 - **Folga em 26/12/2026:** 4 dias de vídeo longo, acima da meta de 3 (o dos carros saiu primeiro, a pedido do Matheus; os outros quatro foram remontados com voz nova em 26/12/2026, passaram nas 14 travas e têm o roteiro em `roteiros/`: portal `0900`, Claude `1100`, Pix `1200` e negócios de GTA `1300`). A seguir: o dia 3 (bancos digitais no Brasil) e "Por que a Holanda proibiu os óculos da Meta?", aprovado para 02/01.
-- **Títulos dos Shorts:** "O número que resume", "Verdade ou exagero?" e "Em 30 segundos" valem como ângulo de cada Short, não como título fixo. Repetir as três frases 30 vezes daria 90 títulos no mesmo molde, o que a regra 5 e o `MONETIZACAO.md` proíbem. Cada Short leva título próprio.
+- **Shorts reescritos (28/12/2026):** as três fórmulas saíram da tabela dos 30 dias; cada dia tem três ângulos próprios e a trava `formula` barra molde repetido. Os ângulos são plano: número e afirmação só entram depois da fonte.
+- **Estado de cada peça publicada:** `REGISTRO_PECAS.md`, gerado por `python main.py registro` (conta, formato, duração, verificação e métricas).
+- **Nota antiga sobre os títulos:** "O número que resume", "Verdade ou exagero?" e "Em 30 segundos" valiam como ângulo de cada Short, não como título fixo. Repetir as três frases 30 vezes daria 90 títulos no mesmo molde, o que a regra 5 e o `MONETIZACAO.md` proíbem. Cada Short leva título próprio.
 - **Métricas:** entram aqui depois da publicação, por formato.

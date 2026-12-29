@@ -1,6 +1,6 @@
 # Registro por peça e métricas
 
-Gerado por `python main.py registro` em 28/12/2026, 21h01. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
+Gerado por `python main.py registro` em 28/12/2026, 21h18. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
 Retenção e inscritos por peça: relatório do YouTube, que chega com dois a três dias de atraso (dados até 2026-12-26).
 CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_manuais.csv`.
 
@@ -15,11 +15,11 @@ CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_man
 
 | Conta | Grupo | Peças | Visualizações | Retenção média | Inscritos por 100 views | Peças medidas |
 |---|---|---|---|---|---|---|
-| Império em Jogo | Short | 43 | 11.901 | 63,5% | 0,11 | 2 |
-| Império em Jogo | longo | 8 | 64 | 6,6% | 0,0 | 1 |
-| Império em Jogo | GTA VI | 43 | 11.015 | 44,5% | 0,11 | 3 |
-| Império em Jogo | IA | 4 | 640 | sem dado | sem dado | 0 |
-| Império em Jogo | negócios e tecnologia | 4 | 310 | sem dado | sem dado | 0 |
+| Império em Jogo | Short | 43 | 11.906 | 63,5% | 0,11 | 2 |
+| Império em Jogo | longo | 8 | 72 | 6,6% | 0,0 | 1 |
+| Império em Jogo | GTA VI | 43 | 11.019 | 44,5% | 0,11 | 3 |
+| Império em Jogo | IA | 4 | 644 | sem dado | sem dado | 0 |
+| Império em Jogo | negócios e tecnologia | 4 | 315 | sem dado | sem dado | 0 |
 | Pixel Aceso | longo | 3 | 21 | sem dado | sem dado | 0 |
 | Pixel Aceso | Short | 7 | 1.418 | sem dado | sem dado | 0 |
 | Pixel Aceso | GTA VI | 10 | 1.439 | sem dado | sem dado | 0 |
@@ -54,15 +54,15 @@ CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_man
 | 28/12/2026 10h33 | Império em Jogo | longo | 11min00 | IA | ok | sim | 4 | 1 | 0 | sem dado | sem dado | Por que as empresas pagam mais pelo Claude do que pelo ChatGPT? | https://youtu.be/tcQ8Aw7LiZ0 |
 | 28/12/2026 09h35 | Império em Jogo | Short | 31s | negócios e tecnologia | ok | sim | 2 | 0 | 0 | sem dado | sem dado | Os Estados Unidos também têm um Pix, e ele é minúsculo | https://youtu.be/s_RgniaGE9U |
 | 28/12/2026 09h35 | Império em Jogo | Short | 39s | negócios e tecnologia | ok | sim | 1 | 0 | 0 | sem dado | sem dado | Quem perde dinheiro quando você paga com Pix | https://youtu.be/tQEjoJ16XB8 |
-| 28/12/2026 09h35 | Império em Jogo | Short | 29s | IA | ok | sim | 242 | 6 | 0 | sem dado | sem dado | O Claude é mais caro que o ChatGPT? | https://youtu.be/rV2XQ8WE3Lk |
+| 28/12/2026 09h35 | Império em Jogo | Short | 29s | IA | ok | sim | 243 | 6 | 0 | sem dado | sem dado | O Claude é mais caro que o ChatGPT? | https://youtu.be/rV2XQ8WE3Lk |
 | 28/12/2026 09h25 | Império em Jogo | Short | 43s | GTA VI | ok | sim | 371 | 4 | 1 | sem dado | sem dado | Todo jogo vai custar R$ 449,90 depois de GTA VI? | https://youtu.be/IeYeUPoMyd8 |
 | 28/12/2026 09h25 | Império em Jogo | Short | 45s | GTA VI | ok | sim | 253 | 3 | 0 | sem dado | sem dado | GTA VI: pagar R$ 449,90 agora ou esperar? | https://youtu.be/gXirjXwEYPc |
 | 28/12/2026 09h25 | Império em Jogo | Short | 36s | GTA VI | ok | sim | 766 | 8 | 1 | sem dado | sem dado | Fãs já marcaram 487 segredos em GTA VI | https://youtu.be/EunOhMwgGcE |
 | 28/12/2026 09h24 | Império em Jogo | Short | 36s | negócios e tecnologia | ok | sim | 291 | 5 | 0 | sem dado | sem dado | Por que o Pix entrou na tarifa dos Estados Unidos | https://youtu.be/6HLwquUdLYE |
-| 28/12/2026 09h24 | Império em Jogo | longo | 10min44 | negócios e tecnologia | ok | sim | 16 | 2 | 0 | sem dado | sem dado | Por que o Pix incomoda os Estados Unidos? | https://youtu.be/F2uFIVkzVzA |
-| 28/12/2026 09h24 | Império em Jogo | longo | 10min34 | GTA VI | ok | sim | 3 | 0 | 0 | sem dado | sem dado | GTA VI esconde um portal para a Vice City de 2002: como abrir, passo a passo | https://youtu.be/hawkj5n03ko |
+| 28/12/2026 09h24 | Império em Jogo | longo | 10min44 | negócios e tecnologia | ok | sim | 21 | 2 | 0 | sem dado | sem dado | Por que o Pix incomoda os Estados Unidos? | https://youtu.be/F2uFIVkzVzA |
+| 28/12/2026 09h24 | Império em Jogo | longo | 10min34 | GTA VI | ok | sim | 6 | 0 | 0 | sem dado | sem dado | GTA VI esconde um portal para a Vice City de 2002: como abrir, passo a passo | https://youtu.be/hawkj5n03ko |
 | 28/12/2026 09h23 | Império em Jogo | Short | 33s | IA | ok | sim | 248 | 2 | 0 | sem dado | sem dado | Como o Mercado Livre usa o Claude | https://youtu.be/x9nVgLVqCQE |
-| 28/12/2026 09h23 | Império em Jogo | Short | 34s | IA | ok | sim | 146 | 4 | 0 | sem dado | sem dado | Por que o Claude passou o ChatGPT nas empresas | https://youtu.be/unrTFAGido4 |
+| 28/12/2026 09h23 | Império em Jogo | Short | 34s | IA | ok | sim | 149 | 4 | 0 | sem dado | sem dado | Por que o Claude passou o ChatGPT nas empresas | https://youtu.be/unrTFAGido4 |
 | 28/12/2026 09h22 | Império em Jogo | Short | 32s | GTA VI | ok | sim | 973 | 13 | 0 | sem dado | sem dado | O disco voador escondido em GTA VI | https://youtu.be/ca-r_EdVr58 |
 | 28/12/2026 09h22 | Império em Jogo | Short | 31s | GTA VI | ok | sim | 496 | 8 | 0 | sem dado | sem dado | O ovo de Páscoa de verdade em GTA VI | https://youtu.be/1myixrJNSQg |
 | 28/12/2026 09h22 | Império em Jogo | Short | 34s | GTA VI | ok | sim | 511 | 13 | 0 | sem dado | sem dado | O portal secreto de GTA VI para a Vice City antiga | https://youtu.be/yfWldMXbAzU |
@@ -88,4 +88,4 @@ CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_man
 | 27/12/2026 08h53 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 599 | 7 | 0 | sem dado | sem dado | GTA VI vendeu 4,7 vezes a estreia de GTA V | https://youtu.be/xWMbgRMbO1U |
 | 26/12/2026 21h38 | Império em Jogo | longo | 11min16 | GTA VI | ok | sim | 15 | 0 | 0 | 6,6% | 0 | Os carros de filme escondidos em GTA VI e onde achar cada um | https://youtu.be/VknojXYtxHQ |
 | 26/12/2026 21h36 | Império em Jogo | Short | 34s | GTA VI | ok | sim | 1.167 | 9 | 0 | 86,1% | 1 | A van que flutua em GTA VI | https://youtu.be/S4_SSNdgU5o |
-| 26/12/2026 21h35 | Império em Jogo | Short | 40s | GTA VI | ok | sim | 1.147 | 19 | 0 | 40,9% | 1 | O carro do Paul Walker escondido em GTA VI | https://youtu.be/HO-Sxo4kqA8 |
+| 26/12/2026 21h35 | Império em Jogo | Short | 40s | GTA VI | ok | sim | 1.148 | 19 | 0 | 40,9% | 1 | O carro do Paul Walker escondido em GTA VI | https://youtu.be/HO-Sxo4kqA8 |

@@ -149,7 +149,17 @@ Não use a nuvem e um agendamento local ao mesmo tempo.
 
 ## Voz
 
-A narração é gerada na própria máquina, sem chave nem custo, com a voz F2 da Supertonic 3. O modelo (cerca de 400 MB) é baixado uma vez. Números são escritos por extenso antes da leitura. Voz, velocidade e pausas ficam em `voz`, no `config.yaml`.
+A narração é gerada na própria máquina, sem chave nem custo, com a voz `pt_BR-faber-medium` do Piper (voz padrão decidida pelo Matheus em 28/12/2026; licença CC0, em `LICENCAS.md`). A voz (cerca de 60 MB) é baixada uma vez para `data/vozes/`. Números são escritos por extenso antes da leitura, e palavra estrangeira é lida pela grafia conferida em `pronuncia.yaml`; a que não estiver lá reprova o roteiro. A Supertonic F2 (`voz.provedor: local`) continua instalável, mas saiu de uso.
+
+### Comandos que entraram em 28/12/2026
+
+| Comando | O que faz |
+|---|---|
+| `python main.py registro` | Lê o canal e grava `REGISTRO_PECAS.md` e `.json`: cada peça no ar com conta, formato, duração, tema, verificação do YouTube e métricas, mais o resumo por formato e a distância da monetização. Rode antes de lote novo. |
+| `python main.py internacional --retomar ID --peca short3` | Gera legenda e narração em inglês de uma peça pronta, a partir da tradução revisada (`INTERNACIONAL.md`). Com `--enviar ID_DO_YOUTUBE`, envia a legenda e o título/descrição traduzidos. |
+
+Travas novas no caminho de todo vídeo: `pronuncia`, `tela`, `cta`, `formula`, `contas` e `movimento`. O publicador confere a cadência (1 longo por dia), espera a verificação do YouTube antes de enviar os Shorts e confere a página pública depois.
+
 
 ## Imagem
 

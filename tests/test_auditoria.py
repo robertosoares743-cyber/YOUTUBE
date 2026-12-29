@@ -163,3 +163,31 @@ def test_pacote_guarda_conta_voz_e_pedido_de_inscricao(tmp_path, roteiro, dossie
     (conta, titulo, texto, capas), = pacote.guardados(tmp_path)
     assert (conta, titulo, capas) == ("Império em Jogo", "Título", ["Cresceu e perdeu"]) and "R$ 38 bilhões" in texto
     assert pacote.guardados(tmp_path, fora="20261229-0900") == []
+
+
+def test_traducao_acompanha_a_original_e_nao_muda_numero(ctx):
+    from src import internacional as i
+    frases = [{"texto": "GTA VI vendeu US$ 3,79 bilhões em 1 dia.", "ini": 0.0, "fim": 3.0}, {"texto": "É recorde.", "ini": 3.3, "fim": 4.2}]
+    boa = {"titulo": "How GTA VI sold $3.79 billion", "descricao": "Sources below.", "frases": ["GTA VI sold $3.79 billion in 1 day.", "It is a record."]}
+    assert i.conferir(ctx.cfg, frases, boa, "en") == []
+    assert "números" in i.conferir(ctx.cfg, frases, {**boa, "frases": ["GTA VI sold $4 billion in 1 day.", "It is a record."]}, "en")[0]
+    assert "frases" in i.conferir(ctx.cfg, frases, {**boa, "frases": ["One."]}, "en")[0]
+    assert any("fora de internacional.idiomas" in e for e in i.conferir(ctx.cfg, frases, boa, "de"))
+    assert i.viaja(ctx.cfg, "jogos") and not i.viaja(ctx.cfg, "negocios")
+    assert i.legenda(frases, boa["frases"]).startswith("1\n00:00:00,000 --> 00:00:03,000\nGTA VI sold")
+
+
+def test_dublagem_tem_a_duracao_da_peca_e_recusa_frase_que_nao_cabe(ctx):
+    import wave
+
+    import numpy as np
+
+    from src import internacional as i
+    frases = [{"texto": "a", "ini": 0.0, "fim": 2.0}, {"texto": "b", "ini": 2.3, "fim": 4.0}]
+    som = lambda seg: (lambda t, ritmo: np.full(int(seg * ritmo * 22050), 1000, np.int16))
+    r = i.dublar(ctx, frases, ["x", "y"], 4.3, "en_US-joe-medium", ctx.pasta / "p.en.wav", som(1.5))
+    with wave.open(str(ctx.pasta / "p.en.wav")) as w:
+        assert abs(w.getnframes() / 22050 - 4.3) < 0.01 and r["apertadas"] == [] and r["licenca"].startswith("CC0")
+    assert i.dublar(ctx, frases, ["x", "y"], 4.3, "en_US-joe-medium", ctx.pasta / "p.en.wav", som(2.4))["apertadas"] == [1, 2]
+    with pytest.raises(ErroModulo, match="Encurte"):
+        i.dublar(ctx, frases, ["x", "y"], 4.3, "en_US-joe-medium", ctx.pasta / "p.en.wav", som(5))

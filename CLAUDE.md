@@ -35,7 +35,7 @@ A variável `ATIVO` (rotina automática) só pode ser `sim` em um deles, senão 
 - **Monetização é trava, não preferência.** Nunca produzir conteúdo que tire ou ameace a monetização: nada de conteúdo em massa no mesmo molde (política de conteúdo inautêntico), nada de reutilizar vídeo/áudio/gameplay/música de terceiros como base, nada de notícia falsa ou demonstração inventada de IA apresentada como fato, nada de deepfake enganoso, nada de promessa de ganho fácil, nada de clickbait que o vídeo não entrega. Tendência do Instagram é sinal de pauta e formato, nunca fonte nem material para copiar. Na dúvida entre viralizar e monetizar, monetizar ganha.
 - **Originalidade e monetização:** tendência e estrutura de vídeos de referência inspiram pauta e molde; tese, roteiro, pesquisa e visual são criação própria. Nada de copiar, traduzir ou parafrasear de perto conteúdo alheio, e nada de conteúdo em massa no mesmo molde (gate anti-template em `src/gates.py`).
 - **Gate GTA/Rockstar:** a política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers; monetizar footage de GTA não é autorizado por escrito. Portanto: proibido gameplay cru, footage vazado ou de terceiros, cutscene isolada/final, TV/comédia dentro do jogo sozinha, cheat/glitch de dinheiro, mod/port não oficial e música licenciada do jogo (Content ID). GTA entra como negócio, fact-check de boatos, ângulo Brasil e também segredos, easter eggs e missões (liberados pelo Matheus em 26/12/2026), sempre com narração/análise e visual próprios (gráficos, mapas esquemáticos, tabelas) e material promocional oficial em trechos mínimos comentados. Cortar violência gráfica nos primeiros 7 segundos e nudez.
-- **Tudo em português do Brasil:** o público é brasileiro. Título, descrição, capa, narração, legenda e tudo o que aparece escrito na tela saem em pt-BR, com preço em reais quando ele existir. Interface, documento ou site em inglês entra traduzido, com "tradução nossa" na tela e a fonte. Nome de produto, empresa e jogo fica no original. Comentário no canal também é respondido em pt-BR.
+- **Tudo em português do Brasil (padrão), inglês só pelo `INTERNACIONAL.md`:** o público é brasileiro, e toda peça nasce e é publicada em pt-BR. Outro idioma nunca substitui o português: entra depois, como versão a mais da mesma peça (legenda revisada, título e descrição traduzidos, faixa de áudio), só em tema que viaja (`config.yaml`, `internacional.temas`) e em peça com retenção provada. Em caso de dúvida entre as duas regras, vale o pt-BR. Título, descrição, capa, narração, legenda e tudo o que aparece escrito na tela saem em pt-BR, com preço em reais quando ele existir. Interface, documento ou site em inglês entra traduzido, com "tradução nossa" na tela e a fonte. Nome de produto, empresa e jogo fica no original. Comentário no canal também é respondido em pt-BR.
 - **Fact-check:** cada número do roteiro aponta para uma fonte no dossiê. Sem fonte, fora do roteiro. Não é recomendação de investimento.
 - **Sem inventar dado:** decisão sem número e link não vale. Se faltar credencial ou a API falhar, pare o módulo, registre e diga exatamente o que falta — nunca finja que publicou.
 - **Segredos:** chaves só em `.env`/Secrets do GitHub. Custos registrados, respeitar o teto em `config.yaml` e as cotas das APIs oficiais.
@@ -51,7 +51,7 @@ Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de v�
 
 ## Banco de 30 dias e cadência padrão
 
-Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts)**. O banco de pautas dos próximos 30 dias está em `BANCO_30_DIAS.md`, com regras de fura-fila por tema quente e de tema compartilhado com o outro projeto (mesmo assunto, peça diferente, nunca o mesmo material). Siga o banco, marque itens feitos e registre métricas conforme o arquivo.
+Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts)**. O publicador segura o que passar disso (`publicacao.longos_por_dia`); lote maior só com ordem nova do Matheus anotada em `publicacao.lote_extra`, com o dia e as palavras dele. O banco de pautas dos próximos 30 dias está em `BANCO_30_DIAS.md`, com regras de fura-fila por tema quente e de tema compartilhado com o outro projeto (mesmo assunto, peça diferente, nunca o mesmo material). Siga o banco, marque itens feitos e registre métricas conforme o arquivo.
 
 ## Realidade visual: mostrar o real (obrigatório)
 
@@ -84,7 +84,7 @@ GTA VI leva trecho oficial curto e comentado e sai com os anúncios desligados.
 
 ## Fila prioritária GTA VI
 
-Antes do banco de 30 dias, execute a fila de 10 conteúdos só de GTA VI em `GTA_VI_10_CONTEUDOS.md` (10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias)), dentro do `MONETIZACAO.md` e do `REALIDADE_VISUAL.md`.
+A fila de 10 conteúdos só de GTA VI está em `GTA_VI_10_CONTEUDOS.md`. Situação em 28/12/2026: dias 1, 2, 3 e 6 completos neste canal; dias 4, 5 e 10 saíram no Pixel Aceso e não se repetem aqui (peça distinta por conta); dias 7, 8 e 9 sem o longo. **Fila nova de GTA VI parada** até o Matheus decidir a proporção GTA sem receita × tema que paga (`AUDITORIA_CORRECOES.md`, item 13; proposta no `MESTRE.md`).
 
 ## Thumbnail e foto do vídeo (obrigatório)
 
@@ -95,14 +95,17 @@ está proibida; nenhum vídeo publica sem passar no teste de miniatura.
 
 ## Voz de narração (obrigatório)
 
-Leia e siga o `VOZES_IA.md`: produção com Kokoro-82M (Apache-2.0, vozes
-pt-BR pm_alex/pm_santa/pf_dora) ou Azure Speech gratuito oficial; edge-tts só
-rascunho, nunca em vídeo monetizado; uma voz fixa por canal; registrar motor,
-voz e licença no pacote do vídeo.
+Leia e siga o `VOZES_IA.md`: uma voz fixa por canal, com licença que permite
+uso comercial; edge-tts só rascunho, nunca em vídeo monetizado; registrar motor,
+voz e licença no pacote do vídeo (`peca.json` e `roteiro.md`). Kokoro-82M e
+Azure Speech ficam como reserva aprovada, sem uso hoje.
 
 Voz padrão de narração decidida pelo Matheus em 2026-12-28: **Piper
 `pt_BR-faber-medium`** nos dois projetos. Toda narração nova usa esta voz;
-troca só com decisão nova dele registrada no `MESTRE.md`.
+troca só com decisão nova dele registrada no `MESTRE.md`. Em uso desde 28/12/2026
+(`config.yaml`, `voz.provedor: piper`). Licença da voz: CC0, anotada em `LICENCAS.md`.
+Versão em inglês: Piper `en_US-joe-medium` (CC0). Voz sem licença registrada em
+`a07_voz.LICENCAS` não narra.
 
 ## Internacionalização (obrigatório)
 
@@ -122,3 +125,9 @@ no começo, nunca genérico. Medir inscritos/100 views e retenção no ponto do 
 Leia e execute o `AUDITORIA_CORRECOES.md` item a item, verificando cada
 correção com prova registrada no `MESTRE.md`. Métricas antes de lote novo,
 cadência aprovada, tema principal, voz única, peça distinta por conta.
+
+Travas e registros que nasceram dela (28/12/2026): `pronuncia` (palavra estrangeira só passa se estiver em
+`pronuncia.yaml`), `tela` (frase na tela precisa de fato), `cta`, `formula` (título em molde repetido), `contas`
+(mesma peça em outra conta), `movimento` (foto e vídeo real contados em separado), cadência e verificação do
+YouTube no publicador, e `python main.py registro`, que grava `REGISTRO_PECAS.md` com cada peça no ar. Antes de
+lote novo, rode o registro e leia a tabela.

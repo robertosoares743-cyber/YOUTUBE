@@ -32,7 +32,9 @@ de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso com
 - [ ] 100% conteúdo. Nenhuma frase conta como achei, testei, gravei ou montei (E12).
 - [ ] Cada número e cada afirmação tem fonte no dossiê. Sem fonte, sai da fala **e da tela** (E21).
 - [ ] Revisão registrada no `05_roteiro.json` e pacote em `roteiros/<id>/` no GitHub (E20).
-- [ ] Texto que vai para a voz relido palavra por palavra: sigla, estrangeirismo e começo de frase (E13).
+- [ ] Texto que vai para a voz relido palavra por palavra: sigla, estrangeirismo e começo de frase (E13). Palavra estrangeira nova entra em `pronuncia.yaml` antes de narrar.
+- [ ] Um pedido de inscrição só, com motivo, falado e na tela; nada nos 30 segundos iniciais (`CTA_INSCRICAO.md`).
+- [ ] Mesma peça não saiu em outra conta (título, roteiro e capa; trava `contas`).
 
 ### A imagem
 - [ ] 60% ou mais de imagem real em todo vídeo e Short; os primeiros 3 s (2 s no Short) são imagem real (E06, E15).
@@ -86,7 +88,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | E10 | 25/12 | "o vídeo precisa ter começo, meio e fim, um assunto em específico ... voce esta postando qualquer coisa" | Vídeo sem tema único; título, meio e fim falavam de coisas diferentes. | Um assunto por vídeo, do título ao fim. | Trava `historia`. |
 | E11 | 25/12 | "ninguem quer saber sobre uma nota que foi cobrada duas vezes, de nao sei quem, nao sei quando, isso não é tema" | Tema sem público, sem nome e sem data. | Tema precisa de procura real e de um sujeito conhecido. | `a13_ideias` (nota com procura), `a16_busca`; manual. |
 | E12 | 26/12 | "voce fez um video basicamente mostrando como voce fez o video ... não tem informação direito sobre o tema" | Narrei o bastidor (como testei e montei) em vez do assunto. | 100% conteúdo, nunca o caminho até ele. | Trava `linguagem` (lista `BASTIDOR` em `src/gates.py`) e filtro de título em `a13_ideias`. |
-| E13 | 26/12 | "Tem um erro de fala no inicio do video também, 'en empresa'" | Erro de pronúncia logo na abertura, não conferido. | Reler o texto da voz; frase suspeita é reescrita. | **Sem trava automática.** Manual. |
+| E13 | 26/12 | "Tem um erro de fala no inicio do video também, 'en empresa'" | Erro de pronúncia logo na abertura, não conferido. | Reler o texto da voz; frase suspeita é reescrita. | **Sem trava automática.** Manual. **Atualização:** Trava `pronuncia` desde 28/12/2026: palavra estrangeira só passa se estiver em `pronuncia.yaml`, com a grafia que a voz lê certo. Começo de frase e sigla seguem na releitura manual. |
 | E14 | 26/12 | "essas fotos do playstation não ficou bom, inclua gameplay real do gta" | Foto genérica de console no lugar do jogo. | Mostrar o assunto, não um objeto parecido. | Trava `jogabilidade`; fotos conferidas uma a uma. |
 | E15 | 26/12 | "os usuarios querem ver jogabilidade ... video de IA mostra a interface do claude ou do gpt" | Vídeos longos sem o jogo jogado nem a IA em uso. | Jogo jogado e interface real na tela. | Travas `jogabilidade` e `interface`. |
 | E16 | 26/12 | "quero gameplay do game, local dos carros 'print do mapa' tudo" | Vídeo dos carros sem mapa nem o lugar em jogo. | Local no mapa + gameplay em todo vídeo de localização. | Manual; mapas gerados por vídeo. Lugar exato depende de gravação no console. |
@@ -94,7 +96,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | E18 | 26/12 | "Inclua na regra tudo sempre em portugues, publico é PT BR" | Telas e interface em inglês. | Tudo em pt-BR, inclusive na tela. | Trava `portugues`. |
 | E19 | 26/12 | "Voce não estava criando um video onde falava localização de carros no GTA VI?" | Deixei um pedido para trás sem avisar. | Pedido não some: ou é feito, ou aparece como pendente. | Seção 3 deste arquivo; plano da sessão. |
 | E20 | 26/12 | "achei os videos feitos sem roteiro, verifique" | Roteiro só no notebook, e os de GTA eram fatos colados, sem fio. | História primeiro, tela depois; roteiro guardado no GitHub. | Trava `revisao`, `src/pacote.py`, `roteiros/<id>/`. |
-| E21 | 26/12 | (achado por mim na revisão) | Ficha na tela afirmava algo que eu já tinha tirado da fala por falta de fonte; promessa de uma empresa atribuída a outra. | O que sai da fala sai da tela; conferir quem disse o quê. | Trava `fatos` cobre a fala. **A tela é manual.** |
+| E21 | 26/12 | (achado por mim na revisão) | Ficha na tela afirmava algo que eu já tinha tirado da fala por falta de fonte; promessa de uma empresa atribuída a outra. | O que sai da fala sai da tela; conferir quem disse o quê. | Trava `fatos` cobre a fala. **A tela é manual.** **Atualização:** Trava `tela` desde 28/12/2026: frase na tela sem fato do dossiê reprova. Quem disse o quê segue na conferência manual. |
 | E22 | 26/12 | (limite do YouTube, duas vezes) | Tentei enviar mais do que o canal novo aceita por dia. | Longo primeiro, depois Shorts; parou no limite, retoma no dia seguinte sem insistir. | `a09_publicador` retoma de onde parou. |
 | E23 | 28/12 | (achado por mim no Studio) | As capas dos 10 Shorts novos foram aceitas pela API, mas a página do canal mostrava um quadro qualquer: entraram antes de o YouTube terminar de processar. Eu tinha dito que estavam certas olhando só a versão horizontal. | Capa de Short só entra depois do processamento, e a conferência é na página pública do canal. | `a09_publicador` espera o processamento (`test_capa_do_short_espera_o_youtube_processar`). |
 
@@ -177,6 +179,21 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 28/12: "Pode desligar" (os anúncios dos 10 Shorts de GTA VI) | Não há o que desligar: conferido no Studio em 28/12/2026, o canal ainda não está no Programa de Parcerias (17 de 500 inscritos para a primeira etapa, 1.000 para anúncios) e o Short não tem a opção de anúncio. **Pendente para quando o canal entrar:** deixar desligados os anúncios de todo vídeo com imagem da Rockstar. |
 | 28/12: "Verifique a fila que o muse passou, faça 3 videos longos e 9 shorts" e "Quando pronto pode postar" | 3 de 3 longos e 9 de 9 Shorts publicados no Império em Jogo: dias 2, 3 e 6 da fila de GTA VI, os primeiros sem vídeo no Pixel Aceso. O longo do dia 2 foi aproveitado da outra sessão, com preços relidos e capa nova; o resto é novo. Links em `BANCO_30_DIAS.md`. |
 | 28/12: "Pode postar" (o Short de IA em GTA VI, o único pronto e fora do ar) | Feito no Império em Jogo em 28/12/2026: https://youtu.be/bMzp80DHSjQ, com capa própria. Ele também esperava vaga no Pixel Aceso; sai daquela fila para a mesma peça não ir aos dois canais. |
+
+### Auditoria do Mestre de 28/12/2026
+
+Pedido do Matheus em 28/12/2026: "faça toda a auditoria aqui dentro com o que o muse passou, correções e inclusões sozinho, merge automatico, feedback resumido com o que mudou após".
+
+| O que mudou | Onde |
+|---|---|
+| Voz padrão Piper `pt_BR-faber-medium`, licença CC0 anotada | `config.yaml`, `a07_voz.py`, `LICENCAS.md` |
+| Travas novas: `pronuncia`, `tela`, `cta`, `formula`, `contas`, `movimento` | `src/gates.py`, `src/pipeline.py`, `tests/test_auditoria.py` |
+| Cadência de 1 longo por dia segurada pelo publicador; vídeo recusado pelo YouTube volta a privado; página pública conferida | `a09_publicador.py` |
+| Registro de cada peça no ar, com métricas | `python main.py registro`, `REGISTRO_PECAS.md` |
+| Versão em inglês (legenda, título, narração) | `src/internacional.py`, `INTERNACIONAL.md` |
+| Situação de cada ordem do Mestre, com o que depende do Matheus | índice no topo do `MESTRE.md` |
+
+**Registro de cadência:** em 27 e 28/12/2026 saíram no Império em Jogo 8 longos e 43 Shorts (pelo horário do YouTube: 2 longos e 11 Shorts no dia 27; 6 longos e 32 Shorts no dia 28), acima do padrão, por ordens do Matheus no chat ("postar 3 longos + 9 Shorts", leva de Shorts e "Pode postar"). Daqui em diante, lote acima do padrão precisa estar em `publicacao.lote_extra`.
 
 ### Depende do Matheus
 - Chave do Claude (`ANTHROPIC_API_KEY`) com limite de gasto: sem ela o roteirista automático não roda.

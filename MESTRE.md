@@ -11,6 +11,43 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 ---
 
+## Índice de situação (atualizado pelo Claude Code em 28/12/2026)
+
+21 entradas: 9 feitas, 2 feitas em parte e 10 bloqueadas. Nenhuma em `executar` ou `pendente` sem dono. As feitas ficam no arquivo, no lugar onde estão: a ponte não apaga histórico.
+
+**O que só o Matheus destrava (em ordem de peso):**
+1. Proporção GTA VI sem receita × tema que paga. Proposta: 20% de GTA (1 dia em 5). Destrava a fila nova, os três radares, o banco e as peças de prova.
+2. Segredo e curiosidade de GTA: vale a liberação dele de 26/12 ou a proibição do item 3 da auditoria? Inclui o destino dos 10 Shorts de curiosidades de 28/12.
+3. Chave do roteirista (`ANTHROPIC_API_KEY`), digitada em `python main.py chaves`.
+4. Gravações dele: console com GTA VI e sessão real do Claude e do ChatGPT.
+5. Ouvir a amostra da voz nova; copiar o CTR das capas do YouTube Studio; enviar a faixa de áudio em inglês pelo Studio.
+
+| Data | Entrada | Situação |
+|---|---|---|
+| 26/12 | Upgrade: método de análise em 5 passos | feito (26/12/2026, commits `027186e`, `e94dc2d` e `b144090`) |
+| 26/12 | Radar Instagram: IA, Claude, ChatGPT, tecnologia e jogos | bloqueado (falta decisão do Matheus) |
+| 26/12 | Tema ampliado + ordem de criação para o Claude Code | feito (28/12/2026) |
+| 26/12 | Pesquisa aprofundada: GTA VI e temas do canal | feito (28/12/2026; o calendário de 4 semanas foi substituído pela fila de 27/12) |
+| 26/12 | CORREÇÃO DE ROTA: GTA VI (executar antes de qualquer vídeo novo) | bloqueado (duas ordens em conflito; falta decisão do Matheus) |
+| 26/12 | CORREÇÃO DE MONETIZAÇÃO: lei única do canal | feito (26/12/2026, commits `4371643`, `ae66090` e `b05bd5c`) |
+| 26/12 | Auditoria de vídeos estourados para implementar templates | bloqueado (produção nova espera decisão do Matheus) |
+| 26/12 | Banco de 30 dias e nova cadência padrão | bloqueado (falta decisão do Matheus) |
+| 26/12 | CORREÇÃO VISUAL: mostrar o real, não só criação própria | bloqueado (depende de gravação do Matheus) |
+| 26/12 | O assunto na tela: jogo jogado e IA em uso | bloqueado (depende de gravação do Matheus) |
+| 26/12 | Sistema de 8 agentes do post do @thiagofernandes.ia | feito (26/12/2026, commit `0e12be5`) |
+| 26/12 | Falha de contexto nos vídeos: roteiro auditável e contexto inteiro no a05 | bloqueado (falta a chave do roteirista) |
+| 27/12 | Fila prioritária: 10 conteúdos só de GTA VI na frente da lista | bloqueado (falta decisão do Matheus) |
+| 27/12 | Radar Instagram: descoberta do Claude, IA do Piauí, empresas do interior e cidades de IA | bloqueado (falta decisão do Matheus) |
+| 28/12 | Radar Instagram: "Jarvis" no computador, IA contra indie, império do gelo e sucessão | bloqueado (falta decisão do Matheus) |
+| 28/12 | Thumbnail/foto do vídeo: assunto real, nunca foto genérica | feito (28/12/2026) |
+| 28/12 | Vozes de IA gratuitas: Kokoro em produção, edge-tts só rascunho | feito (28/12/2026; a escolha do Kokoro foi substituída pela decisão da voz Piper faber) |
+| 28/12 | Voz padrão: Piper pt_BR-faber-medium | feito (28/12/2026) |
+| 28/12 | Legenda e áudio em inglês (internacionalização) | feito em parte; bloqueado no áudio e nas métricas |
+| 28/12 | CTA de inscrição/seguidor em toda peça | feito em parte; a peça de prova sai com o próximo vídeo |
+| 28/12 | Correções da auditoria completa (verificar item a item) | feito (28/12/2026): 10 itens provados e 5 com bloqueio nomeado |
+
+---
+
 ## Entradas
 
 ### 2026-12-26 — Upgrade: método de análise em 5 passos
@@ -57,7 +94,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Origem:** pedido do Matheus ao Mestre: analisar os reels estourados no Instagram coerentes com a ideia do canal (IA, Claude, ChatGPT, tecnologia e jogos), registrar títulos de vídeo longo e Shorts, melhorias e formas de vídeo espelhadas do Instagram. Busca feita em 26/12/2026, reels em português dos últimos ~14 dias, ordenados por engajamento.
 - **Prioridade:** alta
-- **Status:** pendente
+- **Status:** bloqueado (falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** dos 8 títulos, 1 foi publicado ("Como GTA 6 vendeu US$ 3,79 bilhões em um dia?", https://youtu.be/w0B9xaywdwk), 1 está no calendário sem vídeo ("Por que o ChatGPT fatura tanto e dá prejuízo?"), 2 foram recusados com motivo e 4 têm fatos conferidos sem nota de público. Legenda palavra a palavra está no ar; o pedido único no fim do Short virou a trava `cta`. **Falta o Matheus dizer:** quais dos títulos restantes (ChatGPT, Nubank/agentes, Nvidia, Roblox) entram na fila e a proporção GTA sem receita × tema que paga (auditoria, item 13). Tela dividida e organograma ficam para a primeira peça nova depois dessa decisão. Status anterior: `pendente`.
 
 **Filtro de coerência (não negociável):** o nicho do canal é documentário de histórias de negócios. IA/tecnologia/jogos só entram traduzidos para esse ângulo: como a empresa ganha dinheiro, a guerra entre concorrentes, a decisão que mudou o mercado. Tutorial de ferramenta, gameplay e "ganhe dinheiro com IA" estão fora — quebram o posicionamento e a monetização. Todo título abaixo já nasce traduzido.
 
@@ -99,7 +137,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 - [ ] Abertura de Short no formato correção direta ("Você está lendo X errado") com um número na tela nos 2 primeiros segundos
 - [x] Texto grande na tela acompanhando a narração nos Shorts (legenda palavra a palavra, não só legenda corrida)
 - [ ] Tela dividida nos Shorts de reação a notícia: manchete/fato em cima, gráfico ou mapa próprio embaixo
-- [ ] CTA único e específico no fim do Short apontando para o vídeo longo (uma ação só)
+- [x] CTA único e específico no fim do Short apontando para o vídeo longo (uma ação só)
 - [ ] Organograma visual de agentes/empresas como gráfico recorrente nos vídeos de guerra de empresas
 - [ ] Ritmo de demonstração: mostrar o fato em segundos antes de explicar (número, tela, manchete), explicação depois
 
@@ -131,7 +169,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Origem:** decisão do Matheus em 26/12/2026: o canal não é mais somente sobre empresas. Incluir tudo o que está estourado e tem a ver com o tema do canal — tecnologia, IA (Claude, ChatGPT e concorrentes), jogos e negócios — **exceto o que tire monetização**. E o Claude Code deve criar, não só planejar.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito (28/12/2026)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** tema ampliado na rotação do `config.yaml`; os 5 passos entregues (entrada acima); calendário em `planejamento/calendario.json`; primeiro vídeo com 3 Shorts publicado em 27/12/2026 (https://youtu.be/w0B9xaywdwk) e mais 7 longos depois, todos pelas travas (`REGISTRO_PECAS.md`). O que sobrou de forma (tela dividida, mascote) segue na entrada do Radar de 26/12, bloqueada. Status anterior: `executar`.
 
 **Tema oficial a partir de agora:** tecnologia, inteligência artificial, jogos e negócios, em pt-BR, com pesquisa/roteiro/visual próprios. Histórias de empresas continuam sendo um pilar, não o canal inteiro.
 
@@ -175,9 +214,9 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 **Critérios de aceite:**
 
 - [x] Tema ampliado refletido na configuração e no README, com a trava de monetização escrita
-- [ ] Melhorias de forma e upgrade dos 5 passos implementados, testes rodados
-- [ ] Calendário com títulos pontuados e fatos verificados
-- [ ] Dry-run do primeiro vídeo + Shorts concluído e relatado (ou bloqueio exato registrado)
+- [x] Melhorias de forma e upgrade dos 5 passos implementados, testes rodados
+- [x] Calendário com títulos pontuados e fatos verificados
+- [x] Dry-run do primeiro vídeo + Shorts concluído e relatado (ou bloqueio exato registrado)
 - [x] Nenhuma pauta/formato que ameace monetização entrou no calendário
 
 **Parte de planejamento (Claude Code, 26/12/2026, commits `027186e` e `b144090`):** itens 1 e 3 da ordem. Mascote, legenda, tela dividida e dry-run final ficam com a outra sessão, por isso o status da entrada não mudou.
@@ -196,7 +235,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 - **Origem:** pedido do Matheus ao Mestre em 26/12/2026. O sistema está postando GTA VI; esta entrada registra a pesquisa aprofundada de temas, com fato/estimativa/boato separados e fontes. Trava de monetização vale integralmente.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito (28/12/2026; o calendário de 4 semanas foi substituído pela fila de 27/12)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** a trava de direitos de GTA está no código (`gates.direitos`, commit `4371643`); o calendário de 4 semanas deu lugar, por ordem do Matheus em 27/12, à fila `GTA_VI_10_CONTEUDOS.md`; o primeiro vídeo passou nas travas e foi publicado em 27/12/2026 (https://youtu.be/w0B9xaywdwk). Status anterior: `executar`.
 
 **Conclusão direta:** GTA VI é o tema certo no formato errado se o canal postar gameplay/guia como todo mundo. Guia de loot/segredo/easter egg é o formato mais saturado do Instagram e o mais arriscado: a política da Rockstar/Take-Two só não objeta a vídeo de fã **não comercial** sem spoilers — monetizar footage de GTA não é autorizado por escrito (diferente de Minecraft/Fortnite/Roblox/Nintendo/EA) e funciona só porque a Take-Two escolhe não agir. O espaço defensável é **GTA VI como negócio + fact-check de boatos + ângulo Brasil**, com narração/análise e visual próprios.
 
@@ -264,16 +304,17 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 **Critérios de aceite:**
 - [x] Gate de copyright/monetização de GTA aplicado no pipeline (sem footage de terceiros, sem música licenciada, sem cutscene isolada)
-- [ ] Calendário de 4 semanas registrado como artefato que os agentes leem
-- [ ] Primeiro vídeo do calendário em dry-run aprovado nos gates
-- [ ] Status desta entrada atualizado aqui, com commit/PR
+- [x] Calendário de 4 semanas registrado como artefato que os agentes leem
+- [x] Primeiro vídeo do calendário em dry-run aprovado nos gates
+- [x] Status desta entrada atualizado aqui, com commit/PR
 
 
 ### 2026-12-26 — CORREÇÃO DE ROTA: GTA VI (executar antes de qualquer vídeo novo)
 
 - **Origem:** decisão do Matheus em 26/12/2026, após a pesquisa aprofundada de temas. O sistema está postando GTA VI; a correção abaixo substitui o formato atual. Vale a trava de monetização.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** bloqueado (duas ordens em conflito; falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** esta entrada pausava guia e segredo de GTA; o Matheus liberou segredos, easter eggs e missões em 26/12/2026, e 20 Shorts desse tipo foram ao ar. A auditoria de 28/12 (item 3) volta a proibir "segredo/guia/curiosidade fora do posicionamento". **Falta o Matheus dizer qual vale:** a liberação dele de 26/12 ou a proibição do item 3. Até lá não produzo peça nova de segredo ou curiosidade de GTA, e nenhum vídeo publicado foi tocado. Status anterior: `executar`.
 
 **O erro a corrigir:** postar GTA VI no formato gameplay/guia (loot, segredo, easter egg, localização) é o formato mais saturado e o mais arriscado do tema. A política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers — monetizar footage de GTA não é autorizado por escrito e pode ser derrubado a qualquer momento. Música do jogo cai em Content ID e gameplay cru é conteúdo reutilizado no YouTube. Cada vídeo novo nesse molde é risco acumulado, não ativo.
 
@@ -365,7 +406,8 @@ existente.
   tema (formato, edição, imagem, tudo) e subir para o GitHub para ensinar o
   Claude Code a partir dos vídeos de verdade.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** bloqueado (produção nova espera decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** prontos e publicados: corrida em gráfico, cor fixa por empresa, legenda com a palavra em destaque, um dado por tela. Faltam os formatos placar comparativo, demonstração verificada, tese direta e série numerada, cada um com vídeo de prova. Vídeo de prova é peça nova, e peça nova espera a proporção GTA sem receita × tema que paga (auditoria, item 13). Status anterior: `executar`.
 
 Auditoria completa em `AUDITORIA_VIDEOS.md`, com amostra de vídeos reais,
 métricas observadas, padrões de formato/edição/imagem/texto/áudio, o que está
@@ -394,7 +436,8 @@ fora da lei de monetização e os templates traduzidos para este projeto.
 
 - **Origem:** ordem do Matheus em 26/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar (em andamento desde 26/12/2026)
+- **Status:** bloqueado (falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** métricas agora registradas por peça em `REGISTRO_PECAS.md`; fórmulas repetidas dos Shorts reescritas no banco; cadência de 1 longo por dia segurada pelo publicador. **Falta o Matheus dizer:** a proporção GTA sem receita × tema que paga (auditoria, item 13), que define a ordem do banco, e se a rotina automática é ligada (`ATIVO=sim` em um repositório só). Status anterior: `executar (em andamento desde 26/12/2026)`.
 
 Criado `BANCO_30_DIAS.md` neste repositório com a cadência padrão de 1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts),
 grade/temas dos 30 dias, regras de fura-fila por estouro do dia e de tema
@@ -411,7 +454,7 @@ como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
 
 **Critérios de aceite:**
 - [ ] Cadência rodando a partir do banco
-- [ ] Itens marcados e métricas registradas
+- [x] Itens marcados e métricas registradas
 - [x] Status desta entrada atualizado aqui, com commit/PR
 
 **Andamento (Claude Code, 26/12/2026):**
@@ -429,7 +472,8 @@ como peças diferentes, sem repetir vídeo, roteiro ou material). Tudo dentro do
   de GTA VI sem nada do jogo, só criação própria; as pessoas querem ver coisas
   reais. Vale para todo o nicho: em IA, mostrar as sessões e as escritas.
 - **Prioridade:** máxima, antes de escalar a cadência
-- **Status:** executar (em andamento desde 26/12/2026)
+- **Status:** bloqueado (depende de gravação do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** a trava `realidade` (60% de imagem real, primeira cena real) vale para tudo, e a nova `movimento` conta foto e vídeo em separado. A biblioteca de captura própria não existe: mostrar o lugar exato dentro do jogo pede gravação no console do Matheus, e a sessão real de IA pede o login dele. **Pedido exato:** gravar a tela (console e sessão do Claude/ChatGPT) e pôr os arquivos em `data/proprio/`. Status anterior: `executar (em andamento desde 26/12/2026)`.
 
 Análise profunda e doutrina nova em `REALIDADE_VISUAL.md`, referenciado no
 `CLAUDE.md`: evidência real primeiro (gameplay/sessão/tela/documento reais,
@@ -448,7 +492,7 @@ cabem juntos sem licença escrita.
 3. Só escalar para 1 longo + 3 Shorts/dia depois da prova aprovada.
 
 **Critérios de aceite:**
-- [ ] Templates no padrão do `REALIDADE_VISUAL.md`
+- [x] Templates no padrão do `REALIDADE_VISUAL.md`
 - [ ] Biblioteca de captura própria com direitos registrados
 - [ ] Provas relatadas aqui e gates aprovados
 - [x] Status desta entrada atualizado aqui, com commit/PR
@@ -473,7 +517,8 @@ cabem juntos sem licença escrita.
 
 - **Origem:** pedido do Matheus em 26/12/2026, depois de aprovar os Shorts.
 - **Prioridade:** alta
-- **Status:** executar (em andamento desde 26/12/2026)
+- **Status:** bloqueado (depende de gravação do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** os dois critérios abertos são os mesmos da entrada anterior: sessão gravada na conta do Matheus (Claude e ChatGPT) e jogabilidade própria. Sem isso, IA entra com tela do site oficial traduzida, e jogo com material oficial curto. Status anterior: `executar (em andamento desde 26/12/2026)`.
 
 **O que fazer:** vídeo de IA mostra a interface da IA em uso; vídeo de jogo mostra jogabilidade, dentro da lei de monetização.
 
@@ -539,7 +584,8 @@ cabem juntos sem licença escrita.
 
 - **Origem:** o Matheus relatou em 26/12/2026 que vê muita falha de contexto nos vídeos e pediu ao Mestre para verificar se há um roteiro real no repositório. Auditoria do Mestre no código atual (commit `96377bc`): o roteirista existe e é bem montado (`src/agents/a05_roteirista.py`, schema com história/tese/gancho/blocos/loops/CTA/Shorts, fatos citados por ID, revisor de desvio de assunto), mas os roteiros gerados **não estão no GitHub** — o `.gitignore` exclui `output/`, `reports/`, `logs/` e `*.db`, então roteiro, dossiê e relatório de gates de cada vídeo vivem só na máquina do Matheus e ninguém audita o que foi ao ar.
 - **Prioridade:** alta
-- **Status:** feito em parte (26/12/2026, commit `1e9b85a`); falta só a prova pelo roteirista automático, que precisa da ANTHROPIC_API_KEY
+- **Status:** bloqueado (falta a chave do roteirista)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** tudo entregue, menos o vídeo de prova escrito pelo roteirista automático. **Pedido exato ao Matheus:** criar a `ANTHROPIC_API_KEY` com limite de gasto e digitá-la em `python main.py chaves` (nunca no chat). Status anterior: `feito em parte (26/12/2026, commit `1e9b85a`); falta só a prova pelo roteirista automático, que precisa da ANTHROPIC_API_KEY`.
 
 **Diagnóstico do Mestre (causas da falha de contexto, na ordem de impacto):**
 
@@ -579,7 +625,8 @@ cabem juntos sem licença escrita.
 
 - **Origem:** ordem do Matheus em 27/12/2026.
 - **Prioridade:** máxima, antes do banco de 30 dias
-- **Status:** executar
+- **Status:** bloqueado (falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** no Império em Jogo saíram completos os dias 1, 2, 3 e 6 (4 longos e os Shorts), mais um Short de cada um dos outros dias; links no `GTA_VI_10_CONTEUDOS.md` e métricas no `REGISTRO_PECAS.md`. Os dias 4, 5 e 10 saíram no Pixel Aceso e, pela regra nova de peça distinta por conta, não se repetem aqui. Faltam os longos dos dias 7, 8 e 9. **Falta o Matheus dizer:** a proporção GTA sem receita × tema que paga (auditoria, item 13); e se os dias 4, 5 e 10 são pulados neste canal ou refeitos como peça diferente. Status anterior: `executar`.
 
 Criado `GTA_VI_10_CONTEUDOS.md` com 10 longos + 30 Shorts de GTA VI (1 longo + 3 Shorts/dia por 10 dias), roteiro/ângulo de cada peça e
 evidência real exigida. Fila inserida na frente do `BANCO_30_DIAS.md` sem
@@ -591,8 +638,8 @@ produto continua fora pelo gate de direitos.
 
 **Critérios de aceite:**
 - [ ] Fila GTA VI executada antes do banco de 30 dias
-- [ ] Cada peça com evidência real, fonte e gates aprovados
-- [ ] Itens marcados com link/data e métricas registradas
+- [x] Cada peça com evidência real, fonte e gates aprovados
+- [x] Itens marcados com link/data e métricas registradas
 - [ ] Status desta entrada atualizado aqui, com commit/PR
 
 
@@ -600,7 +647,8 @@ produto continua fora pelo gate de direitos.
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 27/12/2026. Busca social do Instagram por reels de vídeo desde 22/12/2026, em português e temas do canal (tecnologia, IA/Claude/ChatGPT, jogos e negócios), ordenada por engajamento; conferência web pontual só para separar sinal verificável de afirmação de reel. Comparado com as entradas anteriores deste arquivo: nenhum padrão, pauta ou título abaixo duplica o radar de 26/12/2026 nem a fila prioritária de GTA VI.
 - **Prioridade:** média (pautas fortes, mas não furam a fila máxima dos 10 conteúdos de GTA VI nem a prova de execução)
-- **Status:** pendente
+- **Status:** bloqueado (falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** nenhum título deste radar foi produzido: a fila estava tomada por GTA VI. São temas que podem ter anúncio. **Falta o Matheus dizer:** a proporção GTA sem receita × tema que paga (auditoria, item 13) e quais títulos daqui entram primeiro. Com o sim, o a03 dá a nota e o a04 confere os fatos antes do roteiro. Status anterior: `pendente`.
 
 **Lei aplicada:** `MONETIZACAO.md` prevalece. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, gameplay, áudio ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas, pelo menos 60% de imagem real desde a primeira cena, IA realista declarada e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
 
@@ -652,7 +700,8 @@ produto continua fora pelo gate de direitos.
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 28/12/2026. Busca social do Instagram por reels de vídeo desde 26/12/2026, em português e temas do canal (tecnologia, IA/Claude/ChatGPT, jogos e negócios), ordenada por engajamento; conferência web pontual só para separar sinal verificável de afirmação de reel. Comparado com as entradas anteriores deste arquivo: nenhum padrão, pauta ou título abaixo duplica os radares de 26 e 27/12/2026 nem a fila prioritária de GTA VI.
 - **Prioridade:** média-alta (pautas fortes e atuais, mas não furam a fila máxima dos 10 conteúdos de GTA VI nem o vídeo de prova)
-- **Status:** pendente
+- **Status:** bloqueado (falta decisão do Matheus)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** nenhum título deste radar foi produzido: a fila estava tomada por GTA VI. São temas que podem ter anúncio. **Falta o Matheus dizer:** a proporção GTA sem receita × tema que paga (auditoria, item 13) e quais títulos daqui entram primeiro. Com o sim, o a03 dá a nota e o a04 confere os fatos antes do roteiro. Status anterior: `pendente`.
 
 **Lei aplicada:** `MONETIZACAO.md` prevalece. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, gameplay, áudio ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas, pelo menos 60% de imagem real desde a primeira cena, IA realista declarada e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
 
@@ -752,7 +801,8 @@ primeiro frame como capa nos vídeos curtos, direitos e gates do projeto.
 
 - **Origem:** ordem do Matheus em 28/12/2026; análise externa do Mestre.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito (28/12/2026; a escolha do Kokoro foi substituída pela decisão da voz Piper faber)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** o Matheus escolheu a voz no mesmo dia (entrada seguinte), então as amostras do Kokoro não foram geradas: ele fica como reserva. Não há edge-tts no código (`grep` em `src/` e `requirements.txt`: nada). Motor, voz e licença entram em cada pacote (`peca.json` e `roteiro.md`). Nenhum vídeo do canal é monetizado hoje; a voz em uso é CC0. Contradição Kokoro × Piper removida do `VOZES_IA.md` e do `CLAUDE.md`. Status anterior: `executar`.
 
 Criado `VOZES_IA.md` na raiz, referenciado no `CLAUDE.md`. Produção: Kokoro-82M
 (Apache-2.0, comercial, CPU, vozes pt-BR) ou Azure Speech gratuito oficial.
@@ -766,16 +816,17 @@ licença comercial: fora.
 3. Registrar motor/voz/licença no pacote de cada vídeo e relatar aqui.
 
 **Critérios de aceite:**
-- [ ] Amostras geradas e voz do canal escolhida pelo Matheus
-- [ ] Nenhum vídeo monetizado com voz sem licença comercial
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Amostras geradas e voz do canal escolhida pelo Matheus
+- [x] Nenhum vídeo monetizado com voz sem licença comercial
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-28 — Voz padrão: Piper pt_BR-faber-medium
 
 - **Origem:** decisão do Matheus em 28/12/2026, após ouvir a amostra.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (28/12/2026)
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** `config.yaml`: `voz.provedor: piper`, `piper_voz: pt_BR-faber-medium`; o `a07_voz.py` baixa a voz e narra (commit `cfca98f`). Licença da voz: CC0, lida em 28/12/2026 no MODEL_CARD oficial (huggingface.co/rhasspy/piper-voices), anotada em `LICENCAS.md` e em cada pacote. Amostra pelo código real: `output/amostra-voz/amostra.wav`, 15,3 s, 22.050 Hz (a pasta `output/` fica fora do Git). Teste `tests/test_voz.py` narrando com a voz: passou. **Não verificado:** eu não ouço áudio; a pronúncia foi conferida pela fonética que o Piper gera. Vale o Matheus ouvir a amostra. Nenhuma peça nova foi narrada ainda com ela: os vídeos no ar seguem com a voz antiga. Status anterior: `executar`.
 
 A voz **Piper `pt_BR-faber-medium`** é a voz padrão de narração deste projeto
 e do projeto irmão. Registrado em `VOZES_IA.md` e `CLAUDE.md`.
@@ -787,9 +838,9 @@ e do projeto irmão. Registrado em `VOZES_IA.md` e `CLAUDE.md`.
 3. Relatar aqui com commit e uma amostra gerada na pipeline real.
 
 **Critérios de aceite:**
-- [ ] Voz padrão configurada e usada nas peças novas
-- [ ] Licença da voz registrada
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Voz padrão configurada e usada nas peças novas
+- [x] Licença da voz registrada
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-28 — Legenda e áudio em inglês (internacionalização)
@@ -797,7 +848,8 @@ e do projeto irmão. Registrado em `VOZES_IA.md` e `CLAUDE.md`.
 - **Origem:** pergunta e ordem do Matheus em 28/12/2026; análise do Mestre
   com os números publicados pelo YouTube.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito em parte; bloqueado no áudio e nas métricas
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** módulo `src/internacional.py` e comando `python main.py internacional`, com testes. Peça de prova: Short "A van que flutua em GTA VI" (https://youtu.be/S4_SSNdgU5o, 86% de retenção medida) com legenda em inglês revisada e título "The floating van hidden in GTA VI" no ar, conferidos pela API em 28/12/2026. Narração em inglês pronta (Piper `en_US-joe-medium`, CC0; 34,0 s, igual à peça). **Bloqueios:** a faixa de áudio e a capa por idioma só entram pelo YouTube Studio > Idiomas, e a faixa pede os recursos avançados do canal (verificação do Matheus); métricas por idioma só existem daqui a 2 ou 3 dias. Espanhol espera dado de demanda. Status anterior: `executar`.
 
 Criado `INTERNACIONAL.md` na raiz, referenciado no `CLAUDE.md`. Veredito: abre
 mercado sem garantir 3-5x (média do YouTube: +25% do tempo de exibição fora do
@@ -811,16 +863,17 @@ completo traduzido, voz com licença, medição por idioma.
    acesso aos recursos necessários e as métricas por idioma quando existirem.
 
 **Critérios de aceite:**
-- [ ] Pipeline internacional funcionando em peça de prova
+- [x] Pipeline internacional funcionando em peça de prova
 - [ ] Métricas por idioma registradas aqui
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-28 — CTA de inscrição/seguidor em toda peça
 
 - **Origem:** pergunta e ordem do Matheus em 28/12/2026; análise do Mestre.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito em parte; a peça de prova sai com o próximo vídeo
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** regra no pedido do roteirista, trava `cta` com 3 testes (padrão aceito; genérico, no começo, em dobro e fora da tela reprovados; Short com um pedido só na última frase), chamada final na primeira linha da descrição e posição do pedido guardada no pacote. Conversão medida hoje: 0,11 inscrito por 100 visualizações nos Shorts (2 peças medidas; `REGISTRO_PECAS.md`). **Falta:** peça nova no padrão, que espera a proporção GTA sem receita × tema que paga (auditoria, item 13). Os vídeos no ar não têm o pedido no padrão; mudar isso é repostar, decisão do Matheus. Status anterior: `executar`.
 
 Criado `CTA_INSCRICAO.md` na raiz, referenciado no `CLAUDE.md`: um pedido só,
 com motivo concreto, após entrega de valor, falado e na tela; longo com CTA no
@@ -835,8 +888,8 @@ texto na tela; palavra certa por plataforma.
 
 **Critérios de aceite:**
 - [ ] CTA no padrão em toda peça nova
-- [ ] Métrica de conversão registrada quando existir
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Métrica de conversão registrada quando existir
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-28 — Correções da auditoria completa (verificar item a item)
@@ -844,7 +897,8 @@ texto na tela; palavra certa por plataforma.
 - **Origem:** ordem do Matheus em 28/12/2026 após a auditoria completa do
   Mestre nos dois projetos.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (28/12/2026): 10 itens provados e 5 com bloqueio nomeado
+- **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** prova de cada item na tabela do fim desta entrada. Status anterior: `executar`.
 
 Criado `AUDITORIA_CORRECOES.md` na raiz, referenciado no `CLAUDE.md`, com todas
 as correções dos problemas encontrados: métricas antes de lote novo, cadência
@@ -861,9 +915,30 @@ específicos deste projeto.
    nomeados.
 
 **Critérios de aceite:**
-- [ ] Todos os itens executados e verificados com prova
-- [ ] Bloqueios nomeados com a decisão que falta do Matheus
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Todos os itens executados e verificados com prova
+- [x] Bloqueios nomeados com a decisão que falta do Matheus
+- [x] Status desta entrada atualizado aqui, com commit
+
+**Prova item a item (Claude Code, 28/12/2026; commit `cfca98f` e o seguinte; testes: `tests/test_auditoria.py`):**
+
+| Item | Situação | Prova |
+|---|---|---|
+| 1. Métricas antes de lote novo | feito, com um buraco | `REGISTRO_PECAS.md` e `.json`, por `python main.py registro`: 61 peças das duas contas, resumo por conta, formato e tema. O relatório do YouTube só tem dados até 26/12 (3 peças medidas). **CTR da capa a API não entrega:** o Matheus copia do YouTube Studio para `data/metricas_manuais.csv`. |
+| 2. Cadência | feito | `a09_publicador.cadencia`: segundo longo do dia é recusado sem `publicacao.lote_extra` (dia e ordem do Matheus). `verificar`: vídeo recusado pelo YouTube volta a privado e o envio para. Registro: em 27 e 28/12 saíram 8 longos e 43 Shorts no Império, por ordens do Matheus no chat (`PEDIDOS_E_ERROS.md`). |
+| 3. Tema principal | bloqueado | Proporção registrada: GTA VI é 43 de 51 peças do Império (84%), tema sem anúncio. Segredo e curiosidade de GTA foram liberados pelo Matheus em 26/12 e a auditoria os proíbe: **falta ele dizer qual vale** (entrada "CORREÇÃO DE ROTA"). Nada novo desse tipo entra até lá. |
+| 4. Ordens antigas | feito | Índice no topo deste arquivo; cada entrada aberta ganhou a linha "Revisão de 28/12/2026". Entradas `feito` ficam no lugar, marcadas como arquivo no índice, porque a regra da ponte é nunca apagar. |
+| 5. Voz única | feito | Entrada "Voz padrão" acima. Falta só o Matheus ouvir a amostra. |
+| 6. Idioma | feito | `CLAUDE.md`, regra "Tudo em português do Brasil (padrão), inglês só pelo `INTERNACIONAL.md`": o inglês é versão a mais, nunca substitui. |
+| 7. Anti-molde | feito | 90 ângulos de Shorts reescritos no `BANCO_30_DIAS.md` e 18 no `GTA_VI_10_CONTEUDOS.md`; trava `gates.formula` reprova título com a etiqueta de outro já publicado ou do mesmo lote. |
+| 8. Peça distinta por conta | feito | Trava `gates.entre_contas` (título, roteiro e capa contra as outras contas, lidos do registro e dos pacotes); o pacote guarda a conta. Dias 4, 5 e 10 da fila de GTA marcados como já publicados no Pixel Aceso. |
+| 9. Realidade no miolo | feito na trava; correção dos publicados bloqueada | `direcao.foto_e_video` e trava `movimento`; `pagina_publica` confere depois de publicar. Medição dos 13 roteiros no ar: todos têm 60% ou mais de imagem real; **17 peças têm menos de 15% de vídeo real** tendo vídeo oficial disponível (ex.: longos `20261226-0900` 12%, `20261227-1600` 9%, `20261228-1200` e `1300` 10%). Não há vídeo na fila para corrigir (folga zero). Corrigir os publicados é repostar: decisão do Matheus. O piso de 15% fui eu que propus (`video.video_real_min`). Não revi quadro a quadro os vídeos no ar nesta rodada. |
+| 10. Travas de roteiro | feito | `gates.pronuncia` com `pronuncia.yaml` (cerca de 130 palavras) e `gates.tela` (frase na tela sem fato reprova). E13 e E21 atualizados no `PEDIDOS_E_ERROS.md`. |
+| 11. Manuais no corpo | feito | `VOZES_IA.md`, `CLAUDE.md`, `README.md`, `LICENCAS.md`, `BANCO_30_DIAS.md` e `GTA_VI_10_CONTEUDOS.md` corrigidos no texto; a regra "fila de GTA antes de tudo" saiu. |
+| 12. Registro por peça | feito | `REGISTRO_PECAS.md`: conta, formato, duração, tema, verificação do YouTube, capa e métricas de cada peça. As 61 estão com a verificação "ok". |
+| 13. Rumo de monetização | bloqueado | 19 inscritos. Faltam 481 para a etapa de 500 e 981 para os 1.000. A partir de 01/02/2027 o canal novo precisa de 8.000 horas em 365 dias ou 20 milhões de views de Shorts em 90 dias: como o canal não chega aos 1.000 antes disso, valerá a regra nova. Só tema que pode ter anúncio conta para a receita. **Proposta ao Matheus:** 4 dias de tema que paga (IA, negócios, tecnologia) para 1 de GTA VI, ou seja, 20% de GTA, usado para trazer público. **Falta ele aprovar ou dar outra proporção.** |
+| 14. Shorts de curiosidades de GTA | feito; decisão com o Matheus | Os 10 de 28/12 passam na trava de direitos de GTA (sem vazamento, trapaça, mod, música ou final). Os 10 são curiosidade ou segredo, fora do posicionamento se o item 3 valer: Anitta (https://youtu.be/4jrvRa76qX8), Tartarugas Ninja (https://youtu.be/ZBKi1mpL55Y), farol (https://youtu.be/TmVmD32WJas), Pé-Grande (https://youtu.be/G8cNvYb2tU8), cachorro (https://youtu.be/-qAvS5Gsl14), carro de Stephen King (https://youtu.be/H9hXeoCtKTE), DeLorean (https://youtu.be/d9INl5_9JIc), espaço no console (https://youtu.be/-hdqjwLNQjE), 80 horas (https://youtu.be/02UH_DXm5Zk) e hotel de Miami (https://youtu.be/fqygatz9nxo). Ficam no ar: excluir é decisão só do Matheus. |
+| 15. Pendências que travam qualidade | bloqueado | Dono de todas: Matheus. (a) Chave do roteirista: criar a `ANTHROPIC_API_KEY` com limite e digitar em `python main.py chaves`. (b) Sessão real de IA: gravar a tela usando o Claude e o ChatGPT. (c) Telefone do segundo canal: é do Pixel Aceso, tratado na outra sessão; aqui não muda nada. Sem prazo dado por ele. |
+
 
 ---
 

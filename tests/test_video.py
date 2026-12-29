@@ -32,6 +32,7 @@ def test_video_e_short(ctx, roteiro, dossie, monkeypatch, pilar):
         Image.new("RGB", (1600, 900), (20 * q, 40, 60)).save(ctx.pasta / "telas" / "rodando" / f"{q:04d}.jpg")
     extra = {"B": {"tipo": "foto", "broll": "loja", "texto": "R$ 38 bi"}, "E": {"tipo": "tela", "texto": "rodando", "foco": [.2, .2, .7, .7]},
              "F": {"tipo": "documento", "titulo": "Balanço", "texto": "A receita *chegou a R$ 38 bilhões* em 2024."}}[pilar]
+    roteiro["cta"] = "Se inscreva: no próximo vídeo, a empresa que fez o caminho contrário."  # convite no padrão, na 1ª linha da descrição
     roteiro["blocos"][0]["visuais"][0]["broll"] = "mercado"
     roteiro["blocos"][1]["visuais"] = [extra]
     roteiro["shorts"] = [{**roteiro["shorts"][0], "visuais": [extra], "texto_capa": "Vendeu", "destaque_capa": "R$ 38 bi"}]
