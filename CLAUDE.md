@@ -131,3 +131,12 @@ Travas e registros que nasceram dela (28/12/2026): `pronuncia` (palavra estrange
 (mesma peça em outra conta), `movimento` (foto e vídeo real contados em separado), cadência e verificação do
 YouTube no publicador, e `python main.py registro`, que grava `REGISTRO_PECAS.md` com cada peça no ar. Antes de
 lote novo, rode o registro e leia a tabela.
+
+## Temas amplos, sem regra de nicho (decisão do Matheus, 2026-12-29)
+
+Leia e siga o `TEMAS_AMPLOS.md`: as regras de nicho caíram nos dois projetos;
+vale tudo que tenha público grande (figuras públicas com fato, futebol,
+streamers/podcast, jogos, IA, negócios, famosos, Brasil, ciência, debate com
+dados), com peça própria em cada projeto. Continuam valendo lei de
+monetização, direitos, fact-check e proibição de boato/difamação. Onde este
+arquivo ou outro manual limitar tema por nicho, esta decisão prevalece.

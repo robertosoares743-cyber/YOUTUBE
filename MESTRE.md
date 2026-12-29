@@ -946,6 +946,32 @@ específicos deste projeto.
 | 15. Pendências que travam qualidade | bloqueado | Dono de todas: Matheus. (a) Chave do roteirista: criar a `ANTHROPIC_API_KEY` com limite e digitar em `python main.py chaves`. (b) Sessão real de IA: gravar a tela usando o Claude e o ChatGPT. (c) Telefone do segundo canal: é do Pixel Aceso, tratado na outra sessão; aqui não muda nada. Sem prazo dado por ele. |
 
 
+
+### 2026-12-29 — Sem regra de nicho: leque amplo de temas
+
+- **Origem:** decisão do Matheus em 29/12/2026. GTA VI foi teste/treinamento
+  do agente; agora vale tudo com público grande, nos dois projetos.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `TEMAS_AMPLOS.md` na raiz, referenciado no `CLAUDE.md` com prevalência
+sobre limites de nicho anteriores. Leque: figuras públicas com fato (ex. Pablo
+Marçal, Neymar), futebol, streamers/podcast, jogos, IA, negócios, famosos,
+Brasil, ciência e debate com dados. Lei de monetização, direitos, fact-check e
+proibição de boato/difamação continuam valendo.
+
+**Ordem para o Claude Code:**
+1. Remover/neutralizar travas e filtros de nicho na pipeline e nos manuais,
+   registrando onde estavam.
+2. Montar a próxima fila pelo leque amplo, com fonte por pauta e peça própria
+   por projeto.
+3. Relatar aqui com commit e a fila proposta para o Matheus ver.
+
+**Critérios de aceite:**
+- [ ] Travas de nicho removidas e registradas
+- [ ] Fila ampla proposta com fonte por pauta
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
