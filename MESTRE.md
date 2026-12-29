@@ -1007,6 +1007,50 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
 
 ---
 
+### 2026-12-29 — Radar Instagram (leque amplo): último craque, salário de R$ 1.743, Golf de R$ 445 mil e lenda que não sai de cena
+
+- **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 29/12/2026, já sob o leque amplo (`TEMAS_AMPLOS.md`, decisão de 29/12/2026). Busca social do Instagram por reels de vídeo em português desde 26/12/2026, ordenada por engajamento, em três frentes (figuras públicas/futebol/famosos; Brasil/dinheiro/streamer/IA/ciência; entretenimento/jogos), com conferência web pontual para separar fato de afirmação de reel. Comparado com as entradas anteriores: nenhum padrão, pauta ou título abaixo duplica os radares de 26, 27 e 28/12/2026 (IA/Jarvis/indie/gelo/sucessão) nem a fila de GTA VI.
+- **Prioridade:** alta (primeiro radar sem trava de nicho; pautas de público grande, quentes e de tema que paga, dentro da proporção de 20% de GTA aprovada em 29/12/2026)
+- **Status:** pendente
+
+**Lei aplicada:** `MONETIZACAO.md` prevalece sobre o leque. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, transmissão esportiva, show ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas na tela, pelo menos 60% de imagem real do assunto desde a primeira cena (dentro dos direitos de cada material), IA realista declarada, sem persona especialista em tema sensível e gate GTA/Rockstar quando aplicável. Pessoa só sobre fato público verificável: sem acusação sem documento, sem vida privada, sem humilhação. Na dúvida entre viralizar e monetizar, monetizar ganha.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Declaração de figura pública vira debate de critério — "último craque"** — @metropolesesportes, 26/12/2026, 21 mil curtidas e 2,2 mil comentários (https://www.instagram.com/reel/DhatYpwoa6o/); @conexaopoliticabrasil, 27/12/2026, 9,9 mil curtidas e 2,1 mil comentários (https://www.instagram.com/reel/Dhc3qtlA9Wl/); @rankingdospoliticos, 28/12/2026, 6,1 mil curtidas e 98 comentários (https://www.instagram.com/reel/DhgTrBrut4C/). Fato conferido fora do reel: em live com o deputado André Janones em 26/12/2026, o presidente Lula disse que Neymar foi "o último craque nascido no Brasil" e que ainda é preciso ver se Vini Jr. vai "virar um craque de verdade", atribuindo a escassez de craques à troca da rua/escolinha informal pelas telas e à falta de espaços públicos (cobertura internacional da declaração: https://cadenaser.com/nacional/2026/12/26/lula-manda-un-recado-a-vinicius-y-se-olvida-de-raphinha-el-ultimo-crack-de-brasil-fue-neymar-cadena-ser/). A pauta nossa não é repetir a frase nem o corte: é o debate com dados que ela abre — definir "craque" por critério explícito (título, protagonismo, longevidade, número na seleção e no clube) e testar Neymar, Vini Jr. e os nomes que a declaração deixou de fora (ex.: Raphinha) no mesmo placar, mais a tese da formação (rua x escolinha x tela) com dado. **Verificação obrigatória antes do roteiro:** transcrição/fonte primária da live, números oficiais de cada jogador (CBF/clubes) e foto/imagem de cada um com direito de uso; nenhuma imagem de transmissão esportiva como base e nenhum trecho do reel/live como espinha do vídeo. Opinião nossa identificada como opinião; sem transformar declaração política em acusação contra jogador.
+2. **Número oficial vira orçamento real na tela — salário mínimo de 2027** — @eusourodrygosouzza, 26/12/2026, 23 mil curtidas e 5,1 mil comentários, com simulação de orçamento de casal com um filho sobre R$ 1.743 (https://www.instagram.com/reel/DhaA5cGxVXg/); @bialula, 27/12/2026, 12 mil curtidas e 940 comentários (https://www.instagram.com/reel/DhebcjTA-Qo/); @alexandreferreira_adv, 28/12/2026, 5,5 mil curtidas e 380 comentários (https://www.instagram.com/reel/DhgGiNPMe31/). Fato conferido: o Decreto nº 13.219, de 23/12/2026, fixou o salário mínimo em R$ 1.743 a partir de 01/01/2027 (R$ 58,10/dia; R$ 8,30/hora), reajuste de R$ 122 (+7,53%) sobre R$ 1.621 (https://viva.com.br/dinheiro/lula-fixa-salario-minimo-em-r-1743-para-2027-com-reajuste-de-753.html). A forma forte não é anunciar o valor — todo mundo já anunciou — é montar o mês com preço real e fonte por item (aluguel, cesta, transporte, conta de luz) em duas ou três capitais e mostrar onde os R$ 122 novos entram e onde não entram. **Verificação obrigatória:** texto do decreto no DOU, cesta/Dieese e aluguel com fonte e data, e o que mais é atrelado ao piso (INSS/BPC/MEI) sem virar orientação financeira pessoal nem promessa de ganho. Visual nosso: documento na tela, prateleira/mercado filmado ou foto com direito, planilha própria — sem foto genérica de cédula como capa.
+3. **Preço absurdo com comparação que o público sente — Golf GTI de volta por R$ 430-445 mil** — @gemeos.investem, 27/12/2026, 21 mil curtidas e 490 comentários, chamando o retorno do Golf GTI de "fim da classe média" (https://www.instagram.com/reel/Dhd13qhPShr/). Fato conferido: o Golf GTI Mk8.5 importado da Alemanha voltou em lotes limitados a R$ 430 mil (bancos xadrez) e R$ 445 mil (couro Vienna), lotes esgotados e usados anunciados entre R$ 440 mil e R$ 480 mil (https://www.comprecar.com.br/blog/golf-gti-2026-teste-consumo-0-a-100-manutencao/). O ângulo nosso é a conta que o reel só insinua: R$ 445 mil são cerca de 255 salários mínimos de 2027 (445.000 ÷ 1.743), ou seja, mais de 21 anos de salário mínimo inteiro — e por que um hatch esgotou mesmo assim (lote pequeno, regra de fidelidade da VW, imposto de importação, usado mais caro que o zero). **Verificação obrigatória:** preço e regras na fonte da Volkswagen do Brasil, tamanho dos lotes e tributos com memória de cálculo; a imagem viral de "R$ 215 mil só de imposto" não tem documento e fica fora até ser provada. Sem imagem de terceiro do carro como base: foto com direito, documento e gráfico nosso.
+4. **Lenda não sai de cena — nostalgia com fato novo, não só saudade** — @tntsportsbr, 28/12/2026, 84 mil curtidas e 400 comentários, com Ronaldinho aparecendo de surpresa num palco (https://www.instagram.com/reel/Dhf-LEuTld_/), e o mesmo @tntsportsbr, 27/12/2026, 93 mil curtidas e 1,3 mil comentários, na nostalgia de Neymar na seleção (https://www.instagram.com/reel/Dhc95j3gsE2/). O padrão: aparição inesperada de lenda rende mais que jogo comum, porque mistura surpresa e memória. A pauta monetizável não é repostar o show: é explicar, com fato verificável, a segunda carreira das lendas (evento, corrida, academia, marca) e quanto a aparição vale como negócio — ou o debate com critério de quem foi maior. **Verificação obrigatória e trava:** confirmar em fonte primária/jornalismo confiável cada fato novo citado sobre Ronaldinho/Neymar antes do roteiro (parte do que circula em reel e site de agregação é exagerado ou inventado); nada de vida privada (férias, festa, bebida) como pauta, nada de imagem de show/transmissão de terceiro como base.
+
+**Excluído de propósito (não entra, mesmo viral):** fofoca de vida privada e humilhação de famoso (ex.: reel de influenciador visivelmente embriagado fora de área VIP, 52 mil curtidas); defesa/ataque sobre acusação antiga contra jogador sem documento novo; corte de streamer/podcast como base do vídeo (ex.: momento de live da CazéTV com 84 mil curtidas é sinal de formato, não material nosso); reação a convocação antiga repostada como se fosse notícia nova; e qualquer número de imposto, salário ou recorde vindo só de reel sem fonte primária.
+
+**Títulos candidatos — vídeo longo, para o a03 estrategista pontuar:**
+1. "Lula disse que Neymar foi o último craque. Os números concordam?" (debate com critério e placar; capa com Neymar e Vini Jr. reais, dentro dos direitos)
+2. "R$ 1.743 em 2027: o mês de quem ganha um salário mínimo, item por item" (orçamento real com fonte por preço)
+3. "Um Golf por R$ 445 mil: 255 salários mínimos — e esgotou" (preço do Brasil com conta e documento)
+4. "Por que a lenda aparece no palco e o Brasil para: a segunda carreira de Ronaldinho" (só com fato novo verificado; sem vida privada)
+
+**Títulos/ganchos candidatos — Shorts originais, derivados da nossa análise:**
+1. "Craque se mede como? Três critérios, três vencedores diferentes"
+2. "O salário sobe R$ 122. O que R$ 122 compram em janeiro de 2027?"
+3. "R$ 445 mil ÷ R$ 1.743 = 255 meses. Faça a conta comigo"
+4. "Nostalgia não é pauta: o fato novo por trás da aparição da lenda"
+
+**Melhorias de forma espelhadas (sem copiar material de ninguém):**
+- Frase de figura pública só como abertura de 5 segundos com fonte na tela; o vídeo é o placar/critério nosso, não o corte.
+- Todo número grande ganha a comparação que o público sente (salários mínimos, meses, cesta) calculada na tela, com a conta visível.
+- Selo visual de verificação recorrente: "declaração pública", "decreto oficial", "preço de tabela" ou "ainda sem documento" — e o que está sem documento não vira título.
+- Capa com o assunto real reconhecível em 1 segundo (`THUMBNAIL.md`): pessoa/carro/documento do tema, no máximo 3-4 palavras, teste em tamanho de miniatura.
+
+**Critérios de aceite:**
+- [ ] a03 pontua os títulos acima dentro do leque amplo e da proporção aprovada, sem furar a cadência
+- [ ] a04 confere cada fato em fonte primária/jornalismo confiável (live/transcrição, decreto no DOU, Volkswagen do Brasil, fato novo da lenda) e registra a fonte por número antes do roteiro
+- [ ] Nenhuma peça usa reel, transmissão esportiva, show ou música de terceiro como base; imagem real do assunto com direito registrado, IA realista declarada
+- [ ] Nenhum título promete o que o vídeo não entrega; número sem documento fica fora do título e da capa
+- [ ] Status desta entrada atualizado aqui, com commit e prova do que foi produzido ou bloqueado
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto
