@@ -52,3 +52,29 @@ biblioteca com variação, não começar do zero nem reusar o molde idêntico
 IA realista declarada; imagem/material de terceiro só como prova curta com
 direito conferido; nada de cena gerada fingindo ser registro real; capa e
 primeiros segundos com o assunto real reconhecível (ver `THUMBNAIL.md`).
+
+## Camadas do salto visual (acréscimo 2026-12-29, aprovado pelo Matheus)
+
+3D é uma ferramenta; o salto inteiro são estas camadas sobre a prova real:
+
+- **Profundidade e câmera:** parallax em camadas (fundo, meio, frente em
+  velocidades diferentes) e câmera que empurra, gira ou atravessa a cena.
+  A mesma foto real recortada em camadas ganha vida sem inventar nada.
+- **Luz e cor com assinatura:** cada formato da casa com paleta própria e
+  contraste alto para tela pequena. Cor consistente é reconhecimento
+  instantâneo no feed; vídeo sem assinatura parece de outro canal.
+- **Tipografia animada:** número que conta até o valor, palavra que entra com
+  peso, manchete que se monta na tela. Fonte, tamanho e tempo de entrada
+  separam profissional de amador.
+- **Transição com significado:** corte seco no pico da frase, zoom no detalhe
+  da prova, cena que se transforma na seguinte (mapa vira gráfico, gráfico
+  vira placar). Transição decorativa de pacote denuncia molde: proibida.
+- **Som como imagem:** desenho de som em todo movimento relevante, clique no
+  número que fecha, silêncio curto antes da revelação. O ouvido segura o olho.
+- **Vídeo gerado por IA, com trava:** cena curta para o que não existe em foto
+  (interior de máquina, futuro, animal extinto). Declarado, curto, a serviço
+  da ideia; nunca fingindo ser registro real.
+- **Rosto e expressão:** em tema de pessoa, rosto real grande com zoom lento e
+  destaque no olhar; emoção legível em miniatura faz clicar e ficar.
+- **Primeiro frame como capa:** em Shorts/TikTok o primeiro frame vende —
+  assunto real, número ou conflito visível sem ler nada.

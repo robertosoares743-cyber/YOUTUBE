@@ -1165,6 +1165,18 @@ de outlier.
 - [ ] Reembalagem do catálogo registrada com métrica
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — Camadas do salto visual no VISUAL.md
+
+- **Origem:** aprovação do Matheus em 29/12/2026.
+- **Prioridade:** alta
+- **Status:** executar
+
+`VISUAL.md` acrescido das camadas: profundidade/parallax e câmera, cor com
+assinatura por formato, tipografia animada, transição com significado,
+desenho de som, vídeo de IA com trava, rosto/expressão e primeiro frame como
+capa. Aplicar junto do vídeo de prova já ordenado e provar aqui.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
