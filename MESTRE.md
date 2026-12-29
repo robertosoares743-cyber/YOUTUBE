@@ -1177,6 +1177,29 @@ assinatura por formato, tipografia animada, transição com significado,
 desenho de som, vídeo de IA com trava, rosto/expressão e primeiro frame como
 capa. Aplicar junto do vídeo de prova já ordenado e provar aqui.
 
+
+### 2026-12-29 — Estudo aprofundado de melhorias (ESTUDO_MELHORIAS.md)
+
+- **Origem:** ordem do Matheus em 29/12/2026 — estudo aprofundado incluindo o
+  máximo de melhoria de uma só vez, junto do que já foi achado.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `ESTUDO_MELHORIAS.md` na raiz, referenciado no `CLAUDE.md`: plano
+mestre de pauta/embalagem, roteiro, imagem/animação, áudio, edição,
+publicação/leitura e trava de monetização, com ordem de implantação em 5
+etapas.
+
+**Ordem para o Claude Code:**
+1. Implantar na ordem do estudo, provando cada etapa aqui antes de escalar.
+2. Vídeo de prova por etapa para o Matheus julgar.
+3. Item que depender de decisão do Matheus: `bloqueado` nomeando a decisão.
+
+**Critérios de aceite:**
+- [ ] Etapas implantadas com prova por etapa
+- [ ] Vídeos de prova entregues para julgamento
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

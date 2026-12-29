@@ -157,3 +157,9 @@ filtro, internacionalização onde viaja, uma frente de cada vez.
 Leia e siga o `MILHOES.md`: demanda provada, embalagem antes do roteiro,
 gancho que confirma a promessa, formatos fixos reconhecíveis, satisfação,
 reembalagem do catálogo e leitura de outlier.
+
+## Estudo aprofundado de melhorias (plano mestre, obrigatório)
+
+Leia e siga o `ESTUDO_MELHORIAS.md`: pauta/embalagem, roteiro, imagem/
+animação, áudio, edição, publicação/leitura e trava de monetização, na ordem
+de implantação dele.
