@@ -9,8 +9,8 @@
 > número só com fonte, boato só como tema de fact-check.
 
 > **Situação da fila em 28/12/2026 (auditoria do Mestre):** dias 1, 2, 3 e 6 completos no Império em Jogo; dias 4, 5 e 10
-> publicados no Pixel Aceso; dias 7, 8 e 9 sem o longo. A ordem "antes de tudo" deixou de valer: nova peça de GTA VI
-> espera a decisão do Matheus sobre a proporção GTA sem receita × tema que paga (`MESTRE.md`, auditoria, item 13).
+> publicados no Pixel Aceso; dias 7, 8 e 9 sem o longo. A ordem "antes de tudo" deixou de valer: 
+> **Decisão do Matheus em 29/12/2026 ("Aprovo 20% de GTA"):** no máximo 1 vídeo de GTA VI em cada 5; os outros 4 são de tema que pode ter anúncio (`estrategia.sem_receita` no `config.yaml`). Os longos dos dias 7, 8 e 9 entram um por vez, dentro dessa proporção.
 
 > **Leva extra (Claude Code), 28/12/2026:** 10 Shorts novos publicados no Império em Jogo, fora dos temas dos 10 dias: As Tartarugas Ninja estão no esgoto de GTA VI, A Anitta está em GTA VI: veja como ouvir, O carro assassino de Stephen King está em GTA VI, Onde achar o Pé-Grande em GTA VI, GTA VI cabe no seu console? Faça a conta, O farol assombrado de GTA VI esconde um navio, Nade para longe e um cachorro salva você em GTA VI, Este hotel de GTA VI existe de verdade em Miami, O DeLorean não existe em GTA VI. O que há no lugar, GTA VI leva 80 horas para terminar.
 > Links em `BANCO_30_DIAS.md`, roteiro e fontes em `roteiros/20261228-1000/`.

@@ -191,3 +191,14 @@ def test_dublagem_tem_a_duracao_da_peca_e_recusa_frase_que_nao_cabe(ctx):
     assert i.dublar(ctx, frases, ["x", "y"], 4.3, "en_US-joe-medium", ctx.pasta / "p.en.wav", som(2.4))["apertadas"] == [1, 2]
     with pytest.raises(ErroModulo, match="Encurte"):
         i.dublar(ctx, frases, ["x", "y"], 4.3, "en_US-joe-medium", ctx.pasta / "p.en.wav", som(5))
+
+
+def test_tema_sem_anuncio_fica_em_um_de_cada_cinco_videos(ctx):
+    from src.agents import a03_estrategista as a03
+    assert ctx.cfg["estrategia"]["sem_receita"] == {"quem": "GTA|Rockstar|Red Dead", "maximo": 1, "em_cada": 5}
+    assert a03.sem_receita(ctx.cfg, "GTA VI") and a03.sem_receita(ctx.cfg, "Rockstar Games") and not a03.sem_receita(ctx.cfg, "Nubank")
+    pagos = [{"empresa": e, "pilar": "A"} for e in ("Nubank", "OpenAI", "Nvidia", "Roblox")]
+    assert not a03.cota_cheia(ctx.cfg, pagos)
+    assert a03.cota_cheia(ctx.cfg, [{"empresa": "GTA VI", "pilar": "G"}] + pagos[:3])
+    assert a03.cota_cheia(ctx.cfg, pagos[:3] + [{"empresa": "GTA VI", "pilar": "G"}])
+    assert not a03.cota_cheia(ctx.cfg, pagos + [{"empresa": "GTA VI", "pilar": "G"}])

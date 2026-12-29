@@ -150,6 +150,8 @@ estrategia:
   dias_sem_repetir_empresa: 30
   dias_sem_repetir_jogo: 3     # o mesmo jogo volta antes, desde que a pauta seja outra
   rotacao: {tecnologia: 2, jogos: 2, negocios: 1}   # em cada 5 vídeos; IA conta como tecnologia
+  # tema que não rende anúncio: no máximo 1 em cada 5 vídeos (20%), aprovado pelo Matheus em 29/12/2026 ("Aprovo 20% de GTA")
+  sem_receita: {quem: "GTA|Rockstar|Red Dead", maximo: 1, em_cada: 5}
   assuntos_medidos: 10         # os mais fortes de cada tema, alternados, têm o público medido no YouTube (101 unidades de cota cada)
   publico_min: 50000           # mediana de visualizações em 30 dias; abaixo disso o assunto não vira vídeo
   publico_videos_min: 3        # com menos vídeos que isso, não há prova de interesse

@@ -2,8 +2,7 @@
 
 A fila de 10 dias de GTA VI (`GTA_VI_10_CONTEUDOS.md`) deixou de ser "antes de tudo". Neste canal saíram completos
 os dias 1, 2, 3 e 6; os dias 4, 5 e 10 saíram no Pixel Aceso e não se repetem aqui; os dias 7, 8 e 9 têm só Shorts.
-GTA VI já é 84% do que o canal publicou e não rende anúncio. **Nova peça de GTA VI e a ordem deste banco esperam a
-decisão do Matheus sobre a proporção** (proposta no `MESTRE.md`, auditoria, item 13). A lista abaixo segue inteira.
+GTA VI já é 84% do que o canal publicou e não rende anúncio. **Decisão do Matheus em 29/12/2026 ("Aprovo 20% de GTA"):** no máximo 1 vídeo de GTA VI em cada 5; os outros 4 são de tema que pode ter anúncio (`estrategia.sem_receita` no `config.yaml`). A lista abaixo segue inteira e é seguida nessa proporção.
 
 ---
 

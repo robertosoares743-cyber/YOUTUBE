@@ -171,6 +171,18 @@ def vez(cfg, enviados):
     return sorted(cotas, key=lambda g: (-(cotas[g] - janela.count(g)) / cotas[g], -(janela.index(g) if g in janela else 99), list(cotas).index(g)))
 
 
+def sem_receita(cfg, nome):
+    """Assunto que não rende anúncio (estrategia.sem_receita), como jogo da Rockstar."""
+    r = cfg["estrategia"].get("sem_receita")
+    return bool(r and re.search(r["quem"], nome or "", re.I))
+
+
+def cota_cheia(cfg, enviados):
+    """O tema sem anúncio já ocupou a parte dele nos últimos vídeos: o próximo tem de ser de tema que paga."""
+    r = cfg["estrategia"].get("sem_receita")
+    return bool(r) and sum(sem_receita(cfg, v.get("empresa")) for v in enviados[:r["em_cada"] - 1]) >= r["maximo"]
+
+
 def repetida(cfg, p, enviados, quando=None):
     """O mesmo assunto só volta depois do prazo. A mesma pauta é barrada antes, no caçador de ideias."""
     e = cfg["estrategia"]
@@ -191,9 +203,10 @@ def escolher(ctx, pautas, enviados=None):
         n = d["noticia"]
         return _fechar({"empresa": d["titulo"], "setor": d["setor"], "nota": None, "demo": d["nome"], "rivais": [], "cvm": None,
                         "justificativa": f"demonstração ligada à notícia: {n['titulo']}", "links": [n["url"]], "manchetes": [n["titulo"]]}, "E", n)
+    cheia = cota_cheia(ctx.cfg, enviados)
     for tema in ordem:
         for p in pautas:
-            if repetida(ctx.cfg, p, enviados):
+            if repetida(ctx.cfg, p, enviados) or (cheia and sem_receita(ctx.cfg, p["empresa"])):
                 continue
             pronta = p.get("ideia")  # a ideia ranqueada já traz pilar e notícia
             for pilar in [p["pilar"]] if pronta else p["pilares"]:

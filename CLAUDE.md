@@ -84,7 +84,7 @@ GTA VI leva trecho oficial curto e comentado e sai com os anúncios desligados.
 
 ## Fila prioritária GTA VI
 
-A fila de 10 conteúdos só de GTA VI está em `GTA_VI_10_CONTEUDOS.md`. Situação em 28/12/2026: dias 1, 2, 3 e 6 completos neste canal; dias 4, 5 e 10 saíram no Pixel Aceso e não se repetem aqui (peça distinta por conta); dias 7, 8 e 9 sem o longo. **Fila nova de GTA VI parada** até o Matheus decidir a proporção GTA sem receita × tema que paga (`AUDITORIA_CORRECOES.md`, item 13; proposta no `MESTRE.md`).
+A fila de 10 conteúdos só de GTA VI está em `GTA_VI_10_CONTEUDOS.md`. Situação em 28/12/2026: dias 1, 2, 3 e 6 completos neste canal; dias 4, 5 e 10 saíram no Pixel Aceso e não se repetem aqui (peça distinta por conta); dias 7, 8 e 9 sem o longo. **Proporção aprovada pelo Matheus em 29/12/2026 ("Aprovo 20% de GTA"):** no máximo 1 vídeo de GTA VI (tema sem anúncio) em cada 5; os outros 4 são de tema que pode ter anúncio. Está em `estrategia.sem_receita` no `config.yaml` e o a03 cobra. Os longos dos dias 7, 8 e 9 entram um por vez, dentro dessa proporção.
 
 ## Thumbnail e foto do vídeo (obrigatório)
 
