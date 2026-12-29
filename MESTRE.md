@@ -1115,6 +1115,31 @@ de cada vez.
 - [ ] Leitura de métricas registrada por lote
 - [ ] Status desta entrada atualizado aqui, com commit
 
+
+### 2026-12-29 — Escada de internacionalização: legenda, dublagem, conta separada
+
+- **Origem:** verificação pedida pelo Matheus e aprovação dele em 29/12/2026.
+- **Prioridade:** alta
+- **Status:** executar
+
+`INTERNACIONAL.md` atualizado com a escada: 1) legenda + metadados traduzidos
+para testar demanda; 2) áudio dublado para converter; 3) canal/conta separada
+só com mercado provado. Espanhol e inglês escolhidos por dado do Analytics,
+não por chute. Cota prioriza tema global monetizável com retenção provada;
+`sem_receita` por último.
+
+**Ordem para o Claude Code:**
+1. Ler o Analytics por país/idioma e registrar aqui o sinal de cada idioma.
+2. Subir a dublagem (espanhol/inglês) nos vídeos monetizáveis de tema global
+   com retenção provada, com voz fixa licenciada por idioma.
+3. Medir tempo de exibição e retenção por idioma e relatar aqui.
+
+**Critérios de aceite:**
+- [ ] Sinal de idioma registrado com dado
+- [ ] Dublagem aplicada nos vídeos prioritários, com prova
+- [ ] Métrica por idioma registrada aqui
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
