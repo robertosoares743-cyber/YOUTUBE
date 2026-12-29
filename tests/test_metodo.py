@@ -54,11 +54,11 @@ def test_jogo_vai_para_o_pilar_e_a_categoria_de_jogos(ctx, monkeypatch):
 
 def test_rotacao_do_config_e_respeitada(ctx):
     hist = []
-    for n in range(10):
+    for n in range(15):
         tema = a03_estrategista.vez(ctx.cfg, hist)[0]
-        hist.insert(0, {"pilar": {"tecnologia": "F", "jogos": "G", "negocios": "A"}[tema], "empresa": f"E{n}"})
-    temas = [a03_estrategista.grupo(v) for v in hist]
-    assert [temas.count(t) for t in ("tecnologia", "jogos", "negocios")] == [4, 4, 2]
+        hist.insert(0, {"pilar": {"tecnologia": "F", "jogos": "G", "negocios": "A", "geral": "H"}[tema], "empresa": f"E{n}"})
+    temas = [a03_estrategista.grupo(v) for v in hist][:10]  # os 10 mais recentes, já fora da largada
+    assert [temas.count(t) for t in ("tecnologia", "jogos", "negocios", "geral")] == [2, 2, 2, 4]  # sem nicho desde 29/12/2026 (TEMAS_AMPLOS.md)
     assert all(a != b for a, b in zip(temas, temas[1:]))
     assert a03_estrategista.grupo({"pilar": "F", "empresa": "GTA VI"}) == "jogos"
 

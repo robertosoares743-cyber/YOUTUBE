@@ -52,3 +52,24 @@ Sem nicho, a identidade é o formato: mesma voz, mesma capa legível, mesmo
 padrão de prova na tela, CTA e legenda. É o formato que faz o público
 reconhecer o canal falando de qualquer assunto — e é ele que precisa ficar
 impecável, porque o algoritmo testa cada tema com público novo.
+
+## Onde estavam as regras de nicho (registro de 29/12/2026)
+
+Retiradas ou neutralizadas na pipeline do Império em Jogo:
+
+| Onde | Como era | Como ficou |
+|---|---|---|
+| `config.yaml`, `estrategia.rotacao` | `{tecnologia: 2, jogos: 2, negocios: 1}`: só três temas existiam | `{tecnologia: 1, jogos: 1, negocios: 1, geral: 2}`; o mesmo tema não sai duas vezes seguidas |
+| `src/agents/a03_estrategista.py`, `PILARES` e `GRUPOS` | pilares A a G, todos de empresa, tecnologia ou jogo | pilar novo `H` ("Assunto do momento"), tema `geral`, categoria 24 no YouTube |
+| `src/agents/a03_estrategista.py`, `avaliar` | todo assunto que não fosse jogo era lido como empresa | setores `pessoas`, `futebol`, `esporte`, `entretenimento`, `brasil` e `ciência` entram pelo pilar H |
+| `src/agents/a03_estrategista.py`, `EDITOR` | "canal brasileiro sobre IA, jogos, tecnologia e empresas" | canal de assuntos com público grande, com a regra de pessoa pública |
+| `empresas.yaml` | só empresas, IAs e jogos | 15 assuntos do leque (Neymar, Seleção, clubes, Fórmula 1, BBB, cinema, custo de vida, espaço e outros) |
+| `config.yaml`, `radar.feeds` | só economia, tecnologia e jogos | ge, G1 Pop e Arte e G1 Ciência; o feed geral do G1 ficou fora, porque só traz notícia local |
+| `CLAUDE.md` (abertura e duas regras) | apresentava o canal como de tecnologia, IA, jogos e negócios | texto amplo, apontando para este arquivo |
+
+O que continua, porque não é nicho: o teto de 1 vídeo sem anúncio em cada 5 (`estrategia.sem_receita`), as travas de fato, fonte,
+imagem real, direitos e CTA, e a trava nova do pilar H: manchete policial ou judicial sobre pessoa não vira vídeo
+(`a03_estrategista.noticia`, teste `test_tema_geral_entra_pelo_pilar_h_e_barra_manchete_policial`).
+
+Ainda preso ao leque antigo, por custo e não por regra: `radar.buscas_youtube` (cada busca gasta 100 unidades de cota) e a lista de
+canais espionados (`espionagem`). Entram com a próxima medição de cota.

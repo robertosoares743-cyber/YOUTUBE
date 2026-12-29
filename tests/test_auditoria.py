@@ -202,3 +202,21 @@ def test_tema_sem_anuncio_fica_em_um_de_cada_cinco_videos(ctx):
     assert a03.cota_cheia(ctx.cfg, [{"empresa": "GTA VI", "pilar": "G"}] + pagos[:3])
     assert a03.cota_cheia(ctx.cfg, pagos[:3] + [{"empresa": "GTA VI", "pilar": "G"}])
     assert not a03.cota_cheia(ctx.cfg, pagos + [{"empresa": "GTA VI", "pilar": "G"}])
+
+
+def test_tema_geral_entra_pelo_pilar_h_e_barra_manchete_policial(ctx, monkeypatch):
+    """TEMAS_AMPLOS.md (29/12/2026): pessoa pública e futebol viram pauta; acusação sem documento, não."""
+    from src.core import demos
+    from src.agents import a03_estrategista
+    monkeypatch.setattr(demos, "livres", lambda db: [])
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    man = [{"titulo": "Jogador é investigado pela polícia após denúncia", "url": "https://x/1", "data": "2026-12-29"},
+           {"titulo": "Jogador renova contrato e bate recorde de salário", "url": "https://x/2", "data": "2026-12-28"}]
+    radar = {"empresas": [{"empresa": "Neymar", "setor": "futebol", "calor": 5, "mencoes": 2, "fontes": ["ge"], "manchetes": man, "cvm": None}], "youtube": None}
+    p = a03_estrategista.avaliar(ctx.cfg, radar, [])[0]
+    assert p["pilares"] == ["H"] and a03_estrategista._tema(p) == "geral"
+    for n, pilar in enumerate("FGA"):  # depois de tecnologia, jogos e negócios, a vez é do tema geral
+        ctx.db.salvar_video(f"v{n}", criado=f"2026-12-{n + 1:02d}T10:00:00-03:00", empresa=f"E{n}", pilar=pilar, youtube_id=f"yt{n}")
+    e = a03_estrategista.escolher(ctx, [p])
+    assert e["pilar"] == "H" and e["noticia"]["url"] == "https://x/2" and e["categoria"] == "24"
+    assert a03_estrategista.noticia(ctx, {**p, "noticias": man[:1]}, "H") is None

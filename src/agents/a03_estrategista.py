@@ -12,16 +12,20 @@ from ..core.erros import ErroModulo, FaltaCredencial
 from .a01_radar import padrao, publico, resumo_publico
 
 PILARES = {"A": "Ascensão e queda", "B": "Como ganha dinheiro", "C": "A decisão", "D": "Guerra de empresas",
-           "E": "IA na prática", "F": "Por dentro do sistema", "G": "Jogos em alta"}
-GRUPOS = {"A": "negocios", "B": "negocios", "C": "negocios", "D": "negocios", "E": "tecnologia", "F": "tecnologia", "G": "jogos"}
+           "E": "IA na prática", "F": "Por dentro do sistema", "G": "Jogos em alta", "H": "Assunto do momento"}
+GRUPOS = {"A": "negocios", "B": "negocios", "C": "negocios", "D": "negocios", "E": "tecnologia", "F": "tecnologia", "G": "jogos", "H": "geral"}
+# TEMAS_AMPLOS.md (29/12/2026): o canal não tem mais nicho. Estes setores do empresas.yaml entram pelo pilar H, com as mesmas travas de fato e fonte
+GERAL = ("pessoas", "futebol", "esporte", "entretenimento", "brasil", "ciência")
 TECNOLOGIA = ("E", "F")
-CATEGORIAS = {"G": "20"}  # Jogos, no YouTube; os demais saem como Educação
+CATEGORIAS = {"G": "20", "H": "24"}  # Jogos e Entretenimento, no YouTube; os demais saem como Educação
 SINAIS = {
     "A": r"preju[ií]zo|crise|recupera[çc][ãa]o judicial|d[ií]vida|queda|recorde|dispara|reestrutura|fecha|demiss|cai\b|sobe\b",
     "B": r"receita|lucro|fatura|margem|resultado|balan[çc]o|cresce|vendas|tarifa|pre[çc]o",
     "C": r"compra|aquisi|vende|venda d|fus[ãa]o|acordo|anuncia|lan[çc]a|investe|investimento|aposta|troca|novo CEO|oferta|leil[ãa]o",
     "F": r"\bIA\b|intelig[êe]ncia artificial|tecnologia|aplicativo|\bapp\b|sistema|agente|automa[çc]|rob[ôo]|algoritmo|nuvem|digital|\bPix\b|ChatGPT|Claude|Gemini|chip",
     "D": r"concorr|rival|disputa|contra|guerra|lideran|market share|participa[çc][ãa]o de mercado",
+    "H": (r"recorde|anuncia|estreia|vence|venceu|t[íi]tulo|campe[ãa]o|contrato|renova|transfer|sal[áa]rio|milh[õo]es|bilh[õo]es|descob|revela|lan[çc]a|volta\b|retorno"
+          r"|pol[êe]mica|decis[ãa]o|convoca|final\b|ranking|maior|primeir[oa]|hist[óo]ric|audi[êe]ncia|bilheteria|pre[çc]o|obra|estudo|miss[ãa]o|eclipse|fen[ôo]meno"),
     "G": (r"easter egg|segredo|secret|escond|miss[ãa]o|miss[õo]es|mission|mapa|novidade|atualiza|update|lan[çc]a|trailer|revel|reveal|vaz[ao]|DLC|expans"
           r"|c[óo]digo|personage|sequ[êe]ncia|jogadores|recorde|vend[ae]|adia|\bmods?\b|descobr|ve[íi]culo|vehicle|trapa[çc]a|falha|hidden|found|trademark|remake|anuncia|f[ãa]s\b"),
 }
@@ -29,7 +33,7 @@ SINAIS = {
 SERVICO = (r"veja (como|quais|o que|quem)|confira|saiba|hor[áa]rio|feriado|abre[m]?\b|funciona(m)? n|calend[áa]rio|sorteio|melhor pre[çc]o|\bOFF\b"
            r"|cupom|desconto|ofertas?\b|promo[çc][ãa]o|gr[áa]tis|mais barat|metade do pre[çc]o|sem juros|em at[ée] \d+x|de gra[çc]a|\breview\b|an[áa]lise:|ao vivo|cota[çc][ãa]o|custo-benef|\bA[çc][õo]es\b|Wall Street|fecha(m)? em")
 PROPAGANDA = r"branded|patrocinad|publieditorial|publi-|conteudo-de-marca|/achados/"
-EDITOR = """Você é o editor-chefe de um canal brasileiro sobre IA, jogos, tecnologia e empresas. Escolha a manchete que dá um vídeo de 10 minutos
+EDITOR = """Você é o editor-chefe de um canal brasileiro de assuntos com público grande: pessoas públicas, futebol, entretenimento, jogos, IA, tecnologia, empresas, Brasil e ciência. Em tema de pessoa, só fato público com fonte: nada de acusação sem documento nem de vida privada. Escolha a manchete que dá um vídeo de 10 minutos
 que uma pessoa comum abriria hoje. Precisa ter um conflito ou uma mudança real, afetar a vida ou despertar a curiosidade de quem não é da
 área, e caber em uma pergunta só. Em jogos, vale segredo, missão, novidade ou mudança que o jogador queira ver com os próprios olhos. Aviso de serviço, promoção, cotação, opinião e tema interno de empresa não servem.
 Se nenhuma servir, responda 0. Não escolha por obrigação."""
@@ -53,10 +57,10 @@ def avaliar(cfg, radar, registro_cvm):
     pautas = []
     for e in empresas:
         man = e["manchetes"]
-        jogo = e["setor"] == "jogos"
-        sinais = {p: _conta(rx, man) for p, rx in SINAIS.items() if (p == "G") == jogo}
+        jogo, geral = e["setor"] == "jogos", e["setor"] in GERAL
+        sinais = {p: _conta(rx, man) for p, rx in SINAIS.items() if p == ("G" if jogo else "H")} if jogo or geral else {p: _conta(rx, man) for p, rx in SINAIS.items() if p not in "GH"}
         forca = min(sum(sinais.values()) / 5, 1)
-        if len(setores[e["setor"]]) > 1 and not jogo:
+        if len(setores[e["setor"]]) > 1 and not jogo and not geral:
             sinais["D"] += .5
         listada = cvm.localizar(registro_cvm, e["cvm"]) if e["cvm"] else None
         risco = _conta(RISCO, man)
@@ -91,6 +95,8 @@ def avaliar(cfg, radar, registro_cvm):
 def _tema(p):
     if p.get("setor") == "jogos":
         return "jogos"
+    if p.get("setor") in GERAL:
+        return "geral"
     return "tecnologia" if p.get("setor") in ("tecnologia", "inteligência artificial", "chips") or p.get("pilar") == "F" else "negocios"
 
 
@@ -144,7 +150,8 @@ def barrada(cfg, empresa, titulo):
 
 def noticia(ctx, pauta, pilar):
     """A manchete única que vira o vídeo. Com a chave da Claude, um editor escolhe ou recusa todas; sem ela, vale a mais recente que serve."""
-    boas = [m for m in pauta["noticias"] if re.search(SINAIS[pilar], m["titulo"], re.I) and not re.search(SERVICO, m["titulo"], re.I)
+    # no tema geral, manchete policial ou judicial não vira vídeo: acusação sem documento está fora (TEMAS_AMPLOS.md)
+    boas = [m for m in pauta["noticias"] if re.search(SINAIS[pilar], m["titulo"], re.I) and not re.search(SERVICO, m["titulo"], re.I) and not (pilar == "H" and re.search(RISCO, m["titulo"], re.I))
             and not re.search(PROPAGANDA, m["url"], re.I) and not barrada(ctx.cfg, pauta["empresa"], m["titulo"])]
     if not boas or not env("ANTHROPIC_API_KEY"):
         return boas[0] if boas else None
@@ -168,7 +175,8 @@ def vez(cfg, enviados):
     """Temas em ordem de vez, pela proporção de estrategia.rotacao: primeiro o que está mais atrasado."""
     cotas = cfg["estrategia"]["rotacao"]
     janela = [grupo(v) for v in enviados[:sum(cotas.values()) - 1]]
-    return sorted(cotas, key=lambda g: (-(cotas[g] - janela.count(g)) / cotas[g], -(janela.index(g) if g in janela else 99), list(cotas).index(g)))
+    # o tema do último vídeo vai para o fim da fila: com cota 2 em 5, ele sairia duas vezes seguidas
+    return sorted(cotas, key=lambda g: (janela[:1] == [g], -(cotas[g] - janela.count(g)) / cotas[g], -(janela.index(g) if g in janela else 99), list(cotas).index(g)))
 
 
 def sem_receita(cfg, nome):

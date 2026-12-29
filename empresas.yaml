@@ -76,3 +76,19 @@ empresas:
   - {nome: PlayStation, termos: [PlayStation, PS5, PS6], busca: PlayStation 5 novidade, cvm: null, setor: jogos}
   - {nome: Xbox, termos: [Xbox, Game Pass], busca: Xbox novidade, cvm: null, setor: jogos}
   - {nome: Steam, termos: [Steam, Valve], busca: Steam Valve, cvm: null, setor: jogos}
+  # tema geral (TEMAS_AMPLOS.md, 29/12/2026): pilar H. Pessoa só entra por fato público com fonte; manchete policial ou judicial é barrada no a03
+  - {nome: Neymar, termos: [Neymar], cvm: null, setor: futebol}
+  - {nome: Seleção Brasileira, termos: [Seleção Brasileira, seleção brasileira, CBF], busca: seleção brasileira, cvm: null, setor: futebol}
+  - {nome: Flamengo, termos: [Flamengo], cvm: null, setor: futebol}
+  - {nome: Palmeiras, termos: [Palmeiras], cvm: null, setor: futebol}
+  - {nome: Corinthians, termos: [Corinthians], cvm: null, setor: futebol}
+  - {nome: Copa do Mundo, termos: [Copa do Mundo], busca: Copa do Mundo, cvm: null, setor: futebol}
+  - {nome: Fórmula 1, termos: [Fórmula 1, F1], busca: Fórmula 1, cvm: null, setor: esporte}
+  - {nome: Pablo Marçal, termos: [Pablo Marçal, Marçal], cvm: null, setor: pessoas}
+  - {nome: Elon Musk, termos: [Elon Musk, Musk], cvm: null, setor: pessoas}
+  - {nome: Big Brother Brasil, termos: [BBB, Big Brother Brasil], busca: BBB, cvm: null, setor: entretenimento}
+  - {nome: Anitta, termos: [Anitta], cvm: null, setor: entretenimento}
+  - {nome: Cinema e séries, termos: [bilheteria, Marvel, Oscar], busca: filme série estreia, cvm: null, setor: entretenimento}
+  - {nome: Casimiro e CazéTV, termos: [Casimiro, CazéTV], cvm: null, setor: entretenimento}
+  - {nome: Custo de vida no Brasil, termos: [inflação, cesta básica, preço da gasolina, salário mínimo], busca: preço Brasil, cvm: null, setor: brasil}
+  - {nome: Espaço, termos: [NASA, James Webb, asteroide, eclipse], busca: espaço NASA descoberta, cvm: null, setor: ciência}

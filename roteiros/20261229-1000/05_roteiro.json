@@ -1,0 +1,3218 @@
+{
+ "tese": "O ChatGPT fatura muito porque 100 milhões pagam, e perde mais ainda porque atende mais de 1 bilhão de pessoas e compra computação para o futuro.",
+ "gancho": "O ChatGPT recebeu 10 bilhões de dólares em três meses. E, nos mesmos três meses, perdeu quase 11.",
+ "historia": {
+  "assunto": "O dinheiro do ChatGPT e da OpenAI",
+  "termos": [
+   "ChatGPT",
+   "OpenAI"
+  ],
+  "pergunta": "Por que o ChatGPT fatura tanto e dá prejuízo?",
+  "resposta": "Fatura US$ 10 bilhões no trimestre com assinatura, uso por empresas e anúncio, mas gasta mais de 2 dólares para cada dólar que entra, com usuários gratuitos e computação."
+ },
+ "loops": [
+  {
+   "pergunta": "Por que o ChatGPT fatura tanto e dá prejuízo?",
+   "abre_bloco": 1,
+   "fecha_bloco": 8
+  },
+  {
+   "pergunta": "Quem banca a multidão que não paga?",
+   "abre_bloco": 3,
+   "fecha_bloco": 4
+  },
+  {
+   "pergunta": "De onde vem o dinheiro novo para os usuários gratuitos?",
+   "abre_bloco": 3,
+   "fecha_bloco": 7
+  },
+  {
+   "pergunta": "O dinheiro dos investidores tem limite?",
+   "abre_bloco": 4,
+   "fecha_bloco": 6
+  }
+ ],
+ "blocos": [
+  {
+   "parte": "comeco",
+   "titulo": "A conta que não fecha",
+   "mini_gancho": "Para entender, comece pela pergunta mais simples: quem paga?",
+   "narracao": "Parece conta errada, mas é isso mesmo. E não é boato de rede social. Os números são do terceiro trimestre de 2026. Foram mostrados em novembro aos investidores da OpenAI, a dona do ChatGPT. Entraram 10 bilhões de dólares, uns 54 bilhões de reais. É 50% a mais que no trimestre anterior. No começo do ano, eram 5,7 bilhões. Para comparar: em 2025 inteiro, a empresa tinha faturado 13,1 bilhões. Em três meses, entrou a maior parte do que o ano anterior inteiro rendeu. Só que a despesa cresceu junto. No fim do trimestre, faltaram 10,9 bilhões de dólares para fechar a conta. Dá uns 118 milhões de dólares de prejuízo por dia. E o mais estranho: o ChatGPT tem uma multidão pagando. São cerca de 100 milhões de assinantes. Então, como uma empresa com tanto cliente consegue perder tanto dinheiro? Neste vídeo, você vai ver de onde vem o dinheiro da OpenAI, para onde ele vai e por que ela aceita perder. E, principalmente, o que isso muda para quem usa o ChatGPT de graça. Porque muda, e talvez você já tenha notado. Para entender, comece pela pergunta mais simples: quem paga?",
+   "fatos": [
+    "r_rec",
+    "r_prej",
+    "r_inv",
+    "r_pag",
+    "c_q2",
+    "c_dia",
+    "y_rod",
+    "q1"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT",
+     "trecho": "O ChatGPT recebeu 10 bilhões de",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de prejuízo em três meses",
+     "texto": "US$ 10,9 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-with-wings"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "r_prej"
+     ],
+     "broll": "",
+     "trecho": "E, nos mesmos três meses, perdeu",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculator",
+     "trecho": "Parece conta errada, mas é isso",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "newspaper",
+     "trecho": "E não é boato de rede",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calendar",
+     "trecho": "Os números são do terceiro trimestre",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "meeting room",
+     "trecho": "Foram mostrados em novembro aos investidores",
+     "foco": []
+    },
+    {
+     "tipo": "linha",
+     "acao": "",
+     "titulo": "Receita da OpenAI em 2026",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "1º trimestre",
+      "2º trimestre",
+      "3º trimestre"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        5.7,
+        6.7,
+        10
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "q1",
+      "c_q2",
+      "r_rec"
+     ],
+     "broll": "",
+     "trecho": "Entraram 10 bilhões de dólares, uns",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "office building",
+     "trecho": "Para comparar: em 2025 inteiro, a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "New York skyline",
+     "trecho": "Em três meses, entrou a maior",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "server room",
+     "trecho": "Só que a despesa cresceu junto.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "dollar bills",
+     "trecho": "No fim do trimestre, faltaram 10,9",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de prejuízo por dia",
+     "texto": "US$ 118 milhões",
+     "unidade": "",
+     "icones": [
+      "calendar"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_dia"
+     ],
+     "broll": "",
+     "trecho": "Dá uns 118 milhões de dólares",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "crowd",
+     "trecho": "E o mais estranho: o ChatGPT",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "pagam pelo ChatGPT",
+     "texto": "100 milhões",
+     "unidade": "",
+     "icones": [
+      "man"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "r_pag"
+     ],
+     "broll": "",
+     "trecho": "São cerca de 100 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "skyscraper night",
+     "trecho": "Então, como uma empresa com tanto",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O caminho do dinheiro",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [
+      "De onde vem",
+      "Para onde vai",
+      "Por que ela perde"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Neste vídeo, você vai ver de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "woman smartphone",
+     "trecho": "E, principalmente, o que isso muda",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "smartphone hand",
+     "trecho": "Porque muda, e talvez você já",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "cash register",
+     "trecho": "Para entender, comece pela pergunta mais",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "De onde vem o dinheiro",
+   "mini_gancho": "Olhe de novo o número dos assinantes.",
+   "narracao": "A OpenAI tem três fontes de dinheiro. A primeira é a assinatura. Na loja da Apple, o ChatGPT aparece como grátis, mas com compras dentro do aplicativo. Baixar e usar é de graça. O plano pago é vendido ali dentro. É o modelo que você conhece dos jogos e dos aplicativos de música. A porta é gratuita. O dinheiro vem de quem quer mais. E a empresa trabalha para transformar quem usa de graça em assinante. Os planos pagos têm nomes como Go, Plus e Pro. É daí que saem os 100 milhões de pagantes. A segunda fonte são as empresas e os programadores. Eles colocam a inteligência da OpenAI dentro dos próprios aplicativos. Aí a cobrança é por uso. A tabela oficial traz o preço para cada 1 milhão de tokens, que são pedacinhos de palavra. Em novembro, o presidente da OpenAI destacou um cliente novo desse tipo: o banco JPMorgan Chase. A terceira fonte é a mais nova: o anúncio. Na loja do Google, o aplicativo do ChatGPT já vem com o aviso: contém anúncios. Até pouco tempo atrás, o ChatGPT não tinha propaganda nenhuma. Assinatura, uso por empresas e anúncio. Só que a maior parte de quem usa o ChatGPT não paga nada. Olhe de novo o número dos assinantes.",
+   "fatos": [
+    "t_apple",
+    "t_play",
+    "t_api",
+    "r_pag",
+    "r_dif",
+    "r_pub",
+    "a_planos",
+    "r_conv"
+   ],
+   "visuais": [
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "As três fontes",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "credit-card"
+     ],
+     "rotulos": [
+      "Assinatura",
+      "Uso por empresas",
+      "Anúncio"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A OpenAI tem três fontes de",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "apple.jpg",
+     "unidade": "Tela do site App Store, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A primeira é a assinatura. Na",
+     "foco": [
+      0.3,
+      0.05,
+      0.75,
+      0.28
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "credit card",
+     "trecho": "Baixar e usar é de graça.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "subway",
+     "trecho": "É o modelo que você conhece",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "piggy bank",
+     "trecho": "A porta é gratuita. O dinheiro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "typing",
+     "trecho": "E a empresa trabalha para transformar",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "apple2.jpg",
+     "unidade": "Tela do site App Store, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Os planos pagos têm nomes como",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "subway",
+     "trecho": "É daí que saem os 100",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "programmer",
+     "trecho": "A segunda fonte são as empresas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "code screen",
+     "trecho": "Eles colocam a inteligência da OpenAI",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "api.jpg",
+     "unidade": "Tela do site OpenAI, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Aí a cobrança é por uso.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Wall Street",
+     "trecho": "Em novembro, o presidente da OpenAI",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Times Square",
+     "trecho": "A terceira fonte é a mais",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "play.jpg",
+     "unidade": "Tela do site Google Play, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Na loja do Google, o aplicativo",
+     "foco": [
+      0.05,
+      0.1,
+      0.55,
+      0.4
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "keyboard",
+     "trecho": "Até pouco tempo atrás, o ChatGPT",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "coins",
+     "trecho": "Assinatura, uso por empresas e anúncio.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Times Square",
+     "trecho": "Só que a maior parte de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "typing",
+     "trecho": "Olhe de novo o número dos",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Quem usa e não paga",
+   "mini_gancho": "O trimestre mostra o tamanho desse buraco.",
+   "narracao": "Os 100 milhões de assinantes do ChatGPT são 8,5% de quem usa o serviço toda semana. Fazendo a conta, são quase 1,2 bilhão de pessoas por semana. De cada 100, mais de 91 usam de graça. E cada pergunta gratuita custa dinheiro para a OpenAI. A resposta é escrita na hora, por máquinas caras, cheias de chips. Não é como um vídeo, que fica gravado e serve para milhões de pessoas. Aqui, cada pessoa recebe um texto feito só para ela. Quanto mais gente pergunta, maior a conta de máquina e de energia. Por isso, ter mais usuário não resolve sozinho. Numa rede social, mais gente dá mais lucro. Aqui, mais gente dá mais custo também. E o ChatGPT já não está sozinho. Em maio, a fatia dele entre os assistentes caiu para 46,4%, abaixo da metade pela primeira vez. O Gemini, do Google, chegou a 27,7%. O Claude, a 10,3%. Mais concorrente quer dizer mais pressão para manter o serviço grátis e bom. Então, quem banca essa multidão que não paga? Uma parte vem dos assinantes. Outra vem dos investidores. E uma parte nova, dos anunciantes. O trimestre mostra o tamanho desse buraco.",
+   "fatos": [
+    "r_pag",
+    "c_naopaga",
+    "c_semanal",
+    "s_mkt"
+   ],
+   "visuais": [
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Quem paga pelo ChatGPT",
+     "texto": "",
+     "unidade": "% dos usuários por semana",
+     "icones": [
+      "man"
+     ],
+     "rotulos": [
+      "Pagam",
+      "Usam toda semana"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        8.5,
+        100
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_pag",
+      "c_naopaga"
+     ],
+     "broll": "",
+     "trecho": "Os 100 milhões de assinantes do",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de pessoas por semana",
+     "texto": "1,2 bilhão",
+     "unidade": "",
+     "icones": [
+      "globe-showing-americas"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_semanal"
+     ],
+     "broll": "",
+     "trecho": "Fazendo a conta, são quase 1,2",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista",
+     "trecho": "De cada 100, mais de 91",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servers",
+     "trecho": "E cada pergunta gratuita custa dinheiro",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "circuit board",
+     "trecho": "A resposta é escrita na hora,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fiber optic",
+     "trecho": "Não é como um vídeo, que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista",
+     "trecho": "Aqui, cada pessoa recebe um texto",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "power lines",
+     "trecho": "Quanto mais gente pergunta, maior a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "laptop",
+     "trecho": "Por isso, ter mais usuário não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "New York skyline",
+     "trecho": "Numa rede social, mais gente dá",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Fatia entre os assistentes",
+     "texto": "",
+     "unidade": "% em maio de 2026",
+     "icones": [],
+     "rotulos": [
+      "ChatGPT",
+      "Gemini",
+      "Claude"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        46.4,
+        27.7,
+        10.3
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "s_mkt"
+     ],
+     "broll": "",
+     "trecho": "E o ChatGPT já não está",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Golden Gate Bridge",
+     "trecho": "Mais concorrente quer dizer mais pressão",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "airport",
+     "trecho": "Então, quem banca essa multidão que",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "fluxo",
+     "titulo": "Quem banca o uso gratuito",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "credit-card",
+      "bank",
+      "megaphone"
+     ],
+     "rotulos": [
+      "Assinantes",
+      "Investidores",
+      "Anunciantes"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Uma parte vem dos assinantes. Outra",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "construction crane",
+     "trecho": "O trimestre mostra o tamanho desse",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "A conta do trimestre",
+   "mini_gancho": "E quanto custa uma única resposta.",
+   "narracao": "Veja a conta da OpenAI no terceiro trimestre. Entraram 10 bilhões de dólares. E o prejuízo operacional ajustado foi de 10,9 bilhões. Somando, a empresa gastou perto de 21 bilhões para faturar 10. Para cada dólar que entrou, saíram mais de 2. Imagine uma padaria que gasta o dobro do que recebe por cada pão. E que faz isso todo dia, de propósito. No jargão dos investidores, isso é uma margem de 109% negativa. E já foi pior: três meses antes, era de 150% negativa. Ou seja: a perda encolheu em proporção, mas cresceu em dinheiro. Foi de 10,1 bilhões para 10,9 bilhões de dólares. E essa conta ainda deixa de fora 2,6 bilhões pagos aos funcionários em ações. A agência Reuters pediu uma posição, e a OpenAI não respondeu de imediato. Então, quem banca a multidão é, principalmente, o dinheiro de quem investiu. Neste ano, a empresa fechou uma rodada de 122 bilhões de dólares, que ela chamou de a maior da história do Vale do Silício. É esse dinheiro, e não o lucro, que mantém o ChatGPT no ar para tanta gente. Se esta conta está ficando clara, se inscreva no canal: o próximo vídeo vai atrás de quem recebe esse dinheiro. Antes, falta ver para onde vão esses bilhões. E quanto custa uma única resposta.",
+   "fatos": [
+    "r_rec",
+    "r_prej",
+    "r_marg",
+    "r_acoes",
+    "c_total",
+    "c_gasto",
+    "y_rod",
+    "z_rt"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "office desk",
+     "trecho": "Veja a conta da OpenAI no",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "A conta do trimestre",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "Receita",
+      "Prejuízo"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        10,
+        10.9
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_rec",
+      "r_prej"
+     ],
+     "broll": "",
+     "trecho": "Entraram 10 bilhões de dólares. E",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "gastos no trimestre",
+     "texto": "US$ 20,9 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-with-wings"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_total"
+     ],
+     "broll": "",
+     "trecho": "Somando, a empresa gastou perto de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "banknotes",
+     "trecho": "Para cada dólar que entrou, saíram",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "credit card",
+     "trecho": "Imagine uma padaria que gasta o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "calculator",
+     "trecho": "E que faz isso todo dia,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "stock market",
+     "trecho": "No jargão dos investidores, isso é",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Perda sobre a receita",
+     "texto": "",
+     "unidade": "% da receita",
+     "icones": [],
+     "rotulos": [
+      "2º trimestre",
+      "3º trimestre"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        150,
+        109
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_marg"
+     ],
+     "broll": "",
+     "trecho": "E já foi pior: três meses",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "wallet",
+     "trecho": "Ou seja: a perda encolheu em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "receipt",
+     "trecho": "Foi de 10,1 bilhões para 10,9",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em ações para funcionários",
+     "texto": "US$ 2,6 bilhões",
+     "unidade": "",
+     "icones": [
+      "briefcase"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "r_acoes"
+     ],
+     "broll": "",
+     "trecho": "E essa conta ainda deixa de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "newspaper",
+     "trecho": "A agência Reuters pediu uma posição,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Wall Street",
+     "trecho": "Então, quem banca a multidão é,",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "captados em uma rodada",
+     "texto": "US$ 122 bilhões",
+     "unidade": "",
+     "icones": [
+      "bank"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "y_rod"
+     ],
+     "broll": "",
+     "trecho": "Neste ano, a empresa fechou uma",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "New York skyline",
+     "trecho": "É esse dinheiro, e não o",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Se inscreva no canal",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "bell"
+     ],
+     "rotulos": [
+      "Próximo vídeo: quem recebe"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Se esta conta está ficando clara,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Golden Gate Bridge",
+     "trecho": "Antes, falta ver para onde vão",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "keyboard",
+     "trecho": "E quanto custa uma única resposta.",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "O preço de uma resposta",
+   "mini_gancho": "É aí que entra a maior despesa da OpenAI.",
+   "narracao": "A tabela de preços da OpenAI para empresas dá uma pista do custo. No modelo mais barato da lista, 1 milhão de tokens de resposta sai por 50 centavos de dólar. No modelo mais caro, o mesmo volume custa 40 dólares. É uma diferença de 80 vezes. Quanto mais esperta a resposta, mais máquina ela gasta. Só que a OpenAI não pode cobrar o que quiser. Se ela cobra caro, o cliente testa o concorrente no mesmo dia. Para segurar clientes, ela baixou o preço dos modelos mais novos. O motivo tem nome: Anthropic, a dona do Claude. No começo de 2026, ela passou a OpenAI em receita. No terceiro trimestre, fez 17 bilhões de dólares, contra 10. Ou seja: a segunda em fama virou a primeira em faturamento. Vender mais barato e gastar mais caro. Essa é a armadilha em que o ChatGPT entrou. É aí que entra a maior despesa da OpenAI.",
+   "fatos": [
+    "t_api",
+    "c_x80",
+    "r_preco",
+    "r_anth",
+    "r_rec"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "tablet",
+     "trecho": "A tabela de preços da OpenAI",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "api2.jpg",
+     "unidade": "Tela do site OpenAI, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "No modelo mais barato da lista,",
+     "foco": [
+      0.2,
+      0.55,
+      0.8,
+      0.82
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "price tag",
+     "trecho": "No modelo mais caro, o mesmo",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "do mais barato ao mais caro",
+     "texto": "80 vezes",
+     "unidade": "",
+     "icones": [
+      "chart-increasing"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_x80"
+     ],
+     "broll": "",
+     "trecho": "É uma diferença de 80 vezes.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "microchip",
+     "trecho": "Quanto mais esperta a resposta, mais",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supermarket",
+     "trecho": "Só que a OpenAI não pode",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "meeting room",
+     "trecho": "Se ela cobra caro, o cliente",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "shopping mall",
+     "trecho": "Para segurar clientes, ela baixou o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "San Francisco",
+     "trecho": "O motivo tem nome: Anthropic, a",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Receita no terceiro trimestre",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "OpenAI",
+      "Anthropic"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        10,
+        17
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_rec",
+      "r_anth"
+     ],
+     "broll": "",
+     "trecho": "No começo de 2026, ela passou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "meeting room",
+     "trecho": "Ou seja: a segunda em fama",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "piggy bank",
+     "trecho": "Vender mais barato e gastar mais",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT",
+     "trecho": "Essa é a armadilha em que",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "data center",
+     "trecho": "É aí que entra a maior",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Para onde o dinheiro vai",
+   "mini_gancho": "Então por que a OpenAI continua gastando assim?",
+   "narracao": "A maior despesa da OpenAI é computador. Muito computador. O plano é gastar cerca de 750 bilhões de dólares em capacidade de computação até 2030. Em reais, passa de 4 trilhões. Com a receita deste trimestre, seriam 75 trimestres só para pagar essa conta. Quase 19 anos. Esse dinheiro não fica com a OpenAI. Ele vai para quem constrói e aluga os centros de dados. São galpões enormes, cheios de chips e ligados direto à rede de energia. A Oracle é um exemplo. Segundo a agência S&P, a OpenAI é cerca de metade dos contratos futuros da empresa. Dois complexos da Oracle, no Texas e em Michigan, começam a atender a OpenAI em 2027. Michigan é o estado de Detroit, a antiga capital do carro. Agora, a região disputa as fábricas de inteligência artificial. Só equipar os dois pode custar 90 bilhões de dólares. Microsoft e Amazon têm a receber pelo menos 388 bilhões de dólares nos próximos anos. São compromissos já assinados, para vários anos. Até a Nvidia entrou na conta. Ela garante parte do aluguel da OpenAI num complexo de computação em Ohio. E o caixa? A OpenAI fechou setembro com mais de 130 bilhões de dólares guardados. Parece muito. Mas a previsão é queimar uns 40 bilhões só em 2027. E, para 2028, a própria empresa chegou a projetar um gasto de 85 bilhões. Neste ano, o caixa foi embora 80% mais rápido que o previsto em fevereiro. E a última rodada privada trouxe uns 11 bilhões, menos da metade da meta. Ou seja: o dinheiro de quem investe, que banca a conta, também tem limite. Então por que a OpenAI continua gastando assim?",
+   "fatos": [
+    "o_750",
+    "c_750",
+    "o_orc",
+    "o_tx",
+    "o_388",
+    "o_caixa",
+    "o_40",
+    "o_85",
+    "o_80",
+    "o_rod11",
+    "r_rec",
+    "o_nv"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supercomputer",
+     "trecho": "A maior despesa da OpenAI é",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "em computação até 2030",
+     "texto": "US$ 750 bilhões",
+     "unidade": "",
+     "icones": [
+      "desktop-computer"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "o_750"
+     ],
+     "broll": "",
+     "trecho": "O plano é gastar cerca de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "network cables",
+     "trecho": "Em reais, passa de 4 trilhões.",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Quanto tempo de receita",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-not-done"
+     ],
+     "rotulos": [
+      "75 trimestres",
+      "Quase 19 anos"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_750"
+     ],
+     "broll": "",
+     "trecho": "Com a receita deste trimestre, seriam",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "warehouse",
+     "trecho": "Esse dinheiro não fica com a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "fiber optic",
+     "trecho": "Ele vai para quem constrói e",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "power plant",
+     "trecho": "São galpões enormes, cheios de chips",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Oracle headquarters",
+     "trecho": "A Oracle é um exemplo.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "handshake",
+     "trecho": "Segundo a agência S&P, a OpenAI",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "power lines",
+     "trecho": "Dois complexos da Oracle, no Texas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Detroit skyline",
+     "trecho": "Michigan é o estado de Detroit,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Detroit skyline",
+     "trecho": "Agora, a região disputa as fábricas",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "para equipar dois complexos",
+     "texto": "US$ 90 bilhões",
+     "unidade": "",
+     "icones": [
+      "building-construction"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "o_tx"
+     ],
+     "broll": "",
+     "trecho": "Só equipar os dois pode custar",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "office building",
+     "trecho": "Microsoft e Amazon têm a receber",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Amazon Spheres",
+     "trecho": "São compromissos já assinados, para vários",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "circuit board",
+     "trecho": "Até a Nvidia entrou na conta.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "power plant",
+     "trecho": "Ela garante parte do aluguel da",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "bank vault",
+     "trecho": "E o caixa? A OpenAI fechou",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "O caixa e a queima",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "Caixa em setembro",
+      "Queima em 2027",
+      "Gasto em 2028"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        130,
+        40,
+        85
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "o_caixa",
+      "o_40",
+      "o_85"
+     ],
+     "broll": "",
+     "trecho": "Parece muito. Mas a previsão é",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "hourglass",
+     "trecho": "Neste ano, o caixa foi embora",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "na rodada privada",
+     "texto": "US$ 11 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "o_rod11"
+     ],
+     "broll": "",
+     "trecho": "E a última rodada privada trouxe",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ATM",
+     "trecho": "Ou seja: o dinheiro de quem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "OpenAI",
+     "trecho": "Então por que a OpenAI continua",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "meio",
+   "titulo": "Por que ela aceita perder",
+   "mini_gancho": "Falta juntar tudo e responder à pergunta do começo.",
+   "narracao": "A aposta da OpenAI é de tamanho. Em abril, a empresa e a diretora financeira disseram, em nota, que estão alinhadas em comprar o máximo de computação que conseguirem. Só que a concorrente mostra que dá para crescer perdendo menos. No mesmo trimestre, a Anthropic faturou 17 bilhões de dólares e teve prejuízo operacional de 567 milhões. Um detalhe: a conta da Anthropic inclui o pagamento em ações. A da OpenAI, não. A diferença real é ainda maior. Em agosto, a imprensa americana estimava a perda da OpenAI em 2026 entre 14 bilhões e mais de 30 bilhões de dólares, conforme o jeito de fazer a conta. Por isso a OpenAI corre atrás de dinheiro novo. E o mais visível é o anúncio no ChatGPT. O teste começou nos Estados Unidos, em 9 de fevereiro de 2026. No Brasil, o anúncio chegou em 4 de agosto. Fomos o oitavo país. E não é por acaso: o Brasil está entre os três países com mais usuários. Os outros dois são Estados Unidos e Índia. Para o anunciante, é uma vitrine que mais de 1 bilhão de pessoas abre toda semana. O anúncio aparece para quem usa de graça ou assina o plano mais barato. Quem paga os planos mais caros continua sem propaganda. É a mesma lógica da televisão aberta e do streaming com anúncio. Segundo a OpenAI, o anúncio vem marcado como patrocinado, separado da resposta, e o anunciante só recebe números gerais. Temas como saúde e política ficam de fora, e só adultos veem. Quanto isso rende? A empresa não divulgou. Então, quem banca quem não paga? Agora, também o anunciante. Falta juntar tudo e responder à pergunta do começo.",
+   "fatos": [
+    "y_nota",
+    "r_anth",
+    "r_prej",
+    "a_eua",
+    "a_br",
+    "a_top3",
+    "a_sep",
+    "r_pub",
+    "t_play",
+    "a_perdas",
+    "c_semanal"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Sam Altman",
+     "trecho": "A aposta da OpenAI é de",
+     "foco": []
+    },
+    {
+     "tipo": "documento",
+     "acao": "",
+     "titulo": "Nota da OpenAI, abril de 2026",
+     "texto": "Estamos totalmente alinhados em comprar o máximo de computação que pudermos.",
+     "unidade": "tradução nossa",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "y_nota"
+     ],
+     "broll": "",
+     "trecho": "Em abril, a empresa e a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "San Francisco",
+     "trecho": "Só que a concorrente mostra que",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "",
+     "titulo": "Prejuízo no terceiro trimestre",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "OpenAI",
+      "Anthropic"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        10.9,
+        0.567
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_prej",
+      "r_anth"
+     ],
+     "broll": "",
+     "trecho": "No mesmo trimestre, a Anthropic faturou",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "meeting room",
+     "trecho": "Um detalhe: a conta da Anthropic",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "classroom",
+     "trecho": "A da OpenAI, não. A diferença",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "",
+     "titulo": "Perda estimada em 2026",
+     "texto": "",
+     "unidade": "US$ bilhões",
+     "icones": [],
+     "rotulos": [
+      "Estimativa menor",
+      "Estimativa maior"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        14,
+        30
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "a_perdas"
+     ],
+     "broll": "",
+     "trecho": "Em agosto, a imprensa americana estimava",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "stock market",
+     "trecho": "Por isso a OpenAI corre atrás",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "typing",
+     "trecho": "E o mais visível é o",
+     "foco": []
+    },
+    {
+     "tipo": "linha_tempo",
+     "acao": "",
+     "titulo": "Anúncios no ChatGPT",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "9 de fevereiro",
+      "4 de agosto"
+     ],
+     "series": [],
+     "eventos": [
+      "Teste nos Estados Unidos",
+      "Chegada ao Brasil"
+     ],
+     "fatos": [
+      "a_eua",
+      "a_br"
+     ],
+     "broll": "",
+     "trecho": "O teste começou nos Estados Unidos,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo skyline",
+     "trecho": "E não é por acaso: o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "crowd",
+     "trecho": "Os outros dois são Estados Unidos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo skyline",
+     "trecho": "Para o anunciante, é uma vitrine",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "play.jpg",
+     "unidade": "Tela do site Google Play, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O anúncio aparece para quem usa",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "laptop",
+     "trecho": "Quem paga os planos mais caros",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "subway",
+     "trecho": "É a mesma lógica da televisão",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que a OpenAI promete",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shield"
+     ],
+     "rotulos": [
+      "Marcado como patrocinado",
+      "Separado da resposta",
+      "Só números gerais"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Segundo a OpenAI, o anúncio vem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "pharmacy",
+     "trecho": "Temas como saúde e política ficam",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ATM",
+     "trecho": "Quanto isso rende? A empresa não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Times Square",
+     "trecho": "Então, quem banca quem não paga?",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "sunrise city",
+     "trecho": "Falta juntar tudo e responder à",
+     "foco": []
+    }
+   ]
+  },
+  {
+   "parte": "fim",
+   "titulo": "A resposta",
+   "mini_gancho": "A pergunta que fica é: quem recebe esses bilhões todos?",
+   "narracao": "Por que o ChatGPT fatura tanto e dá prejuízo? Fatura muito porque 100 milhões de pessoas pagam, empresas pagam por uso e o anúncio começou a entrar. Dá prejuízo porque atende mais de 1 bilhão de pessoas, a maioria de graça. Cada uma dessas respostas gasta máquina, e a máquina é alugada de outras empresas. E porque compra computador para um futuro que ainda não chegou. É uma aposta: gastar agora para ser a maior quando a tecnologia amadurecer. A conta de computação planejada até 2030 é de 750 bilhões de dólares. Hoje, para cada dólar que entra, saem mais de 2. Para você, isso aparece de três formas. Mais anúncio para quem não paga. Mais empurrão para assinar. E uma disputa de preços com a concorrência. Quem ganha, por enquanto, é o cliente. A OpenAI baixou preços para não perder espaço para a Anthropic. O risco é o outro lado. A receita da OpenAI ficou quase 20% abaixo da meta interna. A própria empresa admitiu trimestres difíceis em 2026. E uma abertura de capital na bolsa, cogitada para 2027, depende de números melhores. Nada disso é recomendação de investimento. É só a conta de um aplicativo que você talvez use todo dia. E, da próxima vez que aparecer um anúncio na sua conversa, você já sabe o motivo. A pergunta que fica é: quem recebe esses bilhões todos?",
+   "fatos": [
+    "r_pag",
+    "c_semanal",
+    "c_gasto",
+    "r_conv",
+    "r_preco",
+    "r_dif",
+    "o_ipo",
+    "o_meta",
+    "t_apple",
+    "n_nv",
+    "o_750",
+    "r_anth"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "apple2.jpg",
+     "unidade": "Tela do site App Store, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Por que o ChatGPT fatura tanto",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Por que fatura",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [
+      "100 milhões de assinantes",
+      "Empresas pagam por uso",
+      "Anúncio"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "r_pag"
+     ],
+     "broll": "",
+     "trecho": "Fatura muito porque 100 milhões de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "crowd",
+     "trecho": "Dá prejuízo porque atende mais de",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "servers",
+     "trecho": "Cada uma dessas respostas gasta máquina,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "construction crane",
+     "trecho": "E porque compra computador para um",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "piggy bank",
+     "trecho": "É uma aposta: gastar agora para",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "supercomputer",
+     "trecho": "A conta de computação planejada até",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "gastos para cada US$ 1 que entra",
+     "texto": "US$ 2,09",
+     "unidade": "",
+     "icones": [
+      "money-with-wings"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_gasto"
+     ],
+     "broll": "",
+     "trecho": "Hoje, para cada dólar que entra,",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "smartphone hand",
+     "trecho": "Para você, isso aparece de três",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O que muda para você",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "mobile-phone"
+     ],
+     "rotulos": [
+      "Mais anúncio no grátis",
+      "Mais convite para assinar",
+      "Preços em disputa"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Mais anúncio para quem não paga.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "shopping mall",
+     "trecho": "Quem ganha, por enquanto, é o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "price tag",
+     "trecho": "A OpenAI baixou preços para não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Brooklyn Bridge",
+     "trecho": "O risco é o outro lado.",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "abaixo da meta de receita",
+     "texto": "20%",
+     "unidade": "",
+     "icones": [
+      "chart-decreasing"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "o_meta"
+     ],
+     "broll": "",
+     "trecho": "A receita da OpenAI ficou quase",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "woman smartphone",
+     "trecho": "A própria empresa admitiu trimestres difíceis",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Brooklyn Bridge",
+     "trecho": "E uma abertura de capital na",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "office desk",
+     "trecho": "Nada disso é recomendação de investimento.",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "laptop",
+     "trecho": "É só a conta de um",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT",
+     "trecho": "E, da próxima vez que aparecer",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "skyscraper night",
+     "trecho": "A pergunta que fica é: quem",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "microchip",
+     "trecho": "Uma parte desses bilhões vai para",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Se inscreva no canal",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "bell"
+     ],
+     "rotulos": [
+      "Próximo vídeo: Nvidia"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ela é o assunto do próximo",
+     "foco": []
+    }
+   ]
+  }
+ ],
+ "cta": "Uma parte desses bilhões vai para a Nvidia, a empresa dos chips. Ela é o assunto do próximo vídeo. Se inscreva no canal para ver quando ele sair.",
+ "shorts": [
+  {
+   "titulo": "O ChatGPT perde US$ 118 milhões por dia",
+   "gancho": "O ChatGPT perde uns 118 milhões de dólares por dia.",
+   "narracao": "E não é por falta de cliente. Em três meses, entraram 10 bilhões de dólares na OpenAI. No mesmo período, o prejuízo foi de 10,9 bilhões. Para cada dólar que entra, saem mais de 2. E olha que 100 milhões de pessoas pagam assinatura. O dinheiro vai para as máquinas que escrevem cada resposta. Quem cobre a diferença é o investidor. Se inscreva: o próximo vídeo mostra quem recebe esses bilhões.",
+   "fatos": [
+    "r_rec",
+    "r_prej",
+    "c_dia",
+    "c_gasto",
+    "r_pag",
+    "n_nv"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "ChatGPT",
+     "trecho": "O ChatGPT perde uns 118 milhões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "crowd",
+     "trecho": "E não é por falta de",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de receita em três meses",
+     "texto": "US$ 10 bilhões",
+     "unidade": "",
+     "icones": [
+      "money-bag"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "r_rec"
+     ],
+     "broll": "",
+     "trecho": "Em três meses, entraram 10 bilhões",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "dollar bills",
+     "trecho": "No mesmo período, o prejuízo foi",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "gastos para cada US$ 1",
+     "texto": "US$ 2,09",
+     "unidade": "",
+     "icones": [
+      "money-with-wings"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_gasto"
+     ],
+     "broll": "",
+     "trecho": "Para cada dólar que entra, saem",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "apple.jpg",
+     "unidade": "Tela do site App Store, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E olha que 100 milhões de",
+     "foco": [
+      0.3,
+      0.05,
+      0.75,
+      0.28
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "server room",
+     "trecho": "O dinheiro vai para as máquinas",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Wall Street",
+     "trecho": "Quem cobre a diferença é o",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "data center",
+     "trecho": "Se inscreva: o próximo vídeo mostra",
+     "foco": []
+    }
+   ],
+   "texto_capa": "US$ 118 milhões",
+   "destaque_capa": "diários"
+  },
+  {
+   "titulo": "De cada 100 pessoas no ChatGPT, 91 não pagam",
+   "gancho": "De cada 100 pessoas que usam o ChatGPT, mais de 91 não pagam nada.",
+   "narracao": "O aplicativo é grátis para baixar, como mostra a loja da Apple. São quase 1,2 bilhão de pessoas usando por semana. E só 100 milhões assinam: 8,5% do total. Só que resposta gratuita também gasta máquina e energia. Por isso a OpenAI foi atrás de outra fonte de dinheiro. Você paga pelo ChatGPT ou usa de graça?",
+   "fatos": [
+    "r_pag",
+    "c_naopaga",
+    "c_semanal",
+    "t_apple"
+   ],
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Times Square",
+     "trecho": "De cada 100 pessoas que usam",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "apple.jpg",
+     "unidade": "Tela do site App Store, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O aplicativo é grátis para baixar,",
+     "foco": [
+      0.3,
+      0.05,
+      0.75,
+      0.28
+     ]
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de pessoas por semana",
+     "texto": "1,2 bilhão",
+     "unidade": "",
+     "icones": [
+      "globe-showing-americas"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "c_semanal"
+     ],
+     "broll": "",
+     "trecho": "São quase 1,2 bilhão de pessoas",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Quem paga pelo ChatGPT",
+     "texto": "",
+     "unidade": "% dos usuários por semana",
+     "icones": [
+      "man"
+     ],
+     "rotulos": [
+      "Pagam",
+      "Usam toda semana"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        8.5,
+        100
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "r_pag",
+      "c_naopaga"
+     ],
+     "broll": "",
+     "trecho": "E só 100 milhões assinam: 8,5%",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "power lines",
+     "trecho": "Só que resposta gratuita também gasta",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Times Square",
+     "trecho": "Por isso a OpenAI foi atrás",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "woman smartphone",
+     "trecho": "Você paga pelo ChatGPT ou usa",
+     "foco": []
+    }
+   ],
+   "texto_capa": "91 em 100",
+   "destaque_capa": "grátis"
+  },
+  {
+   "titulo": "O ChatGPT passou a mostrar anúncio no Brasil: o motivo",
+   "gancho": "O ChatGPT passou a mostrar anúncio no Brasil em 4 de agosto de 2026.",
+   "narracao": "Fomos o oitavo país a receber a novidade. O motivo: o Brasil está entre os três países que mais usam o ChatGPT por semana. Os outros são Estados Unidos e Índia. O anúncio aparece só no plano grátis e no mais barato. Segundo a OpenAI, ele vem marcado como patrocinado e separado da resposta. E o anunciante não lê a sua conversa: recebe só números gerais. Quanto isso rende, a empresa não divulgou. Você já viu anúncio no seu ChatGPT?",
+   "fatos": [
+    "a_br",
+    "a_top3",
+    "a_sep",
+    "a_eua",
+    "t_play",
+    "r_pub"
+   ],
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "play.jpg",
+     "unidade": "Tela do site Google Play, 29/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O ChatGPT passou a mostrar anúncio",
+     "foco": [
+      0.05,
+      0.1,
+      0.55,
+      0.4
+     ]
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "São Paulo skyline",
+     "trecho": "Fomos o oitavo país a receber",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Avenida Paulista",
+     "trecho": "O motivo: o Brasil está entre",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "crowd",
+     "trecho": "Os outros são Estados Unidos e",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Quem vê anúncio",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "mobile-phone"
+     ],
+     "rotulos": [
+      "Plano grátis",
+      "Plano mais barato"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O anúncio aparece só no plano",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "smartphone hand",
+     "trecho": "Segundo a OpenAI, ele vem marcado",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "O que o anunciante recebe",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shield"
+     ],
+     "rotulos": [
+      "Só números gerais"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E o anunciante não lê a",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "coins",
+     "trecho": "Quanto isso rende, a empresa não",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "smartphone hand",
+     "trecho": "Você já viu anúncio no seu",
+     "foco": []
+    }
+   ],
+   "texto_capa": "Anúncio",
+   "destaque_capa": "no ChatGPT"
+  }
+ ],
+ "revisao": {
+  "assinatura": "226418fc2ce0c6e3",
+  "por": "leitura do Claude na sessão, bloco a bloco, contra os fatos do dossiê",
+  "correcoes": [
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "a faixa do prejuízo ficava com unidade só no segundo número"
+    ],
+    "antes": "Foi de 10,1 para 10,9 bilhões",
+    "depois": "Foi de 10,1 bilhões para 10,9 bilhões"
+   },
+   {
+    "onde": "bloco 4",
+    "motivos": [
+     "a fonte diz que a OpenAI não respondeu de imediato; 'não comentou os números' afirmava mais do que isso"
+    ],
+    "antes": "A OpenAI não comentou os números",
+    "depois": "a OpenAI não respondeu de imediato"
+   },
+   {
+    "onde": "bloco 6",
+    "motivos": [
+     "'responde por' ficava vago; a S&P fala em cerca de metade dos contratos futuros"
+    ],
+    "antes": "a OpenAI responde por cerca de metade",
+    "depois": "a OpenAI é cerca de metade"
+   },
+   {
+    "onde": "bloco 7",
+    "motivos": [
+     "a estimativa de perda anual varia com o método; a frase passou a dizer isso"
+    ],
+    "antes": "",
+    "depois": "conforme o jeito de fazer a conta"
+   }
+  ]
+ }
+}

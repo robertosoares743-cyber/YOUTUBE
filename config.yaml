@@ -99,6 +99,9 @@ radar:
     Canaltech: https://canaltech.com.br/rss/
     Olhar Digital: https://olhardigital.com.br/feed/
     Startups: https://startups.com.br/feed/
+    ge: https://ge.globo.com/rss/ge/                        # leque amplo (TEMAS_AMPLOS.md), lidos em 29/12/2026; o feed geral do G1 ficou fora: só notícia local
+    G1 Pop e Arte: https://g1.globo.com/rss/g1/pop-arte/
+    G1 Ciência: https://g1.globo.com/rss/g1/ciencia/
     MIT Technology Review Brasil: https://mittechreview.com.br/feed/
     Mobile Time: https://www.mobiletime.com.br/feed/
     TI Inside: https://tiinside.com.br/feed/
@@ -149,7 +152,9 @@ estrategia:
   pesos: {tendencia: 25, busca: 15, concorrencia: 15, historia: 20, dados: 15, risco: 10}
   dias_sem_repetir_empresa: 30
   dias_sem_repetir_jogo: 3     # o mesmo jogo volta antes, desde que a pauta seja outra
-  rotacao: {tecnologia: 2, jogos: 2, negocios: 1}   # em cada 5 vídeos; IA conta como tecnologia
+  # em cada 5 vídeos; IA conta como tecnologia. "geral" é o leque do TEMAS_AMPLOS.md (pessoas públicas, futebol, entretenimento, Brasil, ciência).
+  # Até 29/12/2026 era {tecnologia: 2, jogos: 2, negocios: 1}: a regra de nicho caiu por decisão do Matheus
+  rotacao: {tecnologia: 1, jogos: 1, negocios: 1, geral: 2}
   # tema que não rende anúncio: no máximo 1 em cada 5 vídeos (20%), aprovado pelo Matheus em 29/12/2026 ("Aprovo 20% de GTA")
   sem_receita: {quem: "GTA|Rockstar|Red Dead", maximo: 1, em_cada: 5}
   assuntos_medidos: 10         # os mais fortes de cada tema, alternados, têm o público medido no YouTube (101 unidades de cota cada)
