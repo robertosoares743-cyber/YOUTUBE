@@ -13,7 +13,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 ## Índice de situação (atualizado pelo Claude Code em 29/12/2026)
 
-21 entradas: 9 feitas, 2 feitas em parte, 6 em `executar` (destravadas em 29/12/2026 pela proporção aprovada) e 4 bloqueadas. As feitas ficam no arquivo, no lugar onde estão: a ponte não apaga histórico.
+24 entradas: 10 feitas, 2 feitas em parte, 6 em `executar` (destravadas em 29/12/2026 pela proporção aprovada), 5 bloqueadas e 1 pendente. As feitas ficam no arquivo, no lugar onde estão: a ponte não apaga histórico.
 
 **O que só o Matheus destrava (em ordem de peso):**
 1. ~~Proporção GTA VI sem receita × tema que paga.~~ **Decidido em 29/12/2026: "Aprovo 20% de GTA"** (1 vídeo em 5; `estrategia.sem_receita`). Fila, radares, banco e peças de prova destravados.
@@ -43,8 +43,11 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 | 28/12 | Vozes de IA gratuitas: Kokoro em produção, edge-tts só rascunho | feito (28/12/2026; a escolha do Kokoro foi substituída pela decisão da voz Piper faber) |
 | 28/12 | Voz padrão: Piper pt_BR-faber-medium | feito (28/12/2026) |
 | 28/12 | Legenda e áudio em inglês (internacionalização) | feito em parte; bloqueado no áudio e nas métricas |
-| 28/12 | CTA de inscrição/seguidor em toda peça | feito em parte; a peça de prova sai com o próximo vídeo |
+| 28/12 | CTA de inscrição/seguidor em toda peça | feito em parte; peça de prova no ar em 29/12/2026 (https://youtu.be/L7KpQJyHzbo); falta medir |
 | 28/12 | Correções da auditoria completa (verificar item a item) | feito (28/12/2026): 10 itens provados e 5 com bloqueio nomeado |
+| 29/12 | Sem regra de nicho: leque amplo de temas | feito (29/12/2026); fila proposta espera a escolha do Matheus |
+| 29/12 | Recriar descrições, bio e logo sem nicho fechado | redigido; bloqueado na aplicação: falta o sim do Matheus |
+| 29/12 | Radar Instagram (leque amplo): último craque, salário, Golf e lenda | pendente; pautas incluídas na fila proposta |
 
 ---
 
@@ -952,7 +955,7 @@ específicos deste projeto.
 - **Origem:** decisão do Matheus em 29/12/2026. GTA VI foi teste/treinamento
   do agente; agora vale tudo com público grande, nos dois projetos.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (29/12/2026, commit `3079845`); a fila proposta abaixo espera o Matheus escolher
 
 Criado `TEMAS_AMPLOS.md` na raiz, referenciado no `CLAUDE.md` com prevalência
 sobre limites de nicho anteriores. Leque: figuras públicas com fato (ex. Pablo
@@ -968,9 +971,38 @@ proibição de boato/difamação continuam valendo.
 3. Relatar aqui com commit e a fila proposta para o Matheus ver.
 
 **Critérios de aceite:**
-- [ ] Travas de nicho removidas e registradas
-- [ ] Fila ampla proposta com fonte por pauta
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Travas de nicho removidas e registradas
+- [x] Fila ampla proposta com fonte por pauta
+- [x] Status desta entrada atualizado aqui, com commit
+
+**Relato do Claude Code (29/12/2026, commit `3079845`):**
+
+1. **Onde estavam as regras de nicho e como ficaram:** tabela no fim do `TEMAS_AMPLOS.md`. Resumo: a rotação só conhecia tecnologia, jogos e
+   negócios; agora existe o tema `geral` (pilar H, "Assunto do momento"), com 2 vagas em cada 5 vídeos, sem repetir o mesmo tema em seguida.
+   Entraram 15 assuntos do leque no `empresas.yaml` e três fontes (ge, G1 Pop e Arte, G1 Ciência). O teto de 20% de GTA continua: é regra de
+   receita, não de nicho. Trava nova do leque: manchete policial ou judicial sobre pessoa não vira vídeo. Suíte: 189 passaram, 1 pulado.
+2. **Ficou de fora, com o motivo:** buscas do YouTube e canais espionados seguem no leque antigo, porque cada busca gasta cota; e o
+   `CLAUDE.md` ainda diz que corte de streamer e podcast é do projeto TikTok, enquanto o `TEMAS_AMPLOS.md` lista streamers nos dois
+   projetos. Não mexi nessa regra: quem decide é o Matheus.
+3. **Primeiro vídeo já dentro do leque, tema que pode ter anúncio:** "Por que o ChatGPT fatura tanto e dá prejuízo?"
+   https://youtu.be/L7KpQJyHzbo e três Shorts (links no `BANCO_30_DIAS.md`, linha 11).
+
+**Fila ampla proposta (uma fonte por pauta; a03 e a04 ainda precisam pontuar e conferir cada fato antes do roteiro):**
+
+| # | Tema | Pauta | Fonte de partida |
+|---|---|---|---|
+| 1 | Negócios e IA | Quem recebe os bilhões da OpenAI: a conta da Nvidia (prometido no fim do vídeo de 29/12) | https://g1.globo.com/tecnologia/noticia/2026/12/22/por-que-brasil-entrou-na-mira-dos-eua-por-importacao-de-chips-de-ia-da-nvidia.ghtml |
+| 2 | Brasil e dinheiro | R$ 1.743 em 2027: o mês de quem ganha um salário mínimo, item por item (radar do Mestre de 29/12) | decreto do salário mínimo no Diário Oficial, a conferir no a04 |
+| 3 | Futebol | "Neymar foi o último craque": os números concordam? (radar do Mestre de 29/12) | declaração pública registrada no radar; estatísticas oficiais a conferir no a04 |
+| 4 | Brasil e dinheiro | Cartão rotativo chega a R$ 425 bilhões: por que o brasileiro nunca deveu tanto | https://g1.globo.com/economia/noticia/2026/12/28/inadimplencia-e-endividamento-batem-recorde-uso-do-cartao-de-credito-rotativo-chega-a-ineditos-r-425-bilhoes.ghtml (endereço a confirmar na leitura) |
+| 5 | Jogos (a vaga de 20% de GTA) | Longo do dia 7 da fila de GTA VI | `GTA_VI_10_CONTEUDOS.md` |
+| 6 | Brasil e dinheiro | Um Golf por R$ 445 mil: 255 salários mínimos (radar do Mestre de 29/12) | tabela da Volkswagen do Brasil, a conferir no a04 |
+| 7 | Entretenimento | Roupa Nova acaba depois de 46 anos: a banda em números | https://g1.globo.com/fantastico/noticia/2026/12/26/roupa-nova-anuncia-fim-da-banda-grupo-gravou-especial-de-natal-da-globo-ao-lado-de-fabio-jr.ghtml |
+| 8 | Ciência | IA ajuda astrônomos a achar um possível planeta anão no Sistema Solar | https://g1.globo.com/ciencia/noticia/2026/12/29/inteligencia-artificial-possivel-planeta-anao.ghtml |
+| 9 | Brasil | "Imposto do pecado": o que fica mais caro e quando | https://g1.globo.com/economia/noticia/2026/12/28/imposto-do-pecado-veja-quando-comeca-a-cobranca-e-quais-produtos-serao-taxados.ghtml |
+| 10 | Futebol | Gabigol no Santos: quanto custa a volta | ge, 29/12/2026, "Nova proposta do Santos e recuo do Cruzeiro destravam negociação por Gabigol" |
+
+Peça própria por projeto: nenhuma destas repete vídeo do Pixel Aceso ou do TikTok. A ordem acima já respeita a rotação nova.
 
 
 ### 2026-12-29 — Recriar descrições, bio e logo sem nicho fechado
@@ -978,7 +1010,7 @@ proibição de boato/difamação continuam valendo.
 - **Origem:** ordem do Matheus em 29/12/2026, na sequência da retirada das
   regras de nicho (`TEMAS_AMPLOS.md`).
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** bloqueado na aplicação (29/12/2026, commit `3079845`): tudo redigido, falta o sim do Matheus para mudar a página pública
 
 **Ordem para o Claude Code:** corrigir tudo que ainda apresenta o canal/conta
 como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
@@ -1002,8 +1034,19 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
 
 **Critérios de aceite:**
 - [ ] Descrição, bio, logo/banner recriados e aplicados, com antes/depois
-- [ ] Descrições padrão, hashtags, playlists e manuais sem nicho fechado
-- [ ] Status desta entrada atualizado aqui, com commit e prova
+- [x] Descrições padrão, hashtags, playlists e manuais sem nicho fechado
+- [x] Status desta entrada atualizado aqui, com commit e prova
+
+**Relato do Claude Code (29/12/2026, commit `3079845`):**
+
+- **Redigido, com antes e depois:** `docs/canal_2026-12-29/PROPOSTA.md` (descrição, primeira linha como bio, palavras-chave) e
+  `banner_novo.jpg` ao lado de `banner_atual.jpg`. O banner troca "IA, tecnologia e jogos em alta" por "O assunto do momento, com fato e
+  prova". O avatar fica: coroa sobre o controle é o desenho do nome do canal.
+- **Não aplicado, de propósito:** descrição, palavras-chave e banner são a página pública do canal. Ordem escrita em arquivo não basta para
+  mudar o que o público vê; o Claude Code aplica quando o Matheus disser sim na sessão.
+- **Vídeos, hashtags e playlists:** não havia frase fixa de nicho na descrição dos vídeos. Playlists seguem por tema.
+- **Manuais e config:** `CLAUDE.md` (abertura e duas regras), `config.yaml`, `empresas.yaml` e o editor do a03 corrigidos.
+- **Pixel Aceso:** é da outra sessão (conta do Roberto). Esta não lê aquele login nem mexe naquele canal.
 
 ---
 
