@@ -1092,6 +1092,29 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
 - [ ] Nenhum título promete o que o vídeo não entrega; número sem documento fica fora do título e da capa
 - [ ] Status desta entrada atualizado aqui, com commit e prova do que foi produzido ou bloqueado
 
+
+### 2026-12-29 — Plano de melhoria do sistema sem perder a monetização
+
+- **Origem:** pergunta do Matheus e aprovação dele em 29/12/2026.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `MELHORIA_SISTEMA.md` na raiz, referenciado no `CLAUDE.md`: ciclo de
+aprendizado fechado, identidade pelo formato, trava de monetização por peça,
+cadência aprovada, tema amplo com filtro, internacionalização onde viaja
+(cota para monetizável/global primeiro, `sem_receita` por último) e uma frente
+de cada vez.
+
+**Ordem para o Claude Code:**
+1. Aplicar o plano na operação diária e provar item a item aqui.
+2. Registrar a leitura de métricas de cada lote antes do lote seguinte.
+3. Item que depender de decisão do Matheus: `bloqueado` nomeando a decisão.
+
+**Critérios de aceite:**
+- [ ] Plano aplicado com prova por item
+- [ ] Leitura de métricas registrada por lote
+- [ ] Status desta entrada atualizado aqui, com commit
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

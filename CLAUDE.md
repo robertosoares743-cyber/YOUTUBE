@@ -145,3 +145,9 @@ streamers/podcast, jogos, IA, negócios, famosos, Brasil, ciência, debate com
 dados), com peça própria em cada projeto. Continuam valendo lei de
 monetização, direitos, fact-check e proibição de boato/difamação. Onde este
 arquivo ou outro manual limitar tema por nicho, esta decisão prevalece.
+
+## Plano de melhoria sem perder monetização (obrigatório)
+
+Leia e siga o `MELHORIA_SISTEMA.md`: métricas antes de lote novo, identidade
+pelo formato, trava de monetização por peça, cadência aprovada, tema amplo com
+filtro, internacionalização onde viaja, uma frente de cada vez.
