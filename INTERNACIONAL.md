@@ -56,8 +56,22 @@ idiomas vale mais que espalhar em dez.
 
 ## Aplicado no sistema (Claude Code, 28/12/2026)
 
-- **Precedência:** pt-BR é o padrão e nunca é substituído. Inglês é versão a mais da mesma peça, só em tema que
-  viaja (`config.yaml`, `internacional.temas`) e com retenção provada.
+- **Precedência:** pt-BR é o padrão e nunca é substituído. Inglês é versão a mais da mesma peça. Dublagem, título,
+  descrição e capa em inglês: só em tema que viaja (`config.yaml`, `internacional.temas`) e com retenção provada.
+- **Legenda em inglês em todo vídeo (pedido do Matheus, 29/12/2026):** "Inclua uma legenda pequena que nao incomode o
+  brasileiro, quero em todos os videos, independente". Todo longo e todo Short leva a legenda em inglês como faixa
+  opcional do YouTube, de qualquer tema e sem esperar retenção (`internacional.legenda_em_todos: true`). Ela não
+  aparece para quem assiste em português; quem quiser liga no botão de legenda. Nada é gravado na imagem.
+  Comando: `python main.py internacional --retomar ID --peca longo --so-legenda --enviar ID_DO_YOUTUBE`, com a
+  tradução em `output/ID/<peça>.en.json` (`{"frases": [...]}`, uma para cada frase narrada). Vale a mesma trava:
+  número diferente do original ou frase a mais ou a menos é recusado. Cada envio gasta 400 unidades da cota diária.
+- **Situação da legenda em inglês nos vídeos já no ar (29/12/2026):** 20 de 55 com a faixa no ar: os 4 de 29/12
+  (longo do ChatGPT e 3 Shorts), os 3 longos e 9 Shorts de 28/12 (pastas 1100, 1200 e 1300), 3 Shorts do lote
+  de segredos de 28/12 e a peça de prova de 28/12. **Traduzidas e conferidas, paradas pela cota do YouTube do dia:**
+  7 Shorts do lote de segredos (`output/20261228-1000/short4` a `short10`) e 3 longos de 26/12 (`20261226-0900`,
+  `-1100`, `-1200`); os arquivos `.en.srt` estão nas pastas e entram quando a cota renovar. **Sem narração guardada
+  em disco (cerca de 25 Shorts de 27 e 28/12):** falta o tempo de cada frase; precisam ser transcritos do próprio
+  vídeo antes da tradução.
 - **Comando:** `python main.py internacional --retomar ID --peca short3 --idioma en [--enviar ID_DO_YOUTUBE]`.
   A tradução revisada fica em `output/ID/<peça>.en.json` (título, descrição, texto da capa e uma frase para cada
   frase da narração). Saem `<peça>.en.srt` e `<peça>.en.wav`, com a duração exata da peça.

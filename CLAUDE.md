@@ -114,6 +114,11 @@ espanhol) nos temas que viajam, com título/descrição/thumbnail traduzidos,
 voz com licença comercial e medição por idioma. Sem promessa de multiplicador:
 o dado do YouTube é +25% do tempo de exibição fora do idioma principal, em média.
 
+**Legenda em inglês em todo vídeo (pedido do Matheus, 29/12/2026):** todo longo e todo Short sai com legenda em
+inglês como faixa opcional do YouTube, de qualquer tema, sem esperar retenção e sem nada gravado na imagem
+(`internacional.legenda_em_todos`; `python main.py internacional --so-legenda`). Dublagem, título e capa em inglês
+continuam só em tema que viaja.
+
 ## CTA de inscrição/seguidor (obrigatório)
 
 Leia e siga o `CTA_INSCRICAO.md`: um pedido só por vídeo, com motivo concreto

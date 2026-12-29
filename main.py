@@ -25,6 +25,7 @@ def main():
     p.add_argument("--peca", default="longo", help="longo, short1, short2 ou short3")
     p.add_argument("--idioma", default="en")
     p.add_argument("--enviar", metavar="YOUTUBE_ID", help="envia a legenda e o título/descrição traduzidos a este vídeo")
+    p.add_argument("--so-legenda", action="store_true", help="só a faixa de legenda opcional, sem dublagem; vale para todo vídeo, de qualquer tema")
     sub.add_parser("registro", help="grava REGISTRO_PECAS.md: cada peça no ar, com conta, formato, verificação e métricas")
     p = sub.add_parser("auth", help="login no YouTube pelo navegador")
     p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
@@ -83,7 +84,7 @@ def main():
             voz = voz.get("longo") if a.peca == "longo" else (voz.get("shorts") or [None] * 9)[int(a.peca[5:]) - 1]
             if not voz:
                 raise ErroModulo(f"a narração de {a.peca} não está em output/{a.retomar}/07_voz.json")
-            r = internacional.gerar(ctx, a.peca, voz, a.idioma)
+            r = internacional.gerar(ctx, a.peca, voz, a.idioma, so_legenda=a.so_legenda)
             print(json.dumps(r, ensure_ascii=False, indent=2))
             if a.enviar:
                 print(internacional.enviar(youtube.canal(), a.enviar, ctx.ler(f"{a.peca}.{a.idioma}"), ctx.pasta / r["legenda"], a.idioma))

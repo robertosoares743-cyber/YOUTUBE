@@ -31,7 +31,7 @@ Depois: `"inteligência artificial" chatgpt claude jogos "gta 6" futebol dinheir
 ## Banner
 
 Antes: `banner_atual.jpg`, com a frase "IA, tecnologia e jogos em alta".
-Depois: `banner_novo.jpg`, mesma arte, com a frase "O assunto do momento, com fato e prova".
+Depois: `banner_novo.jpg`, mesma arte, com a frase "O assunto do momento". A primeira versão dizia "O assunto do momento, com fato e prova"; o Matheus mandou tirar "com fato e prova" em 29/12/2026 e o banner foi trocado no mesmo dia.
 
 ## Avatar
 

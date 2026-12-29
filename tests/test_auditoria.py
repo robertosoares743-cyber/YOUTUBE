@@ -175,6 +175,14 @@ def test_traducao_acompanha_a_original_e_nao_muda_numero(ctx):
     assert any("fora de internacional.idiomas" in e for e in i.conferir(ctx.cfg, frases, boa, "de"))
     assert i.viaja(ctx.cfg, "jogos") and not i.viaja(ctx.cfg, "negocios")
     assert i.legenda(frases, boa["frases"]).startswith("1\n00:00:00,000 --> 00:00:03,000\nGTA VI sold")
+    # legenda em inglês em todo vídeo (pedido de 29/12/2026): só a faixa opcional, sem título, descrição nem voz
+    assert ctx.cfg["internacional"]["legenda_em_todos"] is True
+    so = {"frases": boa["frases"]}
+    assert i.conferir(ctx.cfg, frases, so, "en", so_legenda=True) == [] and i.conferir(ctx.cfg, frases, so, "en") != []
+    assert "números" in i.conferir(ctx.cfg, frases, {"frases": ["GTA VI sold $4 billion in 1 day.", "It is a record."]}, "en", so_legenda=True)[0]
+    ctx.salvar("longo.en", so)
+    r = i.gerar(ctx, "longo", {"frases": frases, "duracao": 4.3}, so_legenda=True)
+    assert r["so_legenda"] and (ctx.pasta / "longo.en.srt").read_text(encoding="utf-8").count("-->") == 2 and not (ctx.pasta / "longo.en.wav").exists()
 
 
 def test_dublagem_tem_a_duracao_da_peca_e_recusa_frase_que_nao_cabe(ctx):

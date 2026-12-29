@@ -26,18 +26,22 @@ def _numeros(t):
     return sorted(re.sub(r"[.,]", "", n).lstrip("0") or "0" for n in re.findall(r"\d[\d.,]*\d|\d", t))
 
 
-def conferir(cfg, frases, trad, idioma):
-    """A tradução acompanha a original frase a frase e não muda número nenhum. Voz sem licença registrada não dubla."""
+def conferir(cfg, frases, trad, idioma, so_legenda=False):
+    """A tradução acompanha a original frase a frase e não muda número nenhum. Voz sem licença registrada não dubla.
+
+    so_legenda: só a faixa de legenda opcional, que vai em todo vídeo (pedido do Matheus, 29/12/2026); dispensa voz, título e descrição."""
     erros, voz = [], cfg["voz"].get(f"piper_voz_{idioma}")
     if idioma not in cfg["internacional"]["idiomas"]:
         erros.append(f"idioma {idioma} fora de internacional.idiomas")
-    if not voz or voz not in a07_voz.LICENCAS:
+    if not so_legenda and (not voz or voz not in a07_voz.LICENCAS):
         erros.append(f"sem voz com licença registrada para {idioma} (voz.piper_voz_{idioma} e a07_voz.LICENCAS)")
     if len(trad.get("frases", [])) != len(frases):
         return erros + [f"a tradução tem {len(trad.get('frases', []))} frases e a narração original tem {len(frases)}"]
     for n, (f, t) in enumerate(zip(frases, trad["frases"]), 1):
         if _numeros(t) != _numeros(f["texto"]):
             erros.append(f"frase {n}: os números da tradução ({', '.join(_numeros(t)) or 'nenhum'}) não batem com os da original ({', '.join(_numeros(f['texto'])) or 'nenhum'})")
+    if so_legenda:
+        return erros
     if not trad.get("titulo") or len(trad["titulo"]) > 100:
         erros.append("título traduzido ausente ou com mais de 100 caracteres")
     if not trad.get("descricao"):
@@ -88,14 +92,18 @@ def dublar(ctx, frases, textos, duracao, voz, destino, sintetizar=None):
     return {"arquivo": destino.name, "duracao": round(len(faixa) / taxa, 3), "apertadas": apertadas, **a07_voz.ficha(ctx.cfg, "piper", voz)}
 
 
-def gerar(ctx, peca, voz_pt, idioma="en", sintetizar=None):
+def gerar(ctx, peca, voz_pt, idioma="en", sintetizar=None, so_legenda=False):
     """peca: "longo" ou "short3". voz_pt: a narração original dessa peça, como o agente de voz devolveu (frases com tempo)."""
     trad = ctx.ler(f"{peca}.{idioma}")
     if not trad:
         raise ErroModulo(f"falta a tradução revisada em output/{ctx.video_id}/{peca}.{idioma}.json")
-    if erros := conferir(ctx.cfg, voz_pt["frases"], trad, idioma):
+    if erros := conferir(ctx.cfg, voz_pt["frases"], trad, idioma, so_legenda):
         raise ErroModulo("tradução reprovada: " + "; ".join(erros))
     (ctx.pasta / f"{peca}.{idioma}.srt").write_text(legenda(voz_pt["frases"], trad["frases"]), encoding="utf-8")
+    if so_legenda:
+        r = {"peca": peca, "idioma": idioma, "legenda": f"{peca}.{idioma}.srt", "so_legenda": True}
+        ctx.salvar(f"{peca}.{idioma}.pronto", r)
+        return r
     faixa = dublar(ctx, voz_pt["frases"], trad["frases"], voz_pt["duracao"], ctx.cfg["voz"][f"piper_voz_{idioma}"], ctx.pasta / f"{peca}.{idioma}.wav", sintetizar)
     r = {"peca": peca, "idioma": idioma, "titulo": trad["titulo"], "legenda": f"{peca}.{idioma}.srt", "faixa": faixa,
          "manual": ["faixa de áudio: YouTube Studio > Idiomas > Adicionar idioma > Áudio (o canal precisa dos recursos avançados)",
@@ -110,12 +118,14 @@ def enviar(yt, video_id, trad, srt, idioma="en"):
     atuais = (yt.videos().list(part="localizations,snippet", id=video_id).execute().get("items") or [None])[0]
     if not atuais:
         raise ErroModulo(f"o YouTube não encontrou o vídeo {video_id}")
-    if not atuais["snippet"].get("defaultLanguage"):
-        raise ErroModulo(f"o vídeo {video_id} não tem idioma padrão: defina pt-BR no YouTube Studio antes de traduzir")
-    loc = {**atuais.get("localizations", {}), idioma: {"title": trad["titulo"][:100], "description": trad["descricao"][:4900]}}
-    yt.videos().update(part="localizations", body={"id": video_id, "localizations": loc}).execute()
+    loc = atuais.get("localizations", {})
+    if trad.get("titulo") and trad.get("descricao"):  # sem eles, vai só a faixa de legenda
+        if not atuais["snippet"].get("defaultLanguage"):
+            raise ErroModulo(f"o vídeo {video_id} não tem idioma padrão: defina pt-BR no YouTube Studio antes de traduzir")
+        loc = {**loc, idioma: {"title": trad["titulo"][:100], "description": trad["descricao"][:4900]}}
+        yt.videos().update(part="localizations", body={"id": video_id, "localizations": loc}).execute()
     feitas = [c["snippet"]["language"] for c in yt.captions().list(part="snippet", videoId=video_id).execute().get("items", [])]
     if idioma not in feitas:
         yt.captions().insert(part="snippet", body={"snippet": {"videoId": video_id, "language": idioma, "name": {"en": "English", "es": "Español"}.get(idioma, idioma)}},
                              media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
-    return {"video": video_id, "idioma": idioma, "titulo": loc[idioma]["title"], "legenda": True}
+    return {"video": video_id, "idioma": idioma, "titulo": loc.get(idioma, {}).get("title"), "legenda": True}

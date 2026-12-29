@@ -68,7 +68,8 @@ voz:
 
 internacional:                # INTERNACIONAL.md: pt-BR é o padrão; outro idioma só em tema que viaja e peça com retenção provada
   idiomas: [en]               # espanhol entra depois, com dado do Analytics mostrando demanda
-  temas: [jogos, ia, tecnologia]   # assunto só brasileiro fica só em português
+  temas: [jogos, ia, tecnologia]   # assunto só brasileiro fica só em português (vale para dublagem, título e capa)
+  legenda_em_todos: true      # pedido do Matheus, 29/12/2026: legenda em inglês em todo vídeo, de qualquer tema, como faixa opcional (não aparece para quem assiste em português)
 
 cota:
   teto_diario: 6000           # unidades da API do YouTube por dia; o limite do Google é 10.000 e o envio de vídeos também gasta
