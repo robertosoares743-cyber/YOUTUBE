@@ -65,13 +65,14 @@ idiomas vale mais que espalhar em dez.
   Comando: `python main.py internacional --retomar ID --peca longo --so-legenda --enviar ID_DO_YOUTUBE`, com a
   tradução em `output/ID/<peça>.en.json` (`{"frases": [...]}`, uma para cada frase narrada). Vale a mesma trava:
   número diferente do original ou frase a mais ou a menos é recusado. Cada envio gasta 400 unidades da cota diária.
-- **Situação da legenda em inglês nos vídeos já no ar (29/12/2026):** 20 de 55 com a faixa no ar: os 4 de 29/12
-  (longo do ChatGPT e 3 Shorts), os 3 longos e 9 Shorts de 28/12 (pastas 1100, 1200 e 1300), 3 Shorts do lote
-  de segredos de 28/12 e a peça de prova de 28/12. **Traduzidas e conferidas, paradas pela cota do YouTube do dia:**
-  7 Shorts do lote de segredos (`output/20261228-1000/short4` a `short10`) e 3 longos de 26/12 (`20261226-0900`,
-  `-1100`, `-1200`); os arquivos `.en.srt` estão nas pastas e entram quando a cota renovar. **Sem narração guardada
-  em disco (cerca de 25 Shorts de 27 e 28/12):** falta o tempo de cada frase; precisam ser transcritos do próprio
-  vídeo antes da tradução.
+- **Situação da legenda em inglês nos vídeos já no ar (29/12/2026):** os 55 vídeos do canal estão traduzidos e
+  conferidos (número igual ao original, frase a frase). **No ar: 20** (os 4 de 29/12, os 3 longos e 9 Shorts de
+  28/12, 3 Shorts do lote de segredos e a peça de prova). **Prontas, paradas pela cota do YouTube do dia: 35**
+  (7 Shorts do lote de segredos, 5 longos e 23 Shorts de 26 e 27/12). A lista está em
+  `output/legendas_en/pendentes.json` e o envio é `python output/legendas_en/enviar.py`: manda uma por vez, para
+  na recusa de cota e pode rodar de novo (o que já foi fica em `enviados.json`). São cerca de 450 unidades por
+  vídeo, então os 35 pedem dois dias de cota. Os tempos dos vídeos de 26 e 27/12 vieram da narração guardada
+  na pasta da outra sessão, depois de conferir que o arquivo de vídeo é o mesmo que foi ao ar.
 - **Comando:** `python main.py internacional --retomar ID --peca short3 --idioma en [--enviar ID_DO_YOUTUBE]`.
   A tradução revisada fica em `output/ID/<peça>.en.json` (título, descrição, texto da capa e uma frase para cada
   frase da narração). Saem `<peça>.en.srt` e `<peça>.en.wav`, com a duração exata da peça.
