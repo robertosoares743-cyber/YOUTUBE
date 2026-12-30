@@ -52,6 +52,8 @@ def localizar(fala, trechos):
 def falas(r):
     """O texto que a voz lê em cada bloco: gancho abre o primeiro, CTA fecha o último."""
     t = [b["narracao"] for b in r["blocos"]]
+    if not t:  # peça só de Short
+        return t
     t[0] = f"{r['gancho']} {t[0]}"
     t[-1] += f" {r['cta']}"
     return t
@@ -167,7 +169,7 @@ def _parte_nossa(blocos_e_falas):
 
 def _pecas(r):
     """O longo e cada Short, com as cenas e a fala."""
-    return [("o vídeo", list(zip([b["visuais"] for b in r["blocos"]], falas(r))))] + [
+    return ([("o vídeo", list(zip([b["visuais"] for b in r["blocos"]], falas(r))))] if r["blocos"] else []) + [
         (f"o Short {n}", [(s["visuais"], f"{s['gancho']} {s['narracao']}")]) for n, s in enumerate(r.get("shorts", []), 1)]
 
 
@@ -333,6 +335,8 @@ def conferir(r, real_min=.6, telas=None):
             so_moeda = v.get("acao") == "fluxo" or v.get("acao") in ("entra", "sai") and len(v.get("icones", [])) < 2
             if v["tipo"] == "cena" and so_moeda and not DINHEIRO.search(" ".join([v["titulo"], *v["rotulos"], *fala[i:z]])):
                 e.append(f"{onde}: a cena '{v['trecho'][:30]}' faz correr moedas e a fala não trata de dinheiro: use destaque, lista ou comparacao")
+    if not blocos:  # sem longo, quem cobra a imagem real de cada Short é realidade()
+        return e
     real, icone = partes(r)
     if real < real_min:
         e.append(f"só {real:.0%} do vídeo tem imagem real; precisa de {real_min:.0%}: grave a página citada ou use vídeo real do assunto; foto parecida não entra")

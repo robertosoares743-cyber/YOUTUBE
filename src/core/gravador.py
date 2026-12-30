@@ -50,10 +50,11 @@ def suave(p):
     return p * p * (3 - 2 * p)
 
 
-def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=False):
+def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=False, meia=False):
     """Devolve quantos quadros gravou. `frase` é copiada da página, letra por letra: se ela não estiver lá, a gravação falha.
-    `em_pe` abre a página como num celular, para o texto ficar grande no Short."""
-    ecra = {"width": 560, "height": 640} if em_pe else TELA
+    `em_pe` abre a página como num celular, para o texto ficar grande no Short; `meia`, na medida da metade de cima da tela dividida."""
+    ecra = {"width": 640, "height": 446} if meia else {"width": 560, "height": 640} if em_pe else TELA
+    em_pe = em_pe or meia
     from playwright.sync_api import sync_playwright
     destino.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
@@ -64,6 +65,10 @@ def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=F
             pag.wait_for_timeout(5000)  # algumas páginas trocam de endereço sozinhas depois de abrir
             if not r or r.status >= 400 or pag.title().lower().startswith(VERIFICACAO):
                 raise ErroModulo(f"{url} recusou a gravação ({r and r.status}, {pag.title()[:40]}): use outra página, sem contornar a verificação")
+            for _ in range(10 if frase else 0):  # página que busca o texto depois de abrir, como a de normas do Banco Central
+                if pag.evaluate("f => document.body.innerText.replace(/\\s/g, ' ').includes(f)", frase):
+                    break
+                pag.wait_for_timeout(1500)
             pag.evaluate("z => { document.body.style.zoom = z }", zoom)
             alvo = pag.evaluate(MARCAR, frase) if frase else None
             pag.evaluate(LIMPAR)

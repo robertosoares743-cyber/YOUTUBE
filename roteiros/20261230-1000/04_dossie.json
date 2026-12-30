@@ -1,0 +1,130 @@
+{
+ "empresa": "Banco Central",
+ "resumo": "Resolução BCB nº 639, de 18/12/2026: limite de R$ 7 mil para o uso do dinheiro recebido à noite, no fim de semana e no feriado.",
+ "fatos": [
+  {
+   "id": "teto",
+   "texto": "O dinheiro recebido à noite, no fim de semana ou no feriado só pode ser usado até R$ 7 mil antes do dia útil seguinte, por pessoa física e empresário individual.",
+   "trecho": "não poderão ser utilizados até o dia útil seguinte para transações de pagamento cujo valor acumulado ultrapasse os limites",
+   "fonte": "Banco Central, Resolução BCB nº 639, 18/12/2026",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=639",
+   "tipo": "documento",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    7000.0
+   ]
+  },
+  {
+   "id": "empresa",
+   "texto": "Para empresa que não é autorizada pelo Banco Central, o limite é de R$ 30 mil.",
+   "trecho": "R$30.000,00 (trinta mil reais), quando realizadas por pessoas jurídicas não autorizadas a funcionar pelo Banco Central",
+   "fonte": "Banco Central, Resolução BCB nº 639, 18/12/2026",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=639",
+   "tipo": "documento",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    30000.0
+   ]
+  },
+  {
+   "id": "conta",
+   "texto": "Exemplo: quem recebe R$ 12 mil no sábado usa R$ 7 mil na hora, e R$ 5 mil esperam o dia útil seguinte. 12 menos 7 são 5.",
+   "trecho": "I - R$7.000,00 (sete mil reais), quando realizadas por pessoas naturais, inclusive empresários individuais",
+   "fonte": "Conta sobre o limite da Resolução BCB nº 639",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=639",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    12000.0,
+    7000.0,
+    5000.0,
+    12.0,
+    7.0,
+    5.0
+   ]
+  },
+  {
+   "id": "saldo",
+   "texto": "O saldo que já existia antes do período não entra no limite.",
+   "trecho": "desconsiderado o saldo existente antes do início desse período",
+   "fonte": "Banco Central, Resolução BCB nº 639, 18/12/2026",
+   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20BCB&numero=639",
+   "tipo": "documento",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "hora",
+   "texto": "O que passa do limite pode ser usado a partir das 6 horas do primeiro dia útil seguinte.",
+   "trecho": "só poderão ser movimentados a partir das 6h do primeiro dia útil seguinte",
+   "fonte": "Agência Brasil, 18/12/2026",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-limita-repasses-de-dinheiro-noite-e-nos-fins-de-semana",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    6.0
+   ]
+  },
+  {
+   "id": "motivo",
+   "texto": "O Banco Central quer dificultar a transferência rápida de dinheiro obtido em golpe e ajudar a identificar operação suspeita.",
+   "trecho": "dificultar a transferência rápida de valores obtidos por meio de golpes",
+   "fonte": "Agência Brasil, 18/12/2026",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-limita-repasses-de-dinheiro-noite-e-nos-fins-de-semana",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "marco",
+   "texto": "A regra é obrigatória a partir de 1º de março de 2027; em janeiro e fevereiro os bancos avisam os clientes.",
+   "trecho": "obrigatória a partir de 1º de março de 2027",
+   "fonte": "CNN Brasil, 19/12/2026",
+   "url": "https://www.cnnbrasil.com.br/economia/banco-central-fixa-limite-de-r-7-mil-para-transferencias-feitas-a-noite-e-em-feriados/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1.0,
+    2027.0
+   ]
+  },
+  {
+   "id": "antes",
+   "texto": "O limite não conta o dinheiro que já estava na conta.",
+   "trecho": "a restrição não considera o dinheiro que já estava disponível na conta",
+   "fonte": "BP Money, dezembro de 2026",
+   "url": "https://bpmoney.com.br/economia/bc-limita-uso-de-dinheiro-recebido-a-noite-e-nos-fins-de-semana/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "pedir",
+   "texto": "Quem precisar de mais pode pedir um limite maior, e o banco avalia o risco antes de aceitar.",
+   "trecho": "precisarão solicitar uma ampliação à instituição financeira",
+   "fonte": "NSC Total, dezembro de 2026",
+   "url": "https://www.nsctotal.com.br/economia/pix-tera-limite-de-r-7-mil-para-movimentacoes-noturnas-com-nova-regra-do-banco-central-veja-quando-comeca",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

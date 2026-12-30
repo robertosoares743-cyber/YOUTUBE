@@ -415,3 +415,47 @@ def test_produto_entra_sozinho_so_no_short_financeiro_e_com_o_link_no_perfil(mon
     monkeypatch.setattr(anuncio, "perfil", lambda: {"conferido": "", "link": [0, 0, 1, 1]})
     assert not anuncio.cabe(ctx, pix)  # sem o link no perfil, o Short sai normal
     assert "python main.py produto" in anuncio.pendencias({"shorts": [{**pix, "divisao": "metade"}]})[0]
+
+
+def test_gravador_espera_o_texto_que_chega_depois_e_grava_na_medida_da_metade(tmp_path):
+    """A página de normas do Banco Central busca o texto depois de abrir."""
+    from PIL import Image
+    pag = tmp_path / "p.html"
+    pag.write_text("<meta charset=utf-8><title>Norma</title><p id=a>Carregando</p><script>setTimeout(() => { a.textContent = 'O limite é de 7 mil reais por pessoa.' }, 6500)</script>",
+                   encoding="utf-8")
+    assert gravador.gravar(pag.as_uri(), tmp_path / "q", "limite é de 7 mil", 1, meia=True) == 15
+    with Image.open(tmp_path / "q" / "0014.jpg") as im:
+        assert im.size == (1280, 892)
+
+
+def test_credito_da_foto_nao_sai_com_palavra_partida():
+    assert fotos.curto("Edifício 'Sede' do Banco Central do Brasil em Brasília", 50) == "Edifício 'Sede' do Banco Central do Brasil"
+    assert fotos.curto("Banco Central", 50) == "Banco Central"
+
+
+def test_travas_de_imagem_leem_peca_so_de_short():
+    foto = {"tipo": "foto", "broll": "Banco Central", "trecho": "O Banco Central vai liberar"}
+    icone = {"tipo": "numero", "texto": "7 mil", "trecho": "O Banco Central vai liberar"}
+    peca = lambda v: {"gancho": "", "cta": "", "blocos": [], "shorts": [{"gancho": "O Banco Central vai liberar sete mil na hora.", "narracao": "", "visuais": [v]}]}
+    assert direcao.realidade(peca(foto), .6) == []
+    assert any("o Short 1" in e or "Short 1" in e for e in direcao.realidade(peca(icone), .6))
+    assert direcao.relevancia(peca(foto), {}) == [] and direcao.repeticao(peca(foto)) == []
+
+
+def test_foto_com_assunto_fora_do_meio_vem_para_o_meio(tmp_path):
+    """A torre do Banco Central fica à direita na foto; na metade de cima da tela dividida não sobrava largura para centralizar."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (1000, 1500), "#000000")
+    ImageDraw.Draw(im).rectangle((530, 0, 630, 1500), fill="#ffffff")
+    im.save(tmp_path / "f.png")
+    q = np.asarray(animacao._cobrir(str(tmp_path / "f.png"), 1080, 900, 0, .58)).astype(int)[300, :, 0]
+    branco = np.flatnonzero(q > 128)
+    assert abs((branco[0] + branco[-1]) / 2 - len(q) / 2) < 6
+
+
+def test_barra_em_mil_reais_mostra_o_valor_completo(monkeypatch):
+    palco, ditos = animacao.Palco((1080, 900), "grafite_azul"), []
+    monkeypatch.setattr(palco, "chamada", lambda texto, *a, **k: ditos.append(texto))
+    v = {"tipo": "barras_h", "acao": "corrida", "titulo": "", "unidade": "R$ mil", "icones": [], "rotulos": ["A", "B"], "series": [{"nome": "", "valores": [7, 5]}]}
+    palco.barras_h(v, 4, 4.8)
+    assert ditos == ["R$ 7 mil", "R$ 5 mil"]

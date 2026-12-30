@@ -32,8 +32,15 @@ VETO = re.compile(r"\b(protest|trump|election|president|minister|senator|army|na
 OPCOES = 4  # candidatas por assunto na prancha
 
 
+def curto(t, n):
+    """Encurta sem partir palavra nem terminar em preposição: o texto vai para o crédito na descrição."""
+    if len(t) <= n:
+        return t
+    return re.sub(r"(\s+(d[aeo]s?|em|n[ao]s?|e|a|o|of|in|the|and))+$", "", t[:n + 1].rsplit(" ", 1)[0], flags=re.I)
+
+
 def _limpo(t):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or "")).strip()[:60]
+    return curto(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or "")).strip(), 60)
 
 
 def _raiz(p):
@@ -201,6 +208,6 @@ def buscar(ctx, termo, usadas=(), so_deitada=False):
             continue
         arq = _arquivo(ctx, f)
         if arq and (not so_deitada or deitada(arq)):
-            nome = re.sub(r"\s*\(.*?\)|\.\w+$", "", f["titulo"])[:50]
+            nome = curto(re.sub(r"\s*\(.*?\)|\.\w+$", "", f["titulo"]).replace('"', "'"), 60)
             return {"arquivo": arq, "obra": f"Foto \"{nome}\"", "autor": f["autor"] or "autor não informado", "licenca": f["licenca"], "url": f["url"]}
     return None

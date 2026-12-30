@@ -1,0 +1,176 @@
+{
+ "tese": "Dinheiro recebido fora do horário comercial terá limite de uso de R$ 7 mil a partir de março de 2027.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "shorts": [
+  {
+   "titulo": "Recebeu Pix no sábado? Parte do dinheiro pode esperar",
+   "gancho": "Recebeu 12 mil reais no sábado? O Banco Central só vai liberar 7 mil na hora.",
+   "narracao": "A regra passa a valer em março. Entra Pix e todo dinheiro que cair na conta à noite, no fim de semana ou no feriado. Os outros 5 mil ficam na conta e liberam às 6 da manhã do próximo dia útil. O dinheiro que já estava na conta antes continua livre. Assim o banco ganha tempo para achar transferência suspeita antes que o valor suma. Para empresa, o teto é de 30 mil reais. Precisa de mais? Dá para pedir um limite maior, e o banco decide.",
+   "fatos": [
+    "teto",
+    "empresa",
+    "conta",
+    "saldo",
+    "hora",
+    "motivo",
+    "marco",
+    "antes",
+    "pedir"
+   ],
+   "divisao": "metade",
+   "texto_capa": "Só",
+   "destaque_capa": "R$ 7 mil",
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Banco Central",
+     "trecho": "Recebeu 12 mil reais no sábado",
+     "foco": [
+      0.34,
+      0.2,
+      0.825,
+      0.85
+     ]
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "marco",
+     "unidade": "CNN Brasil, 19/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "marco"
+     ],
+     "broll": "",
+     "trecho": "A regra passa a valer em",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "norma",
+     "unidade": "Banco Central, 18/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Entra Pix e todo dinheiro que",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "corrida",
+     "titulo": "R$ 12 mil recebidos no sábado",
+     "texto": "",
+     "unidade": "R$ mil",
+     "icones": [],
+     "rotulos": [
+      "Livre na hora",
+      "No dia útil, às 6h"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        7,
+        5
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "conta",
+      "hora"
+     ],
+     "broll": "",
+     "trecho": "Os outros 5 mil ficam na",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "saldo",
+     "unidade": "BP Money",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "O dinheiro que já estava na",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "golpe",
+     "unidade": "Agência Brasil, 18/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Assim o banco ganha tempo para",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "é o teto para empresa",
+     "texto": "R$ 30 mil",
+     "unidade": "",
+     "icones": [
+      "office-building"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "empresa"
+     ],
+     "broll": "",
+     "trecho": "Para empresa, o teto é de",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "pedir",
+     "unidade": "NSC Total",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Precisa de mais? Dá para pedir",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

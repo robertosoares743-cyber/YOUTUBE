@@ -200,6 +200,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 30/12: "Caso apareça igual o tiktok, ja retire" (print da linha "publicidade • números de exemplo") | Conferido: a linha não aparece em nenhuma tela do nosso anúncio. A trava `produto` passa a reprovar essa linha e as parecidas. |
 | 30/12: "Inclua na descrição o link no perfil e na regra que todo video que tenha a propaganda do financeiro voce escreve o comentário automatico" | A descrição de todo Short com o produto diz que o link está no perfil. O comentário automático vale para todos: o Short agendado recusava comentário por ainda estar privado, e agora a rotina diária (`python main.py analisar`) comenta quando ele entra no ar. |
 | 30/12: "Pode colocar" (link da planilha no perfil do canal) | Link publicado e conferido na página pública. O anúncio passou a mostrar a tela real do perfil, e o formato dividido está ligado para todo Short financeiro. |
+| 30/12: "Pode produzir" (primeiro Short com a planilha, sobre a regra do dinheiro recebido no fim de semana) | Produzido em `roteiros/20261230-1000/`, 30 s, com a regra conferida no texto do Banco Central. Ele vê antes; só vai ao ar com o sim dele. O gráfico em mil reais mostra "R$ 7 mil" na barra, a foto com o assunto fora do meio é aproximada para centralizar, e o crédito da foto não sai mais com palavra partida. |
 
 ### Auditoria do Mestre de 28/12/2026
 

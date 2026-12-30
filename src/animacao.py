@@ -269,6 +269,7 @@ def _cobrir(arq, w, h, veu=0, centro=.5):
     with Image.open(arq) as im:
         im = im.convert("RGB")
         k = max(w * FOLGA / im.width, h * FOLGA / im.height)
+        k = max(k, min(1.25 * k, w * FOLGA / (2 * max(min(centro, 1 - centro), .01) * im.width)))  # aproxima um pouco para o assunto caber no meio
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         sobra = im.width - round(w * FOLGA)
         x, y = min(max(round(centro * im.width - w * FOLGA / 2), 0), sobra), round((im.height - h * FOLGA) * .40)
@@ -1163,7 +1164,8 @@ class Palco:
         return "%" if v["unidade"].strip().startswith("%") else ""
 
     def barras_h(self, v, t, d):
-        x0, y0, x1, y1 = self._quadro_grafico(v, t)
+        dinheiro = re.fullmatch(r"(R\$|US\$) (mil)", v["unidade"].strip())  # "R$ 7 mil" já na barra; milhão e bilhão ficam à parte por causa do plural
+        x0, y0, x1, y1 = self._quadro_grafico({**v, "unidade": ""} if dinheiro else v, t)
         u, s = self.u, v["series"][0]["valores"]
         n, mx = len(s), max(map(abs, s)) or 1
         alt = (y1 - y0) / n
@@ -1181,7 +1183,8 @@ class Palco:
             h = cores[i]
             if w > 1:
                 self.c.drawRoundRect(skia.Rect.MakeXYWH(xb, topo, w, esp), min(16 * u, w / 2), 16 * u, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(xb, 0), (xb + w, 0)], [cor(mescla(h, "#000000", .30)).toColor(), cor(mescla(h, "#000000", .08)).toColor()])))
-            self.chamada(escrever(x * p, casas_do_valor(v, x, s)) + self._suf(v), self.cx, topo + esp * .5 + min(58 * u, esp * .8) * .37, min(58 * u, esp * .8), TINTA, prog(t, q, .3), "c")
+            valor = escrever(x * p, casas_do_valor(v, x, s))
+            self.chamada(f"{dinheiro[1]} {valor} {dinheiro[2]}" if dinheiro else valor + self._suf(v), self.cx, topo + esp * .5 + min(58 * u, esp * .8) * .37, min(58 * u, esp * .8), TINTA, prog(t, q, .3), "c")
 
     def linha(self, v, t, d):
         x0, y0, x1, y1 = self._quadro_grafico(v, t)
