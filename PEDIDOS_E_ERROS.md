@@ -199,6 +199,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 30/12: "Aprovado" (Short de teste, versão 3: voz só do canal, produto mudo embaixo, dividido desde o começo) | Virou formato do sistema: `src/anuncio.py` desenha o anúncio e o editor divide a tela em todo Short financeiro. Só liga depois que `python main.py produto` conferir o link no perfil do canal; em 30/12/2026 ele ainda não estava lá. O teste não foi publicado, porque repete a fala de um Short no ar. |
 | 30/12: "Caso apareça igual o tiktok, ja retire" (print da linha "publicidade • números de exemplo") | Conferido: a linha não aparece em nenhuma tela do nosso anúncio. A trava `produto` passa a reprovar essa linha e as parecidas. |
 | 30/12: "Inclua na descrição o link no perfil e na regra que todo video que tenha a propaganda do financeiro voce escreve o comentário automatico" | A descrição de todo Short com o produto diz que o link está no perfil. O comentário automático vale para todos: o Short agendado recusava comentário por ainda estar privado, e agora a rotina diária (`python main.py analisar`) comenta quando ele entra no ar. |
+| 30/12: "Pode colocar" (link da planilha no perfil do canal) | Link publicado e conferido na página pública. O anúncio passou a mostrar a tela real do perfil, e o formato dividido está ligado para todo Short financeiro. |
 
 ### Auditoria do Mestre de 28/12/2026
 

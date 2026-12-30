@@ -1279,7 +1279,9 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 - **Aviso ao Mestre:** pauta de vídeo longo não leva o produto. Pauta de Short só leva quando o assunto é dinheiro do dia a dia (Pix, cartão, juros, gastos).
 - **Formato aprovado pelo Matheus em 30/12/2026 ("Aprovado", versão 3 do Short de teste)** e levado ao sistema: `src/anuncio.py`, `python main.py produto`.
   O Short de teste não foi publicado: a fala é a mesma do Short do Pix que já está no ar.
-- **Depende do Matheus:** pôr o link no perfil do canal (até lá os Shorts financeiros saem sem o produto) e fazer a compra de teste.
+- **Link no perfil:** colocado em 30/12/2026, com o sim do Matheus, e conferido na página pública do canal. O YouTube mostra o endereço (cakto-rho.vercel.app), não o título.
+  A partir de agora todo Short financeiro sai dividido.
+- **Depende do Matheus:** fazer a compra de teste.
 
 ---
 

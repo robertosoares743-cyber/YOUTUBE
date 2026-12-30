@@ -342,7 +342,7 @@ def cabe(ctx, s):
 
 
 def conferir_perfil(ctx):
-    """Abre o perfil público do canal como num celular, confere o link e guarda a tela real que aparece no anúncio."""
+    """Abre o perfil público do canal como num celular, confere o link e guarda a tela real que aparece no anúncio. O YouTube mostra ali o endereço, não o título."""
     from playwright.sync_api import sync_playwright
     produto = ctx.cfg["produto"]
     site = re.sub(r"^https?://|/$", "", produto["pagina"])
@@ -353,8 +353,8 @@ def conferir_perfil(ctx):
             pag.goto(f"https://m.youtube.com/{produto['canal']}?hl=pt-BR&gl=BR", timeout=45000, wait_until="load")
             pag.wait_for_timeout(9000)
             alvo = pag.evaluate("""([nome, site]) => {
-                const e = [...document.querySelectorAll('*')].filter(x => !x.children.length && (x.textContent.includes(nome) || x.textContent.includes(site)))
-                    .map(x => x.getBoundingClientRect()).find(r => r.height > 0 && r.y < 700);
+                const e = [...document.querySelectorAll('a')].filter(x => x.textContent.includes(nome) || x.textContent.includes(site))
+                    .map(x => x.getBoundingClientRect()).find(r => r.height > 0 && r.height < 60 && r.y < 700);
                 return e ? [e.x, e.y, e.right, e.bottom] : null }""", [produto["nome"], site])
             if not alvo:
                 raise ErroModulo(f"o link do produto não está no perfil do canal: em Personalização, adicione \"{produto['nome']}\" com {produto['pagina']}")
@@ -367,6 +367,6 @@ def conferir_perfil(ctx):
         tela = im.convert("RGB")
     topo = max(0, round(y0 - 360))  # o link fica acima dos botões do Shorts
     tela.crop((0, topo, tela.width, min(tela.height, topo + 1075))).save(arq, optimize=True)
-    dados = {"conferido": date.today().isoformat(), "link": [max(8, round(x0 - 70)), round(y0 - topo - 18), round(x1 + 20), round(y1 - topo + 18)]}
+    dados = {"conferido": date.today().isoformat(), "link": [max(8, round(x0 - 14)), round(y0 - topo - 18), round(x1 + 20), round(y1 - topo + 18)]}
     (PECAS / "perfil.json").write_text(json.dumps(dados, indent=1), encoding="utf-8")
     return dados
