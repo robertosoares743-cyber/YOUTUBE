@@ -261,7 +261,7 @@ DINHEIRO = re.compile(r"r\$|us\$|dinheiro|reais|real\b|d[óo]lar|receit|lucr|pre
 AVISO = re.compile(r"\b(?:tradu[cç][aã]o|destaque|grifo|resumo|montagem|arte|ilustra[cç][aã]o|simula[cç][aã]o) (?:noss[ao]|d[eo] canal|pr[oó]pri[ao])\b|\btraduzid[ao] por n[oó]s\b|"
                    r"\bimage(?:m|ns) (?:meramente |apenas |s[oó] )?(?:ilustrativas?|de apoio|de arquivo|gen[eé]ricas?)\b|\bcompara[cç][aã]o ilustrativa\b|\bmeramente ilustrativ|"
                    r"\b(?:cena|trecho|imagem|imagens|tela|v[ií]deo|[aá]udio|legenda|p[aá]gina|site)\b[^.!?]{0,25}\b(?:em|para o|no) ingl[eê]s\b|"
-                   r"\b(?:cena|imagem|tela|v[ií]deo|legenda|foto)\b[^.!?]{0,20}\bn[aã]o (?:tem (?:rela[cç][aã]o|a ver)|[eé] (?:d[ao]|real)|mostra|corresponde)|\bdados? (?:fict[ií]cios?|de exemplo)\b|"
+                   r"\b(?:cena|imagem|tela|v[ií]deo|legenda|foto)\b[^.!?]{0,20}\bn[aã]o (?:tem (?:rela[cç][aã]o|a ver)|[eé] (?:d[ao]|real)|mostra|corresponde)|\b(?:dados?|n[uú]meros?|valor(?:es)?) (?:fict[ií]cios?|de exemplo)\b|"
                    r"\b(?:foto|cena|imagem|imagens|v[ií]deo|trecho|tela|[aá]udio)\b[^.!?]{0,20}\b(?:ilustrativ[ao]s?|representativ[ao]s?|para fins did[aá]ticos|de outro lugar)\b|"
                    r"\b(?:est[ae]s?|ess[ae]s?|as?|os?) (?:cenas?|imagens?|imagem|telas?|v[ií]deos?|fotos?|trechos?)\b[^.!?]{0,20}\b(?:n[aã]o representam?|(?:s[aã]o|foi|foram|[eé]) (?:gerad|simulad|traduzid|de outr))|"
                    r"\bsem rela[cç][aã]o com o (?:v[ií]deo|texto|assunto|tema)\b|\btradu[cç][aã]o livre\b|\b(?:legenda|texto|tela|p[aá]gina) traduzid[ao]\b", re.I)

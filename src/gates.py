@@ -463,9 +463,14 @@ def produto(cfg, r):
         fala = _sem_acento(f"{s['gancho']} {s['narracao']}")
         if re.search(p["sinal"], fala):
             erros.append(f"short {n}: a fala cita o produto; ele é só visual, e a voz fala apenas do assunto do canal")
-        escrito = _sem_acento(str(s.get("produto") or ""))
+        escrito = _sem_acento(" ".join(p["telas"].values()) if s.get("divisao") else str(s.get("produto") or ""))
         if "perfil" not in escrito or "comentario" not in escrito:
-            erros.append(f"short {n}: o anúncio na tela precisa mostrar que o link está no perfil e no comentário fixado (campo 'produto')")
+            erros.append(f"short {n}: o anúncio na tela precisa mostrar que o link está no perfil e no comentário fixado (produto.telas)")
+        if p["nome"] not in p.get("descricao", "") or "perfil" not in p["descricao"] or not p.get("comentario"):
+            erros.append(f"short {n}: faltam em config.yaml a descrição com o nome do produto e o link no perfil, ou o comentário automático (produto)")
+        linha = " ".join([p["nome"], p["preco"], *p["telas"].values(), str(s.get("produto") or "")])
+        if m := re.search(r"\bpublicidade\b|\ban[uú]ncio\b", linha, re.I) or direcao.AVISO.search(linha):
+            erros.append(f"short {n}: o anúncio traz a linha de aviso '{m[0]}'; o Matheus pediu para tirar")
         if not re.search(p["financeiro"], _sem_acento(s["titulo"])) or len(set(re.findall(p["financeiro"], fala))) < p["termos_min"]:
             erros.append(f"short {n}: tem o produto e o conteúdo não é financeiro")
         elif re.search(cfg["estrategia"]["sem_receita"]["quem"], f"{s['titulo']} {fala}", re.I):

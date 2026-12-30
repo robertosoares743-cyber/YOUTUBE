@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | fotos | analisar | registro | internacional | auth | conta | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | fotos | analisar | registro | internacional | produto | auth | conta | chaves | status"""
 import argparse
 import json
 import sys
@@ -30,6 +30,7 @@ def main():
     p.add_argument("--termos", required=True, help="assuntos separados por |")
     p.add_argument("--escolher", help="números da prancha, do melhor ao pior, um grupo por assunto: 2,1|3 (vazio = nenhuma serve)")
     sub.add_parser("registro", help="grava REGISTRO_PECAS.md: cada peça no ar, com conta, formato, verificação e métricas")
+    sub.add_parser("produto", help="confere o link do produto no perfil do canal e guarda a tela real que aparece nos Shorts divididos")
     p = sub.add_parser("auth", help="login no YouTube pelo navegador")
     p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
     p.add_argument("--link", action="store_true", help="mostra o endereço do login em vez de abrir o navegador")
@@ -83,13 +84,16 @@ def main():
             if not ls:
                 print("Nenhuma combinação publicada ainda. As de cada vídeo ficam em output/ID/06_titulo.json")
         elif a.cmd == "analisar":
-            from src.agents import a01_radar, a03_estrategista, a10_analista
+            from src.agents import a01_radar, a03_estrategista, a09_publicador, a10_analista
             from src.core import memoria
             ctx = pipeline.contexto()
             if youtube.TOKEN.exists():
                 memoria.sincronizar(ctx, a03_estrategista.PILARES)
             a01_radar.noticias(ctx)
             print(json.dumps(a10_analista.executar(ctx), ensure_ascii=False, indent=2))
+            if youtube.TOKEN.exists():
+                for titulo, link in a09_publicador.comentar_no_ar(ctx, youtube.canal()):
+                    print(f"Comentário do produto em '{titulo}'. Se ainda não fixou: {link}")
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
         elif a.cmd == "internacional":
             from src import internacional
@@ -102,6 +106,10 @@ def main():
             print(json.dumps(r, ensure_ascii=False, indent=2))
             if a.enviar:
                 print(internacional.enviar(youtube.canal(), a.enviar, ctx.ler(f"{a.peca}.{a.idioma}"), ctx.pasta / r["legenda"], a.idioma))
+        elif a.cmd == "produto":
+            from src import anuncio
+            ctx = pipeline.contexto()
+            print(f"Link conferido no perfil: {anuncio.conferir_perfil(ctx)}")
         elif a.cmd == "registro":
             from src import registro
             ctx = pipeline.contexto()

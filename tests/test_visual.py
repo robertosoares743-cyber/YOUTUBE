@@ -361,3 +361,57 @@ def test_logo_aprovado_e_o_mesmo_no_canal_e_no_video():
     p.coroa(50, 50, 300, "#ffffff")
     p.tela.flushAndSubmit()
     assert p.quadro[50 + 191, 200, 3] == 0 and p.quadro[50 + 240, 200, 3] == 255  # play vazado, corpo cheio
+
+
+# ---- Tela dividida com o produto (aprovada pelo Matheus em 30/12/2026) ----
+
+FRASES = [{"bloco": 0, "texto": "Quando você paga com Pix, alguém deixa de ganhar.", "ini": 0.0, "fim": 2.4},
+          {"bloco": 0, "texto": "Hoje, o Pix faz mais da metade dos pagamentos do país.", "ini": 2.7, "fim": 30.0}]
+
+
+def _anuncio(duracao=30.0):
+    from src import anuncio
+    from src.core.config import carregar
+    return anuncio, anuncio.Anuncio(carregar()["produto"], FRASES, duracao)
+
+
+def test_anuncio_ocupa_o_short_inteiro_sem_buraco_e_ensina_a_comprar():
+    from src import anuncio
+    from src.core.config import carregar
+    produto = carregar()["produto"]
+    for duracao in (18.0, 30.0, 55.0):
+        cenas = anuncio.roteiro_visual(produto, duracao)
+        assert cenas[0][0] == 0 and abs(cenas[-1][0] + cenas[-1][1] - duracao) < 1e-6
+        assert all(abs(a[0] + a[1] - b[0]) < 1e-6 for a, b in zip(cenas, cenas[1:]))
+        assert [c[2] for c in cenas][-3:] == ["nome", "perfil", "comentario"]  # curto ou longo, termina dizendo onde comprar
+
+
+def test_anuncio_comeca_dividido_se_mexe_e_fica_no_meio():
+    anuncio, a = _anuncio()
+    ouro, roxo = anuncio.FAIXA, np.array([0x6d, 0x28, 0xd9])
+    q = a.quadro(0.0)
+    assert q.shape == (anuncio.FAIXA + anuncio.BAIXO, 1080, 4)
+    assert (np.abs(q[ouro + 20, :, :3].astype(int) - roxo).sum(axis=1) < 12).all()  # a faixa do produto está lá desde o primeiro quadro
+    for ini, d, nome, _ in a.cenas:
+        x, y = (a.quadro(ini + d * f)[ouro + anuncio.TOPO:].astype(int) for f in (.45, .6))
+        assert np.abs(x - y).max() > 40, f"a cena {nome} está parada"
+    topo = a.quadro(10.0)[ouro:ouro + 140, :, :3].astype(int)
+    cols = np.where((np.abs(topo - roxo).sum(axis=2) > 120).any(axis=0))[0]
+    assert abs((cols[0] + cols[-1]) / 2 - 540) < 8 and cols[0] > 60
+
+
+def test_produto_entra_sozinho_so_no_short_financeiro_e_com_o_link_no_perfil(monkeypatch):
+    from types import SimpleNamespace as N
+
+    from src import anuncio
+    from src.core.config import carregar
+    ctx = N(cfg=carregar(), conta=None)
+    pix = {"titulo": "Quem perde dinheiro com o Pix", "gancho": "Alguém perde com o Pix.", "narracao": "A taxa do cartão vai para o banco.", "visuais": []}
+    jogo = {**pix, "titulo": "A porta secreta do mapa", "narracao": "O jogador acha a fase escondida."}
+    monkeypatch.setattr(anuncio, "perfil", lambda: {"conferido": "2026-12-31", "link": [0, 0, 1, 1]})
+    assert anuncio.cabe(ctx, pix) and not anuncio.cabe(ctx, jogo)
+    assert not anuncio.cabe(N(cfg=ctx.cfg, conta="roberto"), pix)  # o produto não vai para o canal dos outros
+    assert anuncio.pendencias({"shorts": [{**pix, "divisao": "metade"}]}) == []
+    monkeypatch.setattr(anuncio, "perfil", lambda: {"conferido": "", "link": [0, 0, 1, 1]})
+    assert not anuncio.cabe(ctx, pix)  # sem o link no perfil, o Short sai normal
+    assert "python main.py produto" in anuncio.pendencias({"shorts": [{**pix, "divisao": "metade"}]})[0]

@@ -134,8 +134,14 @@ O produto é a planilha Organização Financeira 2027 (`produto` no `config.yaml
   só escritos e em movimento, na metade de baixo, como uma propaganda muda.
 - **A tela já começa dividida**, no primeiro segundo, sem capa nem banner de abertura.
 - **A metade de baixo mostra que o link está no perfil do canal e no comentário fixado.** Sem urgência, sem promessa de ganho, sem conselho financeiro.
-- **Comentário com o link em todo Short com o produto, fixado.** O publicador comenta; fixar é feito na tela do YouTube e fica como pendência até alguém fixar.
+- **Todo vídeo com a propaganda do produto leva o comentário automático com o link, sem exceção** (pedido dele, 30/12/2026). O publicador escreve; se o Short estava
+  agendado, `python main.py analisar` (rotina das 20h) escreve depois que ele entra no ar. Fixar é feito na tela do YouTube e fica como pendência até alguém fixar.
+- **A descrição desse Short diz que o link está no perfil**, logo depois da primeira linha (`produto.descricao`).
   Link em comentário de Short não abre com toque; o do perfil abre.
+- **Nada de "publicidade • números de exemplo"** nem linha parecida no anúncio (pedido dele, 30/12/2026). A trava `produto` reprova.
+- **Formato aprovado por ele em 30/12/2026 e feito pelo sistema** (`src/anuncio.py`, telas em `assets/produto/`). Com o link conferido no perfil, todo Short financeiro
+  deste canal sai dividido sozinho; para forçar, `"divisao": "metade"` no Short do `05_roteiro.json`. Sem o link no perfil, o Short sai normal e o forçado é reprovado.
+- **`python main.py produto`** confere o link no perfil público e guarda a tela real que aparece no anúncio. Rode depois de pôr ou mudar o link.
 
 ## Correções da auditoria de 2026-12-28 (obrigatório)
 

@@ -6,7 +6,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import criacao, direcao, gates, pacote, registro, relatorio, variacao
+from . import anuncio, criacao, direcao, gates, pacote, registro, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
@@ -161,7 +161,7 @@ def _checar(ctx, d):
         "pronuncia": gates.pronuncia(r),
         "tela": gates.tela(r),
         "cta": gates.cta(r),
-        "produto": gates.produto(ctx.cfg, r),
+        "produto": gates.produto(ctx.cfg, r) + anuncio.pendencias(r),
         "formula": gates.formula([titulo["escolhido"], *(s["titulo"] for s in r["shorts"])], [p["titulo"] for p in pecas]),
         "contas": gates.entre_contas(ctx.cfg, conta, [titulo["escolhido"], *(s["titulo"] for s in r["shorts"])],
                                      [texto, *(f"{s['gancho']} {s['narracao']}" for s in r["shorts"])],

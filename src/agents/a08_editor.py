@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import requests
 
-from .. import animacao, cenas_proprias, direcao, fontes as letras
+from .. import animacao, anuncio, cenas_proprias, direcao, fontes as letras
 from ..core import fotos, livres, logos, oficial
 from ..core.config import env
 from ..core.erros import ErroModulo
@@ -341,7 +341,8 @@ def tensao(cenas, fps):
     return "+".join(["0", *(f"0.07*between(t,{t:.2f},{t + 6:.2f})*(1-(t-{t:.2f})/6)" for t in _viradas(cenas, fps))])
 
 
-def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
+def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=False):
+    """Com `produto`, o Short sai dividido: as cenas na metade de cima e o anúncio mudo na de baixo, com a legenda na faixa entre os dois."""
     pasta = ctx.pasta / f"cenas_{nome}"
     pasta.mkdir(exist_ok=True)
     fps, vertical = ctx.cfg["video"]["fps"], tam[1] > tam[0]
@@ -366,19 +367,20 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
     (ctx.pasta / f"{nome}.srt").write_text(legendas(voz["frases"], 26 if vertical else 72), encoding="utf-8")
     (pasta / "leg.srt").write_text(legendas(voz["frases"], 26 if vertical else 72, "#FFC93C" if vertical else ""), encoding="utf-8")
     estilo = ""
-    if vertical or ctx.cfg["video"]["legenda_no_longo"]:
+    quadro = (anuncio.W, anuncio.CIMA) if produto else tam
+    if (vertical or ctx.cfg["video"]["legenda_no_longo"]) and not produto:
         estilo = (f"FontName={letras.FAMILIA}," + ("Alignment=2,Bold=1,FontSize=13,MarginV=52" if vertical else "Alignment=2,Bold=1,FontSize=13,MarginV=9") +
                   ",PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0")
     pedidos, visto, usadas = [], set(), []
     for n, c in enumerate(cenas):
         v = c["visual"]
-        real = imagem_real(ctx, v, vertical, pasta, n, usadas)
+        real = imagem_real(ctx, v, vertical and not produto, pasta, n, usadas)
         if real:
             usadas.append(real.get("imagem") or real["url"])
             creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem", "legenda")})
         filme = real and real["arquivo"].endswith(".mp4") and real["arquivo"]
         fontes = [origens[i] for i in v["fatos"] if i in origens] + ([f"{real['autor']}, imagem oficial"] if real and "editora" in real and v["tipo"] == "foto" else [])
-        pedidos.append({"visual": v, "tam": tam, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
+        pedidos.append({"visual": v, "tam": quadro, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
                         "ini": c["ini"] / fps, "origem": creditar(fontes), "desde": real.get("desde", 0) if real else 0,
                         "capitulo": blocos[c["bloco"]].get("titulo", "") if c["bloco"] >= 0 else "", "primeira": c["bloco"] not in visto,
                         "estilo": estilo, "pasta": str(pasta), "saida": f"c{n:04d}.mp4", "video": filme or None, "foto": real["arquivo"] if real and not filme else None})
@@ -389,18 +391,23 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
     with ProcessPoolExecutor(min(6, nucleos if nucleos <= 4 else nucleos // 2)) as ex:
         list(ex.map(animacao.gravar, sorted(pedidos, key=lambda p: -p["quadros"])))
     (pasta / "lista.txt").write_text("".join(f"file 'c{n:04d}.mp4'\n" for n in range(len(cenas))), encoding="utf-8")
+    imagem, de_baixo = ["-map", "0:v"], []
+    if produto:
+        anuncio.gravar(pasta, ctx.cfg["produto"], voz["frases"], voz["duracao"], fps, sum(c["quadros"] for c in cenas))
+        imagem, de_baixo = ["-map", "[v]"], ["-f", "concat", "-safe", "0", "-i", f"cenas_{nome}/anuncio.txt"]
     trilha(pasta / "trilha.wav", combo["ritmo"])
     efeitos = sons(pasta / "efeitos.wav", cenas, fps, voz["duracao"])
     ffmpeg(["-f", "concat", "-safe", "0", "-i", f"cenas_{nome}/lista.txt", "-i", voz["arquivo"],
-            "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", "-filter_complex",
+            "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", *de_baixo, "-filter_complex",
+            ("[0:v][4:v]vstack=inputs=2,format=yuv420p[v];" if produto else "") +
             f"[1:a]aresample=48000,aformat=channel_layouts=mono,asplit[f1][f2];[f1]atrim=0:{max(entra, .001):.3f},apad=pad_dur={espera}[fa];"
             f"[f2]atrim={entra:.3f},asetpts=PTS-STARTPTS[fb];[fa][fb]concat=n=2:v=0:a=1[f];"
             f"[2:a]aresample=48000,volume='(0.07+{tensao(cenas, fps)})*{silencio(cenas, fps)}+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia na abertura; some antes do número e volta com ele
             "[3:a]aresample=48000[e];"
             "[f][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
-            "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+            *imagem, "-map", "[a]", *(["-c:v", "libx264", "-preset", "medium", "-crf", "19"] if produto else ["-c:v", "copy"]),
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
-    fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa(pedidos[0])}"} if vertical else {}
+    fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa({**pedidos[0], "tam": tam})}"} if vertical else {}
     return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
             "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1),
             "creditos": [c for n, c in enumerate(creditos) if c not in creditos[:n]]}

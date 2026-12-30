@@ -245,16 +245,19 @@ def test_produto_so_em_short_e_so_em_tema_financeiro(roteiro):
     assert any("vídeo longo" in e for e in gates.produto(cfg, dividido))
     pix = copy.deepcopy(roteiro)
     pix["shorts"][0].update(titulo="Quem perde dinheiro quando você paga com Pix", gancho="Quando você paga com Pix, alguém deixa de ganhar.", divisao="metade",
-                            produto={"textos": ["Organização Financeira 2027", "R$ 27", "Abra o link do perfil", "Ou copie do comentário fixado"]},
                             narracao="A loja pagava 2,2% no cartão de crédito e 0,22% no Pix. A taxa é dividida entre o banco e a maquininha.")
     assert gates.produto(cfg, pix) == []
     # o produto é só visual: a voz não fala dele, e a tela diz onde está o link
     falado = copy.deepcopy(pix)
     falado["shorts"][0]["narracao"] += " Nesta planilha você anota tudo."
     assert any("só visual" in e for e in gates.produto(cfg, falado))
-    calado = copy.deepcopy(pix)
-    calado["shorts"][0]["produto"]["textos"].pop()
-    assert any("comentário fixado" in e for e in gates.produto(cfg, calado))
+    mudo = copy.deepcopy(cfg)
+    mudo["produto"]["telas"].pop("comentario")
+    assert any("comentário fixado" in e for e in gates.produto(mudo, pix))
+    for aviso in ("publicidade • números de exemplo", "Números de exemplo", "Publicidade"):  # pedido de 30/12/2026
+        etiqueta = copy.deepcopy(cfg)
+        etiqueta["produto"]["telas"]["dinheiro"] = aviso
+        assert any("linha de aviso" in e for e in gates.produto(etiqueta, pix)), aviso
     # tentar burlar: título financeiro com assunto de jogo; título de outra coisa; tema sem anúncio
     jogo = copy.deepcopy(pix)
     jogo["shorts"][0].update(titulo="O dinheiro escondido no mapa", gancho="Tem uma porta que ninguém abre.", narracao="O jogador abre a porta e acha a fase secreta.")

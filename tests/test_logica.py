@@ -853,7 +853,8 @@ def test_short_com_produto_ganha_comentario_e_pede_para_fixar(ctx, monkeypatch):
 
     def comenta():
         yt = a09_publicador.youtube.canal()
-        yt.commentThreads = lambda: N(insert=lambda part, body: N(execute=lambda: feitos.append(body["snippet"]) or {"id": "c1"}))
+        yt.commentThreads = lambda: N(insert=lambda part, body: N(execute=lambda: feitos.append(body["snippet"]) or {"id": "c1"}),
+                                      list=lambda **k: N(execute=lambda: {"items": []}))
     _canal_falso(monkeypatch)
     comenta()
     r = a09_publicador.executar(ctx, entrada)
@@ -863,6 +864,40 @@ def test_short_com_produto_ganha_comentario_e_pede_para_fixar(ctx, monkeypatch):
     assert len(feitos) == 1  # ao retomar, não comenta de novo
     ctx.conta = "roberto"
     assert a09_publicador._comentario_do_produto(ctx, None, 1, entrada["roteiro"]["shorts"][0], {"id": "s9"}) is None
+
+
+def test_descricao_do_short_com_produto_diz_que_o_link_esta_no_perfil(ctx):
+    """Pedido do Matheus, 30/12/2026."""
+    com = a09_publicador.descricao_short(ctx, {"gancho": "Alguém perde com o Pix.", "divisao": "metade"}, "T", "https://youtu.be/x")
+    assert com.split("\n")[0] == "Alguém perde com o Pix." and "Organização Financeira 2027" in com.split("\n")[2] and "link do perfil" in com.split("\n")[2]
+    assert "Organização Financeira" not in a09_publicador.descricao_short(ctx, {"gancho": "O novo celular dobra."}, "T", "https://youtu.be/x")
+    ctx.conta = "roberto"
+    assert "Organização Financeira" not in a09_publicador.descricao_short(ctx, {"gancho": "Pix.", "divisao": "metade"}, "T", "https://youtu.be/x")
+
+
+def test_short_agendado_ganha_o_comentario_quando_entra_no_ar(ctx):
+    """Agendado, ele está privado e o YouTube recusa comentário: a rotina diária comenta depois, uma vez só."""
+    from types import SimpleNamespace as N
+    dono, texto = "canal1", ctx.cfg["produto"]["descricao"]
+    video = lambda i, st, d: {"id": i, "snippet": {"title": i, "description": d}, "status": {"privacyStatus": st}}
+    videos = [video("novo", "public", texto), video("agendado", "private", texto), video("outro", "public", "Sem produto."), video("feito", "public", texto)]
+    fio = lambda quem, t: {"id": "c-" + quem, "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": quem}, "textDisplay": t}}}}
+    comentarios = {"novo": [fio("alguem", "veja cakto-rho.vercel.app")], "feito": [fio(dono, ctx.cfg["produto"]["comentario"])]}
+    ok = lambda r: N(execute=lambda: r)
+
+    def inserir(part, body):
+        vid = body["snippet"]["videoId"]
+        comentarios[vid].append(fio(dono, body["snippet"]["topLevelComment"]["snippet"]["textOriginal"]))
+        return ok({"id": "c-novo"})
+    yt = N(channels=lambda: N(list=lambda **k: ok({"items": [{"id": dono, "contentDetails": {"relatedPlaylists": {"uploads": "u"}}}]})),
+           playlistItems=lambda: N(list=lambda **k: ok({"items": [{"contentDetails": {"videoId": v["id"]}} for v in videos]})),
+           videos=lambda: N(list=lambda **k: ok({"items": videos})),
+           commentThreads=lambda: N(list=lambda videoId, **k: ok({"items": comentarios[videoId]}), insert=inserir))
+    assert [t for t, _ in a09_publicador.comentar_no_ar(ctx, yt)] == ["novo", "feito"]
+    a09_publicador.comentar_no_ar(ctx, yt)
+    assert len(comentarios["novo"]) == 2 and len(comentarios["feito"]) == 1 and set(comentarios) == {"novo", "feito"}
+    ctx.conta = "roberto"
+    assert a09_publicador.comentar_no_ar(ctx, None) == []
 
 
 def test_capa_do_short_espera_o_youtube_processar(ctx, monkeypatch):
