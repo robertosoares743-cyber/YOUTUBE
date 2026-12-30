@@ -1272,8 +1272,9 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 - **Origem:** três pedidos do Matheus no chat, em 30/12/2026 (as palavras dele estão no `PEDIDOS_E_ERROS.md`).
 - **Prioridade:** alta
 - **Status:** feito em parte (30/12/2026)
-- **O que foi feito (Claude Code):** trava `produto` (tela dividida e produto só em Short, só com tema financeiro, nunca em vídeo longo); a última frase precisa
-  citar o comentário fixado e o perfil; o publicador comenta o link sozinho e deixa a pendência de fixar, porque a API do YouTube não fixa comentário.
+- **O que foi feito (Claude Code):** trava `produto` (tela dividida e produto só em Short, só com tema financeiro, nunca em vídeo longo); o produto é só visual,
+  sem fala, com a tela dividida desde o primeiro segundo; o anúncio e a descrição mostram que o link está no perfil; todo Short com a propaganda recebe o comentário
+  automático com o link (se estava agendado, a rotina diária comenta quando ele entra no ar) e a pendência de fixar, porque a API do YouTube não fixa comentário.
   Regra escrita no `CLAUDE.md`. Vale só para o Império em Jogo.
 - **Aviso ao Mestre:** pauta de vídeo longo não leva o produto. Pauta de Short só leva quando o assunto é dinheiro do dia a dia (Pix, cartão, juros, gastos).
 - **Formato aprovado pelo Matheus em 30/12/2026 ("Aprovado", versão 3 do Short de teste)** e levado ao sistema: `src/anuncio.py`, `python main.py produto`.
