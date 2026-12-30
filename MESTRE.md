@@ -1267,6 +1267,19 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 
 ---
 
+### 2026-12-30 — Produto do Matheus só em Short financeiro, com comentário fixado
+
+- **Origem:** três pedidos do Matheus no chat, em 30/12/2026 (as palavras dele estão no `PEDIDOS_E_ERROS.md`).
+- **Prioridade:** alta
+- **Status:** feito em parte (30/12/2026)
+- **O que foi feito (Claude Code):** trava `produto` (tela dividida e produto só em Short, só com tema financeiro, nunca em vídeo longo); a última frase precisa
+  citar o comentário fixado e o perfil; o publicador comenta o link sozinho e deixa a pendência de fixar, porque a API do YouTube não fixa comentário.
+  Regra escrita no `CLAUDE.md`. Vale só para o Império em Jogo.
+- **Aviso ao Mestre:** pauta de vídeo longo não leva o produto. Pauta de Short só leva quando o assunto é dinheiro do dia a dia (Pix, cartão, juros, gastos).
+- **Depende do Matheus:** aprovar o Short de teste (não publicado), pôr o link no perfil do canal e fazer a compra de teste.
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto

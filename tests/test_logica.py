@@ -843,6 +843,28 @@ def test_capa_recusada_vira_pendencia_e_a_retomada_so_envia_o_que_falta(ctx, mon
     assert enviados == [] and capas == [("s1", "short1_capa.jpg"), ("s3", "short3_capa.jpg")]
 
 
+def test_short_com_produto_ganha_comentario_e_pede_para_fixar(ctx, monkeypatch):
+    """Pedido do Matheus, 30/12/2026. Só o Short com o produto é comentado, uma vez só, e nunca em outra conta."""
+    from types import SimpleNamespace as N
+    entrada = _publicavel(ctx)
+    entrada["roteiro"] = {"shorts": [{"gancho": "Esta planilha é minha.", "narracao": "x"}, {"gancho": "Outro tema.", "narracao": "y"}, {"gancho": "Outro.", "narracao": "z"}]}
+    a09_publicador.selar(ctx, entrada)
+    feitos = []
+
+    def comenta():
+        yt = a09_publicador.youtube.canal()
+        yt.commentThreads = lambda: N(insert=lambda part, body: N(execute=lambda: feitos.append(body["snippet"]) or {"id": "c1"}))
+    _canal_falso(monkeypatch)
+    comenta()
+    r = a09_publicador.executar(ctx, entrada)
+    assert [f["videoId"] for f in feitos] == ["s1"] and "https://" in feitos[0]["topLevelComment"]["snippet"]["textOriginal"]
+    assert len(r["pendente"]) == 1 and r["pendente"][0].startswith("fixar o comentário do produto no short 1")
+    a09_publicador.executar(ctx, entrada)
+    assert len(feitos) == 1  # ao retomar, não comenta de novo
+    ctx.conta = "roberto"
+    assert a09_publicador._comentario_do_produto(ctx, None, 1, entrada["roteiro"]["shorts"][0], {"id": "s9"}) is None
+
+
 def test_capa_do_short_espera_o_youtube_processar(ctx, monkeypatch):
     """Capa enviada antes do fim do processamento some da página do canal (28/12/2026)."""
     entrada = _publicavel(ctx)

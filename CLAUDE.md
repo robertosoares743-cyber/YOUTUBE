@@ -125,6 +125,16 @@ Leia e siga o `CTA_INSCRICAO.md`: um pedido só por vídeo, com motivo concreto
 ligado ao próximo conteúdo, depois de entregar valor, falado e na tela; nunca
 no começo, nunca genérico. Medir inscritos/100 views e retenção no ponto do CTA.
 
+## Produto do Matheus nos vídeos (obrigatório, pedido dele em 30/12/2026)
+
+O produto é a planilha Organização Financeira 2027 (`produto` no `config.yaml`). Trava: `produto`.
+
+- **Tela dividida com o produto só em Short**, nunca em vídeo longo, e só quando o conteúdo é financeiro.
+- **Capa no começo** e abertura que mostra que é um produto de verdade, à venda, sem tom de propaganda: sem urgência, sem promessa de ganho, sem conselho financeiro.
+- **A última frase diz que o link está no comentário fixado e no perfil do canal**, e as duas telas aparecem.
+- **Comentário com o link em todo Short com o produto, fixado.** O publicador comenta; fixar é feito na tela do YouTube e fica como pendência até alguém fixar.
+  Link em comentário de Short não abre com toque; o do perfil abre.
+
 ## Correções da auditoria de 2026-12-28 (obrigatório)
 
 Leia e execute o `AUDITORIA_CORRECOES.md` item a item, verificando cada

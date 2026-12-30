@@ -249,6 +249,22 @@ def _capa_do_short(ctx, yt, s, feito):
     return f"capa do short {feito['n']}: {motivo}"
 
 
+def _comentario_do_produto(ctx, yt, n, s, feito):
+    """Comenta o link do produto no Short que o mostra e devolve o que falta. A API do YouTube não fixa comentário: isso é feito na tela."""
+    from googleapiclient.errors import HttpError
+    if ctx.conta or not gates.tem_produto(ctx.cfg, s):  # o produto é do dono deste canal, não das outras contas
+        return None
+    if not feito.get("comentario"):
+        try:
+            r = yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": feito["id"], "topLevelComment": {
+                "snippet": {"textOriginal": ctx.cfg["produto"]["comentario"]}}}}).execute()
+            feito["comentario"] = r["id"]
+        except HttpError as e:  # vídeo agendado ou ainda privado não recebe comentário
+            ctx.aviso(f"Publicador: comentário do produto não entrou no short {n} ({e.reason})")
+            return f"comentário do produto no short {n}: {e.reason}"
+    return None if feito.get("fixado") else f"fixar o comentário do produto no short {n}: https://www.youtube.com/watch?v={feito['id']}&lc={feito['comentario']}"
+
+
 def _playlist(yt, nome):
     req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
     while req:
@@ -318,6 +334,9 @@ def executar(ctx, entrada):
             ctx.salvar("09_shorts", shorts)
     for n, s in enumerate(entrada["shorts"], 1):  # só depois de todos os envios: enquanto isso, os primeiros já processam
         if falta := _capa_do_short(ctx, yt, s, next(x for x in shorts if x["n"] == n)):
+            pendente.append(falta)
+        falado = (entrada.get("roteiro") or {}).get("shorts") or []
+        if falta := _comentario_do_produto(ctx, yt, n, falado[n - 1] if n <= len(falado) else s, next(x for x in shorts if x["n"] == n)):
             pendente.append(falta)
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])

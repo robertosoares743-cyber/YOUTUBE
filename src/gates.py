@@ -440,6 +440,38 @@ def cta(r):
     return erros
 
 
+def tem_produto(cfg, s):
+    """O Short mostra ou cita o produto do dono do canal?"""
+    p = cfg.get("produto") or {}
+    texto = " ".join(str(x) for x in [s.get("gancho"), s.get("narracao"), *(v.get(k) for v in s.get("visuais") or [] for k in ("titulo", "texto"))] if x)
+    return bool(p) and bool(s.get("produto") or s.get("divisao") or re.search(p["sinal"], _sem_acento(texto)))
+
+
+def produto(cfg, r):
+    """Produto do dono do canal: só em Short, só de tema financeiro, nunca em vídeo longo nem em tema que não rende anúncio (pedido do Matheus, 30/12/2026)."""
+    p = cfg.get("produto") or {}
+    if not p:
+        return []
+    tela = lambda vs: " ".join(str(x) for v in vs for x in (v.get("titulo"), v.get("texto"), *(v.get("rotulos") or [])) if x)
+    erros = []
+    longo = " ".join([r["gancho"], r["cta"], *(b["narracao"] + " " + tela(b["visuais"]) for b in r["blocos"])])
+    if r["blocos"] and (r.get("produto") or r.get("divisao") or re.search(p["sinal"], _sem_acento(longo)) or any(b.get("produto") or b.get("divisao") for b in r["blocos"])):
+        erros.append("vídeo longo com o produto ou com a tela dividida: isso é só para Short")
+    for n, s in enumerate(r["shorts"], 1):
+        if not tem_produto(cfg, s):
+            continue
+        fim = _sem_acento(_frases(s["narracao"])[-1])
+        if "comentario" not in fim or "perfil" not in fim:
+            erros.append(f"short {n}: a última frase precisa dizer que o link está no comentário fixado e no perfil")
+        # a frase que fala do produto não conta como prova de que o tema é financeiro
+        fala = _sem_acento(" ".join(f for f in _frases(f"{s['gancho']} {s['narracao']}") if not re.search(p["sinal"], _sem_acento(f))))
+        if not re.search(p["financeiro"], _sem_acento(s["titulo"])) or len(set(re.findall(p["financeiro"], fala))) < p["termos_min"]:
+            erros.append(f"short {n}: tem o produto e o conteúdo não é financeiro")
+        elif re.search(cfg["estrategia"]["sem_receita"]["quem"], f"{s['titulo']} {fala}", re.I):
+            erros.append(f"short {n}: produto em tema que sai sem anúncio")
+    return erros
+
+
 def posicao_cta(r):
     """Onde o pedido de inscrição entra, para o registro da peça."""
     meio = [n for n, b in enumerate(r["blocos"], 1) if 1 < n < len(r["blocos"]) and "inscrição" in _pedidos(b["narracao"])]

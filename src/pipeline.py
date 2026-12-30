@@ -161,6 +161,7 @@ def _checar(ctx, d):
         "pronuncia": gates.pronuncia(r),
         "tela": gates.tela(r),
         "cta": gates.cta(r),
+        "produto": gates.produto(ctx.cfg, r),
         "formula": gates.formula([titulo["escolhido"], *(s["titulo"] for s in r["shorts"])], [p["titulo"] for p in pecas]),
         "contas": gates.entre_contas(ctx.cfg, conta, [titulo["escolhido"], *(s["titulo"] for s in r["shorts"])],
                                      [texto, *(f"{s['gancho']} {s['narracao']}" for s in r["shorts"])],

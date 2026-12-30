@@ -171,6 +171,19 @@ formatos:                      # MILHOES.md, item 4: o público reconhece o cana
   placar: {nome: "O placar", serve: "dois lados disputando com dados, ponto a ponto", paleta: petroleo_agua}
   bastidor: {nome: "Por dentro", serve: "como funciona de verdade aquilo que todo mundo usa ou vê", paleta: ameixa_magenta}
 
+produto:                       # o que o dono do canal vende. Pedido do Matheus em 30/12/2026: a tela dividida com o produto entra só em Short,
+                               # nunca em vídeo longo, e só quando o conteúdo é financeiro
+  nome: Organização Financeira 2027
+  pagina: https://cakto-rho.vercel.app/
+  sinal: organizacao financeira|(?:minha|nossa|desta|esta|nesta) planilha   # como ele aparece na fala ou na tela, sem acento
+  financeiro: \bpix\b|cartao|cartoes|\bbancos?\b|\bjuros\b|salario|\bgast\w+|divida|\bdinheiro\b|boleto|inflacao|fatura do|parcela|emprestimo|orcamento|\bcontas? (?:de|do mes)\b|poupanca|imposto
+  # comentário que o canal publica em todo Short com o produto, para fixar (pedido de 30/12/2026). Link em comentário de Short não abre com toque
+  # (support.google.com/youtube/answer/13748639, lida em 30/12/2026): por isso ele aponta para o do perfil. A API não fixa comentário: é feito na tela do YouTube
+  comentario: |-
+    A planilha deste vídeo é a minha Organização Financeira 2027: https://cakto-rho.vercel.app
+    Para abrir com um toque, use o link no perfil do canal.
+  termos_min: 2                # assuntos financeiros diferentes na fala, além de um deles no título
+
 mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
   nomes:                       # foto parada só do próprio assunto, quando a voz diz o nome dele: termo do acervo -> regex da fala, sem acento.
                                # Coisa parecida não entra: controle de videogame não é "um jogo", nota de dólar não é "a empresa faturou"
