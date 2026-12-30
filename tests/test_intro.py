@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from src import animacao, cena3d, desejo, direcao, intro, registro
+from src import animacao, cena3d, desejo, direcao, intro, padrao, registro
 from src.core.ff import ferramenta
 from src.variacao import PALETAS
 
@@ -115,3 +115,54 @@ def test_registro_mede_a_abertura():
         def execute(self):
             return {"rows": [[200, 80]] if "engagedViews" in self.k["metrics"] else [[i / 100, 1 - i / 200] for i in range(1, 101)]}
     assert registro.abertura(An(), {"id": "x", "formato": "Short", "duracao_s": 30}, "2026-12-30") == {"ficou": 40.0, "na_abertura": 95.0}
+
+
+BASE = [("Por que a janela do avião tem um furo?", dict(tipo="3d", broll="3d:janela_aviao", acao="furo", texto="Um furo?")),
+        ("Não é defeito: a janela já sai assim de fábrica.", dict(tipo="foto", broll="livre:janela_real@1")),
+        ("Ela tem três camadas, e o furo fica na do meio, bem pequeno, perto da borda de baixo.", dict(tipo="3d", broll="3d:janela_aviao", acao="camadas")),
+        ("Lá em cima, a camada de fora segura sozinha toda a pressão da cabine durante o voo.", dict(tipo="3d", broll="3d:janela_aviao", acao="pressao")),
+        ("Se ela quebrar, a do meio assume o lugar como reserva.", dict(tipo="tela", broll="", texto="reserva")),
+        ("Agora você já sabe por que a janela tem um furo.", dict(tipo="3d", broll="3d:janela_aviao", acao="volta"))]
+
+
+def aprovada():
+    return {"shorts": [dict(gancho=BASE[0][0], narracao=" ".join(f for f, _ in BASE[1:]), visuais=[{**direcao.VAZIO, **v} for _, v in BASE])]}
+
+
+def montada(cortes=(0, 2, 5, 9, 14, 18), total=21, virada=5):
+    return [{"cortes": list(cortes), "duracao": total}], [{"frases": [{"ini": 0, "fim": 2}, {"ini": 2.3, "fim": virada}]}]
+
+
+def test_peca_na_forma_aprovada_passa():
+    r = aprovada()
+    assert padrao.roteiro(r) == [] and padrao.pronto(r, *montada()) == []
+
+
+@pytest.mark.parametrize("muda,falha", [
+    (lambda s: s.update(gancho="Por que a janela do avião que leva você tem um furo?"), "gancho com 12"),
+    (lambda s: s.update(gancho="A janela do avião custa 12 mil reais."), "não deixa curiosidade"),
+    (lambda s: s.update(narracao=s["narracao"].replace("Não é defeito: a janela", "A janela")), "a virada vem logo"),
+    (lambda s: s.update(narracao=s["narracao"].replace("por que a janela tem um furo", "tudo")), "não volta ao gancho"),
+    (lambda s: s.update(narracao="Não é defeito. A janela tem um furo."), "palavras de fala"),
+    (lambda s: s["visuais"][0].update(tipo="foto"), "abre com 'foto'"),
+    (lambda s: s["visuais"][0].update(texto="Por que tem um furo?"), "de 1 a 3 palavras"),
+    (lambda s: s["visuais"][-1].update(broll="3d:bilhao"), "volta ao mesmo objeto"),
+    (lambda s: s["visuais"][3].update(acao="camadas"), "plano 3D repetido"),
+    (lambda s: s["visuais"][4].update(tipo="foto"), "falta a página real")])
+def test_fora_da_forma_aprovada_reprova(muda, falha):
+    r = aprovada()
+    muda(r["shorts"][0])
+    assert falha in " ".join(padrao.roteiro(r))
+
+
+@pytest.mark.parametrize("medida,falha", [
+    (dict(total=40), "40 s"), (dict(virada=8), "a virada precisa"), (dict(cortes=(0, 2, 5, 12, 14, 18)), "cena de 7.0 s"),
+    (dict(cortes=(0, 1, 6, 8, 10, 16)), "do vídeo em 3D"), (dict(cortes=(0, 2)), "2 cortes para 6 cenas")])
+def test_video_montado_fora_da_forma_reprova(medida, falha):
+    assert falha in " ".join(padrao.pronto(aprovada(), *montada(**medida)))
+
+
+def test_ganchos_da_fila_cabem_no_padrao():
+    itens = yaml.safe_load((RAIZ / "fila_shorts.yaml").read_text(encoding="utf-8"))["itens"]
+    r = {"shorts": [{"gancho": i["gancho"], "narracao": i["virada"], "visuais": []} for i in itens]}
+    assert [x for x in padrao.roteiro(r) if "gancho com" in x or "curiosidade" in x or "a virada" in x] == []

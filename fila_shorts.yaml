@@ -13,19 +13,19 @@ itens:
 - {dia: 2027-01-01, titulo: "1 milhão são 11 dias. E 1 bilhão?", gancho: "1 milhão de segundos são 11 dias, e 1 bilhão?", virada: "Não são meses: são 31 anos.", dinheiro: true,
    desejo: {motivo: numero, para: "Nunca imaginei que a diferença fosse desse tamanho."}, imagem: "1 milhão em um cubo e 1 bilhão em mil cubos iguais, em 3D e na escala certa, com a planilha embaixo", formato: conta, situacao: pronta, peca: output/20261230-1202,
    publico: {vis: 170848, id: 0mCLZrkevMY}, fontes: ["https://www.languagesandnumbers.com/articles/en/one-billion", "https://www.nsctotal.com.br/economia/quanto-tempo-leva-para-contar-e-gastar-r-1-bilhao-de-reais"]}
-- {dia: 2027-01-02, titulo: "Ele pulou do avião com o dinheiro e sumiu", gancho: "Ele pulou do avião com o dinheiro e nunca mais foi visto.", virada: "Mas parte das notas apareceu enterrada na beira de um rio.",
+- {dia: 2027-01-02, titulo: "Ele pulou do avião com o dinheiro e sumiu", gancho: "Ele pulou do avião com o dinheiro e nunca apareceu.", virada: "Mas parte das notas apareceu enterrada na beira de um rio.",
    desejo: {motivo: misterio, para: "Como alguém some assim e o FBI desiste?"}, imagem: "retrato falado do FBI, Boeing 727 em 3D com a escada aberta", formato: misterio, situacao: proposta,
    publico: {vis: 15970631, id: eRF1Glil20g}, fontes: ["https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery", "https://globalnews.ca/news/2821499/fbi-closes-unsolved-d-b-cooper-skyjacking-case-after-45-years"]}
 - {dia: 2027-01-02, titulo: "Por que a caixa-preta do avião não é preta?", gancho: "Por que a caixa-preta do avião não é preta?", virada: "Na verdade, ela é laranja de propósito.",
    desejo: {motivo: segredo, para: "A vida toda eu achei que ela era preta."}, imagem: "caixa-preta em 3D, aberta por dentro, no fogo e no fundo do mar", formato: segredo, situacao: proposta,
    publico: {vis: 281410, id: 0Hff5ucfhd4}, fontes: ["https://www.cnnbrasil.com.br/curiosidades/caixas-pretas-por-que-as-dos-avioes-sao-laranjas/", "https://canaltech.com.br/avioes/o-que-e-a-caixa-preta-de-um-aviao-223000/"]}
-- {dia: 2027-01-02, titulo: "Brasil e França quase entraram em guerra por lagosta", gancho: "Brasil e França quase entraram em guerra por causa de lagosta.", virada: "Não é piada: havia navio de guerra dos dois lados.",
+- {dia: 2027-01-02, titulo: "Brasil e França quase entraram em guerra por lagosta", gancho: "Brasil e França quase entraram em guerra por lagosta.", virada: "Não é piada: havia navio de guerra dos dois lados.",
    desejo: {motivo: historia, para: "Isso parece mentira e ninguém me contou na escola."}, imagem: "mapa com os navios em 3D, jornal da época", formato: prova, situacao: proposta,
    publico: {vis: 3131842, id: 6geOephc5qA}, fontes: ["https://www.correiobraziliense.com.br/cbradar/guerra-da-lagosta-brasil-franca-1963/", "https://www.gazetadopovo.com.br/vida-e-cidadania/a-lagosta-e-nossa-24v9shy09i5lw3gg583pln8em/"]}
 - {dia: 2027-01-03, titulo: "E se a Terra parasse de girar agora?", gancho: "E se a Terra parasse de girar agora?", virada: "O chão para, mas você não.",
    desejo: {motivo: e_se, para: "O que ia acontecer comigo neste segundo?"}, imagem: "Terra em 3D freando, vento varrendo a cidade", formato: conta, situacao: proposta,
    publico: {vis: 10050829, id: M7ZtDYquViU}, fontes: ["https://super.abril.com.br/mundo-estranho/o-que-aconteceria-se-a-terra-parasse-de-girar/", "https://canaltech.com.br/espaco/o-que-aconteceria-se-a-terra-parasse-de-girar-165155/"]}
-- {dia: 2027-01-03, titulo: "Levaram R$ 164 milhões por um túnel. E o resto?", gancho: "R$ 164 milhões saíram do Banco Central por um túnel.", virada: "Mas o banco só recuperou R$ 24 milhões.", dinheiro: true,
+- {dia: 2027-01-03, titulo: "Levaram R$ 164 milhões por um túnel. E o resto?", gancho: "Como R$ 164 milhões sumiram do Banco Central?", virada: "Mas o banco só recuperou R$ 24 milhões.", dinheiro: true,
    desejo: {motivo: numero, para: "Onde foi parar todo o resto do dinheiro?"}, imagem: "túnel de 80 metros em 3D, em corte, e o prédio real", formato: conta, situacao: proposta,
    publico: {vis: 454957, id: gFiEOeP2WYU}, fontes: ["https://mais.opovo.com.br/reportagens-especiais/furto-banco-central-fortaleza-15-anos/2020/08/07/do-que-a-quadrilha-levou--banco-central-conseguiu-recuperar-r--24-9-milhoes.html", "https://diariodonordeste.verdesmares.com.br/seguranca/furto-ao-banco-central-em-fortaleza-o-crime-que-entrou-para-a-historia-completa-20-anos-relembre-1.3677472"]}
 - {dia: 2027-01-03, titulo: "O livro que ninguém no mundo consegue ler", gancho: "Este livro existe há 600 anos e ninguém consegue ler.", virada: "Mas um estudo de 2026 diz que as páginas estão fora de ordem.",
@@ -43,10 +43,10 @@ itens:
 - {dia: 2027-01-05, titulo: "A ilha do Brasil onde é proibido pisar", gancho: "É proibido pisar nesta ilha do Brasil.", virada: "Mas não é base militar: são milhares de cobras.",
    desejo: {motivo: perigo, para: "O que acontece com quem descer lá?"}, imagem: "vídeo ou foto livre da ilha, relevo em 3D", formato: prova, situacao: proposta,
    publico: {vis: 1941496, id: cVKcRgAa5lM}, fontes: ["https://www.correio24horas.com.br/em-alta/conheca-ilha-no-litoral-brasileiro-em-que-os-humanos-foram-expulsos-por-cobras-e-precisou-ser-fechada-para-turistas-0726", "https://pt.wikipedia.org/wiki/Ilha_da_Queimada_Grande"]}
-- {dia: 2027-01-05, titulo: "Ele jogou 8.000 bitcoins no lixo", gancho: "Ele jogou 8.000 bitcoins no lixo sem querer.", virada: "Mas ele sabe onde estão, e a Justiça não deixa cavar.", dinheiro: true,
+- {dia: 2027-01-05, titulo: "Ele jogou 8.000 bitcoins no lixo", gancho: "Ele jogou 8.000 bitcoins no lixo e nunca recuperou.", virada: "Mas ele sabe onde estão, e a Justiça não deixa cavar.", dinheiro: true,
    desejo: {motivo: numero, para: "Eu ia enlouquecer sabendo que está lá."}, imagem: "HD em 3D afundando nas camadas do lixão", formato: conta, situacao: proposta,
    publico: {vis: 31168, id: JL_krLWPwos}, fontes: ["https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill", "https://www.pcgamer.com/hardware/graphics-cards/man-who-chucked-usd750-million-of-bitcoin-into-a-dump-now-wants-to-buy-the-whole-dump"]}
-- {dia: 2027-01-05, titulo: "O sinal do espaço que nunca se repetiu", gancho: "O espaço mandou um sinal de 72 segundos e nunca mais.", virada: "Mas ninguém provou de onde ele veio.",
+- {dia: 2027-01-05, titulo: "O sinal do espaço que nunca se repetiu", gancho: "O espaço mandou um sinal e nunca mais repetiu.", virada: "Mas ninguém provou de onde ele veio.",
    desejo: {motivo: misterio, para: "Era alguém tentando falar com a gente?"}, imagem: "folha real com o Wow! escrito à mão, antena em 3D", formato: misterio, situacao: proposta,
    publico: {vis: 691179, id: cyfQLDs4C-Q}, fontes: ["https://www.nationalgeographic.com/science/article/wow-radio-signal-aliens-mystery", "https://www.space.com/space-exploration/search-for-life/that-mysterious-wow-signal-from-space-scientists-may-finally-know-where-it-came-from-and-its-probably-not-aliens"]}
 reservas:  # medidas em 30/12/2026, para trocar por item reprovado

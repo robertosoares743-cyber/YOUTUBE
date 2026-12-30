@@ -6,7 +6,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import anuncio, criacao, desejo, direcao, gates, intro, pacote, registro, relatorio, variacao
+from . import anuncio, criacao, desejo, direcao, gates, intro, padrao, pacote, registro, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
@@ -218,6 +218,7 @@ def shorts_avulsos(ctx):
         "direcao": direcao.conferir(r, telas=telas),
         "desejo": desejo.pecas(r),
         "intro": intro.texto(r) + intro.imagem(r) + intro.tempos(feitos, ctx.ler("07_voz")["shorts"]) + intro.parado([(x["arquivo"], intro.movimento(ctx.pasta / x["arquivo"])) for x in feitos]),
+        "padrao": [] if ctx.conta else padrao.roteiro(r) + padrao.pronto(r, feitos, ctx.ler("07_voz")["shorts"]),  # a base aprovada é deste canal
     }
     ctx.salvar("10_gates", resultado)
     if not any(resultado.values()):

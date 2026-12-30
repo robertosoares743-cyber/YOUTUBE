@@ -112,8 +112,10 @@ Regras de formato:
 - No meio há uma virada: um "só que" com dado novo. Perto dos 3 e dos 6 minutos entra uma revelação.
 - Quantidade sempre com o número: nunca "muitas pessoas" ou "milhões de reais" sem dizer quantos.
 - A última frase de cada Short retoma a palavra ou o número da primeira, para o vídeo emendar em outra volta.
-- Abertura do Short, a parte que decide tudo: metade de quem vê passa o dedo nos primeiros segundos. "gancho" é uma frase só, de até 8 palavras (3 segundos),
+- Abertura do Short, a parte que decide tudo: metade de quem vê passa o dedo nos primeiros segundos. "gancho" é uma frase só, de até 10 palavras (3 segundos),
   que abre uma pergunta, um segredo ou um número absurdo ("Por que a janela do avião tem um furo?"). A frase seguinte já contraria o esperado ("Não é defeito").
+  Teste da curiosidade: quem ouve só o gancho fica com uma pergunta que não sabe responder. Se já dá para responder, reescreva. Número grande sozinho não basta.
+  Base aprovada pelo dono do canal: abre no objeto do assunto em 3D com até 3 palavras na tela, prova com página real no meio, e a última cena volta ao objeto da abertura.
   Fonte, data, lugar e quem calculou só entram da terceira frase em diante. Nunca "você sabia", nunca "segundo a pesquisa" no começo.
 - "desejo": o motivo de alguém parar o dedo, um destes: §MOTIVOS§. Em "para", a frase que a pessoa pensaria.
   Utilidade pública (salário mínimo, feriado, prazo, lei, imposto) não é tema, a não ser virada em número absurdo.

@@ -238,6 +238,12 @@ Trava `desejo` (`src/desejo.py`): todo Short, e a `embalagem` do longo, leva `de
 número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele, e item `pronta` só é agendado depois que ele vê e aprova.
 Radar do dia que passe no filtro entra na frente da fila.
 
+## Padrão dos Shorts: base rígida (obrigatório, pedido do Matheus em 30/12/2026)
+
+Leia e siga o `PADRAO_SHORTS.md` antes de escrever qualquer Short: "Os 3 videos ficaram perfeitos, utilize como base rigida para seguir esse padrão, intro que da curiosidade
+ganha o usuario". Gancho de até 10 palavras que deixa uma pergunta na cabeça, objeto do assunto em 3D no primeiro quadro, virada na frase seguinte, página real que prova e final que
+volta ao começo. Trava `padrao` (`src/padrao.py`). A forma é fixa; assunto, objeto, planos e palavras são novos em cada peça.
+
 ## Intro e 3D (gate obrigatório)
 
 Leia e siga o `INTRO_3D.md`: frame 1 em movimento, primeira palavra até 0,5s
