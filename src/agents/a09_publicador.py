@@ -119,6 +119,8 @@ def privacidade(ctx, enviados):
         return {"privacyStatus": "private"}, None
     if enviados < pub["nao_listados_iniciais"]:
         return {"privacyStatus": "unlisted"}, None
+    if not pub.get("agendamento"):  # sem hora marcada, sobe privado e espera a ordem de postar
+        return {"privacyStatus": "private"}, None
     ocupadas = {v["publicado"] for v in ctx.db.enviados()}
     vaga = next(v for v in calendario(ctx.cfg, 20) if v not in ocupadas)
     return {"privacyStatus": "private", "publishAt": vaga}, vaga
@@ -130,7 +132,7 @@ def cadencia(ctx, ja_no_dia, dia, tipo="longos"):
     extra = pub.get("lote_extra") or {}
     teto = pub.get(f"{tipo}_por_dia", 3) + (extra.get(tipo, 0) if str(extra.get("dia")) == dia else 0)
     if tipo == "shorts" and ja_no_dia >= (entregues := pub.get("shorts_entregues", 9)):  # nem com lote autorizado (PEDIDOS_E_ERROS.md, E28 e E34)
-        raise ErroModulo(f"cadência: já há {ja_no_dia} Shorts no ar em {dia}, e do {entregues + 1}º em diante o YouTube não entregou nenhum. Agende para outro dia")
+        raise ErroModulo(f"cadência: já há {ja_no_dia} Shorts no ar em {dia}, e do {entregues + 1}º em diante o YouTube não entregou nenhum. Fica pendente de postagem")
     if ja_no_dia >= teto:
         nome = "vídeo(s) longo(s)" if tipo == "longos" else "Short(s) avulso(s)"
         raise ErroModulo(f"cadência: {ja_no_dia} {nome} já publicados em {dia} e o aprovado é {teto} por dia. "
@@ -368,6 +370,8 @@ def _playlist(yt, nome):
 def avulso(ctx, yt, entrada, no_dia, quando=None):
     """Publica Short sem vídeo longo (ordem do Matheus, 30/12/2026). Exige o mesmo selo das travas; `quando` (com fuso) agenda em vez de publicar.
     `no_dia` são os Shorts que o canal já tem no dia da postagem, contados no próprio YouTube."""
+    if quando and not ctx.cfg["publicacao"].get("agendamento"):
+        raise ErroModulo("agendamento desligado pelo Matheus em 30/12/2026: a peça fica pendente de postagem até ele mandar postar")
     exigir_selo(ctx, entrada)
     shorts, pendente, meta = ctx.ler("09_shorts") or [], [], entrada["metadados"]
     for n, s in enumerate(entrada["shorts"], 1):
@@ -387,6 +391,28 @@ def avulso(ctx, yt, entrada, no_dia, quando=None):
         ctx.salvar("09_shorts", shorts)
         feito["verificacao"] = verificar(yt, feito["id"])
     return {"shorts": shorts, "pendente": pendente}
+
+
+def publicar_pendente(ctx, yt, no_dia):
+    """Põe no ar, por ordem do Matheus, o Short que já está no canal como privado e sem hora ("pendente" no 09_shorts). O comentário sai na mesma hora.
+    A peça vale pelo selo que ganhou quando subiu; o vídeo no canal não muda."""
+    falhas = [m for l in (ctx.ler("10_gates") or {}).values() for m in l]
+    if falhas or not ctx.ler("10_selo"):
+        raise ErroModulo(f"publicação recusada: {falhas[0] if falhas else 'a peça não passou pelas travas'}")
+    shorts, falado, falta = ctx.ler("09_shorts") or [], ctx.ler("05_roteiro")["shorts"], []
+    dia = datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"])).date().isoformat()
+    for k, feito in enumerate(x for x in shorts if x.get("pendente")):
+        cadencia(ctx, no_dia + k, dia, "shorts")
+        st = yt.videos().list(part="status", id=feito["id"]).execute()["items"][0]["status"]
+        yt.videos().update(part="status", body={"id": feito["id"], "status": {
+            **{c: st[c] for c in ("license", "embeddable", "publicStatsViewable") if c in st}, "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]}}).execute()
+        feito.pop("pendente")
+        ctx.salvar("09_shorts", shorts)
+        if x := _comentario_do_canal(ctx, yt, feito["n"], falado[feito["n"] - 1], feito):
+            falta.append(x)
+        ctx.salvar("09_shorts", shorts)
+    return {"shorts": shorts, "pendente": falta}
 
 
 def executar(ctx, entrada):

@@ -316,8 +316,37 @@ def test_short_avulso_agendado_nao_sai_publico_antes_da_hora(ctx, monkeypatch):
     from datetime import datetime, timezone
     entrada, enviados = _avulso(ctx, monkeypatch)
     a09_publicador.selar(ctx, entrada)
+    ctx.cfg["publicacao"]["agendamento"] = False  # ordem do Matheus, 30/12/2026
+    with pytest.raises(ErroModulo, match="pendente de postagem"):
+        a09_publicador.avulso(ctx, None, entrada, 0, datetime(2026, 12, 31, 11, tzinfo=timezone.utc))
+    assert not enviados
+    ctx.cfg["publicacao"]["agendamento"] = True
     a09_publicador.avulso(ctx, None, entrada, 0, datetime(2026, 12, 31, 11, tzinfo=timezone.utc))
     assert enviados[0]["privacyStatus"] == "private" and enviados[0]["publishAt"].startswith("2026-12-31T11:00")
+
+
+def test_agendamento_esta_desligado_no_projeto():
+    import yaml
+    from pathlib import Path
+    assert yaml.safe_load((Path(__file__).resolve().parents[1] / "config.yaml").read_text(encoding="utf-8"))["publicacao"]["agendamento"] is False
+
+
+def test_pendente_so_vai_ao_ar_uma_vez_e_dentro_do_limite(ctx, monkeypatch):
+    entrada, _ = _avulso(ctx, monkeypatch)
+    mudou = []
+    yt = N(videos=lambda: N(list=lambda **k: N(execute=lambda: {"items": [{"status": {"privacyStatus": "private", "license": "youtube"}}]}),
+                            update=lambda **k: N(execute=lambda: mudou.append(k["body"]["status"]))))
+    ctx.salvar("05_roteiro", entrada["roteiro"])
+    ctx.salvar("09_shorts", [{"n": 1, "id": "abc", "pendente": True}])
+    with pytest.raises(ErroModulo, match="recusada"):
+        a09_publicador.publicar_pendente(ctx, yt, 0)
+    a09_publicador.selar(ctx, entrada)
+    with pytest.raises(ErroModulo, match="cadência"):
+        a09_publicador.publicar_pendente(ctx, yt, 9)
+    assert not mudou
+    a09_publicador.publicar_pendente(ctx, yt, 0)
+    a09_publicador.publicar_pendente(ctx, yt, 0)
+    assert len(mudou) == 1 and mudou[0]["privacyStatus"] == "public" and mudou[0]["containsSyntheticMedia"] and "publishAt" not in mudou[0]
 
 
 def test_descricao_do_short_avulso_nao_promete_video_completo(ctx):

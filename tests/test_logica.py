@@ -228,6 +228,9 @@ def test_cena_entra_na_palavra_falada():
 
 def test_tres_primeiros_nao_listados(ctx):
     assert a09_publicador.privacidade(ctx, 2)[0] == {"privacyStatus": "unlisted"}
+    ctx.cfg["publicacao"]["agendamento"] = False
+    assert a09_publicador.privacidade(ctx, 3) == ({"privacyStatus": "private"}, None)  # sem agendamento, espera a ordem de postar
+    ctx.cfg["publicacao"]["agendamento"] = True
     st, vaga = a09_publicador.privacidade(ctx, 3)
     assert st == {"privacyStatus": "private", "publishAt": vaga}
 

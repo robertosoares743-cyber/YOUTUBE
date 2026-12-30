@@ -56,6 +56,10 @@ Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos 
 **Vídeo longo só com ordem do Matheus (30/12/2026):** "video longo aguarde minha ordem para criar". Até lá saem Shorts sozinhos, com o mesmo selo das travas
 (`pipeline.shorts_avulsos`, `a09_publicador.avulso`): 3 por dia, e nunca mais de 9 no ar no mesmo dia, nem com lote autorizado (`publicacao.shorts_entregues`; do 10º em diante o canal teve zero visualização).
 
+**Sem agendamento (pedido do Matheus, 30/12/2026):** "O que ainda não foram postados deixe como pendente postagem, não agendamento, isso vira regra, por enquanto não vamos trabalhar
+com agendamento". Nenhum vídeo recebe hora marcada (`publicacao.agendamento: false`; o publicador recusa). O que está pronto fica `pendente postagem` até ele mandar postar, e aí sai na hora.
+O que já estava no canal fica privado e sai por `a09_publicador.publicar_pendente`. Não ofereça horário nem data: pergunte só se pode postar. Volta só com ordem nova dele.
+
 **Ordem das pautas (30/12/2026):** "Respeite a ordem de novidades que o muse passa todo dia". Radar mais novo do `MESTRE.md` primeiro, na numeração dele.
 
 ## Realidade visual: mostrar o real (obrigatório)
@@ -129,7 +133,7 @@ continuam só em tema que viaja.
 
 "Fixe o comentário em todo shorts que postar, postou, cria comentario". Todo Short leva no `05_roteiro.json` o campo `comentario`: uma pergunta sobre o assunto,
 até 200 letras, sem link, sem pedido e sem número que o vídeo não disse (trava `comentario`). No Short da planilha vale o comentário do `produto`.
-Quem agenda deixa o plantão ligado: `python main.py comentar --ate HORAS`; a rotina das 20h pega o que escapar. A API não fixa: fixar é na tela do YouTube,
+Sem agendamento, o comentário sai junto com a postagem; a rotina das 20h pega o que escapar (`python main.py comentar --ate HORAS` só se o agendamento voltar). A API não fixa: fixar é na tela do YouTube,
 pelo Chrome do Matheus ("Faça pelo chrome, esta logado", 30/12/2026, só para fixar comentário), depois de conferir que a conta aberta é a do Império em Jogo.
 Enquanto não fixar, fica como pendência.
 
@@ -235,7 +239,7 @@ Leia e siga o `ESTUDO_TOP50.md`: padrões dos 50 vídeos estourados; título sem
 mistério, segredo, número absurdo, perigo, dilema ou "e se" não é pauta.
 
 Trava `desejo` (`src/desejo.py`): todo Short, e a `embalagem` do longo, leva `desejo: {motivo, para}`. No máximo 1 dos 3 Shorts do dia é de dinheiro, sempre com
-número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele, e item `pronta` só é agendado depois que ele vê e aprova.
+número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele, e item `pendente postagem` está pronto e só vai ao ar quando ele manda. O `dia` da fila é a ordem de produção, não hora de postar.
 Radar do dia que passe no filtro entra na frente da fila.
 
 ## Padrão dos Shorts: base rígida (obrigatório, pedido do Matheus em 30/12/2026)
