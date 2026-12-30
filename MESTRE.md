@@ -1377,6 +1377,21 @@ perigo/porta selada 5, "e se" 3).
 estudo, priorizando corpo/objeto comum em 3D e mistério documentado, com
 fonte na tela e sem material de terceiro; provar aqui a fila nova.
 
+
+### 2026-12-30 — Auditoria de intro e 3D registrada
+
+- **Origem:** pedido do Matheus em 30/12/2026 — a intro é onde prende.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `INTRO_3D.md` na raiz, referenciado no `CLAUDE.md`: checklists
+mensuráveis de intro curto/longo e de 3D, erros fatais proibidos, metas de
+retenção (70% aos 3s; 65% aos 0:30).
+
+**Ordem para o Claude Code:** aplicar os checklists como gate de publicação,
+registrar retenção 3s/0:30 por peça e provar aqui com vídeo de prova da nova
+abertura antes de escalar lote.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

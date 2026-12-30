@@ -232,3 +232,8 @@ teste do dedo de dois segundos; tema pequeno e pergunta boba proibidos.
 
 Leia e siga o `ESTUDO_TOP50.md`: padrões dos 50 vídeos estourados; título sem
 mistério, segredo, número absurdo, perigo, dilema ou "e se" não é pauta.
+
+## Intro e 3D (gate obrigatório)
+
+Leia e siga o `INTRO_3D.md`: frame 1 em movimento, primeira palavra até 0,5s
+no curto, promessa até 15s no longo; peça que falha no checklist não publica.
