@@ -222,3 +222,8 @@ IA mais estourados, cada uma com a correção, provadas item a item.
 - **Título, capa e foto da capa** publicados são os da `embalagem`, e a foto é do próprio assunto (`gates.capa_do_assunto`). A demanda citada é lida no YouTube.
 - **Publicar só pela pipeline.** `a09_publicador.executar` recusa peça sem o selo das travas ou mudada depois dele. Nunca envie vídeo por outro caminho.
 - Antes de publicar outro longo: `python main.py analisar` e `python main.py registro` (o registro mede também os Shorts e vale 48 horas).
+
+## Correção de pauta (obrigatório)
+
+Leia e siga o `PAUTA_DESEJO.md`: mistério, curiosidade e novidade de verdade;
+teste do dedo de dois segundos; tema pequeno e pergunta boba proibidos.
