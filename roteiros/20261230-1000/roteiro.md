@@ -1,7 +1,7 @@
 # Recebeu Pix no sábado? Parte do dinheiro pode esperar
 
 - **Vídeo:** 20261230-1000 (Short avulso, tela dividida com o produto, 30 s)
-- **Situação:** pronto e não publicado; espera o sim do Matheus. O publicador só aceita peça com longo e 3 Shorts.
+- **Situação:** publicado em 30/12/2026, por ordem do Matheus: https://youtu.be/BjDQaTDUMRQ
 - **Assunto:** Resolução BCB nº 639, de 18/12/2026
 - **Voz:** Piper pt_BR-faber-medium (CC0)
 - **Foto:** Edifício Sede do Banco Central do Brasil em Brasília, Banco Central do Brasil (CC BY 2.0), https://commons.wikimedia.org/?curid=170249769

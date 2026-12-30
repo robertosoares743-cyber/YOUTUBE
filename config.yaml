@@ -33,7 +33,10 @@ publicacao:
   exigir_leitura: true         # nenhum lote novo sem a métrica dos vídeos anteriores no banco (MELHORIA_SISTEMA.md, item 1)
   auto_publish: true          # publica sem aprovação manual
   longos_por_dia: 1           # cadência aprovada: 1 longo e 3 Shorts por dia (BANCO_30_DIAS.md)
-  lote_extra: {}              # ordem nova do dono para passar da cadência num dia: {dia: "AAAA-MM-DD", longos: 2, ordem: "as palavras dele"}
+  shorts_por_dia: 3           # Short avulso, sem vídeo longo (ordem do Matheus, 30/12/2026)
+  shorts_entregues: 9         # medido em 30/12/2026: do 10º ou 11º Short do mesmo dia em diante, o YouTube deu 0 visualização; o resto vai agendado
+  # ordem nova do dono para passar da cadência num dia: {dia: "AAAA-MM-DD", longos: 2, shorts: 8, ordem: "as palavras dele"}
+  lote_extra: {dia: "2026-12-30", shorts: 8, ordem: "Poste os shorts, video longo aguarde minha ordem para criar, crie 10 shorts e poste"}
   nao_listados_iniciais: 3    # os 3 primeiros saem como "não listado"
   dias_semana: [0, 1, 2, 3, 4, 5, 6]   # todo dia; 0 = segunda
   horas_shorts: ["08:00", "12:00", "16:00"]   # no dia seguinte ao vídeo de que saíram

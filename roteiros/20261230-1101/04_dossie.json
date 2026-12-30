@@ -1,0 +1,95 @@
+{
+ "empresa": "Pix e imposto",
+ "resumo": "O imposto da reforma incide sobre a venda, em qualquer forma de pagamento; recusar Pix não livra a loja.",
+ "fatos": [
+  {
+   "id": "loja",
+   "texto": "Trocar o Pix por dinheiro não livra a loja do imposto.",
+   "trecho": "Trocar o Pix pelo dinheiro em espécie não livra a loja da obrigação",
+   "fonte": "Blog Varejo",
+   "url": "https://controlevarejo.com.br/blog/comerciantes-recusar-pix-2027-split-payment-receita",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "aviso",
+   "texto": "Avisos de lojistas que prometem aceitar só dinheiro viralizaram nas redes.",
+   "trecho": "Avisos de lojistas que prometem aceitar só dinheiro a partir de janeiro viralizaram nas redes",
+   "fonte": "Blog Varejo",
+   "url": "https://controlevarejo.com.br/blog/comerciantes-recusar-pix-2027-split-payment-receita",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "falsa",
+   "texto": "Segundo a Receita Federal, é falso que o Pix vai ser taxado em 2027.",
+   "trecho": "a informação de que o Pix vai ser taxado em 2027 é falsa",
+   "fonte": "Mobills, 18/12/2026",
+   "url": "https://www.mobills.com.br/noticias/receita-explica-se-o-pix-vai-ser-taxado-em-2027/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2027.0
+   ]
+  },
+  {
+   "id": "venda",
+   "texto": "O imposto é sobre a venda, em qualquer forma de pagamento.",
+   "trecho": "A venda pode estar sujeita à tributação, independentemente da forma de pagamento",
+   "fonte": "meutudo, 21/12/2026",
+   "url": "https://meutudo.com.br/blog/noticias/2026/12/21/governo-afirma-que-pix-nao-sera-taxado-em-2027-entenda-o-split-payment-e-as-novas-regras/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "caminho",
+   "texto": "A parte do imposto será separada no momento do pagamento e enviada direto ao governo.",
+   "trecho": "é separada automaticamente no momento do pagamento e enviada direto ao Governo",
+   "fonte": "Mobills, 18/12/2026",
+   "url": "https://www.mobills.com.br/noticias/receita-explica-se-o-pix-vai-ser-taxado-em-2027/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "quando",
+   "texto": "A primeira fase é no segundo semestre de 2027, opcional e entre empresas; em 2028 a Receita prevê que seja obrigatória entre empresas.",
+   "trecho": "Segundo semestre de 2027: primeira fase, opcional e restrita a vendas entre empresas",
+   "fonte": "Mobills, 18/12/2026",
+   "url": "https://www.mobills.com.br/noticias/receita-explica-se-o-pix-vai-ser-taxado-em-2027/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2027.0,
+    2028.0
+   ]
+  },
+  {
+   "id": "jantar",
+   "texto": "Pix para dividir o jantar ou ajudar um familiar não paga imposto.",
+   "trecho": "não vai haver nenhuma cobrança de imposto nessa operação",
+   "fonte": "TNH1",
+   "url": "https://www.tnh1.com.br/noticia/nid/receita-federal-nega-taxacao-do-pix-com-a-reforma-tributaria/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

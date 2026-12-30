@@ -11,9 +11,9 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 
 ---
 
-## Índice de situação (atualizado pelo Claude Code em 29/12/2026)
+## Índice de situação (atualizado pelo Claude Code em 30/12/2026)
 
-24 entradas: 10 feitas, 2 feitas em parte, 6 em `executar` (destravadas em 29/12/2026 pela proporção aprovada), 5 bloqueadas e 1 pendente. As feitas ficam no arquivo, no lugar onde estão: a ponte não apaga histórico.
+As 24 primeiras entradas: 10 feitas, 2 feitas em parte, 6 em `executar` (destravadas em 29/12/2026 pela proporção aprovada), 5 bloqueadas e 1 pendente. As feitas ficam no arquivo, no lugar onde estão: a ponte não apaga histórico.
 
 **O que só o Matheus destrava (em ordem de peso):**
 1. ~~Proporção GTA VI sem receita × tema que paga.~~ **Decidido em 29/12/2026: "Aprovo 20% de GTA"** (1 vídeo em 5; `estrategia.sem_receita`). Fila, radares, banco e peças de prova destravados.
@@ -38,7 +38,7 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 | 26/12 | Falha de contexto nos vídeos: roteiro auditável e contexto inteiro no a05 | bloqueado (falta a chave do roteirista) |
 | 27/12 | Fila prioritária: 10 conteúdos só de GTA VI na frente da lista | executar (1 em cada 5 vídeos); proporção aprovada em 29/12/2026 |
 | 27/12 | Radar Instagram: descoberta do Claude, IA do Piauí, empresas do interior e cidades de IA | executar; proporção aprovada em 29/12/2026 |
-| 28/12 | Radar Instagram: "Jarvis" no computador, IA contra indie, império do gelo e sucessão | executar; proporção aprovada em 29/12/2026 |
+| 28/12 | Radar Instagram: "Jarvis" no computador, IA contra indie, império do gelo e sucessão | executar; proporção aprovada em 29/12/2026; Shorts 1, 2 e 3 feitos em 30/12/2026 |
 | 28/12 | Thumbnail/foto do vídeo: assunto real, nunca foto genérica | feito (28/12/2026) |
 | 28/12 | Vozes de IA gratuitas: Kokoro em produção, edge-tts só rascunho | feito (28/12/2026; a escolha do Kokoro foi substituída pela decisão da voz Piper faber) |
 | 28/12 | Voz padrão: Piper pt_BR-faber-medium | feito (28/12/2026) |
@@ -47,7 +47,8 @@ Este arquivo é mantido pelo **Mestre** (agente pessoal do Matheus) via GitHub. 
 | 28/12 | Correções da auditoria completa (verificar item a item) | feito (28/12/2026): 10 itens provados e 5 com bloqueio nomeado |
 | 29/12 | Sem regra de nicho: leque amplo de temas | feito (29/12/2026); fila proposta espera a escolha do Matheus |
 | 29/12 | Recriar descrições, bio e logo sem nicho fechado | feito no Império em Jogo (29/12/2026); Pixel Aceso é da outra sessão |
-| 29/12 | Radar Instagram (leque amplo): último craque, salário, Golf e lenda | pendente; pautas incluídas na fila proposta |
+| 29/12 | Radar Instagram (leque amplo): último craque, salário, Golf e lenda | 4 Shorts feitos em 30/12/2026; longos esperam ordem do Matheus |
+| 30/12 | Radar Instagram (leque amplo): Pix de R$ 7 mil, Réveillon e IA brasileira | 4 Shorts feitos em 30/12/2026; longos esperam ordem do Matheus |
 
 ---
 
@@ -709,6 +710,7 @@ produto continua fora pelo gate de direitos.
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 28/12/2026. Busca social do Instagram por reels de vídeo desde 26/12/2026, em português e temas do canal (tecnologia, IA/Claude/ChatGPT, jogos e negócios), ordenada por engajamento; conferência web pontual só para separar sinal verificável de afirmação de reel. Comparado com as entradas anteriores deste arquivo: nenhum padrão, pauta ou título abaixo duplica os radares de 26 e 27/12/2026 nem a fila prioritária de GTA VI.
 - **Prioridade:** média-alta (pautas fortes e atuais, mas não furam a fila máxima dos 10 conteúdos de GTA VI nem o vídeo de prova)
 - **Status:** executar
+- **Atualização de 30/12/2026 (Claude Code):** feitos os Shorts 1, 2 e 3 (Skydive do ChatGPT, gelo no Rio em 1834 e jogos na Steam), em `roteiros/20261230-1108` a `-1110`. **Falta:** os Shorts 4, 5 e 6 e os longos; longo só com ordem do Matheus.
 - **Revisão de 28/12/2026 (Claude Code, auditoria, item 4):** nenhum título deste radar foi produzido: a fila estava tomada por GTA VI. São temas que podem ter anúncio. **Falta o Matheus dizer:** a proporção GTA sem receita × tema que paga (auditoria, item 13) e quais títulos daqui entram primeiro. Com o sim, o a03 dá a nota e o a04 confere os fatos antes do roteiro. Status anterior: `pendente`.
 - **Revisão de 29/12/2026 (Claude Code):** proporção aprovada pelo Matheus em 29/12/2026 ("Aprovo 20% de GTA"): no máximo 1 vídeo de tema sem anúncio em cada 5, gravado em `estrategia.sem_receita` do `config.yaml` e cobrado pelo a03 (`cota_cheia`), com teste. Os títulos deste radar são de tema que paga: entram pela nota do a03, depois da conferência de fatos do a04; o Matheus pode trocar a ordem. Nenhum foi produzido ainda. Status anterior: `bloqueado`.
 
@@ -1057,7 +1059,7 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 29/12/2026, já sob o leque amplo (`TEMAS_AMPLOS.md`, decisão de 29/12/2026). Busca social do Instagram por reels de vídeo em português desde 26/12/2026, ordenada por engajamento, em três frentes (figuras públicas/futebol/famosos; Brasil/dinheiro/streamer/IA/ciência; entretenimento/jogos), com conferência web pontual para separar fato de afirmação de reel. Comparado com as entradas anteriores: nenhum padrão, pauta ou título abaixo duplica os radares de 26, 27 e 28/12/2026 (IA/Jarvis/indie/gelo/sucessão) nem a fila de GTA VI.
 - **Prioridade:** alta (primeiro radar sem trava de nicho; pautas de público grande, quentes e de tema que paga, dentro da proporção de 20% de GTA aprovada em 29/12/2026)
-- **Status:** pendente
+- **Status:** executar (Shorts feitos; longos esperam ordem do Matheus). **30/12/2026:** os 4 Shorts deste radar foram feitos na ordem dele, em `roteiros/20261230-1104` a `-1107`, com o link e o horário em cada `roteiro.md`. A comparação do salário usa a cesta básica do Dieese, não um orçamento inventado. **Falta:** os 4 longos, só com ordem do Matheus.
 
 **Lei aplicada:** `MONETIZACAO.md` prevalece sobre o leque. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel, transmissão esportiva, show ou música de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas na tela, pelo menos 60% de imagem real do assunto desde a primeira cena (dentro dos direitos de cada material), IA realista declarada, sem persona especialista em tema sensível e gate GTA/Rockstar quando aplicável. Pessoa só sobre fato público verificável: sem acusação sem documento, sem vida privada, sem humilhação. Na dúvida entre viralizar e monetizar, monetizar ganha.
 
@@ -1289,7 +1291,9 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 30/12/2026, sob o leque amplo (`TEMAS_AMPLOS.md`, decisão de 29/12/2026). Busca social do Instagram por reels de vídeo em português desde 26/12/2026, ordenada por engajamento, em frentes diversas (figuras públicas/futebol/famosos; IA/negócios/Brasil; entretenimento/streamer/jogos; dinheiro/Pix), com conferência web pontual para separar fato de afirmação de reel. Comparado com as entradas anteriores: não duplica o radar de 29/12/2026 (último craque, salário, Golf, lenda), nem os de 26–28/12/2026; o item de IA abaixo atualiza o Soberano 2 do radar de 27/12/2026 com um caso diferente, sem repetir aquele título.
 - **Prioridade:** alta (pauta de dinheiro com data marcada em janeiro/março de 2027, fenômeno de Réveillon acontecendo agora e fact-check de IA com documento público; tudo tema que paga, dentro da proporção de GTA aprovada)
-- **Status:** pendente (em parte). **30/12/2026:** o Short 1 está pronto em `roteiros/20261230-1000/`, com a planilha embaixo, e espera o Matheus assistir. Não foi publicado.
+- **Status:** executar (Shorts feitos; longos esperam ordem do Matheus). **30/12/2026:** o Short 1 está pronto em `roteiros/20261230-1000/`, com a planilha embaixo, e espera o Matheus assistir. Não foi publicado.
+  **Atualização de 30/12/2026:** o Matheus mandou postar. Os 4 Shorts deste radar estão no ar ou agendados: https://youtu.be/BjDQaTDUMRQ, https://youtu.be/fr1-kMnANCg, https://youtu.be/8HAfE6EvMCY e https://youtu.be/HS9q7fC1rD8 (`roteiros/20261230-1000` a `-1103`).
+  O publicador agora aceita Short sem longo, com o mesmo selo. Correção ao radar: o Supremo adiou a cobrança dos impostos novos, então nenhum Short diz que ela começa em janeiro. **Falta:** os 3 longos, por ordem dele ("video longo aguarde minha ordem para criar").
   Conferido no texto da Resolução BCB nº 639: vale para todo dinheiro recebido à noite, no fim de semana e no feriado, não só Pix; o saldo anterior fica de fora; empresa tem teto de R$ 30 mil.
   Falta: o longo dos boatos do Pix (sem o produto), os outros Shorts e as pautas do Réveillon e da IA brasileira. O publicador só aceita peça com longo e 3 Shorts.
 

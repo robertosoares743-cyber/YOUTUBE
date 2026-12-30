@@ -53,6 +53,11 @@ Antes de criar formatos/templates, leia o `AUDITORIA_VIDEOS.md`: auditoria de v�
 
 Cadência padrão deste projeto: **1 vídeo longo/dia + 3 Shorts/dia (30 longos + 90 Shorts)**. O publicador segura o que passar disso (`publicacao.longos_por_dia`); lote maior só com ordem nova do Matheus anotada em `publicacao.lote_extra`, com o dia e as palavras dele. O banco de pautas dos próximos 30 dias está em `BANCO_30_DIAS.md`, com regras de fura-fila por tema quente e de tema compartilhado com o outro projeto (mesmo assunto, peça diferente, nunca o mesmo material). Siga o banco, marque itens feitos e registre métricas conforme o arquivo.
 
+**Vídeo longo só com ordem do Matheus (30/12/2026):** "video longo aguarde minha ordem para criar". Até lá saem Shorts sozinhos, com o mesmo selo das travas
+(`pipeline.shorts_avulsos`, `a09_publicador.avulso`): 3 por dia, e nunca mais de 9 no ar no mesmo dia, nem com lote autorizado (`publicacao.shorts_entregues`; do 10º em diante o canal teve zero visualização).
+
+**Ordem das pautas (30/12/2026):** "Respeite a ordem de novidades que o muse passa todo dia". Radar mais novo do `MESTRE.md` primeiro, na numeração dele.
+
 ## Realidade visual: mostrar o real (obrigatório)
 
 Leia e siga o `REALIDADE_VISUAL.md` antes de produzir: evidência real primeiro

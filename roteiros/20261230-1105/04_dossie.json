@@ -1,0 +1,134 @@
+{
+ "empresa": "Salário mínimo 2027",
+ "resumo": "A alta da cesta em São Paulo num mês já equivale a mais da metade do aumento do mínimo.",
+ "fatos": [
+  {
+   "id": "sobe",
+   "texto": "O salário mínimo sobe R$ 122 em janeiro de 2027, de R$ 1.621 para R$ 1.743.",
+   "trecho": "Reajuste é de R$ 122 em relação ao piso atual, de R$ 1.621",
+   "fonte": "Viva, 24/12/2026",
+   "url": "https://viva.com.br/dinheiro/lula-fixa-salario-minimo-em-r-1743-para-2027-com-reajuste-de-753.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    122.0,
+    2027.0,
+    1621.0,
+    1743.0
+   ]
+  },
+  {
+   "id": "cesta",
+   "texto": "Em novembro de 2026, a cesta de São Paulo foi a mais cara do país: R$ 1.018,49.",
+   "trecho": "A de São Paulo lidera, com R$ 1.018,49",
+   "fonte": "A Crítica, 09/12/2026",
+   "url": "https://acritica.net/economia/cesta-basica-campo-grande-novembro-2026-928-reais-tomate-dieese/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0,
+    1018.49
+   ]
+  },
+  {
+   "id": "cestab",
+   "texto": "A cesta básica de São Paulo custou R$ 1.018 em novembro.",
+   "trecho": "A de São Paulo lidera, com R$ 1.018,49",
+   "fonte": "A Crítica, 09/12/2026",
+   "url": "https://acritica.net/economia/cesta-basica-campo-grande-novembro-2026-928-reais-tomate-dieese/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1018.0
+   ]
+  },
+  {
+   "id": "doze",
+   "texto": "A cesta inteira, 100%, custa R$ 1.018,49; R$ 122 são 12% dela; em 30 dias, isso dá 3,6 dias, menos de 4 dias.",
+   "trecho": "A de São Paulo lidera, com R$ 1.018,49",
+   "fonte": "A Crítica, 09/12/2026",
+   "url": "https://acritica.net/economia/cesta-basica-campo-grande-novembro-2026-928-reais-tomate-dieese/",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    100.0,
+    1018.49,
+    122.0,
+    12.0,
+    30.0,
+    3.6,
+    4.0
+   ]
+  },
+  {
+   "id": "outubro",
+   "texto": "Em outubro de 2026, a cesta de São Paulo custava R$ 951,37.",
+   "trecho": "O custo foi de R$ 951,37, o mais alto entre as capitais",
+   "fonte": "Dieese",
+   "url": "https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica/31.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0,
+    951.37
+   ]
+  },
+  {
+   "id": "outubrob",
+   "texto": "A mesma cesta custava R$ 951 um mês antes.",
+   "trecho": "O custo foi de R$ 951,37, o mais alto entre as capitais",
+   "fonte": "Dieese",
+   "url": "https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica/31.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    951.0
+   ]
+  },
+  {
+   "id": "alta",
+   "texto": "R$ 1.018,49 menos R$ 951,37 são R$ 67 a mais em um mês, 30 dias, mais da metade dos R$ 122.",
+   "trecho": "O custo foi de R$ 951,37, o mais alto entre as capitais",
+   "fonte": "Dieese",
+   "url": "https://www.dieese.org.br/analisecestabasica/2026/202610cestabasica/31.html",
+   "tipo": "calculo",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1018.49,
+    951.37,
+    67.0,
+    30.0,
+    122.0
+   ]
+  },
+  {
+   "id": "fortaleza",
+   "texto": "Em Fortaleza, a cesta chegou a R$ 879,88 em novembro, ou R$ 879 sem os centavos.",
+   "trecho": "Cesta básica em Fortaleza chega a R$ 879,88 após alta de 6,95% em novembro",
+   "fonte": "O Povo, 10/12/2026",
+   "url": "https://mais.opovo.com.br/jornal/economia/2026/12/10/cesta-basica-em-fortaleza-chega-a-rs-87988-apos-alta-de-695-em-novembro.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    879.88,
+    879.0
+   ]
+  }
+ ]
+}

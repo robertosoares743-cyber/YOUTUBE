@@ -1,0 +1,79 @@
+{
+ "empresa": "Craque do Brasil",
+ "resumo": "O craque muda conforme o critério: gols na Seleção, gols no ano ou Bola de Ouro.",
+ "fatos": [
+  {
+   "id": "lula",
+   "texto": "Em live em 26/12/2026, Lula disse que o último craque nascido no Brasil foi o Neymar.",
+   "trecho": "o último craque nascido no Brasil foi o Neymar",
+   "fonte": "Folha de Pernambuco, 26/12/2026",
+   "url": "https://www.folhape.com.br/esportes/lula-diz-que-neymar-e-unico-craque-do-brasil-e-detona-nivel-atual-da/531697/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    26.0,
+    12.0,
+    2026.0
+   ]
+  },
+  {
+   "id": "historia",
+   "texto": "Neymar é o maior artilheiro da Seleção em jogos oficiais.",
+   "trecho": "Maior artilheiro da história do Brasil em jogos oficiais",
+   "fonte": "todateen, 19/05/2026",
+   "url": "https://www.todateen.com.br/noticias/maior-artilheiro-do-brasil-veja-quem-marcou-mais-gols-pela-selecao.phtml",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "ano",
+   "texto": "Vini Jr. fez 11 gols pela Seleção em 2026, maior marca desde os 15 de Neymar em 2014.",
+   "trecho": "maior marca na Amarelinha desde os 15 tentos de Neymar em 2014",
+   "fonte": "CBF, 21/12/2026",
+   "url": "https://www.cbf.com.br/selecao-brasileira/noticias/selecao-masculina/a/vinicius-jr-e-o-maior-artilheiro-da-selecao-em-um-ano-desde-neymar-em-2014",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    11.0,
+    2026.0,
+    15.0,
+    2014.0
+   ]
+  },
+  {
+   "id": "kaka",
+   "texto": "Kaká, em 2007, foi o último brasileiro a vencer a Bola de Ouro.",
+   "trecho": "penúltimo brasileiro a vencer a Bola de Ouro – último foi o Kaká em 2007",
+   "fonte": "Jovem Pan, 22/09/2025",
+   "url": "https://jovempan.com.br/?p=13433",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2007.0
+   ]
+  },
+  {
+   "id": "kane",
+   "texto": "A Bola de Ouro de 2026 foi para o inglês Harry Kane.",
+   "trecho": "Harry Kane conquista a Bola de Ouro de 2026",
+   "fonte": "Folha de Pernambuco, outubro de 2026",
+   "url": "https://www.folhape.com.br/esportes/harry-kane-conquista-a-bola-de-ouro-de-2026/520745/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0
+   ]
+  }
+ ]
+}

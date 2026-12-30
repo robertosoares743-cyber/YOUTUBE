@@ -1,0 +1,149 @@
+{
+ "tese": "O craque muda conforme o critério: gols na Seleção, gols no ano ou Bola de Ouro.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "neymar",
+  "vini jr",
+  "kaká",
+  "seleção"
+ ],
+ "shorts": [
+  {
+   "titulo": "Quem é o último craque do Brasil? Muda com a régua",
+   "gancho": "O Lula disse que o último craque nascido no Brasil foi o Neymar.",
+   "narracao": "Será? Pela régua da história, dá Neymar: é o maior artilheiro da Seleção em jogos oficiais. Pela régua deste ano, dá Vini Júnior: 11 gols, a maior marca desde 2014. Só que, naquele ano, o próprio Neymar fez 15. E pela Bola de Ouro, nenhum dos dois: o último brasileiro a ganhar foi o Kaká, em 2007. Três réguas, três craques. Qual é a sua? Conte nos comentários.",
+   "fatos": [
+    "lula",
+    "historia",
+    "ano",
+    "kaka",
+    "kane"
+   ],
+   "texto_capa": "O último",
+   "destaque_capa": "craque?",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "lula",
+     "unidade": "Folha de Pernambuco, 26/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lula"
+     ],
+     "broll": "",
+     "trecho": "O Lula disse que o último",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "historia",
+     "unidade": "todateen, 19/05/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "historia"
+     ],
+     "broll": "",
+     "trecho": "Pela régua da história, dá Neymar:",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ano",
+     "unidade": "CBF, 21/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ano"
+     ],
+     "broll": "",
+     "trecho": "Pela régua deste ano, dá Vini",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "corrida",
+     "titulo": "Gols pela Seleção no ano",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [
+      "Neymar 2014",
+      "Vini Jr. 2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        15,
+        11
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "ano"
+     ],
+     "broll": "",
+     "trecho": "Só que, naquele ano, o próprio",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "bola",
+     "unidade": "Jovem Pan, 22/09/2025",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "E pela Bola de Ouro, nenhum",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Três réguas, três craques",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "trophy"
+     ],
+     "rotulos": [
+      "História: Neymar",
+      "Neste ano: Vini Jr.",
+      "Bola de Ouro: Kaká"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "kaka"
+     ],
+     "broll": "",
+     "trecho": "Três réguas, três craques. Qual é",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

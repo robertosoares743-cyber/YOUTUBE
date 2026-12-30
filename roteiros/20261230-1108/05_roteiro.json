@@ -1,0 +1,140 @@
+{
+ "tese": "O Skydive funciona no Brasil para planos caros; o Plus só testa por tempo limitado.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "chatgpt",
+  "skydive",
+  "openai"
+ ],
+ "shorts": [
+  {
+   "titulo": "O ChatGPT já mexe no seu PC, mas não para todo mundo",
+   "gancho": "O ChatGPT agora mexe no seu computador, mas não é para todo mundo.",
+   "narracao": "O nome é Skydive, e você controla o computador usando só a voz. No Brasil, já funciona para quem paga o plano Pro ou o Business Premium. Quem tem o Plus só testa: uma hora por semana, até 2 de janeiro. O plano grátis não está na lista. E ele às vezes erra. Antes de testar, feche o banco e o e-mail. Conselho nosso.",
+   "fatos": [
+    "pc",
+    "voz",
+    "pro",
+    "plus",
+    "erra"
+   ],
+   "texto_capa": "Ele usa",
+   "destaque_capa": "seu PC",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "pc",
+     "unidade": "Correio Braziliense",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pc"
+     ],
+     "broll": "",
+     "trecho": "O ChatGPT agora mexe no seu",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "voz",
+     "unidade": "Fast Company Brasil",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "voz"
+     ],
+     "broll": "",
+     "trecho": "O nome é Skydive, e você",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "pro",
+     "unidade": "Canaltech, 15/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pro"
+     ],
+     "broll": "",
+     "trecho": "No Brasil, já funciona para quem",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "plus",
+     "unidade": "Notícias ao Minuto, 21/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "plus"
+     ],
+     "broll": "",
+     "trecho": "Quem tem o Plus só testa:",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Plano grátis fora",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "locked"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pro"
+     ],
+     "broll": "",
+     "trecho": "O plano grátis não está na",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Antes de testar",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "shield"
+     ],
+     "rotulos": [
+      "Feche o banco",
+      "Feche o e-mail"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "erra"
+     ],
+     "broll": "",
+     "trecho": "E ele às vezes erra. Antes",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

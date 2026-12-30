@@ -1,0 +1,157 @@
+{
+ "tese": "Lançar jogo ficou fácil; ser descoberto é o problema.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "steam",
+  "jogos",
+  "indústria de jogos"
+ ],
+ "shorts": [
+  {
+   "titulo": "Saíram 34 mil jogos na Steam. Quase ninguém viu",
+   "gancho": "Mais de 34 mil jogos saíram na Steam este ano.",
+   "narracao": "Quantos você jogou? No ano passado inteiro, foram uns 21 mil. Só que os lançamentos ficaram com 10% do tempo de jogo. Quase metade das horas foi para jogo com oito anos ou mais. Numa semana de agosto, saíram 720 jogos, e 530 não chegaram a dez avaliações. Colocar um jogo lá custa 100 dólares. Caro mesmo é alguém achar.",
+   "fatos": [
+    "mil",
+    "dez",
+    "metade",
+    "semana",
+    "taxa"
+   ],
+   "texto_capa": "34 mil",
+   "destaque_capa": "jogos",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "mil",
+     "unidade": "O Vício",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mil"
+     ],
+     "broll": "",
+     "trecho": "Mais de 34 mil jogos saíram",
+     "foco": []
+    },
+    {
+     "tipo": "barras",
+     "acao": "corrida",
+     "titulo": "Jogos lançados na Steam",
+     "texto": "",
+     "unidade": "mil",
+     "icones": [],
+     "rotulos": [
+      "2025",
+      "2026"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        21,
+        34
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "mil"
+     ],
+     "broll": "",
+     "trecho": "No ano passado inteiro, foram uns",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "dez",
+     "unidade": "Critical Hits, 16/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "dez"
+     ],
+     "broll": "",
+     "trecho": "Só que os lançamentos ficaram com",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "corrida",
+     "titulo": "Tempo de jogo no ano",
+     "texto": "",
+     "unidade": "%",
+     "icones": [],
+     "rotulos": [
+      "8 anos ou mais",
+      "1 a 7 anos",
+      "Lançados este ano"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        46,
+        42,
+        10
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "metade"
+     ],
+     "broll": "",
+     "trecho": "Quase metade das horas foi para",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "semana",
+     "unidade": "Canaltech, 02/09/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "semana"
+     ],
+     "broll": "",
+     "trecho": "Numa semana de agosto, saíram 720",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "taxa",
+     "unidade": "Hardware.com.br",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "taxa"
+     ],
+     "broll": "",
+     "trecho": "Colocar um jogo lá custa 100",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

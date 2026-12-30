@@ -1,0 +1,152 @@
+{
+ "tese": "O Golf GTI de R$ 445 mil equivale a mais de 21 anos de salário mínimo.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "golf gti",
+  "salário mínimo",
+  "carros"
+ ],
+ "shorts": [
+  {
+   "titulo": "Um Golf GTI custa 255 salários mínimos",
+   "gancho": "Um Golf GTI de 445 mil reais custa 255 salários mínimos.",
+   "narracao": "São mais de 21 anos de salário inteiro, sem gastar nada com mais nada. A conta usa o mínimo que vale em janeiro: 1.743 reais. E dinheiro não bastava: a Volkswagen só vendeu para quem já teve esportivo do grupo. Mesmo assim, 350 carros acabaram em um fim de semana. Quem quiser revender precisa oferecer primeiro para a própria marca. E hoje, usado, ele aparece por até 480 mil reais.",
+   "fatos": [
+    "preco",
+    "conta",
+    "regra",
+    "lote",
+    "revenda",
+    "usado"
+   ],
+   "texto_capa": "255",
+   "destaque_capa": "salários",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "preco",
+     "unidade": "Vrum",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "preco"
+     ],
+     "broll": "",
+     "trecho": "Um Golf GTI de 445 mil",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de salário mínimo inteiro",
+     "texto": "21 anos",
+     "unidade": "",
+     "icones": [
+      "calendar"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "conta"
+     ],
+     "broll": "",
+     "trecho": "São mais de 21 anos de",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "minimo",
+     "unidade": "Viva, 24/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "A conta usa o mínimo que",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "regra",
+     "unidade": "CNN Brasil, 09/09/2025",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "regra"
+     ],
+     "broll": "",
+     "trecho": "E dinheiro não bastava: a Volkswagen",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "lote",
+     "unidade": "Canaltech, 12/09/2025",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lote"
+     ],
+     "broll": "",
+     "trecho": "Mesmo assim, 350 carros acabaram em",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "revenda",
+     "unidade": "Motor Show, 11/09/2025",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "revenda"
+     ],
+     "broll": "",
+     "trecho": "Quem quiser revender precisa oferecer primeiro",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "usado",
+     "unidade": "Comprecar",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "usado"
+     ],
+     "broll": "",
+     "trecho": "E hoje, usado, ele aparece por",
+     "foco": []
+    }
+   ],
+   "divisao": "metade"
+  }
+ ]
+}

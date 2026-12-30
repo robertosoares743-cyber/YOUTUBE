@@ -1,0 +1,59 @@
+{
+ "empresa": "Ronaldinho Gaúcho",
+ "resumo": "A lenda volta à pauta quando existe fato novo, não por saudade.",
+ "fatos": [
+  {
+   "id": "final",
+   "texto": "Ronaldo e Ronaldinho participaram do show de Madonna na final da Copa de 2026, em 19 de julho.",
+   "trecho": "Show de Madonna na final da Copa tem participação surpresa de Ronaldo e Ronaldinho",
+   "fonte": "Agora RN, 20/07/2026",
+   "url": "https://agorarn.com.br/ultimas/ronaldo-ronaldinho-madonna-final-da-copa/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0,
+    19.0
+   ]
+  },
+  {
+   "id": "convite",
+   "texto": "O convite chegou por um amigo em comum.",
+   "trecho": "o convite chegou por meio de um amigo em comum entre ele e Madonna",
+   "fonte": "Terra",
+   "url": "https://www.terra.com.br/esportes/futebol/ronaldinho-gaucho-revela-surpresa-com-convite-de-madonna-para-cantar-na-final-da-copa-do-mundo-outro-role-aleatorio,f79a5f9a97bb86968f124de7c0a9d04bktc0htu4.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "marcas",
+   "texto": "Antes da Copa, Ronaldinho anunciava 8 marcas: Uber, Renner, Bic, Itaipava, Rider, Maturatta, Banco Inter e Cartão de Todos.",
+   "trecho": "dá aval a Uber, Renner, Bic, Itaipava, Rider, Maturatta e Banco Inter, além do Cartão de Todos",
+   "fonte": "Máquina do Esporte, 25/05/2026",
+   "url": "https://maquinadoesporte.com.br/copa-mundo-2026/com-carisma-e-magia-ronaldinho-gaucho-vira-peca-central-do-marketing-para-copa-do-mundo-2026/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    8.0
+   ]
+  },
+  {
+   "id": "quadro",
+   "texto": "Ronaldinho fechou o quadro \"Rolê do Bruxo\" para a cobertura da Copa.",
+   "trecho": "Ronaldinho também fechou um quadro especial chamado “Rolê do Bruxo”",
+   "fonte": "Diário do Pará, 12/06/2026",
+   "url": "https://diariodopara.com.br/noticias/ronaldinho-gaucho-rouba-a-cena-nos-bastidores-da-copa-do-mundo/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

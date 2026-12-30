@@ -1,0 +1,159 @@
+{
+ "tese": "O primeiro sorvete do Rio dependeu de gelo de lago americano isolado com serragem.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "história do brasil",
+  "sorvete",
+  "dom pedro ii"
+ ],
+ "shorts": [
+  {
+   "titulo": "Em 1834, o Rio tomou sorvete com gelo de navio",
+   "gancho": "Em 1834 não existia geladeira, mas o Rio de Janeiro tomou sorvete.",
+   "narracao": "O gelo saiu de lagos congelados dos Estados Unidos e veio de navio. Foram 217 toneladas em uma viagem só. O segredo para não derreter era barato: serragem em volta dos blocos. Aqui, o gelo era enterrado em covas e durava até cinco meses. Em agosto, duas casas já vendiam. E Dom Pedro II, com 8 anos, contou numa carta: já tomei sorvete de limão e de baunilha.",
+   "fatos": [
+    "rio",
+    "lagos",
+    "ton",
+    "serragem",
+    "covas",
+    "carta"
+   ],
+   "texto_capa": "Sorvete",
+   "destaque_capa": "em 1834",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "rio",
+     "unidade": "Diário do Rio",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "",
+     "trecho": "Em 1834 não existia geladeira, mas",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "lagos",
+     "unidade": "Brasil Paralelo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lagos"
+     ],
+     "broll": "",
+     "trecho": "O gelo saiu de lagos congelados",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "de gelo em um navio",
+     "texto": "217 toneladas",
+     "unidade": "",
+     "icones": [
+      "ship"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ton"
+     ],
+     "broll": "",
+     "trecho": "Foram 217 toneladas em uma viagem",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "serragem",
+     "unidade": "Estado de Minas",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "serragem"
+     ],
+     "broll": "",
+     "trecho": "O segredo para não derreter era",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "O caminho do gelo",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "ice"
+     ],
+     "rotulos": [
+      "Chega de navio",
+      "Vai para a cova",
+      "Dura cinco meses"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "covas"
+     ],
+     "broll": "",
+     "trecho": "Aqui, o gelo era enterrado em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Dom Pedro II",
+     "trecho": "Em agosto, duas casas já vendiam.",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "destaque",
+     "titulo": "Limão e baunilha",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "soft-ice-cream"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "carta"
+     ],
+     "broll": "",
+     "trecho": "já tomei sorvete de limão e",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

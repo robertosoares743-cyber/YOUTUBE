@@ -107,7 +107,9 @@ def metadados(ctx, entrada):
 def descricao_short(ctx, s, titulo, link):
     """Os créditos do próprio Short vão nele, não só no vídeo longo."""
     produto = [ctx.cfg["produto"]["descricao"], ""] if not ctx.conta and gates.tem_produto(ctx.cfg, s) else []
-    return "\n".join([s.get("gancho") or titulo, "", *produto, f"Vídeo completo: {link}", "", *creditos(s.get("creditos", [])), ILUSTRACOES,
+    longo = [f"Vídeo completo: {link}", ""] if link else []  # Short avulso não tem vídeo completo para apontar
+    fontes = ["Fontes:", *(f"- {f['fonte']}: {f['url']}" for f in s["fontes"]), ""] if s.get("fontes") else []
+    return "\n".join([s.get("gancho") or titulo, "", *produto, *longo, *fontes, *creditos(s.get("creditos", [])), ILUSTRACOES,
                       ctx.cfg["canal"]["aviso"], AVISO_IA, MARCAS])[:4900]
 
 
@@ -122,14 +124,15 @@ def privacidade(ctx, enviados):
     return {"privacyStatus": "private", "publishAt": vaga}, vaga
 
 
-def cadencia(ctx, ja_no_dia, dia):
+def cadencia(ctx, ja_no_dia, dia, tipo="longos"):
     """Cadência aprovada: 1 longo e 3 Shorts por dia. Acima disso, só com ordem nova do dono registrada em publicacao.lote_extra."""
     pub = ctx.cfg["publicacao"]
     extra = pub.get("lote_extra") or {}
-    teto = pub["longos_por_dia"] + (extra.get("longos", 0) if str(extra.get("dia")) == dia else 0)
+    teto = pub.get(f"{tipo}_por_dia", 3) + (extra.get(tipo, 0) if str(extra.get("dia")) == dia else 0)
     if ja_no_dia >= teto:
-        raise ErroModulo(f"cadência: {ja_no_dia} vídeo(s) longo(s) já publicados em {dia} e o aprovado é {teto} por dia. "
-                         "Lote acima disso só com ordem nova do Matheus registrada em publicacao.lote_extra (dia, longos, ordem)")
+        nome = "vídeo(s) longo(s)" if tipo == "longos" else "Short(s) avulso(s)"
+        raise ErroModulo(f"cadência: {ja_no_dia} {nome} já publicados em {dia} e o aprovado é {teto} por dia. "
+                         f"Lote acima disso só com ordem nova do Matheus registrada em publicacao.lote_extra (dia, {tipo}, ordem)")
 
 
 def _conteudo(ctx, entrada):
@@ -206,9 +209,15 @@ def _enviar(yt, arquivo, titulo, descricao, tags, status, categoria="27"):
                           "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"}, "status": status},
         media_body=MediaFileUpload(str(arquivo), chunksize=16 * 1024 * 1024, resumable=True))
     try:
-        r = None
+        r, quedas = None, 0
         while r is None:
-            _, r = pedido.next_chunk(num_retries=4)
+            try:
+                _, r = pedido.next_chunk(num_retries=4)
+            except OSError as e:  # a rede caiu: o mesmo pedido continua de onde parou; um pedido novo deixaria um vídeo vazio no canal
+                quedas += 1
+                if quedas > 6:
+                    raise ErroModulo(f"a internet caiu no envio de {arquivo.name}: confira no Studio se ficou um vídeo incompleto antes de enviar de novo") from e
+                time.sleep(10)
     except HttpError as e:
         if "uploadLimitExceeded" in str(e):
             raise ErroModulo(f"o canal chegou ao limite de envios do YouTube neste período; {arquivo.name} e os seguintes ficaram "
@@ -307,6 +316,30 @@ def _playlist(yt, nome):
         req = yt.playlists().list_next(req, r)
     return yt.playlists().insert(part="snippet,status", body={
         "snippet": {"title": nome}, "status": {"privacyStatus": "public"}}).execute()["id"]
+
+
+def avulso(ctx, yt, entrada, no_dia, quando=None):
+    """Publica Short sem vídeo longo (ordem do Matheus, 30/12/2026). Exige o mesmo selo das travas; `quando` (com fuso) agenda em vez de publicar.
+    `no_dia` são os Shorts que o canal já tem no dia da postagem, contados no próprio YouTube."""
+    exigir_selo(ctx, entrada)
+    shorts, pendente, meta = ctx.ler("09_shorts") or [], [], entrada["metadados"]
+    for n, s in enumerate(entrada["shorts"], 1):
+        feito = next((x for x in shorts if x["n"] == n), None)
+        if not feito:
+            leitura(ctx)
+            dia = (quando or datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"]))).date().isoformat()
+            cadencia(ctx, no_dia + n - 1, dia, "shorts")
+            st = {"privacyStatus": "private", "publishAt": quando.astimezone(timezone.utc).isoformat()} if quando else {"privacyStatus": "public"}
+            sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts", meta["descricoes"][n - 1], meta["tags"],
+                          {**st, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]})
+            feito = {"n": n, "id": sid, "link": f"https://youtu.be/{sid}", "agendado": quando.isoformat() if quando else None}
+            shorts.append(feito)
+            ctx.salvar("09_shorts", shorts)
+        falado = {**(entrada["roteiro"]["shorts"][n - 1]), **s}
+        pendente += [x for x in (_capa_do_short(ctx, yt, s, feito), _comentario_do_produto(ctx, yt, n, falado, feito)) if x]
+        ctx.salvar("09_shorts", shorts)
+        feito["verificacao"] = verificar(yt, feito["id"])
+    return {"shorts": shorts, "pendente": pendente}
 
 
 def executar(ctx, entrada):

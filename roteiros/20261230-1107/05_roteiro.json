@@ -1,0 +1,143 @@
+{
+ "tese": "A lenda volta à pauta quando existe fato novo, não por saudade.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "ronaldinho",
+  "copa 2026",
+  "madonna"
+ ],
+ "shorts": [
+  {
+   "titulo": "Ronaldinho não joga mais e foi parar na final da Copa",
+   "gancho": "O Ronaldinho não joga mais, e mesmo assim foi parar na final da Copa.",
+   "narracao": "Foi no show da Madonna, em julho. O convite chegou por um amigo em comum. Mas não foi só sorte: antes da Copa, ele já fazia propaganda para oito marcas. Tinha banco, chinelo, loja de roupa e até barbeador. E, durante a Copa, ele ainda ganhou um quadro na cobertura: o Rolê do Bruxo. Saudade sozinha não vira notícia. Para nós, o que vira é aparecer com um fato novo.",
+   "fatos": [
+    "final",
+    "convite",
+    "marcas",
+    "quadro"
+   ],
+   "texto_capa": "Na final",
+   "destaque_capa": "sem jogar",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "final",
+     "unidade": "Agora RN, 20/07/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "final"
+     ],
+     "broll": "",
+     "trecho": "O Ronaldinho não joga mais, e",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "convite",
+     "unidade": "Terra",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "convite"
+     ],
+     "broll": "",
+     "trecho": "Foi no show da Madonna, em",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "marcas",
+     "unidade": "Máquina do Esporte, 25/05/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "marcas"
+     ],
+     "broll": "",
+     "trecho": "Mas não foi só sorte: antes",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "lista",
+     "titulo": "Onde ele aparecia",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "megaphone"
+     ],
+     "rotulos": [
+      "Banco",
+      "Chinelo",
+      "Loja de roupa",
+      "Barbeador"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "marcas"
+     ],
+     "broll": "",
+     "trecho": "Tinha banco, chinelo, loja de roupa",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "quadro",
+     "unidade": "Diário do Pará, 12/06/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "quadro"
+     ],
+     "broll": "",
+     "trecho": "E, durante a Copa, ele ainda",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O que vira notícia",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "hourglass-done",
+      "newspaper"
+     ],
+     "rotulos": [
+      "Só saudade",
+      "Fato novo"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Saudade sozinha não vira notícia. Para",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

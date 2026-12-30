@@ -459,3 +459,18 @@ def test_barra_em_mil_reais_mostra_o_valor_completo(monkeypatch):
     v = {"tipo": "barras_h", "acao": "corrida", "titulo": "", "unidade": "R$ mil", "icones": [], "rotulos": ["A", "B"], "series": [{"nome": "", "valores": [7, 5]}]}
     palco.barras_h(v, 4, 4.8)
     assert ditos == ["R$ 7 mil", "R$ 5 mil"]
+
+
+def test_gravador_tira_o_aviso_da_frente_e_acha_o_titulo_visivel(tmp_path):
+    """30/12/2026: aviso de notificação cobriu a frase grifada, e a cópia escondida do título ganhou o grifo no lugar da visível."""
+    import numpy as np
+    from PIL import Image
+    pag = tmp_path / "p.html"
+    pag.write_text("""<meta charset=utf-8><title>Prova</title><body style="margin:20px;font:24px Arial"><h1 style="display:none">a cesta custa mil reais</h1>
+    <h1>a cesta custa mil reais</h1><p style="height:1500px">texto</p><div id=a></div>
+    <script>setTimeout(()=>{const s=a.attachShadow({mode:'open'});s.innerHTML='<div style="position:fixed;inset:0;background:#0000ff">aviso</div>'},5600)</script>""", encoding="utf-8")
+    n = gravador.gravar(pag.as_uri(), tmp_path / "q", "a cesta custa mil reais", 3, meia=True)
+    with Image.open(tmp_path / "q" / f"{n - 1:04d}.jpg") as im:
+        q = np.asarray(im.convert("RGB")).astype(int)
+    assert ((q[..., 0] > 230) & (q[..., 1] > 190) & (q[..., 2] < 120)).mean() > .02, "o grifo não apareceu"
+    assert not ((q[..., 2] > 200) & (q[..., 0] < 60)).any(), "o aviso ficou na frente"

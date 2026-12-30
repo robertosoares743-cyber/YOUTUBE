@@ -268,3 +268,78 @@ def test_produto_so_em_short_e_so_em_tema_financeiro(roteiro):
     gta = copy.deepcopy(pix)
     gta["shorts"][0].update(titulo="Quanto dinheiro a Rockstar guardou no banco", gancho="A Rockstar guarda muito.", narracao="A Rockstar tem dinheiro no banco e paga juros.")
     assert any("sem anúncio" in e for e in gates.produto(cfg, gta))
+
+
+# ---- Short avulso, sem vídeo longo (ordem do Matheus, 30/12/2026) ----
+
+def _avulso(ctx, monkeypatch):
+    ctx.pasta.mkdir(parents=True, exist_ok=True)
+    (ctx.pasta / "short1.mp4").write_bytes(b"video")
+    s = {"titulo": "A regra do Pix", "gancho": "Olhe.", "narracao": "Fim.", "visuais": [], "arquivo": "short1.mp4"}
+    entrada = {"roteiro": {"shorts": [s]}, "shorts": [s], "metadados": {"titulo": s["titulo"], "tags": [], "descricoes": ["Olhe."]}}
+    enviados = []
+    monkeypatch.setattr(a09_publicador, "_enviar", lambda yt, arq, t, d, tags, st, *a: enviados.append(st) or "abc")
+    for nome in ("leitura", "_capa_do_short", "_comentario_do_produto", "verificar"):
+        monkeypatch.setattr(a09_publicador, nome, lambda *a, **k: None)
+    return entrada, enviados
+
+
+def test_short_avulso_exige_selo_e_respeita_a_cadencia(ctx, monkeypatch):
+    entrada, enviados = _avulso(ctx, monkeypatch)
+    ctx.cfg["publicacao"]["lote_extra"] = {}
+    with pytest.raises(ErroModulo, match="recusada"):
+        a09_publicador.avulso(ctx, None, entrada, 0)
+    a09_publicador.selar(ctx, entrada)
+    with pytest.raises(ErroModulo, match="cadência"):
+        a09_publicador.avulso(ctx, None, entrada, 3)
+    assert not enviados
+    assert a09_publicador.avulso(ctx, None, entrada, 2)["shorts"][0]["id"] == "abc" and enviados[0]["privacyStatus"] == "public"
+    a09_publicador.avulso(ctx, None, entrada, 3)
+    assert len(enviados) == 1  # ao retomar, não envia de novo
+
+
+def test_short_avulso_agendado_nao_sai_publico_antes_da_hora(ctx, monkeypatch):
+    from datetime import datetime, timezone
+    entrada, enviados = _avulso(ctx, monkeypatch)
+    a09_publicador.selar(ctx, entrada)
+    a09_publicador.avulso(ctx, None, entrada, 0, datetime(2026, 12, 31, 11, tzinfo=timezone.utc))
+    assert enviados[0]["privacyStatus"] == "private" and enviados[0]["publishAt"].startswith("2026-12-31T11:00")
+
+
+def test_descricao_do_short_avulso_nao_promete_video_completo(ctx):
+    s = {"titulo": "x", "gancho": "Olhe.", "narracao": "", "visuais": [], "fontes": [{"fonte": "Banco Central", "url": "https://bcb.gov.br/x"}]}
+    d = a09_publicador.descricao_short(ctx, s, "x", None)
+    assert "Vídeo completo" not in d and "- Banco Central: https://bcb.gov.br/x" in d
+
+
+def test_envio_retoma_o_mesmo_pedido_quando_a_rede_cai(tmp_path, monkeypatch):
+    """30/12/2026: a rede caiu no meio do envio e ficou no canal um vídeo de duração zero com horário marcado."""
+    import ssl
+    from src.agents import a09_publicador as pub
+    monkeypatch.setattr(pub.time, "sleep", lambda s: None)
+    arq = tmp_path / "s.mp4"
+    arq.write_bytes(b"x" * 100)
+
+    class Pedido:
+        chamadas, falhas = 0, 2
+
+        def next_chunk(self, num_retries=0):
+            Pedido.chamadas += 1
+            if Pedido.chamadas <= Pedido.falhas:
+                raise ssl.SSLEOFError("caiu")
+            return None, {"id": "abc"}
+
+    class YT:
+        pedidos = 0
+
+        def videos(self):
+            return self
+
+        def insert(self, **k):
+            YT.pedidos += 1
+            return Pedido()
+
+    assert pub._enviar(YT(), arq, "t", "d", [], {}) == "abc" and YT.pedidos == 1
+    Pedido.chamadas, Pedido.falhas = 0, 99
+    with pytest.raises(ErroModulo, match="internet caiu"):
+        pub._enviar(YT(), arq, "t", "d", [], {})

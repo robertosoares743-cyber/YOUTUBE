@@ -1,0 +1,70 @@
+{
+ "empresa": "Skydive do ChatGPT",
+ "resumo": "O Skydive funciona no Brasil para planos caros; o Plus só testa por tempo limitado.",
+ "fatos": [
+  {
+   "id": "pc",
+   "texto": "O Skydive permite ao ChatGPT operar o computador, mover o mouse, clicar e digitar.",
+   "trecho": "permite ao ChatGPT operar computadores diretamente e em tempo real por comandos de voz ou texto",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/economia/2026/12/7558340-conheca-o-skydive-novidade-da-openai-que-faz-o-chatgpt-operar-seu-pc.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "voz",
+   "texto": "O recurso controla o computador usando a voz.",
+   "trecho": "controlar um computador usando apenas a voz",
+   "fonte": "Fast Company Brasil",
+   "url": "https://fastcompanybrasil.com/ia/openai-lanca-ia-que-permite-controlar-o-computador-pela-voz/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "pro",
+   "texto": "No Brasil, o recurso é dos planos Pro e Business Premium.",
+   "trecho": "A novidade está disponível no Brasil para assinantes Pro e usuários Business Premium",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/economia/2026/12/7558340-conheca-o-skydive-novidade-da-openai-que-faz-o-chatgpt-operar-seu-pc.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "plus",
+   "texto": "Plus e Business Standard têm uma hora (1) por semana até 2 de janeiro de 2027.",
+   "trecho": "Contas Plus e Business Standard têm acesso promocional de uma hora semanal até 2 de janeiro de 2027",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/economia/2026/12/7558340-conheca-o-skydive-novidade-da-openai-que-faz-o-chatgpt-operar-seu-pc.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1.0,
+    2.0,
+    2027.0
+   ]
+  },
+  {
+   "id": "erra",
+   "texto": "O responsável pela área na OpenAI disse que o Skydive às vezes comete erros.",
+   "trecho": "o Skydive às vezes comete erros",
+   "fonte": "Fast Company Brasil",
+   "url": "https://fastcompanybrasil.com/ia/openai-lanca-ia-que-permite-controlar-o-computador-pela-voz/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

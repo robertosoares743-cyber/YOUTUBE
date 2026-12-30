@@ -1,0 +1,138 @@
+{
+ "tese": "Convite a famoso é parte da divulgação da festa.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "réveillon",
+  "virginia",
+  "marketing"
+ ],
+ "shorts": [
+  {
+   "titulo": "Por que festa de Réveillon convida famoso",
+   "gancho": "No Réveillon de Japaratinga, em Alagoas, famoso não é só convidado.",
+   "narracao": "É também a propaganda. A notícia já vende assim: o réveillon de luxo que promete reunir famosos. Quem convidou a Virginia para o Mil Sorrisos foi uma agência de marketing de influência. A organização espera faturar 17 milhões de reais em cinco noites, com 4 mil pessoas. Na madrugada de terça, ela subiu no palco do Pedro Sampaio, e a festa virou manchete. Manchete não tem cara de anúncio. Para nós, é isso que o convite compra.",
+   "fatos": [
+    "agencia",
+    "fatura",
+    "publico",
+    "festa",
+    "palco"
+   ],
+   "texto_capa": "Convite ou",
+   "destaque_capa": "propaganda?",
+   "visuais": [
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "Japaratinga",
+     "trecho": "No Réveillon de Japaratinga, em Alagoas,",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "festa",
+     "unidade": "Diário do Pará",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "festa"
+     ],
+     "broll": "",
+     "trecho": "A notícia já vende assim: o",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "agencia",
+     "unidade": "CARAS Brasil, 27/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "agencia"
+     ],
+     "broll": "",
+     "trecho": "Quem convidou a Virginia para o",
+     "foco": []
+    },
+    {
+     "tipo": "numero",
+     "acao": "",
+     "titulo": "previsão da organização",
+     "texto": "R$ 17 milhões",
+     "unidade": "",
+     "icones": [
+      "party-popper"
+     ],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fatura",
+      "publico"
+     ],
+     "broll": "",
+     "trecho": "A organização espera faturar 17 milhões",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "palco",
+     "unidade": "O Fuxico",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "palco"
+     ],
+     "broll": "",
+     "trecho": "Na madrugada de terça, ela subiu",
+     "foco": []
+    },
+    {
+     "tipo": "cena",
+     "acao": "comparacao",
+     "titulo": "O que o convite compra",
+     "texto": "",
+     "unidade": "",
+     "icones": [
+      "megaphone",
+      "newspaper"
+     ],
+     "rotulos": [
+      "Anúncio",
+      "Notícia"
+     ],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Manchete não tem cara de anúncio.",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

@@ -177,6 +177,47 @@ def _checar(ctx, d):
     return resultado
 
 
+def shorts_avulsos(ctx):
+    """As travas de uma peça só de Short, sem vídeo longo. Tudo passou: a peça ganha o selo e pode ir ao publicador. Devolve (entrada, resultado)."""
+    r, dossie, feitos, conta = ctx.ler("05_roteiro"), ctx.ler("04_dossie"), ctx.ler("08_shorts")["shorts"], nome_da_conta(ctx)
+    por_id, pecas = {f["id"]: f for f in dossie["fatos"]}, registro.pecas(ctx.raiz)
+    fontes = lambda s: list({f["url"]: f for f in (por_id[i] for i in s["fatos"] if i in por_id) if f.get("url")}.values())
+    descricoes = [a09_publicador.descricao_short(ctx, {**s, **x, "fontes": fontes(s)}, s["titulo"], None) for s, x in zip(r["shorts"], feitos)]
+    entrada = {"roteiro": r, "shorts": feitos, "metadados": {"titulo": r["shorts"][0]["titulo"], "tags": [*r.get("tags", []), ctx.cfg["canal"]["nome"]], "descricoes": descricoes}}
+    fala = lambda s: f"{s['gancho']} {s['narracao']}"
+    telas, minimo = ctx.ler("telas") or {}, ctx.cfg["shorts"]
+    fora = []
+    for n, x in enumerate(feitos, 1):
+        m = ff.sondar(ctx.pasta / x["arquivo"])
+        if m["duracao"] > minimo["duracao_max_s"] or (m["largura"], m["altura"]) != (1080, 1920) or not m["audio"]:
+            fora.append(f"short {n} fora do padrão")
+    resultado = {
+        "fatos": gates.fatos(r, dossie),
+        "portugues": gates.portugues([x for s in r["shorts"] for x in (s["titulo"], *re.split(r"(?<=[.!?]) ", fala(s)),
+                                                                       *(y for v in s["visuais"] for y in (v["titulo"], v["texto"], v["unidade"], *v["rotulos"], *v["eventos"])))]),
+        "direitos": gates.direitos(r, [c for x in feitos for c in x.get("creditos", [])], ctx.cfg["mostrar"]["jogos"]),
+        "realidade": direcao.realidade(r, ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]),
+        "linguagem": gates.linguagem(r, False),
+        "tecnico": fora,
+        "capas": gates.capas_dos_shorts(ctx.pasta, feitos, r),
+        "pronuncia": gates.pronuncia(r),
+        "tela": gates.tela(r),
+        "cta": gates.cta(r),
+        "produto": gates.produto(ctx.cfg, r) + anuncio.pendencias(r),
+        "formula": gates.formula([s["titulo"] for s in r["shorts"]], [p["titulo"] for p in pecas]),
+        "contas": gates.entre_contas(ctx.cfg, conta, [s["titulo"] for s in r["shorts"]], [fala(s) for s in r["shorts"]],
+                                     [f"{s.get('texto_capa', '')} {s.get('destaque_capa', '')}".strip() for s in r["shorts"]], pecas, pacote.guardados(ctx.raiz, ctx.video_id)),
+        "movimento": gates.movimento(direcao.foto_e_video(r, lambda v: _eh_video(ctx, v)), ctx.cfg["video"]["video_real_min"]),
+        "estatico": gates.estatico([(x["arquivo"], ff.congelados(ctx.pasta / x["arquivo"], ctx.cfg["video"]["parado_max_s"])) for x in feitos]),
+        "relevancia": direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), telas),
+        "direcao": direcao.conferir(r, telas=telas),
+    }
+    ctx.salvar("10_gates", resultado)
+    if not any(resultado.values()):
+        a09_publicador.selar(ctx, entrada)
+    return entrada, resultado
+
+
 def ciclo(dry_run=True, retomar=None):
     ctx = contexto(dry_run, retomar)
     d, fim = {}, {"status": "concluido", "motivo": None}

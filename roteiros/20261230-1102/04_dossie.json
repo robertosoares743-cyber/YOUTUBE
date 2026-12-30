@@ -1,0 +1,74 @@
+{
+ "empresa": "Réveillon Mil Sorrisos",
+ "resumo": "Convite a famoso é parte da divulgação da festa.",
+ "fatos": [
+  {
+   "id": "agencia",
+   "texto": "A Virginia foi convidada pela agência de marketing de influência do evento.",
+   "trecho": "O convite à influenciadora partiu da Gente AG, agência de marketing de influência",
+   "fonte": "CARAS Brasil, 27/12/2026",
+   "url": "https://caras.com.br/fim-de-ano/reveillon-no-litoral-de-alagoas-confirma-convite-a-virginia-fonseca-e-detalha-operacao-de-r-17-milhoes.phtml",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "fatura",
+   "texto": "A organização declarou previsão de faturar R$ 17 milhões em cinco dias.",
+   "trecho": "tem previsão de faturamento de R$ 17 milhões, considerando os cinco dias de programação",
+   "fonte": "CARAS Brasil, 27/12/2026",
+   "url": "https://caras.com.br/fim-de-ano/reveillon-no-litoral-de-alagoas-confirma-convite-a-virginia-fonseca-e-detalha-operacao-de-r-17-milhoes.phtml",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    17000000.0
+   ]
+  },
+  {
+   "id": "publico",
+   "texto": "A organização estima cerca de 4 mil participantes.",
+   "trecho": "a organização estima receber cerca de 4 mil participantes",
+   "fonte": "CARAS Brasil, 27/12/2026",
+   "url": "https://caras.com.br/fim-de-ano/reveillon-no-litoral-de-alagoas-confirma-convite-a-virginia-fonseca-e-detalha-operacao-de-r-17-milhoes.phtml",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    4000.0
+   ]
+  },
+  {
+   "id": "festa",
+   "texto": "A imprensa apresentou a festa como o réveillon de luxo que promete reunir famosos.",
+   "trecho": "o réveillon de luxo que promete reunir famosos em Japaratinga",
+   "fonte": "Diário do Pará",
+   "url": "https://diariodopara.com.br/diario-de-bordo/mil-sorrisos-conheca-o-reveillon-de-luxo-que-promete-reunir-famosos-em-japaratinga-alagoas/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "palco",
+   "texto": "Virginia subiu ao palco no show de Pedro Sampaio na madrugada de terça, 29/12/2026.",
+   "trecho": "A influenciadora subiu ao palco durante o show de Pedro Sampaio",
+   "fonte": "O Fuxico",
+   "url": "https://ofuxico.com.br/noticias/virginia-fonseca-surpreende-ao-surgir-no-palco-de-pedro-sampaio/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    29.0,
+    12.0,
+    2026.0
+   ]
+  }
+ ]
+}

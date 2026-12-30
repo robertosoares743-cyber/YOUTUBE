@@ -1,0 +1,173 @@
+{
+ "tese": "A alta da cesta em São Paulo num mês já equivale a mais da metade do aumento do mínimo.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "salário mínimo 2027",
+  "cesta básica"
+ ],
+ "shorts": [
+  {
+   "titulo": "O salário mínimo sobe R$ 122. A cesta em SP subiu R$ 67",
+   "gancho": "O salário mínimo sobe 122 reais em janeiro.",
+   "narracao": "No mercado, esse dinheiro some depressa. Ele vai de 1.621 para 1.743 reais. Em São Paulo, a cesta básica mais cara do país custou 1.018 reais em novembro. O aumento inteiro paga 12% dela: menos de quatro dias de comida. Um mês antes, essa mesma cesta custava 951 reais. São 67 reais a mais em trinta dias: mais da metade do aumento já foi. Em Fortaleza, a cesta ficou em 879 reais. E na sua cidade? Conte nos comentários.",
+   "fatos": [
+    "sobe",
+    "cesta",
+    "cestab",
+    "doze",
+    "outubro",
+    "outubrob",
+    "alta",
+    "fortaleza"
+   ],
+   "texto_capa": "+ R$ 122",
+   "destaque_capa": "some",
+   "visuais": [
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "sobe",
+     "unidade": "CNN Brasil, 24/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sobe"
+     ],
+     "broll": "",
+     "trecho": "O salário mínimo sobe 122 reais",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "passa",
+     "unidade": "O Povo, 24/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "",
+     "trecho": "Ele vai de 1.621 para 1.743",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "cesta",
+     "unidade": "A Crítica, 09/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "cesta"
+     ],
+     "broll": "",
+     "trecho": "Em São Paulo, a cesta básica",
+     "foco": []
+    },
+    {
+     "tipo": "grade",
+     "acao": "",
+     "titulo": "Quanto o aumento paga",
+     "texto": "",
+     "unidade": "%",
+     "icones": [],
+     "rotulos": [
+      "Partes que o aumento paga",
+      "partes da cesta"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        12,
+        100
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "doze"
+     ],
+     "broll": "",
+     "trecho": "O aumento inteiro paga 12% dela:",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "outubro",
+     "unidade": "Dieese",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "outubro"
+     ],
+     "broll": "",
+     "trecho": "Um mês antes, essa mesma cesta",
+     "foco": []
+    },
+    {
+     "tipo": "barras_h",
+     "acao": "corrida",
+     "titulo": "Aumento e alta da cesta",
+     "texto": "",
+     "unidade": "R$",
+     "icones": [],
+     "rotulos": [
+      "Aumento do mínimo",
+      "Alta da cesta"
+     ],
+     "series": [
+      {
+       "nome": "",
+       "valores": [
+        122,
+        67
+       ]
+      }
+     ],
+     "eventos": [],
+     "fatos": [
+      "alta"
+     ],
+     "broll": "",
+     "trecho": "São 67 reais a mais em",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "fortaleza",
+     "unidade": "O Povo, 10/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fortaleza"
+     ],
+     "broll": "",
+     "trecho": "Em Fortaleza, a cesta ficou em",
+     "foco": []
+    }
+   ],
+   "divisao": "metade"
+  }
+ ]
+}

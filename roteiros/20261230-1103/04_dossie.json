@@ -1,0 +1,85 @@
+{
+ "empresa": "Rio 3.5",
+ "resumo": "Antes de acreditar numa IA feita no Brasil, pergunte pela base, pelo treino e pelo teste de fora.",
+ "fatos": [
+  {
+   "id": "erro",
+   "texto": "A Prefeitura do Rio lançou o modelo Rio 3.5 e depois admitiu erro.",
+   "trecho": "Prefeitura do Rio é acusada de cópia ao lançar modelo de IA e admite erro",
+   "fonte": "TecMundo, 17/06/2026",
+   "url": "https://www.tecmundo.com.br/software/413931-prefeitura-do-rio-e-acusada-de-copia-ao-lancar-modelo-de-ia-e-admite-erro.htm",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    3.0
+   ]
+  },
+  {
+   "id": "nota",
+   "texto": "O Rio 3.5 foi divulgado com desempenho similar ou superior ao de outros modelos.",
+   "trecho": "desempenho similar ou superior a outros concorrentes como Qwen e DeepSeek",
+   "fonte": "Canaltech, 17/06/2026",
+   "url": "https://canaltech.com.br/inteligencia-artificial/ia-da-prefeitura-do-rio-vira-alvo-de-polemica-e-acusacao-de-plagio/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    3.0
+   ]
+  },
+  {
+   "id": "conta",
+   "texto": "A Nex-AGI diz que o modelo tem 60% do modelo dela e 40% do Qwen, da Alibaba.",
+   "trecho": "60% do modelo Nex N2 Pro e 40% do Qwen 3.5-397B, este último da Alibaba",
+   "fonte": "TecMundo, 17/06/2026",
+   "url": "https://www.tecmundo.com.br/software/413931-prefeitura-do-rio-e-acusada-de-copia-ao-lancar-modelo-de-ia-e-admite-erro.htm",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    60.0,
+    40.0
+   ]
+  },
+  {
+   "id": "card",
+   "texto": "A IplanRio admitiu o erro, atualizou a página e disse que o arquivo publicado era uma versão intermediária.",
+   "trecho": "A IplanRio admitiu o erro e atualizou o card do modelo",
+   "fonte": "Rapadura Tech, 15/06/2026",
+   "url": "https://rapaduratech.com.br/rio-3-5-open-merge-prefeitura",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "permitido",
+   "texto": "Usar e modificar modelos de código aberto é permitido; o problema foi a falta de crédito.",
+   "trecho": "o uso de modelos com licença de código aberto não viola regras",
+   "fonte": "TecMundo, 17/06/2026",
+   "url": "https://www.tecmundo.com.br/software/413931-prefeitura-do-rio-e-acusada-de-copia-ao-lancar-modelo-de-ia-e-admite-erro.htm",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "credito",
+   "texto": "Faltou atribuição e comunicação clara.",
+   "trecho": "mostra uma falha feia de atribuição e comunicação",
+   "fonte": "AkitaOnRails, 15/06/2026",
+   "url": "https://akitaonrails.com/2026/06/15/controversia-llm-rio-3-5-plagio/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}
