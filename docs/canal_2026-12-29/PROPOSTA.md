@@ -37,6 +37,8 @@ Depois: `banner_novo.jpg`, mesma arte, com a frase "O assunto do momento". A pri
 
 Fica como está: coroa sobre o controle é o desenho do nome "Império em Jogo", não a promessa de um tema só.
 
+**Atualização de 30/12/2026:** trocado pela coroa com o play, escolha do Matheus ("Logo A, coroa"). Ver `docs/canal_2026-12-30/`.
+
 ## Playlists
 
 Ficam por tema, como a ordem pede. Hoje: "Por dentro do sistema", "Jogos e indústria", "GTA VI: segredos e curiosidades" e, desde 29/12/2026,

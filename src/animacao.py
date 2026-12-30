@@ -1072,8 +1072,12 @@ class Palco:
         self.c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x - lado * .30, y + lado * .02, lado * .60, lado * .42), lado * .24, lado * .24), tinta(h, a))
 
     def coroa(self, x, y, l, h):
+        """A coroa do logo, com o play vazado, em uma cor só."""
+        x0, y0, larg, _ = marca.COROA
         p = skia.Path()
-        p.addPoly([skia.Point(x + l * a, y + l * b) for a, b in ((0, .15), (.24, .42), (.5, 0), (.76, .42), (1, .15), (.88, .78), (.12, .78))], True)
+        for q in (marca.COROA_PONTOS, marca.PLAY):
+            p.addPoly([skia.Point(x + (a - x0) * l / larg, y + (b - y0) * l / larg) for a, b in q], True)
+        p.setFillType(skia.PathFillType.kEvenOdd)
         self.c.drawPath(p, tinta(h))
 
     def selo(self, origem, t):

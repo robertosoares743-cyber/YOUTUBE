@@ -191,6 +191,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 29/12: "Retire a frase \"com fato e prova\"" | Banner refeito só com "O assunto do momento" e trocado no canal em 29/12/2026; imagem no ar baixada e conferida. |
 | 29/12: "Inclua uma legenda pequena que nao incomode o brasileiro, quero em todos os videos, independente" | Regra nova: todo vídeo e todo Short leva legenda em inglês como faixa opcional do YouTube (quem assiste em português não vê nada; quem quiser liga), de qualquer tema e sem esperar retenção (`internacional.legenda_em_todos`, comando `internacional --so-legenda`, com teste). Número da tradução confere com o original, frase a frase. Dublagem, título e capa em inglês continuam só em tema que viaja. Situação dos vídeos já no ar: `INTERNACIONAL.md`. |
 | 29/12: "Faça tudo o que precisa sem pedir permissão" | Vale para o trabalho pedido nesta sessão: executo sem parar para confirmar e relato no fim. Não muda os limites da seção 4 (apagar vídeo, gastar dinheiro, chave ou permissão, outra conta). |
+| 30/12: "Logo A, coroa" | Foto do canal trocada em 30/12/2026 pela coroa com o play; imagem no ar baixada e conferida. A mesma coroa entrou na abertura e no selo dos vídeos novos. Banner ainda com o símbolo antigo: proposta pronta em `docs/canal_2026-12-30/`, espera o sim dele. |
 
 ### Auditoria do Mestre de 28/12/2026
 

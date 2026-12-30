@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from src import animacao, criacao, direcao, gates
+from src import animacao, criacao, direcao, gates, marca
 from src.agents import a08_editor, a09_publicador
 from src.core import ff, fotos, gravador, livres
 from src.core.erros import ErroModulo
@@ -348,3 +348,16 @@ def test_video_tres_vezes_acima_vira_molde(ctx):
         ctx.db.exe("INSERT INTO metricas VALUES(?,'72h','x',?,1,30,NULL)", (str(n), views))
     d = a10_analista.destaques(ctx.db)
     assert len(d) == 1 and "V3" in d[0]
+
+
+def test_logo_aprovado_e_o_mesmo_no_canal_e_no_video():
+    """Logo A (Matheus, 30/12/2026): coroa com o play vazado, no meio do quadro, na foto do canal e na coroa dos vídeos."""
+    x, y, larg, alt = marca.COROA
+    assert (x + larg / 2, y + alt / 2) == (400, 400)
+    assert max(((a - 400) ** 2 + (b - 400) ** 2) ** .5 for a, b in marca.COROA_PONTOS) < 360  # cabe no corte redondo
+    assert sum(a for a, _ in marca.PLAY) / 3 == 400
+    p = animacao.Palco((400, 400), "grafite_azul")
+    p.c.clear(0)
+    p.coroa(50, 50, 300, "#ffffff")
+    p.tela.flushAndSubmit()
+    assert p.quadro[50 + 191, 200, 3] == 0 and p.quadro[50 + 240, 200, 3] == 255  # play vazado, corpo cheio

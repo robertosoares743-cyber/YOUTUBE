@@ -63,7 +63,7 @@ passar por ele, fechado e coberto por teste.
 
 | # | Falta | Situação | Prova ou o que falta |
 |---|---|---|---|
-| 1 | Personagem/identidade | parcial | selo fixo da casa (coroa + PROVA ou CONTA) em toda peça; o logo novo espera a escolha do Matheus |
+| 1 | Personagem/identidade | parcial | selo fixo da casa (coroa + PROVA ou CONTA) em toda peça; logo novo (coroa com play) escolhido pelo Matheus e no canal desde 30/12/2026 |
 | 2 | Movimento | feito | páginas gravadas com grifo, desenho a traço, vídeo real; travas `movimento` e `estatico` |
 | 3 | Sincronia palavra-cena | feito | cada item entra na palavra que o nomeia (`horas_dos_itens`) e a trava `sincronia` |
 | 4 | Áudio sem direção | parcial | música cala antes do número e volta subindo, clique no número. A voz não mudou: "Voz esta OK em todo video" |

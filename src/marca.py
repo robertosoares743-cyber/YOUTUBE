@@ -35,26 +35,24 @@ def _poligono(pts, tinta, extra=""):
 
 
 DEGRADES = (_degrade("ouro", ["#ffe27a", "#ffb52e", "#f58a07"]) + _degrade("ouro2", ["#ffcf4d", "#ee8a05"]) +
-            '<linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/>'
-            '<stop offset="0.55" stop-color="#9a3bff"/><stop offset="1" stop-color="#23c8ff"/></linearGradient>')
-COROA = (66, 66, 668, 652)  # caixa do desenho: x, y, largura, altura
+            _degrade("coroa", ["#f6d27a", "#cf9a2b"]))
+# Logo aprovado pelo Matheus em 30/12/2026 ("Logo A, coroa"): coroa dourada com o play vazado, no meio de um quadro de 800
+COROA_PONTOS = ((170, 269), (290, 379), (400, 179), (510, 379), (630, 269), (585, 569), (215, 569))
+PLAY = ((362, 399), (362, 529), (476, 464))
+COROA = (170, 179, 460, 442)  # caixa do desenho: x, y, largura, altura
+NOITE = "#0b0e14"
 
 
 def coroa():
-    """Símbolo do canal: a coroa do império sobre um controle de videogame, com um circuito no meio."""
-    g = _poligono([(232, 366), (192, 190), (306, 268), (400, 124), (494, 268), (608, 190), (568, 366)], "url(#ouro)")
-    g += _poligono([(400, 366), (400, 124), (494, 268), (608, 190), (568, 366)], "#8a3d00", 'fill-opacity="0.16"')
-    for x, y, r, c in ((192, 180, 32, "#ff3d8b"), (400, 112, 37, "#23c8ff"), (608, 180, 32, "#9a3bff")):
-        g += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff"/><circle cx="{x}" cy="{y}" r="{r - 9}" fill="{c}"/>'
-    g += ('<path d="M250 388 H550 C640 388 690 446 712 556 C730 646 700 700 648 700 C600 700 572 640 540 606 H260 '
-          'C228 640 200 700 152 700 C100 700 70 646 88 556 C110 446 160 388 250 388 Z" fill="url(#neon)" stroke="#ffffff" stroke-width="13" stroke-linejoin="round"/>')
-    g += '<path d="M222 446 H270 V482 H306 V530 H270 V566 H222 V530 H186 V482 H222 Z" fill="#ffffff"/>'
-    for x, y, c in ((552, 456, "#ffd23f"), (552, 556, "#ffffff"), (502, 506, "#ffffff"), (602, 506, "#ffffff")):
-        g += f'<circle cx="{x}" cy="{y}" r="24" fill="{c}"/>'
-    g += '<path d="M362 456 V500 L400 534 L438 500 V456" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>'
-    for x, y, r, c in ((362, 452, 13, "#ffffff"), (438, 452, 13, "#ffffff"), (400, 546, 16, "#ffd23f")):
-        g += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
-    return g
+    """Símbolo do canal: a coroa do império com o play vazado no meio."""
+    d = "".join("M" + " L".join(f"{x} {y}" for x, y in q) + " Z " for q in (COROA_PONTOS, PLAY))
+    return (f'<path d="{d}" fill="url(#coroa)" fill-rule="evenodd"/>'
+            '<rect x="215" y="591" width="370" height="30" rx="8" fill="#cf9a2b"/>')
+
+
+def avatar():
+    """Foto do canal: o símbolo no meio do fundo escuro, com folga para o corte redondo do YouTube."""
+    return svg(f'<rect width="800" height="800" fill="{NOITE}"/>' + coroa(), 0, 0, 800, 800)
 
 
 _LAMPADA = ("...###...", ".#######.", ".#######.", "#########", "#########", "#########", ".#######.",
