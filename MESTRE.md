@@ -1361,6 +1361,22 @@ utilidade pública só disfarçada de curiosidade.
 passa no teste do dedo sai da frente ou é refeita como mistério/curiosidade;
 provar aqui a fila revisada.
 
+
+### 2026-12-30 — Estudo top 50 registrado
+
+- **Origem:** pedido do Matheus em 30/12/2026, após correção de pauta.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `ESTUDO_TOP50.md` na raiz, referenciado no `CLAUDE.md`: zero dos 50
+estourados é utilidade pública; padrões com contagem (drama animado 11,
+corpo/objeto em 3D 10, mistério sem solução 7, história real absurda 7,
+perigo/porta selada 5, "e se" 3).
+
+**Ordem para o Claude Code:** montar a próxima fila a partir dos padrões do
+estudo, priorizando corpo/objeto comum em 3D e mistério documentado, com
+fonte na tela e sem material de terceiro; provar aqui a fila nova.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)

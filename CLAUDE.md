@@ -227,3 +227,8 @@ IA mais estourados, cada uma com a correção, provadas item a item.
 
 Leia e siga o `PAUTA_DESEJO.md`: mistério, curiosidade e novidade de verdade;
 teste do dedo de dois segundos; tema pequeno e pergunta boba proibidos.
+
+## Estudo top 50 (obrigatório na pauta)
+
+Leia e siga o `ESTUDO_TOP50.md`: padrões dos 50 vídeos estourados; título sem
+mistério, segredo, número absurdo, perigo, dilema ou "e se" não é pauta.
