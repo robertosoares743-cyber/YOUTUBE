@@ -62,6 +62,7 @@ de 25/12/2026 a 26/12/2026. Feita a pedido dele em 26/12/2026: "utilize isso com
 ### A entrega
 - [ ] Vídeo longo só com ordem dele (P-longo); quando sair, leva 3 Shorts do mesmo assunto (P-shorts).
 - [ ] Pauta na ordem do radar mais novo do Muse (P-ordem).
+- [ ] Todo Short postado tem comentário do canal; agendado, o plantão `python main.py comentar --ate HORAS` fica ligado até o último entrar no ar. Depois, fixar na tela (P-comentario).
 - [ ] Todas as travas passam, sem aviso. Reprovou: corrijo ou deixo rascunho e relato.
 - [ ] Dentro da lei de monetização (`MONETIZACAO.md`) e do gate GTA/Rockstar (P-monetização).
 - [ ] Postagem pelo navegador do Claude ou pela API, nunca pelo Chrome do Matheus (E08).
@@ -107,7 +108,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | E27 | 30/12 | (achado por mim ao gravar as páginas dos 10 Shorts) | Aviso de notificação e cabeçalho do site cobriam a frase grifada; em outra página o grifo caiu numa cópia escondida do título e nada aparecia. A gravação dava certo mesmo assim. | A página só vale se o grifo estiver visível no fim. | `src/core/gravador.py` tira o aviso da frente e recusa a gravação com o grifo coberto ou fora da tela (`test_gravador_tira_o_aviso_da_frente_e_acha_o_titulo_visivel`). |
 | E28 | 30/12 | (medido no canal) | Nos dias com muitos Shorts, os 9 ou 10 primeiros tiveram de 160 a 1.200 visualizações e os seguintes, zero. | No máximo 9 Shorts no ar por dia, mesmo em lote autorizado; o resto vai para o dia seguinte. | `publicacao.shorts_entregues` e `cadencia` no publicador. |
 | E29 | 30/12 | (achado por mim nos quadros) | Foto com licença CC BY-SA escolhida para vídeo com anúncio; gráfico escreveu "de 100 cesta inteira"; lista e comparação abriam com a tela vazia por 2 segundos. | Foto só com licença que aceite anúncio (domínio público, CC0, CC BY); cena de lista ou comparação de Short leva título; ler o texto do gráfico pronto. | A trava `direitos` barrou a foto. **Título e texto do gráfico são manuais**, na conferência dos quadros. |
-| E30 | 30/12 | (achado por mim na postagem) | A internet caiu no meio do envio e o canal ficou com um vídeo de duração zero, com horário marcado. | Queda de rede continua o mesmo envio; vídeo incompleto perde o horário e só é apagado com o sim do Matheus. | `a09_publicador._enviar` retoma de onde parou (`test_envio_retoma_o_mesmo_pedido_quando_a_rede_cai`). O incompleto `FW0eggbMP28` está privado e sem horário. |
+| E30 | 30/12 | (achado por mim na postagem) | A internet caiu no meio do envio e o canal ficou com um vídeo de duração zero, com horário marcado. | Queda de rede continua o mesmo envio; vídeo incompleto perde o horário e só é apagado com o sim do Matheus. | `a09_publicador._enviar` retoma de onde parou (`test_envio_retoma_o_mesmo_pedido_quando_a_rede_cai`). O incompleto `FW0eggbMP28` ficou privado e sem horário, e foi apagado em 30/12/2026 com o sim dele ("Pode apagar o envio incompleto da Steam"). |
 
 ### O que está por trás dos erros
 
@@ -133,6 +134,7 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | P-shorts | "Cada vide com 3 shorts como regra." | Em vigor (trava `tamanho`). |
 | P-longo | 30/12/2026: "video longo aguarde minha ordem para criar". | Em vigor: nenhum longo é criado sem ordem dele. Short pode sair sozinho (`publicacao.shorts_por_dia`). |
 | P-ordem | 30/12/2026: "Respeite a ordem de novidades que o muse passa todo dia". | Em vigor: radar mais novo do `MESTRE.md` primeiro, na numeração dele. |
+| P-comentario | 30/12/2026: "Fixe o comentário em todo shorts que postar, postou, cria comentario". | Em vigor: todo Short ganha comentário do canal assim que entra no ar (trava `comentario`, `python main.py comentar --ate HORAS`). Fixar é na tela do YouTube, porque a API não fixa; ele liberou o Chrome dele para isso. |
 | P-ritmo | 27/12/2026, em resposta à proposta de baixar para 2 longos por semana: "Manter 1 longo/dia". | Em vigor: 1 vídeo longo e 3 Shorts por dia. |
 | P-pauta | Postar o que está em alta em IA, jogos (easter egg, novidade, missão) e tecnologia. | Em vigor. |
 | P-nome | Nome do canal fica o mesmo. | Em vigor. |
@@ -210,6 +212,9 @@ Cada linha: o que ele disse, o que eu fiz de errado, a regra que ficou e onde el
 | 30/12: "Pode produzir" (primeiro Short com a planilha, sobre a regra do dinheiro recebido no fim de semana) | Produzido em `roteiros/20261230-1000/`, 30 s, com a regra conferida no texto do Banco Central. Ele vê antes; só vai ao ar com o sim dele. O gráfico em mil reais mostra "R$ 7 mil" na barra, a foto com o assunto fora do meio é aproximada para centralizar, e o crédito da foto não sai mais com palavra partida. |
 | 30/12: "Poste os shorts, video longo aguarde minha ordem para criar, crie 10 shorts e poste" | O publicador passou a aceitar Short sem vídeo longo (`avulso`), com o mesmo selo das travas e com teste. O Short do Pix e os 10 novos (`roteiros/20261230-1101` a `-1110`) passaram nas travas e saíram espaçados: 9 no dia 30/12 e 2 na manhã de 31/12. **Vídeo longo parado até ele mandar.** |
 | 30/12: "Respeite a ordem de novidades que o muse passa todo dia" | Regra: a pauta segue o radar do Muse no `MESTRE.md`, do dia mais novo para o mais antigo e na numeração dele. Os 10 Shorts saíram nessa ordem: radar de 30/12, depois 29/12, depois 28/12. |
+| 30/12: "Pode apagar o envio incompleto da Steam" | Apagado só o `FW0eggbMP28` (duração zero, privado), depois de conferido; o certo (`-iAxd1J_BbA`) continua agendado. |
+| 30/12: "Fixe o comentário em todo shorts que postar, postou, cria comentario" | Antes só o Short da planilha era comentado. Agora todo roteiro de Short leva `comentario` (uma pergunta sobre o assunto; o da planilha continua com o link), a trava reprova sem ele, e um plantão comenta cada agendado assim que ele entra no ar. Escrito nos três do dia que estavam sem. O navegador do Claude não estava conectado ao canal, por isso fixar ficou para a linha abaixo. |
+| 30/12: "Faça pelo chrome, esta logado" (fixar os comentários) | Os 7 Shorts no ar em 30/12/2026 tiveram o comentário fixado pelo Chrome dele, na conta do Império em Jogo, com o aviso "Comentário fixado" visto em cada um. O Chrome dele vale para fixar comentário; no resto segue a regra do navegador do Claude (E08). Pausar o vídeo antes de clicar: ao terminar, o YouTube passa para outro vídeo. |
 
 ### Auditoria do Mestre de 28/12/2026
 

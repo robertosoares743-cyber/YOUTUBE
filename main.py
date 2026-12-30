@@ -18,6 +18,8 @@ def main():
         p.add_argument("--retomar", metavar="ID", help="continua um planejamento anterior")
         if nome == "anatomia":
             p.add_argument("--video", action="append", default=[], metavar="ID", help="disseca este vídeo do YouTube; a legenda fica em data/legendas/ID.txt")
+    p = sub.add_parser("comentar", help="escreve o comentário do canal em todo Short que já está no ar e ainda não tem")
+    p.add_argument("--ate", metavar="HORAS", type=float, default=0, help="fica de plantão por estas horas e comenta cada Short agendado assim que ele entra no ar")
     sub.add_parser("titulos", help="passo 4: combinações de título e capa publicadas, a hipótese e o CTR")
     sub.add_parser("analisar", help="coleta métricas dos vídeos publicados")
     p = sub.add_parser("internacional", help="legenda e narração em outro idioma de uma peça pronta (INTERNACIONAL.md)")
@@ -93,7 +95,13 @@ def main():
             print(json.dumps(a10_analista.executar(ctx), ensure_ascii=False, indent=2))
             if youtube.TOKEN.exists():
                 for titulo, link in a09_publicador.comentar_no_ar(ctx, youtube.canal()):
-                    print(f"Comentário do produto em '{titulo}'. Se ainda não fixou: {link}")
+                    print(f"Comentário do canal em '{titulo}'. Se ainda não fixou: {link}")
+            print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
+        elif a.cmd == "comentar":
+            from datetime import datetime, timedelta, timezone
+            from src.agents import a09_publicador
+            ctx = pipeline.contexto()
+            a09_publicador.acompanhar(ctx, youtube.canal(), datetime.now(timezone.utc) + timedelta(hours=a.ate))
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
         elif a.cmd == "internacional":
             from src import internacional

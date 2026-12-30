@@ -259,51 +259,96 @@ def _capa_do_short(ctx, yt, s, feito):
     return f"capa do short {feito['n']}: {motivo}"
 
 
-def _comentar(ctx, yt, vid):
-    """Escreve o comentário do produto no vídeo, se o canal ainda não o escreveu, e devolve o id dele."""
-    p, canal = ctx.cfg["produto"], None
-    site = re.sub(r"^https?://|/$", "", p["pagina"])
+def _comentar(ctx, yt, vid, texto):
+    """Escreve o comentário do canal no vídeo, se ele ainda não está lá, e devolve o id dele. Outro comentário do canal já serve, menos no Short do
+    produto: nele o que vale é o que leva o endereço da planilha."""
+    p, canal = ctx.cfg.get("produto") or {}, None
+    site = re.sub(r"^https?://|/$", "", p.get("pagina", ""))
+    marca = site if site and site in texto else ""
     for c in yt.commentThreads().list(part="snippet", videoId=vid, maxResults=100, textFormat="plainText").execute().get("items", []):
         x = c["snippet"]["topLevelComment"]["snippet"]
         canal = canal or yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-        if (x.get("authorChannelId") or {}).get("value") == canal and site in (x.get("textOriginal") or x["textDisplay"]):
+        if (x.get("authorChannelId") or {}).get("value") == canal and marca in (x.get("textOriginal") or x["textDisplay"]):
             return c["id"]
     return yt.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {
-        "snippet": {"textOriginal": p["comentario"]}}}}).execute()["id"]
+        "snippet": {"textOriginal": texto}}}}).execute()["id"]
 
 
-def comentar_no_ar(ctx, yt):
-    """Short agendado recusa comentário enquanto está privado. Esta passada diária acha, pela descrição, os que já entraram no ar e comenta.
-    Devolve [(título, link do comentário)] dos que ganharam comentário agora ou já tinham, para fixar na tela do YouTube."""
-    from googleapiclient.errors import HttpError
-    p = ctx.cfg.get("produto") or {}
-    if not p or ctx.conta:
-        return []
+def _no_youtube(s):
+    return f"{s['titulo'][:90]} #Shorts"
+
+
+def comentarios_escritos(ctx):
+    """{título no YouTube: comentário} dos roteiros guardados. É por ele que o Short agendado ganha o próprio comentário quando entra no ar."""
+    textos = {}
+    for arq in [*ctx.raiz.glob("roteiros/*/05_roteiro.json"), *ctx.raiz.glob("output/*/05_roteiro.json")]:
+        for s in json.loads(arq.read_text(encoding="utf-8")).get("shorts") or []:
+            if s.get("comentario"):
+                textos[_no_youtube(s)] = s["comentario"]
+    return textos
+
+
+def _ultimos(yt):
     lista = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
     ids = [i["contentDetails"]["videoId"] for i in yt.playlistItems().list(part="contentDetails", playlistId=lista, maxResults=50).execute().get("items", [])]
-    feitos = []
-    for v in yt.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []) if ids else []:
-        if v["status"]["privacyStatus"] != "public" or p["nome"] not in v["snippet"]["description"]:
+    return yt.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []) if ids else []
+
+
+def comentar_no_ar(ctx, yt, videos=None):
+    """Todo Short postado ganha comentário do canal (Matheus, 30/12/2026). Agendado, ele recusa comentário enquanto está privado: esta passada acha os que
+    já entraram no ar. Devolve [(título, link do comentário)] dos que ganharam agora ou já tinham, para fixar na tela do YouTube."""
+    from googleapiclient.errors import HttpError
+    if ctx.conta:
+        return []
+    p, textos, feitos = ctx.cfg.get("produto") or {}, comentarios_escritos(ctx), []
+    recente = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
+    for v in _ultimos(yt) if videos is None else videos:
+        if v["status"]["privacyStatus"] != "public":
+            continue
+        titulo = v["snippet"]["title"]
+        texto = p["comentario"] if p and p["nome"] in v["snippet"]["description"] else textos.get(titulo)
+        if not texto:
+            if "#Shorts" in titulo and v["snippet"].get("publishedAt", "") > recente:
+                ctx.aviso(f"Short no ar sem comentário escrito no roteiro: '{titulo}'")
             continue
         try:
-            feitos.append((v["snippet"]["title"], f"https://www.youtube.com/watch?v={v['id']}&lc={_comentar(ctx, yt, v['id'])}"))
+            feitos.append((titulo, f"https://www.youtube.com/watch?v={v['id']}&lc={_comentar(ctx, yt, v['id'], texto)}"))
         except HttpError as e:
-            ctx.aviso(f"Comentário do produto não entrou em '{v['snippet']['title']}' ({e.reason})")
+            ctx.aviso(f"Comentário não entrou em '{titulo}' ({e.reason})")
     return feitos
 
 
-def _comentario_do_produto(ctx, yt, n, s, feito):
-    """Comenta o link do produto no Short que o mostra e devolve o que falta. A API do YouTube não fixa comentário: isso é feito na tela."""
+def acompanhar(ctx, yt, ate, pausa=60):
+    """Fica de plantão até `ate` (com fuso): assim que um Short agendado entra no ar, comenta. Devolve o mesmo que comentar_no_ar."""
+    feitos = {}
+    while True:
+        videos = _ultimos(yt)
+        novos = [v for v in videos if v["snippet"]["title"] not in feitos]
+        for titulo, link in comentar_no_ar(ctx, yt, novos):
+            feitos[titulo] = link
+            print(f"{titulo}: {link}", flush=True)
+        horas = sorted(datetime.fromisoformat(v["status"]["publishAt"].replace("Z", "+00:00")) for v in videos
+                       if v["status"]["privacyStatus"] == "private" and v["status"].get("publishAt"))
+        if not horas or horas[0] > ate:
+            return list(feitos.items())
+        time.sleep(max(pausa, (horas[0] - datetime.now(timezone.utc)).total_seconds() + pausa))
+
+
+def _comentario_do_canal(ctx, yt, n, s, feito):
+    """Comenta no Short recém-postado e devolve o que falta. A API do YouTube não fixa comentário: isso é feito na tela."""
     from googleapiclient.errors import HttpError
-    if ctx.conta or not gates.tem_produto(ctx.cfg, s):  # o produto é do dono deste canal, não das outras contas
+    if ctx.conta:  # o produto e os textos são do dono deste canal, não das outras contas
+        return None
+    texto = ctx.cfg["produto"]["comentario"] if gates.tem_produto(ctx.cfg, s) else s.get("comentario")
+    if not texto:
         return None
     if not feito.get("comentario"):
         try:
-            feito["comentario"] = _comentar(ctx, yt, feito["id"])
+            feito["comentario"] = _comentar(ctx, yt, feito["id"], texto)
         except HttpError as e:  # vídeo agendado ou ainda privado não recebe comentário: comentar_no_ar cuida dele quando entrar no ar
-            ctx.aviso(f"Publicador: comentário do produto não entrou no short {n} ({e.reason})")
-            return f"comentário do produto no short {n}: {e.reason}"
-    return None if feito.get("fixado") else f"fixar o comentário do produto no short {n}: https://www.youtube.com/watch?v={feito['id']}&lc={feito['comentario']}"
+            ctx.aviso(f"Publicador: o comentário não entrou no short {n} ({e.reason})")
+            return f"comentário do short {n}: {e.reason}"
+    return None if feito.get("fixado") else f"fixar o comentário do short {n}: https://www.youtube.com/watch?v={feito['id']}&lc={feito['comentario']}"
 
 
 def _playlist(yt, nome):
@@ -330,13 +375,13 @@ def avulso(ctx, yt, entrada, no_dia, quando=None):
             dia = (quando or datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"]))).date().isoformat()
             cadencia(ctx, no_dia + n - 1, dia, "shorts")
             st = {"privacyStatus": "private", "publishAt": quando.astimezone(timezone.utc).isoformat()} if quando else {"privacyStatus": "public"}
-            sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts", meta["descricoes"][n - 1], meta["tags"],
+            sid = _enviar(yt, ctx.pasta / s["arquivo"], _no_youtube(s), meta["descricoes"][n - 1], meta["tags"],
                           {**st, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": ctx.cfg["publicacao"]["marcar_sintetico"]})
             feito = {"n": n, "id": sid, "link": f"https://youtu.be/{sid}", "agendado": quando.isoformat() if quando else None}
             shorts.append(feito)
             ctx.salvar("09_shorts", shorts)
         falado = {**(entrada["roteiro"]["shorts"][n - 1]), **s}
-        pendente += [x for x in (_capa_do_short(ctx, yt, s, feito), _comentario_do_produto(ctx, yt, n, falado, feito)) if x]
+        pendente += [x for x in (_capa_do_short(ctx, yt, s, feito), _comentario_do_canal(ctx, yt, n, falado, feito)) if x]
         ctx.salvar("09_shorts", shorts)
         feito["verificacao"] = verificar(yt, feito["id"])
     return {"shorts": shorts, "pendente": pendente}
@@ -393,7 +438,7 @@ def executar(ctx, entrada):
                 horas = ctx.cfg["publicacao"]["horas_shorts"]
                 h, m = map(int, horas[(n - 1) % len(horas)].split(":"))
                 st["publishAt"] = (datetime.fromisoformat(vaga) + timedelta(days=1)).replace(hour=h, minute=m).astimezone(timezone.utc).isoformat()
-            sid = _enviar(yt, ctx.pasta / s["arquivo"], f"{s['titulo'][:90]} #Shorts",
+            sid = _enviar(yt, ctx.pasta / s["arquivo"], _no_youtube(s),
                           descricao_short(ctx, completo(n, s), meta["titulo"], f"https://youtu.be/{vid}"), meta["tags"], {**st, **fixo}, categoria)
             feito = {"n": n, "id": sid, "link": f"https://youtu.be/{sid}"}
             shorts.append(feito)
@@ -401,7 +446,7 @@ def executar(ctx, entrada):
     for n, s in enumerate(entrada["shorts"], 1):  # só depois de todos os envios: enquanto isso, os primeiros já processam
         if falta := _capa_do_short(ctx, yt, s, next(x for x in shorts if x["n"] == n)):
             pendente.append(falta)
-        if falta := _comentario_do_produto(ctx, yt, n, completo(n, s), next(x for x in shorts if x["n"] == n)):
+        if falta := _comentario_do_canal(ctx, yt, n, completo(n, s), next(x for x in shorts if x["n"] == n)):
             pendente.append(falta)
         ctx.salvar("09_shorts", shorts)
     itens = yt.videos().list(part="status", id=vid).execute().get("items", [])

@@ -16,7 +16,8 @@ VISUAL = llm.obj(
     eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
 BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
                 fatos=llm.lista(llm.TXT))
-SHORT = llm.obj(titulo=llm.TXT, texto_capa=llm.TXT, destaque_capa=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT))
+SHORT = llm.obj(titulo=llm.TXT, texto_capa=llm.TXT, destaque_capa=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT),
+                comentario=llm.TXT)
 HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
 LOOP = llm.obj(pergunta=llm.TXT, abre_bloco={"type": "integer"}, fecha_bloco={"type": "integer"})
 REVISAO = llm.obj(desvios=llm.lista(llm.obj(onde=llm.TXT, trecho=llm.TXT, motivo=llm.TXT)))
@@ -101,6 +102,8 @@ Regras de conteúdo:
   "cta", até 35 palavras, ligado ao próximo vídeo ("Se inscreva: no próximo vídeo, ..."). Nunca nos primeiros 30 segundos, nunca
   "curta, comente e se inscreva", nunca "para mais conteúdo". Sem pedir comentário, curtida ou compartilhamento no longo.
 - Em cada Short, no máximo um pedido, e só na última frase. Inscrição em Short também leva motivo concreto.
+- "comentario" de cada Short é o que o canal escreve embaixo dele quando entra no ar: uma pergunta sobre aquele assunto, que dê vontade de responder,
+  em até 200 letras, sem link, sem pedido ("comente", "se inscreva") e sem número que o vídeo não disse. Nunca a mesma pergunta em dois Shorts.
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.

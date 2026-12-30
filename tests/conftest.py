@@ -32,7 +32,7 @@ def roteiro():
     bloco = lambda n: {"parte": {1: "comeco", 3: "fim"}.get(n, "meio"), "titulo": f"Parte {n}", "mini_gancho": "E aí veio a conta.",
                        "narracao": "Em 2024 a receita chegou a R$ 38 bilhões. E aí veio a conta.",
                        "fatos": ["F2"], "visuais": [copy.deepcopy(VIS)]}
-    short = {"titulo": "A conta", "gancho": "Olhe este número.", "narracao": "A receita foi de R$ 38 bilhões em 2024.",
+    short = {"titulo": "A conta", "gancho": "Olhe este número.", "narracao": "A receita foi de R$ 38 bilhões em 2024.", "comentario": "Você esperava esse número?",
              "fatos": ["F2"], "visuais": [copy.deepcopy(VIS)]}
     return {"historia": {"assunto": "A receita que cresceu", "termos": ["receita"], "pergunta": "A receita bastou?", "resposta": "Não."},
             "tese": "Crescer não bastou.", "gancho": "R$ 38 bilhões não bastaram.", "cta": "Qual empresa vem agora?",

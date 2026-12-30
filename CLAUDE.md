@@ -124,6 +124,14 @@ inglês como faixa opcional do YouTube, de qualquer tema, sem esperar retenção
 (`internacional.legenda_em_todos`; `python main.py internacional --so-legenda`). Dublagem, título e capa em inglês
 continuam só em tema que viaja.
 
+## Comentário em todo Short (obrigatório, pedido do Matheus em 30/12/2026)
+
+"Fixe o comentário em todo shorts que postar, postou, cria comentario". Todo Short leva no `05_roteiro.json` o campo `comentario`: uma pergunta sobre o assunto,
+até 200 letras, sem link, sem pedido e sem número que o vídeo não disse (trava `comentario`). No Short da planilha vale o comentário do `produto`.
+Quem agenda deixa o plantão ligado: `python main.py comentar --ate HORAS`; a rotina das 20h pega o que escapar. A API não fixa: fixar é na tela do YouTube,
+pelo Chrome do Matheus ("Faça pelo chrome, esta logado", 30/12/2026, só para fixar comentário), depois de conferir que a conta aberta é a do Império em Jogo.
+Enquanto não fixar, fica como pendência.
+
 ## CTA de inscrição/seguidor (obrigatório)
 
 Leia e siga o `CTA_INSCRICAO.md`: um pedido só por vídeo, com motivo concreto

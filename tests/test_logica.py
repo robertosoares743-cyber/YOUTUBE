@@ -859,11 +859,11 @@ def test_short_com_produto_ganha_comentario_e_pede_para_fixar(ctx, monkeypatch):
     comenta()
     r = a09_publicador.executar(ctx, entrada)
     assert [f["videoId"] for f in feitos] == ["s1"] and "https://" in feitos[0]["topLevelComment"]["snippet"]["textOriginal"]
-    assert len(r["pendente"]) == 1 and r["pendente"][0].startswith("fixar o comentário do produto no short 1")
+    assert len(r["pendente"]) == 1 and r["pendente"][0].startswith("fixar o comentário do short 1")
     a09_publicador.executar(ctx, entrada)
     assert len(feitos) == 1  # ao retomar, não comenta de novo
     ctx.conta = "roberto"
-    assert a09_publicador._comentario_do_produto(ctx, None, 1, entrada["roteiro"]["shorts"][0], {"id": "s9"}) is None
+    assert a09_publicador._comentario_do_canal(ctx, None, 1, entrada["roteiro"]["shorts"][0], {"id": "s9"}) is None
 
 
 def test_descricao_do_short_com_produto_diz_que_o_link_esta_no_perfil(ctx):
@@ -898,6 +898,40 @@ def test_short_agendado_ganha_o_comentario_quando_entra_no_ar(ctx):
     assert len(comentarios["novo"]) == 2 and len(comentarios["feito"]) == 1 and set(comentarios) == {"novo", "feito"}
     ctx.conta = "roberto"
     assert a09_publicador.comentar_no_ar(ctx, None) == []
+
+
+def test_todo_short_no_ar_ganha_o_comentario_do_roteiro_e_o_plantao_espera_o_agendado(ctx, monkeypatch):
+    """Pedido do Matheus, 30/12/2026: "Fixe o comentário em todo shorts que postar, postou, cria comentario"."""
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace as N
+    pasta = ctx.raiz / "roteiros" / "teste-comentario"
+    pasta.mkdir(parents=True)
+    (pasta / "05_roteiro.json").write_text(json.dumps({"shorts": [{"titulo": "No ar", "comentario": "Você iria?"}, {"titulo": "Depois", "comentario": "E agora?"}]}), encoding="utf-8")
+    agora = datetime.now(timezone.utc)
+    video = lambda i, t, st, **k: {"id": i, "snippet": {"title": t, "description": "x", "publishedAt": agora.isoformat()}, "status": {"privacyStatus": st, **k}}
+    videos = [video("a", "No ar #Shorts", "public"), video("b", "Depois #Shorts", "private", publishAt=(agora + timedelta(minutes=5)).isoformat()),
+              video("c", "Sem texto #Shorts", "public"), video("d", "Longo", "public")]
+    escritos, ok = {}, lambda r: N(execute=lambda: r)
+
+    def inserir(part, body):
+        escritos.setdefault(body["snippet"]["videoId"], []).append(body["snippet"]["topLevelComment"]["snippet"]["textOriginal"])
+        return ok({"id": "c1"})
+    fio = lambda t: {"id": "c1", "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "dono"}, "textDisplay": t}}}}
+    yt = N(channels=lambda: N(list=lambda **k: ok({"items": [{"id": "dono", "contentDetails": {"relatedPlaylists": {"uploads": "u"}}}]})),
+           playlistItems=lambda: N(list=lambda **k: ok({"items": [{"contentDetails": {"videoId": v["id"]}} for v in videos]})),
+           videos=lambda: N(list=lambda **k: ok({"items": videos})),
+           commentThreads=lambda: N(list=lambda videoId, **k: ok({"items": [fio(t) for t in escritos.get(videoId, [])]}), insert=inserir))
+    esperas = []
+
+    def dormir(s):
+        esperas.append(s)
+        videos[1]["status"] = {"privacyStatus": "public"}
+    monkeypatch.setattr(a09_publicador.time, "sleep", dormir)
+    feitos = a09_publicador.acompanhar(ctx, yt, agora + timedelta(hours=1))
+    assert [t for t, _ in feitos] == ["No ar #Shorts", "Depois #Shorts"] and escritos == {"a": ["Você iria?"], "b": ["E agora?"]}
+    assert len(esperas) == 1 and 300 < esperas[0] < 400 and any("Sem texto" in x for x in ctx.avisos)
+    a09_publicador.comentar_no_ar(ctx, yt)
+    assert escritos == {"a": ["Você iria?"], "b": ["E agora?"]}  # uma vez só
 
 
 def test_capa_do_short_espera_o_youtube_processar(ctx, monkeypatch):

@@ -447,6 +447,26 @@ def tem_produto(cfg, s):
     return bool(p) and bool(s.get("produto") or s.get("divisao") or re.search(p["sinal"], _sem_acento(texto)))
 
 
+def comentario(cfg, r):
+    """Todo Short postado ganha comentário do canal (Matheus, 30/12/2026). O do produto é o de config.yaml; os outros trazem o próprio: uma pergunta sobre o
+    assunto, curta, sem link, sem pedido e sem número que o vídeo não disse."""
+    erros = []
+    for n, s in enumerate(r["shorts"], 1):
+        if tem_produto(cfg, s):
+            continue
+        t = (s.get("comentario") or "").strip()
+        if not t:
+            erros.append(f"short {n}: falta o comentário que o canal escreve quando ele entra no ar (campo comentario)")
+            continue
+        if "?" not in t or len(t) > 200:
+            erros.append(f"short {n}: o comentário precisa ser uma pergunta sobre o assunto, em até 200 letras")
+        if re.search(r"https?:|www\.|\.com\b", t, re.I) or _pedidos(t) or re.search(GENERICO, t, re.I) or direcao.AVISO.search(t):
+            erros.append(f"short {n}: o comentário traz link, pedido ou aviso; fique só com a pergunta")
+        if fora := set(re.findall(r"\d+", t)) - set(re.findall(r"\d+", f"{s['titulo']} {s['gancho']} {s['narracao']}")):
+            erros.append(f"short {n}: o comentário cita um número que o vídeo não diz ({', '.join(sorted(fora))})")
+    return erros
+
+
 def produto(cfg, r):
     """Produto do dono do canal: só em Short de tema financeiro e só na imagem, sem fala; nunca em vídeo longo nem em tema que não rende anúncio (Matheus, 30/12/2026)."""
     p = cfg.get("produto") or {}

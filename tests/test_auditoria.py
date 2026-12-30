@@ -279,7 +279,7 @@ def _avulso(ctx, monkeypatch):
     entrada = {"roteiro": {"shorts": [s]}, "shorts": [s], "metadados": {"titulo": s["titulo"], "tags": [], "descricoes": ["Olhe."]}}
     enviados = []
     monkeypatch.setattr(a09_publicador, "_enviar", lambda yt, arq, t, d, tags, st, *a: enviados.append(st) or "abc")
-    for nome in ("leitura", "_capa_do_short", "_comentario_do_produto", "verificar"):
+    for nome in ("leitura", "_capa_do_short", "_comentario_do_canal", "verificar"):
         monkeypatch.setattr(a09_publicador, nome, lambda *a, **k: None)
     return entrada, enviados
 
@@ -343,3 +343,15 @@ def test_envio_retoma_o_mesmo_pedido_quando_a_rede_cai(tmp_path, monkeypatch):
     Pedido.chamadas, Pedido.falhas = 0, 99
     with pytest.raises(ErroModulo, match="internet caiu"):
         pub._enviar(YT(), arq, "t", "d", [], {})
+
+
+def test_todo_short_leva_comentario_proprio(ctx, roteiro):
+    """Pedido do Matheus, 30/12/2026: "postou, cria comentario"."""
+    assert gates.comentario(ctx.cfg, roteiro) == []
+    for ruim, motivo in (("", "falta o comentário"), ("Que número grande.", "pergunta"), ("Gostou? Se inscreva no canal.", "pedido"),
+                         ("Viu em https://x.com/a?", "link"), ("Sabia que foram 99 bilhões?", "99")):
+        roteiro["shorts"][1]["comentario"] = ruim
+        erros = gates.comentario(ctx.cfg, roteiro)
+        assert len(erros) == 1 and erros[0].startswith("short 2") and motivo in erros[0], (ruim, erros)
+    roteiro["shorts"][1]["divisao"] = "metade"  # o do produto usa o comentário do config.yaml
+    assert gates.comentario(ctx.cfg, roteiro) == []

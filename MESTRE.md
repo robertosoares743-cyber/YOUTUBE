@@ -1287,6 +1287,19 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 
 ---
 
+### 2026-12-30 — Comentário do canal em todo Short
+
+- **Origem:** pedido do Matheus no chat: "Fixe o comentário em todo shorts que postar, postou, cria comentario".
+- **Prioridade:** alta
+- **Status:** feito em parte (30/12/2026)
+- **O que foi feito (Claude Code):** todo Short leva uma pergunta própria no roteiro (`comentario`), cobrada por trava, e o canal a escreve assim que ele entra no ar
+  (`python main.py comentar --ate HORAS`). O Short da planilha continua com o comentário do link.
+- **Aviso ao Mestre:** pauta de Short pode vir com a pergunta que o público teria vontade de responder.
+- **Fixar:** a API do YouTube não fixa; é na tela, pelo Chrome do Matheus, liberado por ele para isso. Os 7 Shorts no ar em 30/12/2026 estão fixados.
+- **Falta:** fixar os 4 agendados (2 em 30/12 e 2 em 31/12) depois que entrarem no ar.
+
+---
+
 ### 2026-12-30 — Radar Instagram (leque amplo): Pix de R$ 7 mil, Réveillon de R$ 17 milhões e a IA brasileira que era merge
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 30/12/2026, sob o leque amplo (`TEMAS_AMPLOS.md`, decisão de 29/12/2026). Busca social do Instagram por reels de vídeo em português desde 26/12/2026, ordenada por engajamento, em frentes diversas (figuras públicas/futebol/famosos; IA/negócios/Brasil; entretenimento/streamer/jogos; dinheiro/Pix), com conferência web pontual para separar fato de afirmação de reel. Comparado com as entradas anteriores: não duplica o radar de 29/12/2026 (último craque, salário, Golf, lenda), nem os de 26–28/12/2026; o item de IA abaixo atualiza o Soberano 2 do radar de 27/12/2026 com um caso diferente, sem repetir aquele título.
