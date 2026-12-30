@@ -491,7 +491,7 @@ def produto(cfg, r):
         linha = " ".join([p["nome"], p["preco"], *p["telas"].values(), str(s.get("produto") or "")])
         if m := re.search(r"\bpublicidade\b|\ban[uú]ncio\b", linha, re.I) or direcao.AVISO.search(linha):
             erros.append(f"short {n}: o anúncio traz a linha de aviso '{m[0]}'; o Matheus pediu para tirar")
-        if not re.search(p["financeiro"], _sem_acento(s["titulo"])) or len(set(re.findall(p["financeiro"], fala))) < p["termos_min"]:
+        if not re.search(f'{p["financeiro"]}|{p["no_titulo"]}', _sem_acento(s["titulo"])) or len(set(re.findall(p["financeiro"], fala))) < p["termos_min"]:
             erros.append(f"short {n}: tem o produto e o conteúdo não é financeiro")
         elif re.search(cfg["estrategia"]["sem_receita"]["quem"], f"{s['titulo']} {fala}", re.I):
             erros.append(f"short {n}: produto em tema que sai sem anúncio")

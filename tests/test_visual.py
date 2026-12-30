@@ -474,3 +474,38 @@ def test_gravador_tira_o_aviso_da_frente_e_acha_o_titulo_visivel(tmp_path):
         q = np.asarray(im.convert("RGB")).astype(int)
     assert ((q[..., 0] > 230) & (q[..., 1] > 190) & (q[..., 2] < 120)).mean() > .02, "o grifo não apareceu"
     assert not ((q[..., 2] > 200) & (q[..., 0] < 60)).any(), "o aviso ficou na frente"
+
+
+def test_foto_pequena_e_deitada_fica_inteira_no_short(tmp_path):
+    """Foto livre pequena não é esticada até borrar: na tela em pé ela aparece inteira, com ela mesma desfocada atrás."""
+    from PIL import Image
+    arq = tmp_path / "caca.png"
+    im = Image.new("RGB", (800, 544), "#3070c0")
+    im.paste("#ff0000", (0, 0, 24, 544))    # as duas beiradas precisam aparecer
+    im.paste("#00ff00", (776, 0, 800, 544))
+    im.save(arq)
+    f = animacao._cobrir(str(arq), 1080, 1920)
+    assert f.size == (round(1080 * animacao.FOLGA), round(1920 * animacao.FOLGA))
+    meio = round(f.height * .45)
+    assert f.getpixel((8, meio))[0] > 200 and f.getpixel((f.width - 8, meio))[1] > 200
+    assert animacao._cobrir(str(arq), 1920, 1080).getpixel((960, 10)) == (0x30, 0x70, 0xc0)  # no longo nada muda
+
+
+def test_aviso_em_caixa_fechada_nao_cobre_a_pagina():
+    """O convite de notificação que mora numa caixa fechada e se reabre sozinho some da gravação (página do TNH1, 30/12/2026)."""
+    from playwright.sync_api import sync_playwright
+    from src.core import gravador
+    with sync_playwright() as p:
+        nav = p.chromium.launch()
+        pag = nav.new_page()
+        pag.set_content("""<p>os cinco caças perseguiram 21 objetos</p><span>Continua após a publicidade</span><div id=x></div><script>
+          const x = document.getElementById('x'), abre = () => x.setAttribute('style', 'display:block!important');
+          x.attachShadow({mode: 'open'}).innerHTML = '<b style="position:fixed;top:0;left:0;width:300px;height:200px;background:red">Receba nossos avisos</b>';
+          abre(); new MutationObserver(() => { if (x.style.display !== 'block') abre(); }).observe(x, {attributes: true});</script>""")
+        assert pag.evaluate(gravador.MARCAR, "os cinco caças")
+        pag.evaluate(gravador.LIMPAR)
+        pag.evaluate(gravador.ABRIR)
+        pag.wait_for_timeout(100)
+        assert pag.evaluate("document.getElementById('x').shadowRoot.children.length") == 0 and pag.evaluate(gravador.VISTA)
+        assert pag.evaluate("getComputedStyle(document.querySelector('body > span')).visibility") == "hidden"
+        nav.close()

@@ -235,7 +235,7 @@ Leia e siga o `ESTUDO_TOP50.md`: padrões dos 50 vídeos estourados; título sem
 mistério, segredo, número absurdo, perigo, dilema ou "e se" não é pauta.
 
 Trava `desejo` (`src/desejo.py`): todo Short, e a `embalagem` do longo, leva `desejo: {motivo, para}`. No máximo 1 dos 3 Shorts do dia é de dinheiro, sempre com
-número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele.
+número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele, e item `pronta` só é agendado depois que ele vê e aprova.
 Radar do dia que passe no filtro entra na frente da fila.
 
 ## Intro e 3D (gate obrigatório)

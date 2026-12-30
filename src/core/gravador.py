@@ -15,6 +15,7 @@ LIMPAR = """() => {
     const p = getComputedStyle(e).position;
     if ((p === 'fixed' || p === 'sticky') && e !== document.body) e.style.setProperty('display', 'none', 'important');
   }
+  for (const e of document.querySelectorAll('p,span,div,small')) if (/^(continua (após|depois d)\\s?a publicidade|publicidade)$/i.test(e.textContent.trim())) e.style.setProperty('visibility', 'hidden', 'important');
   document.documentElement.style.scrollBehavior = 'auto';
   new MutationObserver(l => { for (const m of l) for (const e of m.addedNodes) if (e.style) e.style.setProperty('display', 'none', 'important'); })
     .observe(document.documentElement, {childList: true, subtree: true});  // aviso e propaganda que chegam depois
@@ -50,7 +51,10 @@ ABRIR = """() => {  // o que flutua por cima do texto some, mesmo quando chega d
   const m = window.__marcas || [];
   for (const e of document.querySelectorAll('html > :not(head), html > :not(head) *')) {
     const p = getComputedStyle(e).position;  // aviso de notificação costuma morar numa caixa fechada (shadowRoot)
-    if ((p === 'fixed' || p === 'sticky' || e.shadowRoot || e.tagName === 'IFRAME') && !m.some(x => e.contains(x))) e.style.setProperty('display', 'none', 'important');
+    if ((p === 'fixed' || p === 'sticky' || e.shadowRoot || e.tagName === 'IFRAME') && !m.some(x => e.contains(x))) {
+      e.style.setProperty('display', 'none', 'important');
+      if (e.shadowRoot) e.shadowRoot.replaceChildren();  // o aviso do TNH1 desfazia o "display: none" sozinho
+    }
   }
 }"""
 VISTA = """() => __marcas.every(m => { const r = m.getClientRects()[0], e = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -73,6 +77,7 @@ def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=F
         nav = p.chromium.launch(channel="chrome", headless=True)
         try:
             pag = nav.new_context(viewport=ecra, locale="pt-BR", timezone_id="America/Sao_Paulo", device_scale_factor=2 if em_pe else 1.6).new_page()
+            pag.add_init_script("{ const a = Element.prototype.attachShadow; Element.prototype.attachShadow = function (o) { return a.call(this, {...o, mode: 'open'}); }; }")  # caixa fechada de aviso: aberta, o ABRIR enxerga e esconde
             r = pag.goto(url, timeout=45000, wait_until="domcontentloaded")
             pag.wait_for_timeout(5000)  # algumas páginas trocam de endereço sozinhas depois de abrir
             if not r or r.status >= 400 or pag.title().lower().startswith(VERIFICACAO):

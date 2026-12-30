@@ -1296,7 +1296,7 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
   (`python main.py comentar --ate HORAS`). O Short da planilha continua com o comentário do link.
 - **Aviso ao Mestre:** pauta de Short pode vir com a pergunta que o público teria vontade de responder.
 - **Fixar:** a API do YouTube não fixa; é na tela, pelo Chrome do Matheus, liberado por ele para isso. Os 7 Shorts no ar em 30/12/2026 estão fixados.
-- **Falta:** fixar os 4 agendados (2 em 30/12 e 2 em 31/12) depois que entrarem no ar.
+- **Falta:** fixar os 2 de 31/12 (sorvete, 8h, e Steam, 9h30) depois que entrarem no ar. Os 2 da tarde de 30/12 (Ronaldinho e ChatGPT no PC) já estão fixados.
 
 ---
 
@@ -1402,6 +1402,7 @@ abertura antes de escalar lote.
 - **Medida:** `python main.py registro` grava "Ficou" e "Na abertura" (3 s no Short, 30 s no longo) por peça, com as metas de 70% e 65%.
 - **Vídeo de prova:** "Por que a janela do avião tem um furo?", `output/20261230-1200`, 24 s: promessa em 1,8 s, primeiro corte em 2,0 s, virada em 5,0 s. Passou em todas as travas. Não foi postado.
 - **Falta:** a retenção real da nova abertura, que só existe depois de postar; no longo, só valem o primeiro quadro, o movimento, o motivo do tema e o cartão aos 45 s: a promessa até 15 s ainda não tem trava; biblioteca 3D com um objeto só (janela de avião).
+- **Atualização (30/12/2026, mais tarde):** o Matheus disse "Pode produzir" e os 3 Shorts de 1º de janeiro estão prontos, com o selo das travas e sem postar: furo na janela do avião, 21 OVNIs perseguidos por caças do Brasil e 1 milhão contra 1 bilhão (este com a planilha embaixo). A biblioteca 3D passou a três objetos: `janela_aviao`, `caca_ovni` e `bilhao`.
 
 
 ---

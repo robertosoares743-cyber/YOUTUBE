@@ -269,6 +269,14 @@ def _cobrir(arq, w, h, veu=0, centro=.5):
     with Image.open(arq) as im:
         im = im.convert("RGB")
         k = max(w * FOLGA / im.width, h * FOLGA / im.height)
+        if k > 2.6 and h > w * 1.3 and im.width > im.height:  # foto deitada e pequena na tela em pé: inteira e nítida no meio, com ela mesma desfocada atrás
+            fundo = im.resize((round(im.width * k), round(im.height * k)), Image.BILINEAR)
+            x = (fundo.width - round(w * FOLGA)) // 2
+            fundo = fundo.crop((x, 0, x + round(w * FOLGA), round(h * FOLGA))).filter(ImageFilter.GaussianBlur(38))
+            fundo = Image.blend(fundo, Image.new("RGB", fundo.size, "#070a10"), .45)
+            foto = im.resize((fundo.width, round(im.height * fundo.width / im.width)), Image.LANCZOS)
+            fundo.paste(foto, (0, round((fundo.height - foto.height) * .42)))
+            return Image.blend(fundo, Image.new("RGB", fundo.size, "#070a10"), veu) if veu else fundo
         k = max(k, min(1.25 * k, w * FOLGA / (2 * max(min(centro, 1 - centro), .01) * im.width)))  # aproxima um pouco para o assunto caber no meio
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
         sobra = im.width - round(w * FOLGA)

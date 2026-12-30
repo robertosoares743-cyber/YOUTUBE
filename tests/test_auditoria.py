@@ -247,6 +247,12 @@ def test_produto_so_em_short_e_so_em_tema_financeiro(roteiro):
     pix["shorts"][0].update(titulo="Quem perde dinheiro quando você paga com Pix", gancho="Quando você paga com Pix, alguém deixa de ganhar.", divisao="metade",
                             narracao="A loja pagava 2,2% no cartão de crédito e 0,22% no Pix. A taxa é dividida entre o banco e a maquininha.")
     assert gates.produto(cfg, pix) == []
+    # quantia no título também é assunto de dinheiro, desde que a fala continue sobre dinheiro
+    quantia = copy.deepcopy(pix)
+    quantia["shorts"][0].update(titulo="1 milhão são 11 dias. E 1 bilhão?", narracao="Agora em dinheiro, gastando mil reais por dia: 1 milhão acaba em mil dias.")
+    assert gates.produto(cfg, quantia) == []
+    quantia["shorts"][0].update(gancho="O vídeo passou de 1 bilhão de visualizações.", narracao="Ninguém esperava isso de um gato.")
+    assert any("não é financeiro" in e for e in gates.produto(cfg, quantia))
     # o produto é só visual: a voz não fala dele, e a tela diz onde está o link
     falado = copy.deepcopy(pix)
     falado["shorts"][0]["narracao"] += " Nesta planilha você anota tudo."

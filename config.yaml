@@ -207,12 +207,14 @@ produto:                       # o que o dono do canal vende. Pedido do Matheus 
   descricao: |-
     Planilha Organização Financeira 2027: toque no nome do canal e abra o link do perfil.
     Endereço: https://cakto-rho.vercel.app
+  no_titulo: \b[mb]ilh(?:ao|oes)\b   # quantia no título também vale ("1 milhão são 11 dias. E 1 bilhão?"); a fala continua precisando de termos_min
   termos_min: 2                # assuntos financeiros diferentes na fala, além de um deles no título
 
 mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
   nomes:                       # foto parada só do próprio assunto, quando a voz diz o nome dele: termo do acervo -> regex da fala, sem acento.
                                # Coisa parecida não entra: controle de videogame não é "um jogo", nota de dólar não é "a empresa faturou"
     openai: openai
+    caça f-5 da fab: \bf 5\b
     chatgpt: chatgpt
     sam altman: altman
     greg brockman: brockman|presidente da openai
