@@ -244,20 +244,24 @@ def test_produto_so_em_short_e_so_em_tema_financeiro(roteiro):
     dividido["blocos"][0]["divisao"] = "metade"
     assert any("vídeo longo" in e for e in gates.produto(cfg, dividido))
     pix = copy.deepcopy(roteiro)
-    pix["shorts"][0].update(titulo="Para onde foi o seu Pix?", gancho="Esta planilha de gastos é minha, e eu vendo ela.", divisao="metade",
-                            narracao="A loja pagava 2,2% no cartão de crédito e 0,22% no Pix. A taxa é dividida entre o banco e a maquininha. "
-                                     "O link está no comentário fixado e no perfil do canal.")
+    pix["shorts"][0].update(titulo="Quem perde dinheiro quando você paga com Pix", gancho="Quando você paga com Pix, alguém deixa de ganhar.", divisao="metade",
+                            produto={"textos": ["Organização Financeira 2027", "R$ 27", "Abra o link do perfil", "Ou copie do comentário fixado"]},
+                            narracao="A loja pagava 2,2% no cartão de crédito e 0,22% no Pix. A taxa é dividida entre o banco e a maquininha.")
     assert gates.produto(cfg, pix) == []
+    # o produto é só visual: a voz não fala dele, e a tela diz onde está o link
+    falado = copy.deepcopy(pix)
+    falado["shorts"][0]["narracao"] += " Nesta planilha você anota tudo."
+    assert any("só visual" in e for e in gates.produto(cfg, falado))
     calado = copy.deepcopy(pix)
-    calado["shorts"][0]["narracao"] = calado["shorts"][0]["narracao"].replace("no comentário fixado e ", "")
+    calado["shorts"][0]["produto"]["textos"].pop()
     assert any("comentário fixado" in e for e in gates.produto(cfg, calado))
-    # tentar burlar: título financeiro com assunto de jogo; assunto financeiro só na frase do produto; tema sem anúncio
+    # tentar burlar: título financeiro com assunto de jogo; título de outra coisa; tema sem anúncio
     jogo = copy.deepcopy(pix)
-    jogo["shorts"][0].update(titulo="O dinheiro escondido no mapa", narracao="O jogador abre a porta e acha a fase secreta.")
+    jogo["shorts"][0].update(titulo="O dinheiro escondido no mapa", gancho="Tem uma porta que ninguém abre.", narracao="O jogador abre a porta e acha a fase secreta.")
     assert any("não é financeiro" in e for e in gates.produto(cfg, jogo))
-    so_produto = copy.deepcopy(pix)
-    so_produto["shorts"][0].update(titulo="O novo celular", narracao="A tela dobra. Nesta planilha você anota Pix, cartão, juros e boleto.")
-    assert any("não é financeiro" in e for e in gates.produto(cfg, so_produto))
+    outro = copy.deepcopy(pix)
+    outro["shorts"][0].update(titulo="O novo celular dobra")
+    assert any("não é financeiro" in e for e in gates.produto(cfg, outro))
     gta = copy.deepcopy(pix)
-    gta["shorts"][0].update(titulo="Quanto dinheiro a Rockstar guardou no banco", narracao="A Rockstar tem dinheiro no banco e paga juros.")
+    gta["shorts"][0].update(titulo="Quanto dinheiro a Rockstar guardou no banco", gancho="A Rockstar guarda muito.", narracao="A Rockstar tem dinheiro no banco e paga juros.")
     assert any("sem anúncio" in e for e in gates.produto(cfg, gta))

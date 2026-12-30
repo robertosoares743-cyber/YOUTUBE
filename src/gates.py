@@ -448,7 +448,7 @@ def tem_produto(cfg, s):
 
 
 def produto(cfg, r):
-    """Produto do dono do canal: só em Short, só de tema financeiro, nunca em vídeo longo nem em tema que não rende anúncio (pedido do Matheus, 30/12/2026)."""
+    """Produto do dono do canal: só em Short de tema financeiro e só na imagem, sem fala; nunca em vídeo longo nem em tema que não rende anúncio (Matheus, 30/12/2026)."""
     p = cfg.get("produto") or {}
     if not p:
         return []
@@ -460,11 +460,12 @@ def produto(cfg, r):
     for n, s in enumerate(r["shorts"], 1):
         if not tem_produto(cfg, s):
             continue
-        fim = _sem_acento(_frases(s["narracao"])[-1])
-        if "comentario" not in fim or "perfil" not in fim:
-            erros.append(f"short {n}: a última frase precisa dizer que o link está no comentário fixado e no perfil")
-        # a frase que fala do produto não conta como prova de que o tema é financeiro
-        fala = _sem_acento(" ".join(f for f in _frases(f"{s['gancho']} {s['narracao']}") if not re.search(p["sinal"], _sem_acento(f))))
+        fala = _sem_acento(f"{s['gancho']} {s['narracao']}")
+        if re.search(p["sinal"], fala):
+            erros.append(f"short {n}: a fala cita o produto; ele é só visual, e a voz fala apenas do assunto do canal")
+        escrito = _sem_acento(str(s.get("produto") or ""))
+        if "perfil" not in escrito or "comentario" not in escrito:
+            erros.append(f"short {n}: o anúncio na tela precisa mostrar que o link está no perfil e no comentário fixado (campo 'produto')")
         if not re.search(p["financeiro"], _sem_acento(s["titulo"])) or len(set(re.findall(p["financeiro"], fala))) < p["termos_min"]:
             erros.append(f"short {n}: tem o produto e o conteúdo não é financeiro")
         elif re.search(cfg["estrategia"]["sem_receita"]["quem"], f"{s['titulo']} {fala}", re.I):
