@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -42,3 +43,12 @@ def volume_medio(arq):
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     linha = next((l for l in r.stderr.splitlines() if "mean_volume" in l), None)
     return float(linha.split("mean_volume:")[1].split()[0]) if linha else -99.0
+
+
+def congelados(arq, limite):
+    """Trechos em que a imagem não muda por mais de `limite` segundos: [(início, duração)]."""
+    r = subprocess.run([ferramenta("ffmpeg"), "-hide_banner", "-i", str(arq), "-an", "-vf", f"fps=5,scale=480:-2,freezedetect=n=0.0003:d={limite}", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    ini = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
+    dur = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
+    return [(i, dur[k] if k < len(dur) else limite) for k, i in enumerate(ini)]

@@ -148,7 +148,12 @@ def publico(ctx, termos, busca=None, yt=None):
         dura = segundos(v["contentDetails"].get("duration"))
         # transmissão de horas é partida ou evento ao vivo, não vídeo sobre o assunto
         if lingua.startswith("pt") and 180 < dura <= 5400 and any(p.search(s["title"]) for p in pads):
-            longos.append({"titulo": s["title"], "views": int(v["statistics"].get("viewCount", 0)), "url": f"https://youtu.be/{v['id']}"})
+            longos.append({"titulo": s["title"], "views": int(v["statistics"].get("viewCount", 0)), "url": f"https://youtu.be/{v['id']}", "canal": s.get("channelId", "")})
+    if canais := list({v["canal"] for v in longos if v["canal"]})[:50]:  # a média do canal diz se o vídeo estourou ou se o canal já é grande
+        youtube.gastar(ctx, "channels")
+        medias = {c["id"]: round(int(c["statistics"].get("viewCount", 0)) / max(int(c["statistics"].get("videoCount", 0)), 1))
+                  for c in yt.channels().list(part="statistics", id=",".join(canais)).execute().get("items", [])}
+        longos = [{**v, "media_canal": medias.get(v["canal"], 0)} for v in longos]
     return {**resumo_publico(longos), "achados": longos}
 
 

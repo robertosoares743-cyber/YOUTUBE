@@ -1,4 +1,4 @@
-"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | analisar | registro | internacional | auth | conta | chaves | status"""
+"""Império em Jogo: python main.py run | dry-run | radar | espionar | ideias | anatomia | titulos | calendario | fotos | analisar | registro | internacional | auth | conta | chaves | status"""
 import argparse
 import json
 import sys
@@ -26,6 +26,9 @@ def main():
     p.add_argument("--idioma", default="en")
     p.add_argument("--enviar", metavar="YOUTUBE_ID", help="envia a legenda e o título/descrição traduzidos a este vídeo")
     p.add_argument("--so-legenda", action="store_true", help="só a faixa de legenda opcional, sem dublagem; vale para todo vídeo, de qualquer tema")
+    p = sub.add_parser("fotos", help="mostra as fotos candidatas de cada assunto numa prancha; nenhuma entra em vídeo sem ser escolhida aqui")
+    p.add_argument("--termos", required=True, help="assuntos separados por |")
+    p.add_argument("--escolher", help="números da prancha, do melhor ao pior, um grupo por assunto: 2,1|3 (vazio = nenhuma serve)")
     sub.add_parser("registro", help="grava REGISTRO_PECAS.md: cada peça no ar, com conta, formato, verificação e métricas")
     p = sub.add_parser("auth", help="login no YouTube pelo navegador")
     p.add_argument("--conta", metavar="NOME", help="outra conta, com arquivos próprios em secrets/NOME/")
@@ -60,6 +63,17 @@ def main():
             ctx, d, arq = pipeline.metodo(a.cmd, a.retomar, getattr(a, "video", ()))
             print("\n".join(f"AVISO: {x}" for x in ctx.avisos))
             print(f"\nPlanejamento: {ctx.video_id}\nDados: output/{ctx.video_id}/\nRelatório: reports/{arq.name}\nCota do YouTube hoje: {youtube.cota_hoje(ctx.db)}")
+        elif a.cmd == "fotos":
+            from src.core import fotos
+            ctx, termos = pipeline.contexto(), [t.strip() for t in a.termos.split("|") if t.strip()]
+            if a.escolher is None:
+                arq = ctx.raiz / "output" / "prancha_fotos.jpg"
+                fotos.prancha(ctx, termos, arq)
+                print(f"Prancha: {arq}")
+            else:
+                for t, ordem in zip(termos, a.escolher.split("|")):
+                    fotos.ordenar(t, [int(n) for n in ordem.split(",") if n.strip()])
+                    print(f"{t}: {ordem or 'nenhuma serve'}")
         elif a.cmd == "titulos":
             from src.agents import a10_analista
             ctx = pipeline.contexto()

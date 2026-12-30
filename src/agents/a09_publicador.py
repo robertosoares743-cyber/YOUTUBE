@@ -1,5 +1,7 @@
 """Agente 9: metadados e envio pela API oficial. Só declara publicado o que a API confirmar."""
+import hashlib
 import html
+import json
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -15,7 +17,7 @@ from .a03_estrategista import PILARES, calendario
 
 
 AVISO_IA = "Voz gerada por computador. Pesquisa, roteiro, edição e animações feitos com ajuda do Claude, da Anthropic."
-ILUSTRACOES = "Ilustrações: Fluent Emoji, Microsoft (MIT), e desenhos próprios"
+ILUSTRACOES = "Ilustrações: Fluent Emoji, Microsoft (MIT), e desenhos próprios. Grifos, resumos e traduções na tela: do canal"  # aviso de bastidor fica aqui, nunca na imagem
 MARCAS = "Marcas e logos pertencem aos seus donos e aparecem só para identificar as empresas. Sem vínculo com elas."
 
 
@@ -129,6 +131,47 @@ def cadencia(ctx, ja_no_dia, dia):
                          "Lote acima disso só com ordem nova do Matheus registrada em publicacao.lote_extra (dia, longos, ordem)")
 
 
+def _conteudo(ctx, entrada):
+    """Impressão digital de tudo o que vai ao ar: vídeos, capa, título e descrição."""
+    h = hashlib.sha256(json.dumps([entrada["metadados"], [s["titulo"] for s in entrada["shorts"]]], ensure_ascii=False, sort_keys=True).encode())
+    for nome in ("longo.mp4", "thumbnail.png", *(s["arquivo"] for s in entrada["shorts"])):
+        if (arq := ctx.pasta / nome).exists():
+            with open(arq, "rb") as f:
+                h.update(hashlib.file_digest(f, "sha256").digest())
+    return h.hexdigest()
+
+
+def selar(ctx, entrada):
+    """Chamado só depois de todas as travas passarem."""
+    ctx.salvar("10_selo", {"conteudo": _conteudo(ctx, entrada), "quando": agora()})
+
+
+def exigir_selo(ctx, entrada):
+    """Nada sobe sem passar pelas travas, nem quando a publicação é chamada direto por um script da sessão, nem se a peça mudou depois de aprovada."""
+    falhas, selo = [m for l in (ctx.ler("10_gates") or {}).values() for m in l], ctx.ler("10_selo")
+    if falhas or not selo:
+        raise ErroModulo(f"publicação recusada: {falhas[0] if falhas else 'a peça não passou pelas travas'}. Rode python main.py run --retomar {ctx.video_id}")
+    if selo["conteudo"] != _conteudo(ctx, entrada):
+        raise ErroModulo("publicação recusada: a peça mudou depois de aprovada nas travas; confira de novo antes de publicar")
+
+
+def leitura(ctx, ref=None):
+    """Nenhum lote novo sem ler o anterior: vídeo no ar há mais de 72 horas precisa ter métrica no banco."""
+    if not ctx.cfg["publicacao"].get("exigir_leitura"):
+        return
+    ref, sem = ref or datetime.now(timezone.utc), []
+    arq = ctx.raiz / "REGISTRO_PECAS.json"  # é nele que os Shorts são medidos: o banco só guarda o vídeo longo
+    lido = datetime.strptime(json.loads(arq.read_text(encoding="utf-8"))["gerado"], "%d/%m/%Y, %Hh%M").replace(tzinfo=registro.SP) if arq.exists() else None
+    if not lido or ref - lido > timedelta(hours=48):
+        raise ErroModulo("leitura: o registro das peças no ar tem mais de 48 horas: rode python main.py registro e leia a tabela antes de publicar outro")
+    for v in ctx.db.enviados():
+        horas = (ref - datetime.fromisoformat(v["publicado"])).total_seconds() / 3600 if v["publicado"] else 0
+        if 72 <= horas <= 336 and not ctx.db.todos("SELECT 1 FROM metricas WHERE video_id=?", (v["id"],)):
+            sem.append(v["titulo"])
+    if sem:
+        raise ErroModulo(f"leitura: {len(sem)} vídeo(s) sem métrica registrada ({sem[0]}): rode python main.py analisar e leia o resultado antes de publicar outro")
+
+
 def verificar(yt, vid, esperar=None):
     """A verificação do próprio YouTube: vídeo recusado ou com processamento falho volta a privado e o ciclo para."""
     pronto = (esperar or _processado)(yt, vid)
@@ -221,6 +264,7 @@ def _playlist(yt, nome):
 def executar(ctx, entrada):
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
+    exigir_selo(ctx, entrada)
     meta, pauta = entrada["metadados"], entrada["pauta"]
     categoria = pauta.get("categoria", "27")  # 27 é Educação; 20, Jogos
     linha = ctx.db.todos("SELECT youtube_id FROM videos WHERE id=?", (ctx.video_id,))
@@ -231,6 +275,7 @@ def executar(ctx, entrada):
     yt = youtube.canal(ctx.conta) if ctx.conta else youtube.canal()  # vídeo de um canal nunca sai pelo login de outro
     if not vid:
         dia = datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"])).date().isoformat()
+        leitura(ctx)
         cadencia(ctx, registro.hoje(registro.pecas(ctx.raiz), ctx.cfg["contas"][ctx.conta]["nome"] if ctx.conta else ctx.cfg["canal"]["nome"], "longo", dia), dia)
         vid = _enviar(yt, ctx.pasta / "longo.mp4", meta["titulo"], meta["descricao"], meta["tags"], {**status, **fixo}, categoria)
         ctx.db.salvar_video(ctx.video_id, titulo=meta["titulo"], youtube_id=vid, publicado=vaga or agora(), status="enviado")

@@ -6,11 +6,11 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import direcao, gates, pacote, registro, relatorio, variacao
+from . import criacao, direcao, gates, pacote, registro, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
-from .core import demos, ff, fotos, memoria, youtube
+from .core import demos, ff, fotos, livres, memoria, youtube
 from .core.config import RAIZ, carregar, env
 from .core.contexto import Contexto
 from .core.db import Banco
@@ -104,15 +104,23 @@ def nome_da_conta(ctx):
 
 
 def _eh_video(ctx, v):
-    """A cena usa vídeo oficial (e não foto)? Imagem de banco não entra na conta: só se sabe na edição."""
-    b = v.get("broll", "")
-    return b.startswith("oficial:") and (ctx.raiz / "data" / "oficial" / (b[8:].split("@")[0].split("|")[0] + ".mp4")).exists()
+    """Imagem real em movimento: vídeo oficial, vídeo livre ou tela gravada quadro a quadro. Print parado conta como foto."""
+    b = v.get("broll", "").split("|")[0].split("@")[0]
+    if v["tipo"] == "tela":
+        return (ctx.pasta / "telas" / v["texto"]).is_dir()
+    pasta = {"oficial": "oficial", "livre": "livres"}.get(b.partition(":")[0])
+    return bool(pasta) and (ctx.raiz / "data" / pasta / (b.partition(":")[2] + ".mp4")).exists()
 
 
-def _ha_video(ctx, r):
-    """Existe vídeo oficial baixado do assunto desta peça? Vale o pacote (a pasta) de qualquer imagem oficial citada no roteiro."""
-    pacotes = {v["broll"][8:].split("/")[0] for x in (*r["blocos"], *r["shorts"]) for v in x["visuais"] if v.get("broll", "").startswith("oficial:")}
-    return any(next((ctx.raiz / "data" / "oficial" / p).rglob("*.mp4"), None) for p in pacotes)
+def _demanda(ctx, r):
+    """Lê no YouTube os vídeos citados como prova de demanda. Sem chave, só o ensaio passa."""
+    def ler(vid):
+        itens = youtube.ler(ctx, "videos", part="snippet,statistics", id=vid)
+        return itens and {"views": int(itens[0]["statistics"].get("viewCount", 0)), "canal": itens[0]["snippet"]["channelId"]}
+    if not env("YOUTUBE_API_KEY"):
+        ctx.aviso("Demanda não conferida no YouTube (falta YOUTUBE_API_KEY)")
+        return [] if ctx.dry_run else ["demanda: não foi conferida no YouTube (falta YOUTUBE_API_KEY)"]
+    return criacao.demanda_real(r, ler, (ctx.cfg["contas"][ctx.conta] if ctx.conta else ctx.cfg["canal"]).get("id", ""))
 
 
 def _checar(ctx, d):
@@ -158,8 +166,11 @@ def _checar(ctx, d):
                                      [texto, *(f"{s['gancho']} {s['narracao']}" for s in r["shorts"])],
                                      [titulo["texto_thumbnail"], *(f"{s.get('texto_capa', '')} {s.get('destaque_capa', '')}".strip() for s in r["shorts"])],
                                      pecas, pacote.guardados(ctx.raiz, ctx.video_id)),
-        "movimento": gates.movimento([(onde, foto, video, _ha_video(ctx, r)) for onde, foto, video in direcao.foto_e_video(r, lambda v: _eh_video(ctx, v))],
-                                     ctx.cfg["video"]["video_real_min"]),
+        "movimento": gates.movimento(direcao.foto_e_video(r, lambda v: _eh_video(ctx, v)), ctx.cfg["video"]["video_real_min"]),
+        "estatico": gates.estatico([(n, ff.congelados(ctx.pasta / n, ctx.cfg["video"]["parado_max_s"])) for n in ("longo.mp4", *(s["arquivo"] for s in d["08_shorts"]["shorts"]))]),
+        "relevancia": direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), ctx.ler("telas") or {}),
+        "criacao": criacao.conferir(r, ctx.cfg["formatos"]) + _demanda(ctx, r),
+        "capa": gates.capa_do_assunto(titulo, r, ctx.cfg["mostrar"]["nomes"]),
     }
     ctx.salvar("10_gates", resultado)
     return resultado
@@ -236,9 +247,10 @@ def _executar(ctx, d):
         demos.gravar_telas(ctx, pauta["demo"])
     base = {"pauta": pauta, "dossie": dossie, "combo": combo, "engenharia": eng, "telas": ctx.ler("telas") or {}, "molde": plano}
     base["roteiro"] = et("05_roteiro", lambda: a05_roteirista.executar(ctx, base))
-    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.revisado(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0)) + direcao.realidade(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
+    falhas = gates.fatos(base["roteiro"], dossie) + gates.linguagem(base["roteiro"], pauta["pilar"] == "E") + gates.historia(base["roteiro"]) + gates.revisado(base["roteiro"]) + gates.molde(base["roteiro"], plano) + direcao.conferir(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], base["telas"]) + direcao.autoria(base["roteiro"], ctx.cfg["video"].get("imagem_propria_min", 0)) + direcao.realidade(base["roteiro"], ctx.cfg["video"]["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]) + direcao.relevancia(base["roteiro"], ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), base["telas"]) + criacao.conferir(base["roteiro"], ctx.cfg["formatos"])
     if falhas:
         raise GateReprovado(falhas)
+    combo["paleta"] = ctx.cfg["formatos"][base["roteiro"]["formato"]]["paleta"]  # a cor é do formato, não do sorteio
     base["titulo"] = d["06_titulo"] = a06_titulo_thumb.executar(ctx, base)
     ctx.salvar("06_titulo", base["titulo"])
     if falhas := gates.historia(base["roteiro"], base["titulo"]["escolhido"]):  # antes de gastar com voz e imagem
@@ -246,7 +258,7 @@ def _executar(ctx, d):
     ctx.db.salvar_video(ctx.video_id, titulo=base["titulo"]["escolhido"], tese=base["roteiro"]["tese"],
                         texto=" ".join(b["narracao"] for b in base["roteiro"]["blocos"]))
     if env("ANTHROPIC_API_KEY"):  # olhar as fotos antes de usar evita imagem fora do assunto
-        fotos.curar(ctx, [t.strip() for x in (*base["roteiro"]["blocos"], *base["roteiro"]["shorts"]) for v in x["visuais"] for t in v.get("broll", "").split("|") if t.strip()])
+        fotos.curar(ctx, [t for x in (*base["roteiro"]["blocos"], *base["roteiro"]["shorts"]) for v in x["visuais"] for t in direcao.termos_de_foto(direcao.completar(v))])
     base["voz"] = et("07_voz", lambda: a07_voz.executar(ctx, base["roteiro"]))
     base["edicao"] = et("08_edicao", lambda: a08_editor.executar(ctx, base))
     base["shorts"] = et("08_shorts", lambda: a11_reaproveitador.executar(ctx, base))["shorts"]
@@ -263,6 +275,7 @@ def _executar(ctx, d):
         d["11_publicacao"] = {"simulado": True}
         ctx.db.salvar_video(ctx.video_id, status="pronto (dry-run)")
         return
+    a09_publicador.selar(ctx, base)
     pub = et("11_publicacao", lambda: a09_publicador.executar(ctx, base))
     ctx.db.salvar_video(ctx.video_id, status=pub["privacidade"])
     a06_titulo_thumb.publicada(ctx, base["titulo"]["escolhido"])

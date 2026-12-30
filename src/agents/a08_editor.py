@@ -11,7 +11,7 @@ import numpy as np
 import requests
 
 from .. import animacao, cenas_proprias, direcao, fontes as letras
-from ..core import fotos, logos, oficial
+from ..core import fotos, livres, logos, oficial
 from ..core.config import env
 from ..core.erros import ErroModulo
 from ..core.fala import por_extenso
@@ -116,21 +116,38 @@ def casar(textos, visuais):
 
 def entradas(frases, visuais):
     """Momento em que cada visual entra: quando a voz chega às palavras do "trecho"."""
-    fala, quando = [], []
-    for f in frases:
-        ps = direcao.palavras(f["texto"])
-        total, lido = sum(len(p) + 1 for p in ps) or 1, 0
-        for p in ps:
-            fala.append(p)
-            quando.append(f["ini"] + (f["fim"] - f["ini"]) * lido / total)
-            lido += len(p) + 1
+    fala, quando = [p for p, _ in _relogio(frases)], [t for _, t in _relogio(frases)]
     pos = direcao.localizar(fala, [v.get("trecho", "") for v in visuais])
     return [None if p is None else max(frases[0]["ini"], quando[p] - .12) for p in pos]
 
 
+def horas_dos_itens(v, ini, fim, relogio):
+    """Segundo da cena em que a voz diz cada item; None quando ela não o diz. O item aparece na palavra que o nomeia."""
+    dentro, horas, daqui = [(p, t - ini) for p, t in relogio if ini - .2 <= t < fim], [], 0
+    itens = v.get("eventos") if v.get("tipo") in ("mapa", "linha_tempo") and v.get("eventos") else v.get("rotulos", [])
+    for item in itens:
+        alvo = {p if p.isdigit() else p[:5] for p in direcao.palavras(item) if p.isdigit() or len(p) > 3}
+        k = next((k for k in range(daqui, len(dentro)) if (dentro[k][0] if dentro[k][0].isdigit() else dentro[k][0][:5]) in alvo), None)
+        horas.append(None if k is None else round(max(0, dentro[k][1] - .15), 2))
+        daqui = daqui if k is None else k + 1
+    return horas
+
+
+def _relogio(frases):
+    """Cada palavra da narração com o instante em que é dita."""
+    saida = []
+    for f in frases:
+        ps = direcao.palavras(f["texto"])
+        total, lido = sum(len(p) + 1 for p in ps) or 1, 0
+        for p in ps:
+            saida.append((p, f["ini"] + (f["fim"] - f["ini"]) * lido / total))
+            lido += len(p) + 1
+    return saida
+
+
 def planejar(blocos, voz, fps):
     """Uma cena por visual, na hora exata em que se fala dele."""
-    cenas, frases = [], voz["frases"]
+    cenas, frases, relogio = [], voz["frases"], _relogio(voz["frases"])
     comeco = {}
     for f in frases:
         comeco.setdefault(f["bloco"], f["ini"])
@@ -152,7 +169,7 @@ def planejar(blocos, voz, fps):
         for v, a, z in zip(vis, t, t[1:]):
             q0, q1 = round(a * fps), round(z * fps)
             if q1 > q0:
-                cenas.append({"visual": v, "bloco": n, "ini": q0, "quadros": q1 - q0})
+                cenas.append({"visual": {**v, "horas": horas_dos_itens(v, a, z, relogio)}, "bloco": n, "ini": q0, "quadros": q1 - q0})
     return cenas
 
 
@@ -177,6 +194,9 @@ def _efeito(nome, sr):
             f = 2600 + 450 * (k * 7 % 5)
             som[i:] += (np.sin(2 * np.pi * f * y) + .5 * np.sin(2 * np.pi * f * 1.48 * y)) * np.exp(-y * 22)
         return .045 * som
+    if nome == "clique":  # o número que fecha
+        x = t(.12)
+        return .16 * (np.sin(2 * np.pi * 1900 * x) + .6 * np.sin(2 * np.pi * 760 * x)) * np.exp(-x * 55)
     x = t(.9)  # sino
     return .07 * (np.sin(2 * np.pi * 880 * x) + .5 * np.sin(2 * np.pi * 1320 * x)) * np.exp(-x * 6)
 
@@ -193,13 +213,13 @@ def _som_da_cena(v, d):
     if acao == "entra":
         return "moedas", .4
     if tipo == "numero":
-        return ("batida" if acao == "cai" else "sino"), min(1.6, d * .45)
+        return ("batida" if acao == "cai" else "clique"), min(.9, d * .4)
     if tipo in ("mapa", "logo") or acao in ("cresce", "cai", "sobe"):
         return ("batida" if tipo == "logo" else "vento"), .1
     return None
 
 
-def sons(destino, cenas, fps, duracao, sr=48000, folga=6.0):
+def sons(destino, cenas, fps, duracao, sr=48000, folga=3.5):
     """Faixa de efeitos; nunca dois com menos de `folga` segundos entre si."""
     faixa, ultimo, usados = np.zeros(int((duracao + 2) * sr)), -folga, 0
     def soar(nome, quando):
@@ -209,9 +229,9 @@ def sons(destino, cenas, fps, duracao, sr=48000, folga=6.0):
 
     for c in cenas:
         if c["visual"]["tipo"] == "abertura":  # a vinheta tem os próprios sons
-            for nome, quando in (("vento", .1), ("batida", animacao.POUSO), ("sino", 2.0)):
+            for nome, quando in (("vento", .05), ("batida", animacao.POUSO)):
                 soar(nome, c["ini"] / fps + quando)
-            ultimo, usados = c["ini"] / fps + 2.0, usados + 3
+            ultimo, usados = c["ini"] / fps + animacao.POUSO, usados + 2
             continue
         som = _som_da_cena(c["visual"], c["quadros"] / fps)
         if not som:
@@ -268,6 +288,8 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
     termos = [t.strip() for t in v["broll"].split("|") if t.strip()]
     if termos and termos[0].startswith("oficial:"):
         return oficial.buscar(ctx, termos[0].partition(":")[2])
+    if termos and termos[0].startswith("livre:"):
+        return livres.buscar(ctx, termos[0].partition(":")[2])
     nossas = [t.partition(":")[2] for t in termos if t.startswith("animação:")]
     termos = [t for t in termos if not t.startswith("animação:")]
     if v["tipo"] == "foto":
@@ -279,8 +301,8 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
             filme = broll(ctx, t, vertical, pasta / f"b{n:03d}.mp4")
             if filme and filme["url"] not in usadas:
                 return filme
-    # foto em pé perde nitidez na tela deitada; quando acaba o que é inédito, repete uma que apareceu há bastante tempo
-    for vistas, deitada in ((usadas, not vertical), (usadas[-LONGE:], not vertical), (usadas[-LONGE:], False)):
+    # foto em pé perde nitidez na tela deitada; nenhuma foto volta na mesma peça (auditoria de 29/12/2026)
+    for vistas, deitada in dict.fromkeys(((tuple(usadas), not vertical), (tuple(usadas), False))):
         for t in termos:
             foto = fotos.buscar(ctx, t, vistas, deitada)
             if foto:
@@ -299,6 +321,24 @@ def fundo_da_capa(pedido):
     animacao.gravar({**pedido, "visual": v, "estilo": "", "origem": "", "quadros": q, "saida": "capa.mp4"})
     ffmpeg(["-i", "capa.mp4", "-vf", f"select=eq(n\\,{meio})", "-frames:v", "1", "capa.png"], cwd=pedido["pasta"])
     return "capa.png"
+
+
+def _viradas(cenas, fps, espaco=20):
+    """Instantes dos números que decidem: a música cala antes e sobe com eles. Nunca duas vezes em menos de `espaco` segundos."""
+    saida = []
+    for c in cenas:
+        t = c["ini"] / fps
+        if c["visual"]["tipo"] == "numero" and t > 1 and (not saida or t - saida[-1] >= espaco):
+            saida.append(t)
+    return saida
+
+
+def silencio(cenas, fps):
+    return "(1-min(1," + "+".join(["0", *(f"between(t,{t - .7:.2f},{t:.2f})" for t in _viradas(cenas, fps))]) + "))"
+
+
+def tensao(cenas, fps):
+    return "+".join(["0", *(f"0.07*between(t,{t:.2f},{t + 6:.2f})*(1-(t-{t:.2f})/6)" for t in _viradas(cenas, fps))])
 
 
 def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
@@ -327,7 +367,7 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
     (pasta / "leg.srt").write_text(legendas(voz["frases"], 26 if vertical else 72, "#FFC93C" if vertical else ""), encoding="utf-8")
     estilo = ""
     if vertical or ctx.cfg["video"]["legenda_no_longo"]:
-        estilo = (f"FontName={letras.FAMILIA}," + ("Bold=1,FontSize=13,MarginV=34" if vertical else "FontSize=14,MarginV=16") +
+        estilo = (f"FontName={letras.FAMILIA}," + ("Alignment=2,Bold=1,FontSize=13,MarginV=52" if vertical else "Alignment=2,Bold=1,FontSize=13,MarginV=9") +
                   ",PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0")
     pedidos, visto, usadas = [], set(), []
     for n, c in enumerate(cenas):
@@ -335,7 +375,7 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
         real = imagem_real(ctx, v, vertical, pasta, n, usadas)
         if real:
             usadas.append(real.get("imagem") or real["url"])
-            creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem")})
+            creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem", "legenda")})
         filme = real and real["arquivo"].endswith(".mp4") and real["arquivo"]
         fontes = [origens[i] for i in v["fatos"] if i in origens] + ([f"{real['autor']}, imagem oficial"] if real and "editora" in real and v["tipo"] == "foto" else [])
         pedidos.append({"visual": v, "tam": tam, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
@@ -355,14 +395,15 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura=""):
             "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", "-filter_complex",
             f"[1:a]aresample=48000,aformat=channel_layouts=mono,asplit[f1][f2];[f1]atrim=0:{max(entra, .001):.3f},apad=pad_dur={espera}[fa];"
             f"[f2]atrim={entra:.3f},asetpts=PTS-STARTPTS[fb];[fa][fb]concat=n=2:v=0:a=1[f];"
-            f"[2:a]aresample=48000,volume='0.07+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia só na abertura
+            f"[2:a]aresample=48000,volume='(0.07+{tensao(cenas, fps)})*{silencio(cenas, fps)}+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia na abertura; some antes do número e volta com ele
             "[3:a]aresample=48000[e];"
             "[f][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
             "-map", "0:v", "-map", "[a]", "-c:v", "copy",
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
     fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa(pedidos[0])}"} if vertical else {}
     return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
-            "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1), "creditos": creditos}
+            "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1),
+            "creditos": [c for n, c in enumerate(creditos) if c not in creditos[:n]]}
 
 
 def executar(ctx, entrada):

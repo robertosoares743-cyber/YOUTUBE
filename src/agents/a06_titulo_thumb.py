@@ -17,7 +17,7 @@ Curiosidade honesta: o vídeo precisa entregar o que o título promete.
   uma pergunta ou um resultado inesperado. Nada de "tudo vai mudar", "você não vai acreditar" ou caixa alta no título inteiro.
 - "texto_thumbnail" tem de 1 a 4 palavras, completa o título sem repeti-lo e se lê num celular.
 - "destaque_thumbnail" é um número curto que aparece no roteiro (ex.: "R$ 20 bi"), ou vazio. As duas partes somam até 5 palavras.
-- "foto_thumbnail" diz em inglês o objeto único da capa, em 1 a 3 palavras concretas, com alternativas separadas por "|".
+- "foto_thumbnail" é o nome próprio do assunto do vídeo (a empresa, o produto, a pessoa), com alternativas separadas por "|". Objeto parecido é reprovado.
 - "combinacoes": 4 pares de título e capa que disputam o mesmo vídeo, com letras de A a D. Cada par aposta em um "gatilho" (curiosidade,
   numero, contraste ou conflito), usando ao menos 3 gatilhos diferentes e fotos diferentes. "hipotese" diz em uma frase quem clicaria e por quê, de um jeito
   que o CTR possa confirmar ou negar. Número no título ou na capa é um número do roteiro. "escolhida" é a letra mais forte e "motivo", o porquê.
@@ -52,7 +52,7 @@ def _capa(ctx, entrada, c, destino, usadas=()):
     foto = next((f for t in c["foto_thumbnail"].split("|") if (f := fotos.buscar(ctx, t.strip(), usadas))), None)
     if not foto:
         return None
-    animacao.capa(destino, entrada["combo"]["paleta"], c["texto_thumbnail"], c["destaque_thumbnail"], foto["arquivo"], layout=len(ctx.db.enviados()) % 2)
+    animacao.capa(destino, entrada["combo"]["paleta"], c["texto_thumbnail"], c["destaque_thumbnail"], foto["arquivo"])
     return foto
 
 

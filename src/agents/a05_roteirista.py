@@ -1,9 +1,9 @@
 """Agente 5: roteiro com tese própria, preso aos fatos do dossiê. Primeiro a história inteira, revisada; só depois a tela."""
 import re
 
-from .. import cenas_proprias, direcao, gates
-from ..animacao import ACOES, BRASIL, CATALOGO
-from ..core import llm
+from .. import cenas_proprias, criacao, direcao, gates
+from ..animacao import ACOES, BRASIL, CATALOGO, TRACOS
+from ..core import livres, llm
 from ..core.erros import GateReprovado
 from .a14_anatomia import instrucoes
 from ..ganchos import GANCHOS
@@ -40,7 +40,8 @@ Não liste pergunta, convite, opinião apresentada como opinião, comparação d
 CONSERTO = """Reescreva só a parte pedida do roteiro, corrigindo cada problema apontado. O resto do vídeo já foi aprovado e não muda:
 a parte nova continua a anterior, prepara a seguinte e conta a mesma história. Afirmação sem fato sai do texto; não invente fato novo.
 Mantenha o tamanho aproximado, o que já estava certo e as regras do canal."""
-ESQUEMA = llm.obj(historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), loops=llm.lista(LOOP), cta=llm.TXT, shorts=llm.lista(SHORT))
+EMBALAGEM = llm.obj(titulo=llm.TXT, capa=llm.TXT, promessa=llm.TXT, demanda=llm.lista(llm.obj(titulo=llm.TXT, url=llm.TXT, views=llm.NUM, media_canal=llm.NUM)))
+ESQUEMA = llm.obj(formato=llm.TXT, embalagem=EMBALAGEM, historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), loops=llm.lista(LOOP), cta=llm.TXT, shorts=llm.lista(SHORT))
 TELA = llm.obj(visuais=llm.lista(VISUAL))
 ESQUEMA_TELA = llm.obj(blocos=llm.lista(TELA), shorts=llm.lista(TELA))  # não tem campo de narração: esta passada não consegue mexer nela
 
@@ -62,6 +63,10 @@ Por pilar:
 - Ascensão e queda, Como ganha dinheiro, A decisão, Guerra de empresas: conte o negócio e reserve um bloco para o papel da
   tecnologia, quando houver fato que o sustente.
 Ao comparar IAs de empresas diferentes, use só números de terceiros. Explique cada termo técnico na primeira vez, com um exemplo.
+
+Embalar vem antes de escrever. Preencha primeiro "formato" (um dos formatos da casa que o pedido lista) e "embalagem": "titulo" e "capa"
+(até 4 palavras) como uma promessa só, "promessa" com o que a pessoa leva, e "demanda" com vídeos de outros canais que o pedido lista,
+com o link, as visualizações e a média daquele canal. Não invente vídeo nem número. O roteiro entrega o que a embalagem prometeu.
 
 Um vídeo, um assunto. Antes de escrever, preencha "historia":
 - "assunto": a notícia, o projeto ou a tecnologia do vídeo, em uma frase. "termos": de 1 a 4 nomes pelos quais ele é chamado.
@@ -99,7 +104,11 @@ Regras de conteúdo:
 
 Regras de formato:
 - "gancho" cabe em 5 segundos de fala. Cada bloco termina com um mini-gancho para o próximo.
-- Frases de até 25 palavras, ritmo de fala. "mini_gancho" repete a última frase da narração.
+- Escreva o gancho por último, em até duas frases, com a frase mais forte do roteiro. Sem saudação e sem "neste vídeo".
+- No meio há uma virada: um "só que" com dado novo. Perto dos 3 e dos 6 minutos entra uma revelação.
+- Quantidade sempre com o número: nunca "muitas pessoas" ou "milhões de reais" sem dizer quantos.
+- A última frase de cada Short retoma a palavra ou o número da primeira, para o vídeo emendar em outra volta.
+- Frases de até 25 palavras, 14 em média, ritmo de fala. "mini_gancho" repete a última frase da narração.
 - Campo que não se aplica fica vazio.
 - O gancho e o primeiro bloco contam a promessa em até 30 segundos; a vinheta do canal entra logo depois, sozinha.
 
@@ -124,15 +133,21 @@ A voz explica; a tela mostra. Texto na tela é rótulo, nunca frase.
   em ordem. A primeira cena do vídeo usa as primeiras palavras do gancho; a de cada bloco, as da primeira frase.
   No último bloco, inclua cenas para o CTA. O pedido de inscrição aparece escrito na tela na mesma hora em que é falado
   (no bloco do meio e no último): uma cena com "Inscreva-se" e o motivo no "titulo" ou no "texto". Em Shorts, conte gancho e narração juntos.
-- Troque de cena quando muda a ideia: de {direcao.MIN_PALAVRAS} a {direcao.MAX_PALAVRAS} palavras por cena; gráfico pode ficar até {direcao.MAX_GRAFICO}.
+- Troque de cena quando muda a ideia: de {direcao.MIN_PALAVRAS} a {direcao.MAX_PALAVRAS} palavras por cena; gráfico pode ficar até {direcao.MAX_GRAFICO}; página gravada, até {direcao.MAX_TELA}; no Short, nenhuma passa de {direcao.MAX_CURTO}.
+- A mesma página ou o mesmo vídeo aparece no máximo {direcao.MAX_REPETE} vezes no longo e uma no Short; no máximo {direcao.MAX_SEGUIDAS} páginas seguidas.
 - Nunca repita o mesmo par tipo e ação em cenas seguidas. "titulo" tem até 7 palavras e pode ficar vazio.
 - Os primeiros 30 segundos mostram, nesta ordem: o número ou objeto do choque, o que está em jogo, para onde a história vai.
-- "broll" descreve em inglês o que a câmera veria, com 1 a 3 palavras concretas e alternativas separadas por "|"
-  ("warehouse shelves|warehouse"). Vale em qualquer tipo: atrás de número, gráfico e documento a foto aparece escurecida.
-  Não peça pessoa famosa, político, criança nem marca que não esteja na história.
+- Prova primeiro: quando a voz cita um número, uma notícia ou uma promessa, mostre a página de onde ela saiu ("tela" gravada, com a
+  frase grifada). Vídeo real em movimento ou página gravada cobre ao menos 30% da peça; print parado e foto não contam nisso.
+  Foto de coisa parecida é proibida, em tela cheia, como reserva ou de fundo: um console não ilustra "um jogo", notas de dólar não ilustram
+  "faturou". Foto só do próprio assunto, com nome próprio, no instante em que a voz diz esse nome, uma vez por peça.
+  Sem imagem real daquilo, use desenho ("desenha"), número, gráfico ou mapa. A página gravada prova exatamente o que a voz diz ali.
+- O item aparece na palavra que o nomeia: "rotulos" usa as palavras da narração, na ordem em que são ditas; número na tela é número falado ali.
+- Nada fica parado: a cada 2 a 4 segundos a imagem muda ou evolui, sempre para provar, comparar ou revelar.
+- "broll" de foto é o nome próprio do que aparece ("OpenAI", "Detroit skyline"), o mesmo que a voz diz naquele trecho. Atrás de número,
+  gráfico e documento fica vazio. Não peça político, criança nem marca que não esteja na história.
 - Quando a fala trata de crime, acusação ou investigação, "broll" mostra prédio, objeto ou tela, nunca gente: o rosto de um
   desconhecido ao lado de uma acusação o associa ao caso.
-- Mostre o objeto concreto do setor da empresa (avião, máquina de cartão, lavoura, aplicativo), não símbolos genéricos.
 - Número importante merece "numero", "grade" ou gráfico, com os fatos em "fatos". Sem dado, use metáfora com "cena";
   "sobe" e "cai" em cena são ilustrativas, sem escala: só use quando um fato sustentar o sentido do movimento.
 
@@ -141,21 +156,24 @@ Tipos:
   gigante e "titulo", uma linha menor; use os dois vazios na maioria das fotos.
   O público quer ver o assunto de verdade: ao menos 60% do vídeo, e de cada Short, é foto, vídeo ou tela real, a começar pela primeira cena.
   Peça a coisa, o lugar ou o objeto exato de que a voz fala; sala, notebook e prédio qualquer não servem.
+  Vídeo de licença livre: "livre:nome@segundo", só com os nomes que o pedido lista e quando ele mostra aquilo de que a voz fala.
   Animação do canal só explica ou resume o que a imagem real mostrou: comece "broll" com "animação:nome|" e deixe a foto como reserva.
   Nomes: {", ".join(cenas_proprias.CENAS)}. A mesma animação só volta depois de 15 cenas.
   Jogo: use "oficial:nome", com os trechos oficiais que o pedido lista, cada um uma vez só e até 8 segundos, com a voz comentando o que aparece.
   Nunca peça gameplay, trailer ou captura de outra origem.
-- "tela": gravação do sistema rodando; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
-  de 0 a 1, aproxima uma parte; vazio mostra a tela inteira. "unidade" diz o que é: "Dados de exemplo", "Tela do site tal, tradução nossa"
-  (imagem do site da própria empresa, poucos segundos) ou "Jogabilidade própria: editora".
+- "tela": gravação do sistema ou da página real, em movimento; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
+  de 0 a 1, aproxima uma parte; vazio mostra a tela inteira. "unidade" traz só o nome do site e a data ("CNN Brasil, 04/08/2026")
+  ou "Jogabilidade própria: editora".
   Quem abre um vídeo sobre uma IA quer ver a IA: use todas as gravações dela que o pedido lista, a primeira já no primeiro minuto,
   sempre na hora em que a voz explica aquela ação. Em vídeo de jogo, faça o mesmo com as gravações de jogabilidade, se houver.
-  Tudo o que aparece escrito é em português do Brasil: tela ou documento em inglês entra traduzido, com "tradução nossa".
+  Tudo o que aparece escrito é em português do Brasil: tela ou documento em inglês entra traduzido.
+  Aviso de bastidor não entra na imagem nem na fala ("tradução nossa", "destaque nosso", "imagem ilustrativa", "cena em inglês"): vai na descrição.
 - "documento": folha com texto curto escrito por você; "titulo" diz de onde vem e *asteriscos* marcam o trecho principal.
 - "cena" com "acao" e "icones":
   destaque (1 objeto principal e até 4 em volta), fluxo (2 a 4 em cadeia, dinheiro correndo), ciclo (3 a 4 em roda),
   comparacao (2 lados; "eventos" dá uma linha a cada lado), balanca (2; o segundo pesa mais), sobe, cai (1 a 3),
   caminha (quem anda e o cenário), entra e sai (centro e o que entra ou sai), cresce (multidão em 3D), encolhe (1),
+  desenha (2 a 4 peças de um processo, traçadas na velocidade da voz; "icones" usa só {", ".join(TRACOS)}),
   quebra (1 que racha), aperta (centro e os 2 que pressionam), lista (2 a 5 "rotulos", um ícone para cada).
 - "numero": número em "texto", legenda em "titulo", 1 ícone; "acao" sobe, cai ou vazia.
   Parte de um todo em "%" fica com "acao" vazia e vira anel que se enche; variação em "%" usa sobe ou cai.
@@ -315,7 +333,9 @@ def executar(ctx, entrada):
     plano, telas = entrada.get("molde"), entrada.get("telas")
     lista_fatos = "\n\nFatos verificados:\n" + "\n".join(f"[{f['id']}] {f['texto']} ({f['fonte']})" for f in dossie["fatos"])
     aprendizados = "Aprendizados de vídeos anteriores:\n" + ("\n".join(f"- {a}" for a in ctx.db.aprendizados()) or "- nenhum")
-    base = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\n{contexto(p, dossie)}\n"
+    casa = "Formatos da casa:\n" + "\n".join(f"- {k}: {f['nome']}: {f['serve']}" for k, f in ctx.cfg["formatos"].items())
+    provas = "\n".join(f"- {x.get('titulo')} | {x.get('url')} | {x.get('views')} visualizações | média do canal: {x.get('media_canal', 'não medida')}" for x in (p.get("publico") or {}).get("achados", [])) or "- nenhum"
+    base = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\n{contexto(p, dossie)}\n{casa}\nVídeos sobre o tema em outros canais:\n{provas}\n"
             f"Caminho do meio da história: {combo['ordem']}.\n"
             f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\n"
             + (instrucoes(plano) + "\nO caminho do meio diz o conteúdo; o molde diz o tempo. Una partes do caminho se o molde tiver menos blocos.\n" if plano else "Não há molde de retenção: devolva \"loops\" vazio.\n") +
@@ -324,9 +344,13 @@ def executar(ctx, entrada):
     tela = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\nGráfico principal: {combo['grafico']}.\n"
             f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
             + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in telas.items()) + "\n" if telas else "Não há gravação de tela: não use o tipo \"tela\".\n") +
+            "".join(f"- livre:{k}: {f['obra']} ({f.get('legenda', '')})\n" for k, f in livres.fichas(ctx.raiz).items()) +
             aprendizados + lista_fatos)
     texto = lambda r: (gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r, False)
-                       + gates.historia(r) + gates.molde(r, plano))
+                       + gates.historia(r) + gates.molde(r, plano)
+                       + criacao.embalagem(r, ctx.cfg["formatos"]) + criacao.texto(r))
     imagem = lambda r: (gates.fatos(r, dossie) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], telas)
-                        + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"]))
+                        + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
+                        + direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), telas)
+                        + criacao.sincronia(r) + criacao.reengajamento(r))
     return dirigir(ctx, escrever(ctx, base, dossie, texto), tela, imagem)

@@ -35,7 +35,7 @@ A variável `ATIVO` (rotina automática) só pode ser `sim` em um deles, senão 
 - **Monetização é trava, não preferência.** Nunca produzir conteúdo que tire ou ameace a monetização: nada de conteúdo em massa no mesmo molde (política de conteúdo inautêntico), nada de reutilizar vídeo/áudio/gameplay/música de terceiros como base, nada de notícia falsa ou demonstração inventada de IA apresentada como fato, nada de deepfake enganoso, nada de promessa de ganho fácil, nada de clickbait que o vídeo não entrega. Tendência do Instagram é sinal de pauta e formato, nunca fonte nem material para copiar. Na dúvida entre viralizar e monetizar, monetizar ganha.
 - **Originalidade e monetização:** tendência e estrutura de vídeos de referência inspiram pauta e molde; tese, roteiro, pesquisa e visual são criação própria. Nada de copiar, traduzir ou parafrasear de perto conteúdo alheio, e nada de conteúdo em massa no mesmo molde (gate anti-template em `src/gates.py`).
 - **Gate GTA/Rockstar:** a política da Rockstar/Take-Two só tolera vídeo de fã não comercial sem spoilers; monetizar footage de GTA não é autorizado por escrito. Portanto: proibido gameplay cru, footage vazado ou de terceiros, cutscene isolada/final, TV/comédia dentro do jogo sozinha, cheat/glitch de dinheiro, mod/port não oficial e música licenciada do jogo (Content ID). GTA entra como negócio, fact-check de boatos, ângulo Brasil e também segredos, easter eggs e missões (liberados pelo Matheus em 26/12/2026), sempre com narração/análise e visual próprios (gráficos, mapas esquemáticos, tabelas) e material promocional oficial em trechos mínimos comentados. Cortar violência gráfica nos primeiros 7 segundos e nudez.
-- **Tudo em português do Brasil (padrão), inglês só pelo `INTERNACIONAL.md`:** o público é brasileiro, e toda peça nasce e é publicada em pt-BR. Outro idioma nunca substitui o português: entra depois, como versão a mais da mesma peça (legenda revisada, título e descrição traduzidos, faixa de áudio), só em tema que viaja (`config.yaml`, `internacional.temas`) e em peça com retenção provada. Em caso de dúvida entre as duas regras, vale o pt-BR. Título, descrição, capa, narração, legenda e tudo o que aparece escrito na tela saem em pt-BR, com preço em reais quando ele existir. Interface, documento ou site em inglês entra traduzido, com "tradução nossa" na tela e a fonte. Nome de produto, empresa e jogo fica no original. Comentário no canal também é respondido em pt-BR.
+- **Tudo em português do Brasil (padrão), inglês só pelo `INTERNACIONAL.md`:** o público é brasileiro, e toda peça nasce e é publicada em pt-BR. Outro idioma nunca substitui o português: entra depois, como versão a mais da mesma peça (legenda revisada, título e descrição traduzidos, faixa de áudio), só em tema que viaja (`config.yaml`, `internacional.temas`) e em peça com retenção provada. Em caso de dúvida entre as duas regras, vale o pt-BR. Título, descrição, capa, narração, legenda e tudo o que aparece escrito na tela saem em pt-BR, com preço em reais quando ele existir. Interface, documento ou site em inglês entra traduzido, com o nome do site e a data na tela; que a tradução é nossa vai só na descrição (pedido do Matheus, 29/12/2026). Nome de produto, empresa e jogo fica no original. Comentário no canal também é respondido em pt-BR.
 - **Fact-check:** cada número do roteiro aponta para uma fonte no dossiê. Sem fonte, fora do roteiro. Não é recomendação de investimento.
 - **Sem inventar dado:** decisão sem número e link não vale. Se faltar credencial ou a API falhar, pare o módulo, registre e diga exatamente o que falta — nunca finja que publicou.
 - **Segredos:** chaves só em `.env`/Secrets do GitHub. Custos registrados, respeitar o teto em `config.yaml` e as cotas das APIs oficiais.
@@ -173,3 +173,21 @@ em todo o vídeo, desenho demonstrativo e 3D quando não há imagem real.
 
 Leia e siga o `FALTAS_E_CORRECOES.md`: as 12 faltas comparadas aos vídeos de
 IA mais estourados, cada uma com a correção, provadas item a item.
+
+## Travas da auditoria de 29/12/2026 (obrigatório)
+
+`docs/auditoria-2026-12-29.md` diz o que virou trava e o que ainda falta. Vale também para peça escrita na sessão, sem o roteirista automático:
+
+- **Foto de coisa parecida é proibida** em tela cheia, de fundo ou como reserva. Só entra foto do próprio assunto, com nome próprio, no instante
+  em que a voz diz esse nome (`mostrar.nomes`), e depois de vista numa prancha: `python main.py fotos --termos "A|B"`, depois `--escolher "1|2,1"`.
+- Página se grava com `src/core/gravador.py`, e o `telas.json` guarda a frase grifada entre aspas: ela precisa provar o que a voz diz ali.
+- `05_roteiro.json` leva `formato` (um dos `formatos` do `config.yaml`) e `embalagem` (título, capa, promessa e demanda com link, visualizações
+  e média do canal) decididos antes do texto. `src/criacao.py` confere o resto.
+- **Aviso de bastidor não acompanha o vídeo** (pedido do Matheus, 29/12/2026): nada de "tradução nossa", "cena em inglês", "imagem ilustrativa" ou
+  "dados fictícios" na imagem, na capa nem na fala. Na barra da página entram só o site e a data; o resto vai na descrição. Trava `avisos`.
+- **Tudo centralizado ao meio** (mesmo pedido): frase, escrita e imagem, no longo, no Short e na capa. Cena nova entra em `test_tudo_centralizado`.
+- **Ritmo:** página gravada até 22 palavras no ar, gráfico até 30, nenhuma cena de Short acima de 18; a mesma página no máximo 2 vezes no longo e 1 no
+  Short; no máximo 5 páginas seguidas e 25% da fala sobre páginas do mesmo site (`direcao.repeticao`).
+- **Título, capa e foto da capa** publicados são os da `embalagem`, e a foto é do próprio assunto (`gates.capa_do_assunto`). A demanda citada é lida no YouTube.
+- **Publicar só pela pipeline.** `a09_publicador.executar` recusa peça sem o selo das travas ou mudada depois dele. Nunca envie vídeo por outro caminho.
+- Antes de publicar outro longo: `python main.py analisar` e `python main.py registro` (o registro mede também os Shorts e vale 48 horas).

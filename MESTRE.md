@@ -1097,7 +1097,8 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
 
 - **Origem:** pergunta do Matheus e aprovação dele em 29/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte (29/12/2026)
+- **Revisão de 29/12/2026 (Claude Code):** leitura de métricas virou trava antes de publicar (`leitura`); a tabela estava vazia e agora tem 2 longos medidos. Identidade pelo formato e trava por peça no `config.yaml` e em `src/criacao.py`. **Falta:** dado dos longos de 28/12, que o YouTube ainda não liberou, e CTR, que só aparece no Studio. Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 Criado `MELHORIA_SISTEMA.md` na raiz, referenciado no `CLAUDE.md`: ciclo de
 aprendizado fechado, identidade pelo formato, trava de monetização por peça,
@@ -1112,8 +1113,8 @@ de cada vez.
 
 **Critérios de aceite:**
 - [ ] Plano aplicado com prova por item
-- [ ] Leitura de métricas registrada por lote
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Leitura de métricas registrada por lote
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-29 — Escada de internacionalização: legenda, dublagem, conta separada
@@ -1145,7 +1146,8 @@ não por chute. Cota prioriza tema global monetizável com retenção provada;
 
 - **Origem:** verificação pedida pelo Matheus e aprovação dele em 29/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte; reembalagem bloqueada
+- **Revisão de 29/12/2026 (Claude Code):** embalagem antes do roteiro, prova de demanda e 4 formatos com cor viraram trava. A própria trava reprova o tema do ChatGPT por falta de demanda. **Falta o Matheus dizer** se posso trocar título e capa dos vídeos no ar. Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 Criado `MILHOES.md` na raiz, referenciado no `CLAUDE.md`: demanda provada
 (outlier), embalagem antes do roteiro, gancho que confirma a promessa,
@@ -1163,14 +1165,15 @@ de outlier.
 - [ ] Pipeline com embalagem antes do roteiro, provado
 - [ ] Formatos da casa definidos e usados, com prova
 - [ ] Reembalagem do catálogo registrada com métrica
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-29 — Camadas do salto visual no VISUAL.md
 
 - **Origem:** aprovação do Matheus em 29/12/2026.
 - **Prioridade:** alta
-- **Status:** executar
+- **Status:** feito em parte (29/12/2026)
+- **Revisão de 29/12/2026 (Claude Code):** feitos: cor por formato, número que conta, corte na palavra, zoom na prova, silêncio antes do número, primeiro quadro com o assunto. Não feitos: parallax em camadas, cena que se transforma na outra e vídeo de IA. Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 `VISUAL.md` acrescido das camadas: profundidade/parallax e câmera, cor com
 assinatura por formato, tipografia animada, transição com significado,
@@ -1183,7 +1186,8 @@ capa. Aplicar junto do vídeo de prova já ordenado e provar aqui.
 - **Origem:** ordem do Matheus em 29/12/2026 — estudo aprofundado incluindo o
   máximo de melhoria de uma só vez, junto do que já foi achado.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte (29/12/2026)
+- **Revisão de 29/12/2026 (Claude Code):** etapas 1 e 2 implantadas com trava e vídeo de prova; etapa 3 só na música e nos efeitos, porque o Matheus aprovou a voz como está; etapa 4 no sistema, com o logo à espera da escolha dele; etapa 5 na leitura. Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 Criado `ESTUDO_MELHORIAS.md` na raiz, referenciado no `CLAUDE.md`: plano
 mestre de pauta/embalagem, roteiro, imagem/animação, áudio, edição,
@@ -1197,8 +1201,8 @@ etapas.
 
 **Critérios de aceite:**
 - [ ] Etapas implantadas com prova por etapa
-- [ ] Vídeos de prova entregues para julgamento
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Vídeos de prova entregues para julgamento
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-29 — Nunca estático (NUNCA_ESTATICO.md)
@@ -1206,7 +1210,8 @@ etapas.
 - **Origem:** leitura do Matheus verificada fora e aprovação dele em
   29/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte; teste de estilo depende de publicar
+- **Revisão de 29/12/2026 (Claude Code):** vídeo de prova sem trecho parado por mais de 2,5 s, conferido pela trava `estatico`. O teste com dois estilos só mede retenção com as duas versões no ar. Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 Criado `NUNCA_ESTATICO.md` na raiz, referenciado no `CLAUDE.md`: nenhuma cena
 parada, quatro famílias de movimento, mapa por tema do leque, travas de
@@ -1218,9 +1223,9 @@ qualidade e teste de estilo com o mesmo roteiro.
 3. Provar item a item aqui; decisão do Matheus vira `bloqueado` nomeado.
 
 **Critérios de aceite:**
-- [ ] Vídeo de prova nunca estático, entregue para julgamento
+- [x] Vídeo de prova nunca estático, entregue para julgamento
 - [ ] Teste de estilo registrado com métrica
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Status desta entrada atualizado aqui, com commit
 
 
 ### 2026-12-29 — Faltas e correções (FALTAS_E_CORRECOES.md)
@@ -1228,7 +1233,8 @@ qualidade e teste de estilo com o mesmo roteiro.
 - **Origem:** pesquisa completa pedida pelo Matheus e aprovação dele em
   29/12/2026.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte (29/12/2026)
+- **Revisão de 29/12/2026 (Claude Code):** das 12 faltas, 6 prontas (2, 3, 7, 9 no sistema, 11 e 12), 5 parciais (1, 4, 5, 8 e 10) e 1 não feita (6, interação). Detalhe em `docs/auditoria-2026-12-29.md`. Status anterior: `executar`.
 
 Criado `FALTAS_E_CORRECOES.md` na raiz, referenciado no `CLAUDE.md`: 12 faltas
 comparadas aos vídeos de IA mais estourados, cada uma com a correção.
@@ -1240,7 +1246,21 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 
 **Critérios de aceite:**
 - [ ] 12 correções provadas item a item
-- [ ] Status desta entrada atualizado aqui, com commit
+- [x] Status desta entrada atualizado aqui, com commit
+
+---
+
+### 2026-12-29 — Auditoria de furos, avisos fora do vídeo e tudo centralizado
+
+- **Origem:** dois pedidos do Matheus no chat, na noite de 29/12/2026: "Verifique as frases avisando que em ingles não faz sentido [...]
+  trabalhar sempre centralizado ao meio, frase, escrita, imagem" e "Faça uma auditoria completa procurando furo com base nos ensinos de hoje".
+- **Prioridade:** máxima
+- **Status:** feito em parte (29/12/2026)
+- **O que foi feito (Claude Code):** 15 furos provados e fechados, com teste que tenta burlar cada trava. O principal: o publicador agora recusa peça sem o selo
+  das travas ou mudada depois da aprovação. Aviso de bastidor saiu da imagem e da fala; selo, listas, barras e capa ficam no meio.
+  Tabela completa e os 5 furos que continuam abertos: `docs/auditoria-2026-12-29.md`.
+- **Aviso ao Mestre:** texto novo que peça "tradução nossa", "imagem ilustrativa" ou aviso parecido na tela contraria este pedido. O lugar é a descrição.
+- **Depende do Matheus:** escolher o logo; dizer se as peças no ar com "tradução nossa" gravado são refeitas; decidir sobre o tema do ChatGPT, que não prova demanda.
 
 ---
 

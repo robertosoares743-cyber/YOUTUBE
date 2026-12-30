@@ -195,7 +195,7 @@ def tokens(c, W, H, t):
         cx = W * (.30 + .40 * k); q = E((t - .2 - k * .5) / (.5 + 1.6 * k)); h = max(u * .012, alt * v * q); bloco(c, cx - w / 2, base - h, w, h, min(h / 2, u * .02), P(cor))
         for m in range(int(h / (u * .05))): c.drawLine(cx - w * .42, base - (m + 1) * u * .05, cx + w * .42, base - (m + 1) * u * .05, P("#ffffff", .13, StrokeWidth=u * .005))
         txt(c, s, cx, base + u * .075, u * .046, "#ffffff")
-    txt(c, "Quanto a IA trabalha", W / 2, base - alt - u * .085, u * .058, "#ffd34d"); txt(c, "comparação ilustrativa", W / 2, base + u * .135, u * .028, "#b9a8e0")
+    txt(c, "Quanto a IA trabalha", W / 2, base - alt - u * .085, u * .058, "#ffd34d")
 
 
 def contrato(c, W, H, t):

@@ -1,5 +1,6 @@
 canal:
   nome: "Império em Jogo"
+  id: UC_Zt2-64U6J0Cb5QEtV2olg   # endereço público do canal: vídeo nosso não vale como prova de demanda
   idioma: pt-BR
   regiao: BR
   fuso: America/Sao_Paulo
@@ -16,18 +17,20 @@ video:
   largura: 1920
   altura: 1080
   fps: 30
-  abertura_s: 4               # entrada do canal, com o título do episódio; 0 desliga
-  abertura_apos_s: 25         # ela entra depois do gancho, perto deste segundo
+  abertura_s: 2               # cartão curto com o título do episódio, sempre depois do gancho; 0 desliga (ESTUDO_MELHORIAS.md, item 6)
+  abertura_apos_s: 10         # ela entra depois do gancho, perto deste segundo
   imagem_real_min: 0.6        # parte do longo e de cada Short com foto, vídeo ou tela de verdade (REALIDADE_VISUAL.md)
-  video_real_min: 0.15        # parte de cada peça em vídeo real quando há vídeo oficial do assunto; foto conta à parte (REALIDADE_VISUAL.md)
+  video_real_min: 0.3         # parte de cada peça com imagem real em movimento: vídeo oficial, vídeo livre ou página gravada; print parado não conta
+  parado_max_s: 2.5           # nenhum trecho congelado passa disto (NUNCA_ESTATICO.md)
   imagem_propria_min: 0.15    # parte com análise nossa na tela: gráfico, número, mapa marcado (MONETIZACAO.md)
-  legenda_no_longo: false     # a legenda vai em arquivo .srt; nos Shorts ela fica na imagem
+  legenda_no_longo: true      # legenda em português na imagem, também no longo (ESTUDO_MELHORIAS.md, item 17); o .srt continua indo
 
 shorts:
   por_video: 3
   duracao_max_s: 60
 
 publicacao:
+  exigir_leitura: true         # nenhum lote novo sem a métrica dos vídeos anteriores no banco (MELHORIA_SISTEMA.md, item 1)
   auto_publish: true          # publica sem aprovação manual
   longos_por_dia: 1           # cadência aprovada: 1 longo e 3 Shorts por dia (BANCO_30_DIAS.md)
   lote_extra: {}              # ordem nova do dono para passar da cadência num dia: {dia: "AAAA-MM-DD", longos: 2, ordem: "as palavras dele"}
@@ -162,7 +165,21 @@ estrategia:
   publico_min: 50000           # mediana de visualizações em 30 dias; abaixo disso o assunto não vira vídeo
   publico_videos_min: 3        # com menos vídeos que isso, não há prova de interesse
 
+formatos:                      # MILHOES.md, item 4: o público reconhece o canal pelo formato, em qualquer tema. Cada um tem a sua cor
+  conta: {nome: "A conta", serve: "quanto custa, quanto ganha, para onde vai o dinheiro", paleta: grafite_azul}
+  prova: {nome: "Fato ou boato", serve: "uma afirmação que circula, a prova na tela e o veredito", paleta: marinho_laranja}
+  placar: {nome: "O placar", serve: "dois lados disputando com dados, ponto a ponto", paleta: petroleo_agua}
+  bastidor: {nome: "Por dentro", serve: "como funciona de verdade aquilo que todo mundo usa ou vê", paleta: ameixa_magenta}
+
 mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
+  nomes:                       # foto parada só do próprio assunto, quando a voz diz o nome dele: termo do acervo -> regex da fala, sem acento.
+                               # Coisa parecida não entra: controle de videogame não é "um jogo", nota de dólar não é "a empresa faturou"
+    openai: openai
+    chatgpt: chatgpt
+    sam altman: altman
+    greg brockman: brockman|presidente da openai
+    detroit skyline: detroit
+    wall street: wall street
   telas_ia_min: 4              # telas diferentes da IA em uso, quando o título fala de uma IA
   oficial_max: 0.5             # teto de imagem que a própria empresa oferece para baixar; sempre em trecho curto e comentado
   jogos:                       # regras oficiais lidas em 26/12/2026; anuncio false: o vídeo com imagem do jogo fica com os anúncios desligados

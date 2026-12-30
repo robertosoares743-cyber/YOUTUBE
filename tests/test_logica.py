@@ -1,4 +1,5 @@
 import copy
+import json
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -298,7 +299,7 @@ def test_todas_as_acoes_desenham_em_qualquer_setor(setor, ic):
         palco = animacao.Palco(tam, "petroleo_agua")
         vazio = palco.desenhar(direcao.completar({"tipo": "cena", "acao": "destaque"}) | {"icones": [ic[0]]}, 0, 5, 1).copy()
         for acao in animacao.ACOES:
-            q = palco.desenhar({**direcao.VAZIO, "acao": acao, "icones": ic, "rotulos": ["Um", "Dois", "Três"]}, 2.5, 5, 1)
+            q = palco.desenhar({**direcao.VAZIO, "acao": acao, "icones": list(animacao.TRACOS)[:3] if acao == "desenha" else ic, "rotulos": ["Um", "Dois", "Três"]}, 2.5, 5, 1)
             assert abs(q.astype(int) - vazio).max() > 60, (setor, acao)
 
 
@@ -575,7 +576,7 @@ def test_corrida_solta_as_barras_juntas_e_a_menor_para_antes(monkeypatch):
     from src import animacao
     ditos = []
     palco = animacao.Palco((1280, 720), "petroleo_agua")
-    monkeypatch.setattr(palco, "escrita", lambda texto, *a, **k: ditos.append(texto))
+    monkeypatch.setattr(palco, "chamada", lambda texto, *a, **k: ditos.append(texto))
     v = {"tipo": "barras_h", "acao": "corrida", "titulo": "", "unidade": "US$ bilhões", "icones": [], "rotulos": ["A", "B"], "series": [{"nome": "", "valores": [4.0, 1.0]}]}
 
     def valores(t):
@@ -814,8 +815,13 @@ def _publicavel(ctx, capas=3):
     (ctx.pasta / "longo.srt").write_text("x")
     for n in range(1, capas + 1):
         (ctx.pasta / f"short{n}_capa.jpg").write_bytes(b"x")
-    return {"metadados": {"titulo": "T", "descricao": "D", "tags": []}, "pauta": {"pilar": "F"},
-            "shorts": [{"arquivo": f"short{n}.mp4", "capa": f"short{n}_capa.jpg", "titulo": f"S{n}"} for n in (1, 2, 3)]}
+    entrada = {"metadados": {"titulo": "T", "descricao": "D", "tags": []}, "pauta": {"pilar": "F"},
+               "shorts": [{"arquivo": f"short{n}.mp4", "capa": f"short{n}_capa.jpg", "titulo": f"S{n}"} for n in (1, 2, 3)]}
+    agora_ = a09_publicador.datetime.now(a09_publicador.registro.SP).strftime("%d/%m/%Y, %Hh%M")
+    (ctx.raiz / "REGISTRO_PECAS.json").write_text(json.dumps({"gerado": agora_, "pecas": []}), encoding="utf-8")
+    ctx.salvar("10_gates", {"fatos": []})
+    a09_publicador.selar(ctx, entrada)
+    return entrada
 
 
 def test_cada_short_publicado_recebe_a_propria_capa(ctx, monkeypatch):

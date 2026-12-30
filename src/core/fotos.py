@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw
 
 from . import llm
 from .config import RAIZ
+from .erros import ErroModulo
 from .logos import CABECA, LIVRES, _normal, _pedir
 
 PASTA = RAIZ / "data" / "fotos"
@@ -192,7 +193,10 @@ def deitada(arq):
 
 def buscar(ctx, termo, usadas=(), so_deitada=False):
     """Devolve {"arquivo", crédito...} da melhor foto ainda não usada no vídeo, ou None."""
-    for f in candidatas(ctx, termo) if termo else []:
+    lista = candidatas(ctx, termo) if termo else []
+    if lista and not lista[0].get("escolhida"):  # o nome do arquivo engana: "Nvidia" já trouxe um carro
+        raise ErroModulo(f"ninguém olhou ainda as fotos de '{termo}': rode python main.py fotos --termos \"{termo}\", veja a prancha e escolha")
+    for f in lista:
         if f["url"] in usadas:
             continue
         arq = _arquivo(ctx, f)

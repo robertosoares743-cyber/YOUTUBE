@@ -101,8 +101,9 @@ def test_foto_e_video_reais_contam_em_separado(roteiro):
     roteiro["shorts"] = []
     (onde, foto, video), = direcao.foto_e_video(roteiro, lambda v: v["broll"].startswith("oficial:"))
     assert onde == "vídeo" and 0 < video < foto and abs(foto + video - 1) < 1e-9
-    assert "vídeo real" in gates.movimento([("vídeo", .9, .05, True)], .15)[0]
-    assert gates.movimento([("vídeo", .9, .05, False), ("Short 1", .5, .4, True)], .15) == []  # sem vídeo do assunto, foto basta
+    assert "vídeo real" in gates.movimento([("vídeo", .9, .05)], .15)[0].replace("imagem real em movimento", "vídeo real")
+    assert gates.movimento([("Short 1", .5, .4)], .15) == []
+    assert gates.movimento([("vídeo", .9, 0)], .15)  # não haver vídeo oficial deixou de ser desculpa (auditoria de 29/12/2026)
 
 
 def test_cadencia_segura_o_segundo_longo_do_dia(ctx):

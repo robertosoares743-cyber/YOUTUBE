@@ -5,6 +5,7 @@ import unicodedata
 
 from PIL import Image
 
+from . import direcao
 from .core.fala import suspeitas
 from .core.numeros import casa, dispensado, extrair
 from .variacao import DIMENSOES, diferencas, trio
@@ -245,6 +246,22 @@ def tamanho(cfg, r, com_tela=True):
     return erros
 
 
+def capa_do_assunto(titulo, r, nomes):
+    """A capa e o título que vão ao ar são os prometidos antes do roteiro, e a foto da capa é do próprio assunto (THUMBNAIL.md, MILHOES.md)."""
+    e, em = [], r.get("embalagem") or {}
+    capa = f"{titulo.get('texto_thumbnail', '')} {titulo.get('destaque_thumbnail', '')}"
+    if em and direcao.palavras(em.get("titulo", "")) != direcao.palavras(titulo["escolhido"]):
+        e.append(f"capa: o título publicado ('{titulo['escolhido'][:50]}') não é o decidido na embalagem ('{em.get('titulo', '')[:50]}')")
+    if em and sorted(direcao.palavras(em.get("capa", ""))) != sorted(direcao.palavras(capa)):
+        e.append(f"capa: o texto publicado ('{capa.strip()}') não é o decidido na embalagem ('{em.get('capa', '')}')")
+    cru = " ".join([titulo["escolhido"], r["historia"]["assunto"], *r["historia"]["termos"], r["gancho"], *(b["narracao"] for b in r["blocos"][:1])])
+    for t in filter(None, (t.strip() for t in titulo.get("foto_thumbnail", "").split("|"))):
+        if not direcao.nomeada(t, " ".join(direcao.palavras(cru)), cru, nomes):
+            e.append(f"capa: a foto '{t}' não é do assunto do vídeo; foto parecida não entra")
+    escritos = [titulo["escolhido"], capa, *(f"{s['titulo']} {s.get('texto_capa', '')} {s.get('destaque_capa', '')}" for s in r["shorts"])]
+    return e + [f"capa: aviso de bastidor em '{t[:50]}'" for t in escritos if direcao.AVISO.search(t) or direcao.AVISO_ESCRITO.search(t)]
+
+
 def capas_dos_shorts(pasta, shorts, roteiro):
     """Todo Short sai com capa própria: sem ela, o YouTube alterna entre quadros do meio do vídeo (THUMBNAIL.md)."""
     erros = []
@@ -474,6 +491,12 @@ def entre_contas(cfg, conta, titulos, textos, capas, pecas, roteiros):
 
 
 def movimento(partes, minimo):
-    """REALIDADE_VISUAL.md: vídeo real sempre que ele existir; foto só quando não há vídeo. partes: [(onde, parte em foto, parte em vídeo, há vídeo do assunto)]."""
-    return [f"só {video:.0%} de {onde} é vídeo real (foto: {foto:.0%}); com vídeo oficial do assunto disponível, o mínimo é {minimo:.0%}"
-            for onde, foto, video, ha in partes if ha and video < minimo]
+    """REALIDADE_VISUAL.md: vídeo real em toda peça, com ou sem material oficial. partes: [(onde, parte em foto, parte em vídeo)].
+    Vale vídeo oficial, vídeo de licença livre e página ou sistema real gravado em movimento."""
+    return [f"só {video:.0%} de {onde} é imagem real em movimento (foto parada: {foto:.0%}); o mínimo é {minimo:.0%}: grave a página citada ou use vídeo livre"
+            for onde, foto, video in partes if video < minimo]
+
+
+def estatico(partes):
+    """NUNCA_ESTATICO.md: nenhuma cena congelada. partes: [(arquivo, [(início, duração)])]."""
+    return [f"{arq}: imagem parada por {dur:.1f} s a partir de {int(ini) // 60}:{int(ini) % 60:02d}" for arq, trechos in partes for ini, dur in trechos]

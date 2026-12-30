@@ -163,7 +163,7 @@ Travas novas no caminho de todo vídeo: `pronuncia`, `tela`, `cta`, `formula`, `
 
 ## Imagem
 
-A base de cada vídeo é imagem real: fotos, gravações de tela e documentos. Gráficos, mapa, logos e objetos animados entram por cima. Tudo é desenhado quadro a quadro em `src/animacao.py` e muda na palavra exata em que a voz fala do assunto.
+A base de cada vídeo é imagem real: fotos, gravações de tela e documentos. Gráficos, mapa, logos e objetos animados entram por cima. Foto só entra quando é do próprio assunto e a voz diz o nome dele. Tudo é desenhado quadro a quadro em `src/animacao.py` e muda na palavra exata em que a voz fala do assunto.
 
 - O roteiro pede as cenas. `src/direcao.py` reprova tela parada, cena repetida, texto longo, excesso de ícones e foto de gente em fala de acusação.
 - As fotos vêm do Wikimedia Commons, só com licença livre, a partir de um índice que já vem no projeto. O crédito vai para a descrição do vídeo. O que o índice não tem é procurado pelas categorias e pelo nome do arquivo, o que ajuda com prédios, órgãos e cidades.

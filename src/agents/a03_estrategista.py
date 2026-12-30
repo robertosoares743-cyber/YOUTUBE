@@ -132,7 +132,7 @@ def medir_publico(ctx, pautas, medir=publico, extras=lambda termos: [], minimo=T
     for p in _alternar(pautas)[:cfg["assuntos_medidos"]]:
         m = medir(ctx, p["termos"], p.get("busca"))
         if "achados" in m:
-            m = resumo_publico({v["url"]: v for v in extras(p["termos"]) + m["achados"]}.values())
+            m = {**resumo_publico({v["url"]: v for v in extras(p["termos"]) + m["achados"]}.values()), "achados": m["achados"]}
         if minimo and (m["videos"] < cfg["publico_videos_min"] or m["mediana"] < cfg["publico_min"]):
             ctx.aviso(f"Público: {p.get('empresa', p['termos'][0])} ficou fora, com {m['videos']} vídeos em português em 30 dias e mediana de {m['mediana']} visualizações "
                       f"(mínimo: {cfg['publico_videos_min']} vídeos e {cfg['publico_min']})")

@@ -1,0 +1,350 @@
+"""Visual novo, de 29/12/2026: prova na tela, nada parado, foto só quando a voz fala dela."""
+import json
+from datetime import datetime, timezone
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from src import animacao, criacao, direcao, gates
+from src.agents import a08_editor, a09_publicador
+from src.core import ff, fotos, gravador, livres
+from src.core.erros import ErroModulo
+
+
+def _peca(*cenas, fala):
+    return {"gancho": "", "cta": "", "blocos": [{"narracao": fala, "visuais": [direcao.completar(c) for c in cenas]}], "shorts": []}
+
+
+def test_foto_parecida_nao_entra_nem_de_fundo():
+    """Pedido do Matheus, 29/12/2026: "ele incluiu foto de um PS4 enquanto falava de um jogo"."""
+    fala = "O jogo novo vendeu muito em um dia. A Rockstar fica no centro de Nova York mesmo. O PlayStation 5 custa caro hoje."
+    r = lambda broll, trecho, tipo="foto": _peca({"tipo": "tela", "texto": "x", "trecho": "O jogo novo vendeu"} if trecho[:6] != "O jogo" else {"tipo": tipo, "broll": broll, "trecho": trecho},
+                                                 *([{"tipo": tipo, "broll": broll, "trecho": trecho}] if trecho[:6] != "O jogo" else []), fala=fala)
+    nomes = {"rockstar": "rockstar"}
+    for broll in ("PlayStation 4", "game controller", "crowd"):
+        assert "não é do assunto" in direcao.relevancia(r(broll, "O jogo novo vendeu"), nomes)[0]
+    assert direcao.relevancia(r("game controller", "O jogo novo vendeu", "numero"), nomes)  # fundo atrás de número
+    assert direcao.relevancia(r("animação:sol|game controller", "O jogo novo vendeu"), nomes)  # foto reserva da animação
+    assert direcao.relevancia(r("Rockstar", "A Rockstar fica no"), nomes) == []
+    assert direcao.relevancia(r("PlayStation 5", "O PlayStation 5 custa"), nomes) == []
+    assert direcao.relevancia(r("PlayStation 4", "O PlayStation 5 custa"), nomes)
+
+
+def test_pagina_e_video_livre_provam_o_que_a_voz_diz():
+    fala = "A empresa teve prejuízo de 10 bilhões. As máquinas gastam muita energia aqui."
+    r = _peca({"tipo": "tela", "texto": "p", "trecho": "A empresa teve prejuízo"}, {"tipo": "foto", "broll": "livre:sala@2", "trecho": "As máquinas gastam muita"}, fala=fala)
+    assert direcao.relevancia(r, {}, {"sala": {"fala": "maquina"}}, {"p": 'página: "perdeu US$ 10 bilhões no ano"'}) == []
+    ruim = direcao.relevancia(r, {}, {"sala": {"fala": "praia"}}, {"p": 'página: "abre loja na Bahia"'})
+    assert len(ruim) == 2 and "prova" in ruim[0] and "não mostra" in ruim[1]
+
+
+def test_foto_que_ninguem_olhou_nao_entra(monkeypatch):
+    lista = [{"titulo": "Nvidia.jpg", "url": "u", "autor": "a", "licenca": "CC0"}]
+    monkeypatch.setattr(fotos, "candidatas", lambda c, t: lista)
+    monkeypatch.setattr(fotos, "_arquivo", lambda c, f: "x.jpg")
+    with pytest.raises(ErroModulo, match="ninguém olhou"):
+        fotos.buscar(None, "Nvidia")
+    lista[0]["escolhida"] = True
+    assert fotos.buscar(None, "Nvidia")["arquivo"] == "x.jpg"
+
+
+def test_item_aparece_na_palavra_que_o_nomeia():
+    voz = {"duracao": 10.0, "frases": [{"bloco": 0, "ini": 0.0, "fim": 10.0, "texto": "Quem paga a conta primeiro sao os assinantes e depois entram os investidores."}]}
+    v = direcao.completar({"tipo": "cena", "acao": "lista", "icones": ["bank"], "rotulos": ["Assinantes", "Investidores", "Outros"], "trecho": "Quem paga a conta"})
+    c = a08_editor.planejar([{"visuais": [v]}], voz, 30)[0]["visual"]["horas"]
+    assert 3 < c[0] < c[1] < 9 and c[2] is None
+    p = animacao.Palco((960, 540), "grafite_azul")
+    p.horas = c
+    q = p.etapas(3, 10)
+    assert q[0] <= 1.2 and q[1] == pytest.approx(min(c[1], 8.8)) and q == sorted(q)
+
+
+def _roteiro_bom():
+    fala = ["A conta do banco perdeu 10 milhões de reais em um dia. Quem paga?", "Os clientes pagam a tarifa. Ela custa 30 reais.", "Só que a tarifa caiu para 12 reais em maio.", "O banco pagou a conta com o caixa."]
+    return {"formato": "conta", "historia": {"termos": ["banco"]}, "gancho": "O banco perdeu 10 milhões em um dia.", "cta": "",
+            "embalagem": {"titulo": "Como o banco perdeu 10 milhões", "capa": "10 milhões", "promessa": "entender quem paga", "demanda": [{"url": "https://y", "views": 90000, "media_canal": 20000}]},
+            "blocos": [{"narracao": f, "visuais": []} for f in fala], "shorts": [{"gancho": "O banco perdeu 10 milhões.", "narracao": "Foi em um dia. Se inscreva: o próximo mostra quem ficou com esses 10 milhões.", "visuais": []}]}
+
+
+def test_criacao_cobra_embalagem_gancho_virada_numero_e_volta():
+    formatos = {"conta": {}}
+    assert criacao.conferir(_roteiro_bom(), formatos) == []
+    def ruim(muda):
+        r = _roteiro_bom()
+        muda(r)
+        return " ".join(criacao.conferir(r, formatos))
+    assert "formato da casa" in ruim(lambda r: r.update(formato=""))
+    assert "antes do roteiro" in ruim(lambda r: r.update(embalagem={}))
+    assert "não provou demanda" in ruim(lambda r: r["embalagem"].update(demanda=[{"url": "https://y", "views": 460, "media_canal": 258}]))
+    assert "não confirmam" in ruim(lambda r: r["embalagem"].update(titulo="O segredo do foguete", capa="foguete"))
+    assert "saudação" in ruim(lambda r: r.update(gancho="Olá, pessoal, o banco perdeu 10 milhões."))
+    assert "virada" in ruim(lambda r: r["blocos"][2].update(narracao="A tarifa caiu para 12 reais em maio."))
+    assert "vaga" in ruim(lambda r: r["blocos"][1].update(narracao="Muitas pessoas pagam a tarifa."))
+    assert "não chama a primeira" in ruim(lambda r: r["shorts"][0].update(narracao="Foi em um dia. Se inscreva: amanhã tem outro caso."))
+
+
+def test_numero_e_item_na_tela_sao_os_falados():
+    fala = "A empresa perdeu 30 milhões ontem. Os assinantes e os investidores pagam."
+    r = _peca({"tipo": "numero", "texto": "R$ 30 milhões", "trecho": "A empresa perdeu 30"}, {"tipo": "cena", "acao": "lista", "icones": ["bank"], "rotulos": ["Assinantes", "Investidores"], "trecho": "Os assinantes e os"}, fala=fala)
+    assert criacao.sincronia(r) == []
+    r["blocos"][0]["visuais"][0]["texto"], r["blocos"][0]["visuais"][1]["rotulos"] = "R$ 45 milhões", ["Governo", "Bancos"]
+    assert len(criacao.sincronia(r)) == 2
+
+
+def test_lote_novo_so_depois_de_ler_o_anterior(ctx):
+    agora_ = datetime(2026, 12, 29, tzinfo=timezone.utc)
+    ctx.db.salvar_video("a", titulo="Velho", youtube_id="y", publicado="2026-12-24T00:00:00+00:00", status="enviado")
+    registro_ = lambda dia: (ctx.raiz / "REGISTRO_PECAS.json").write_text(json.dumps({"gerado": f"{dia}/12/2026, 20h00", "pecas": []}), encoding="utf-8")
+    with pytest.raises(ErroModulo, match="registro"):  # sem registro, os Shorts nunca foram lidos
+        a09_publicador.leitura(ctx, agora_)
+    registro_("28")
+    with pytest.raises(ErroModulo, match="sem métrica"):
+        a09_publicador.leitura(ctx, agora_)
+    ctx.db.exe("INSERT INTO metricas VALUES('a','72h','x',10,1,30,NULL)")
+    a09_publicador.leitura(ctx, agora_)
+    registro_("25")
+    with pytest.raises(ErroModulo, match="48 horas"):
+        a09_publicador.leitura(ctx, agora_)
+
+
+def test_video_livre_exige_ficha_e_licenca_comercial(tmp_path):
+    pasta, ctx = tmp_path / "data" / "livres", SimpleNamespace(raiz=tmp_path)
+    pasta.mkdir(parents=True)
+    (pasta / "sala.mp4").write_bytes(b"x")
+    ficha = {"obra": "Tour", "autor": "Fulano", "licenca": "CC BY 3.0", "url": "https://exemplo", "legenda": "centro de dados nos EUA"}
+    grava = lambda f: (pasta / "fichas.json").write_text(json.dumps({"sala": f}), encoding="utf-8")
+    grava(ficha)
+    assert livres.buscar(ctx, "sala@2.5")["desde"] == 2.5
+    for ruim in ({**ficha, "licenca": "CC BY-NC 4.0"}, {**ficha, "autor": ""}):
+        grava(ruim)
+        with pytest.raises(ErroModulo):
+            livres.buscar(ctx, "sala")
+
+
+def test_desenho_a_traco_aparece_aos_poucos():
+    v = direcao.completar({"tipo": "cena", "acao": "desenha", "titulo": "Caminho", "icones": ["pessoa", "servidor", "nao-existe"], "rotulos": ["Pergunta", "Máquina"]})
+    assert v["icones"] == ["pessoa", "servidor"]
+    claros = []
+    for t in (0, .4, 3.5):
+        p = animacao.Palco((960, 540), "grafite_azul")
+        claros.append(int((p.desenhar(v, t, 4, 0)[120:330, :, :3].min(axis=2) > 200).sum()))
+    assert claros[0] < claros[1] < claros[2]
+    for d in animacao.TRACOS.values():
+        assert not animacao._traco_svg(d).isEmpty()
+
+
+AVISOS = ("Tela do site tal, tradução nossa", "destaque nosso", "imagem meramente ilustrativa", "Atenção: esta cena está em inglês", "o vídeo não tem relação com o texto", "Dados fictícios",
+          "Tradução livre", "Foto ilustrativa", "esta cena não representa o fato", "sem relação com o vídeo", "legenda traduzida", "imagem para fins didáticos", "as imagens a seguir são de outro lugar")
+
+
+@pytest.mark.parametrize("aviso", AVISOS)
+def test_aviso_de_bastidor_nao_acompanha_o_video(aviso):
+    """Pedido do Matheus, 29/12/2026: frase avisando que a cena está em inglês "não deve acompanhar o vídeo"."""
+    fala = "A OpenAI faturou 10 bilhões de dólares em três meses."
+    assert direcao.avisos(_peca({"tipo": "tela", "texto": "p", "unidade": "CNN Brasil, 04/08/2026", "trecho": "A OpenAI faturou"}, fala=fala)) == []
+    for campo in ("unidade", "titulo"):
+        assert "bastidor" in direcao.avisos(_peca({"tipo": "documento", "texto": "x", campo: aviso, "trecho": "A OpenAI faturou"}, fala=fala))[0]
+    assert direcao.avisos(_peca({"tipo": "tela", "texto": "p", "trecho": "A OpenAI faturou"}, fala=f"{fala} {aviso}."))
+    assert direcao.avisos(_peca(fala="O curso de inglês da empresa custa 30 reais. A OpenAI publicou um vídeo novo.")) == []
+
+
+CENTRADAS = {
+    "barras_h": {"tipo": "barras_h", "rotulos": ["Um", "Dois"], "series": [{"nome": "", "valores": [9, 4]}]},
+    "linha_tempo": {"tipo": "linha_tempo", "icones": ["calendar"], "rotulos": ["2024", "2026"], "eventos": ["Começo", "Final"]},
+    "desenha": {"tipo": "cena", "acao": "desenha", "icones": ["predio", "dinheiro"], "rotulos": ["Banco", "Conta"]},
+    "fluxo": {"tipo": "cena", "acao": "fluxo", "icones": ["bank", "bank"], "rotulos": ["Banco", "Conta"]},
+    "lista": {"tipo": "cena", "acao": "lista", "icones": ["bank"], "rotulos": ["Banco", "Conta"]},
+    "comparacao": {"tipo": "cena", "acao": "comparacao", "icones": ["bank", "bank"], "rotulos": ["Banco", "Conta"]},
+    "numero": {"tipo": "numero", "texto": "R$ 30 milhões", "titulo": "em um dia"},
+    "parte": {"tipo": "numero", "texto": "46%", "titulo": "do mercado"},
+    "grade": {"tipo": "grade", "unidade": "milhões", "icones": ["bank"], "rotulos": ["Pagam", "usam"], "series": [{"nome": "", "valores": [10, 20]}]},
+    "documento": {"tipo": "documento", "titulo": "Nota de abril", "texto": "Uma frase curta que ocupa a folha inteira do documento agora."},
+}
+
+
+@pytest.mark.parametrize("tam", [(640, 360), (324, 576)])
+@pytest.mark.parametrize("nome", CENTRADAS)
+def test_tudo_centralizado(nome, tam):
+    """Pedido do Matheus, 29/12/2026: "trabalhar sempre centralizado ao meio, frase, escrita, imagem"."""
+    p = animacao.Palco(tam, "grafite_azul")
+    v = direcao.completar(CENTRADAS[nome])
+    fundo = p.desenhar(v, -animacao.ADIANTE, 7, 5).copy().astype(int)  # a mesma cena antes de qualquer desenho: sobra só o fundo
+    quadro = p.desenhar(v, 5, 7, 5, "CNN Brasil, 04/08/2026", "O capítulo").astype(int)
+    mudou = np.flatnonzero((abs(quadro - fundo).max(axis=2) > (90 if nome == "lista" else 45)).any(axis=0))
+    # na lista, a faixa de vidro clareia mais de um lado que do outro: ali se mede só o ícone, o texto e o selo
+    assert abs((mudou[0] + mudou[-1]) / 2 - tam[0] / 2) < tam[0] * .035, (mudou[0], mudou[-1])
+
+
+def test_nenhum_corte_abre_em_tela_vazia():
+    p = animacao.Palco((960, 540), "grafite_azul")
+    vazio = p.desenhar(direcao.completar({"tipo": "cena", "acao": "destaque", "icones": ["bank"]}), -.4, 5, 0).copy().astype(int)
+    v = direcao.completar({"tipo": "barras", "titulo": "A conta de três meses", "unidade": "US$ bilhões", "rotulos": ["Entrou", "Saiu"], "series": [{"nome": "", "valores": [10, 10.9]}]})
+    assert (abs(p.desenhar(v, 0, 5, 0).astype(int) - vazio).max(axis=2) > 60).sum() > 800
+
+
+def test_numero_nao_passa_por_valor_errado_no_comeco():
+    escritos = []
+    p = animacao.Palco((960, 540), "grafite_azul")
+    chamada = p.chamada
+    p.chamada = lambda s, *a, **k: (escritos.append(s), chamada(s, *a, **k))[1]
+    v = direcao.completar({"tipo": "numero", "titulo": "de prejuízo", "texto": "US$ 10,9 bilhões"})
+    for t in (0, .1, .5, 2):
+        p.desenhar(v, t, 4, 0)
+    assert all("US$ 1 " not in s and "US$ 0" not in s for s in escritos) and escritos[-1] == "US$ 10,9 bilhões"
+
+
+def test_selo_diz_se_e_prova_ou_conta():
+    for origem, palavra in (("Olhar Digital, 10/11/2026", "PROVA"), ("Conta do canal: 100 menos 8,5", "CONTA")):
+        p, escritos = animacao.Palco((960, 540), "grafite_azul"), []
+        p.escrita = lambda s, *a, **k: escritos.append(s)
+        p.selo(origem, 2)
+        assert escritos[0] == palavra
+
+
+def test_musica_cala_antes_do_numero():
+    cenas = [{"ini": i * 300, "quadros": 300, "visual": {"tipo": t, "acao": ""}} for i, t in enumerate(("tela", "numero", "numero", "foto", "numero"))]
+    assert a08_editor._viradas(cenas, 30) == [10, 40]
+    assert "between(t,9.30,10.00)" in a08_editor.silencio(cenas, 30)
+    assert a08_editor.silencio([], 30) == "(1-min(1,0))" and a08_editor.tensao([], 30) == "0"
+
+
+def test_imagem_congelada_reprova(tmp_path):
+    ff.ffmpeg(["-f", "lavfi", "-i", "color=c=blue:s=320x180:d=5:r=10", tmp_path / "parado.mp4"])
+    ff.ffmpeg(["-f", "lavfi", "-i", "testsrc=s=320x180:d=5:r=10", tmp_path / "vivo.mp4"])
+    assert gates.estatico([("a.mp4", ff.congelados(tmp_path / "parado.mp4", 2))])
+    assert not gates.estatico([("a.mp4", ff.congelados(tmp_path / "vivo.mp4", 2))])
+
+
+def test_capa_nao_tampa_o_assunto(tmp_path):
+    from PIL import Image
+    Image.new("RGB", (1600, 1000), "#ff0000").save(tmp_path / "f.png")
+    animacao.capa(tmp_path / "c.png", "grafite_azul", "por dia", "118 milhões", str(tmp_path / "f.png"))
+    im = np.asarray(Image.open(tmp_path / "c.png").convert("RGB")).astype(int)
+    assert im.shape == (720, 1280, 3) and (im[:300, :, 0] > 200).all() and (im[:300, :, 1] < 60).all()  # a foto fica inteira em cima do texto
+    letra = np.flatnonzero((im[430:] > 150).all(axis=2).any(axis=0))
+    assert abs((letra[0] + letra[-1]) / 2 - 640) < 12
+
+
+def test_gravador_grifa_a_frase_e_recusa_frase_que_nao_existe(tmp_path):
+    (tmp_path / "p.html").write_text("<title>Matéria</title><article><h1>Título</h1>" + "<p>linha qualquer</p>" * 40 + "<p>A receita foi de <b>10 bilhões</b> no trimestre.</p></article>", encoding="utf-8")
+    url = (tmp_path / "p.html").as_uri()
+    try:
+        n = gravador.gravar(url, tmp_path / "q", "receita foi de 10 bilhões", 2)
+    except Exception as e:  # noqa: BLE001
+        if "Executable doesn't exist" in str(e) or "not found" in str(e):
+            pytest.skip("sem o Chrome nesta máquina")
+        raise
+    from PIL import Image
+    assert n == 2 * animacao.QPS_TELA == len(list((tmp_path / "q").iterdir()))
+    fim = np.asarray(Image.open(tmp_path / "q" / f"{n - 1:04d}.jpg").convert("RGB")).astype(int)
+    assert ((fim[..., 0] > 230) & (fim[..., 1] > 190) & (fim[..., 2] < 120)).sum() > 500
+    with pytest.raises(ErroModulo):
+        gravador.gravar(url, tmp_path / "z", "frase inventada", 1)
+
+
+# ---- Auditoria de furos de 29/12/2026: cada teste é uma burla que passava ----
+
+def _entrada(ctx):
+    for nome in ("longo.mp4", "thumbnail.png", "s1.mp4"):
+        (ctx.pasta / nome).write_bytes(nome.encode())
+    return {"metadados": {"titulo": "T", "descricao": "D", "tags": []}, "pauta": {"pilar": "F"}, "shorts": [{"arquivo": "s1.mp4", "titulo": "S"}]}
+
+
+@pytest.mark.parametrize("escrito", ["traduzido do inglês", "Fonte em inglês", "Reprodução", "conteúdo simulado", "Imagem gerada por IA", "Imagem: sala de máquinas"])
+def test_aviso_escrito_na_imagem_reprova_ate_quando_a_fala_podia_dizer(escrito):
+    fala = "A OpenAI faturou 10 bilhões de dólares em três meses."
+    assert direcao.avisos(_peca({"tipo": "documento", "texto": "x", "unidade": escrito, "trecho": "A OpenAI faturou"}, fala=fala))
+    assert direcao.avisos(_peca({"tipo": "tela", "texto": "p", "unidade": "CNN Brasil, 04/08/2026, arte sobre a página", "trecho": "A OpenAI faturou"}, fala=fala))
+    assert direcao.avisos(_peca(fala="A tradução automática ficou melhor, e um texto gerado por IA engana muita gente.")) == []
+
+
+def test_script_da_sessao_nao_publica_sem_passar_nas_travas(ctx, monkeypatch):
+    e = _entrada(ctx)
+    monkeypatch.setattr(a09_publicador.youtube, "canal", lambda *a: pytest.fail("chegou ao YouTube"))
+    with pytest.raises(ErroModulo, match="não passou pelas travas"):
+        a09_publicador.executar(ctx, e)
+    ctx.salvar("10_gates", {"relevancia": ["a foto 'PS4' não é do assunto"]})
+    a09_publicador.selar(ctx, e)
+    with pytest.raises(ErroModulo, match="PS4"):
+        a09_publicador.executar(ctx, e)
+
+
+@pytest.mark.parametrize("troca", ["longo.mp4", "thumbnail.png", "s1.mp4", "titulo", "short"])
+def test_peca_trocada_depois_de_aprovada_nao_sobe(ctx, troca):
+    e = _entrada(ctx)
+    ctx.salvar("10_gates", {"fatos": []})
+    a09_publicador.selar(ctx, e)
+    a09_publicador.exigir_selo(ctx, e)
+    if troca == "titulo":
+        e["metadados"]["titulo"] = "Outro"
+    elif troca == "short":
+        e["shorts"][0]["titulo"] = "Outro"
+    else:
+        (ctx.pasta / troca).write_bytes(b"outro arquivo")
+    with pytest.raises(ErroModulo, match="mudou depois"):
+        a09_publicador.exigir_selo(ctx, e)
+
+
+def test_pagina_sem_ficha_ou_de_outro_assunto_reprova():
+    fala = "A OpenAI faturou 10 bilhões de dólares em três meses."
+    r = _peca({"tipo": "tela", "texto": "p", "trecho": "A OpenAI faturou"}, fala=fala)
+    assert "falta a ficha" in direcao.relevancia(r, {}, {}, {})[0]
+    assert direcao.relevancia(r, {}, {}, {"p": "roteiro de viagem pela Europa"})
+    assert direcao.relevancia(r, {}, {}, {"p": "balanço com a receita da OpenAI, 29/12/2026"}) == []
+
+
+def test_pagina_repetida_e_fila_de_paginas_reprovam():
+    fala = " ".join(f"Frase numero{n} aqui dita agora." for n in range(8))
+    cenas = lambda nomes: [{"tipo": "tela", "texto": x, "trecho": f"Frase numero{n} aqui"} for n, x in enumerate(nomes)]
+    assert any("aparece 3 vezes" in x for x in direcao.repeticao(_peca(*cenas("abacadef"), fala=fala)))
+    assert any("duas vezes seguidas" in x for x in direcao.repeticao(_peca(*cenas("aabcdefg"), fala=fala)))
+    assert any("páginas seguidas" in x for x in direcao.repeticao(_peca(*cenas("abcdefgh"), fala=fala)))
+    boas = cenas("abcdefgh")
+    boas[4] = {"tipo": "numero", "texto": "4", "trecho": boas[4]["trecho"]}
+    assert direcao.repeticao(_peca(*boas, fala=fala)) == []
+    curto = {"titulo": "t", "gancho": "", "narracao": fala, "visuais": [direcao.completar(c) for c in cenas("abacdefg")[:4]]}
+    assert any("Short 1" in x for x in direcao.repeticao({**_peca(*boas, fala=fala), "shorts": [curto]}))
+
+
+def test_recortes_da_mesma_materia_contam_como_uma_fonte():
+    fala = " ".join(f"Frase numero{n} aqui dita agora." for n in range(4))
+    r = lambda *sites: _peca(*[{"tipo": "tela", "texto": f"t{n}", "unidade": f"{s}, 10/11/2026", "trecho": f"Frase numero{n} aqui"} for n, s in enumerate(sites)], fala=fala)
+    assert "páginas de Olhar Digital" in direcao.repeticao(r("Olhar Digital", "Olhar Digital", "Exame", "CNN Brasil"))[0]
+    assert direcao.repeticao(r("Olhar Digital", "Canaltech", "Exame", "CNN Brasil")) == []
+
+
+def test_cena_que_demora_reprova():
+    fala = " ".join(f"p{n}" for n in range(25))
+    seq = lambda tipo, onde: [x for x in direcao._sequencia([direcao.completar({"tipo": tipo, "texto": "10", "trecho": "p0 p1 p2"})], fala, onde) if "o limite é" in x]
+    assert seq("tela", "bloco 1") and not seq("numero", "bloco 1") and seq("numero", "short 1")
+
+
+def test_capa_so_do_assunto_e_igual_a_prometida():
+    r = {"historia": {"assunto": "A conta do ChatGPT", "termos": ["ChatGPT"]}, "gancho": "O ChatGPT perdeu dinheiro.", "blocos": [{"narracao": "A OpenAI explica."}],
+         "shorts": [{"titulo": "A conta"}], "embalagem": {"titulo": "Por que o ChatGPT dá prejuízo?", "capa": "118 milhões por dia"}}
+    t = {"escolhido": "Por que o ChatGPT dá prejuízo?", "texto_thumbnail": "por dia", "destaque_thumbnail": "118 milhões", "foto_thumbnail": "ChatGPT|OpenAI"}
+    assert gates.capa_do_assunto(t, r, {}) == []
+    assert "foto parecida" in gates.capa_do_assunto({**t, "foto_thumbnail": "money bag"}, r, {})[0]
+    assert "título publicado" in gates.capa_do_assunto({**t, "escolhido": "O ChatGPT acabou"}, r, {})[0]
+    assert "texto publicado" in gates.capa_do_assunto({**t, "texto_thumbnail": "faliu"}, r, {})[0]
+    r["shorts"][0]["texto_capa"] = "imagem ilustrativa"
+    assert "bastidor" in gates.capa_do_assunto(t, r, {})[0]
+
+
+def test_demanda_e_lida_no_youtube_e_nao_digitada():
+    r = lambda **k: {"embalagem": {"demanda": [{"url": "https://youtu.be/zX6lxVfqLCI", "views": 50000, "media_canal": 1000, **k}]}}
+    ler = lambda views, canal="outro": lambda vid: {"views": views, "canal": canal}
+    assert criacao.demanda_real(r(), ler(50000), "nosso") == []
+    assert "a embalagem diz 50000" in criacao.demanda_real(r(), ler(460), "nosso")[0]
+    assert "nosso canal" in criacao.demanda_real(r(), ler(50000, "nosso"), "nosso")[0]
+    assert "não é um vídeo" in criacao.demanda_real(r(), lambda v: None)[0] and "não é um vídeo" in criacao.demanda_real(r(url="https://y"), ler(9))[0]
+
+
+def test_video_tres_vezes_acima_vira_molde(ctx):
+    from src.agents import a10_analista
+    for n, views in enumerate((40, 50, 60, 400)):
+        ctx.db.salvar_video(str(n), titulo=f"V{n}", youtube_id=f"y{n}", publicado="2026-12-20T00:00:00+00:00", status="enviado", pilar="A", gancho="g", molde="m")
+        ctx.db.exe("INSERT INTO metricas VALUES(?,'72h','x',?,1,30,NULL)", (str(n), views))
+    d = a10_analista.destaques(ctx.db)
+    assert len(d) == 1 and "V3" in d[0]

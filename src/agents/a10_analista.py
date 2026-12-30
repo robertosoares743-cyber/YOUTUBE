@@ -82,10 +82,23 @@ def aprender(db):
         melhor, pior = max(medias, key=medias.get), min(medias, key=medias.get)
         novos.append(f"Retenção média por {dim}: {melhor} foi melhor ({medias[melhor]:.0f}%, {len(grupos[melhor])} vídeo(s)) "
                      f"e {pior} foi pior ({medias[pior]:.0f}%, {len(grupos[pior])} vídeo(s)).")
-    novos += aprender_combinacoes(db)
+    novos += aprender_combinacoes(db) + destaques(db)
     for t in novos:
         db.exe("INSERT INTO aprendizados VALUES(?,?)", (agora(), t))
     return novos
+
+
+def destaques(db, vezes=3, minimo=100):
+    """Vídeo com 3 vezes a mediana do canal vira molde dos próximos (MILHOES.md). Abaixo de 100 visualizações é acaso, não destaque."""
+    ls = db.todos("""SELECT v.id, v.titulo, v.pilar, v.gancho, v.molde, m.views FROM metricas m JOIN videos v ON v.id=m.video_id
+                      WHERE m.views IS NOT NULL AND m.coletado=(SELECT MAX(coletado) FROM metricas WHERE video_id=v.id AND views IS NOT NULL)""")
+    saida = []
+    for l in ls:
+        outros = [x["views"] for x in ls if x["id"] != l["id"]]
+        if len(outros) >= 3 and l["views"] >= max(minimo, vezes * median(outros)):
+            saida.append(f"Destaque: '{l['titulo']}' fez {l['views']} visualizações, {vezes} vezes ou mais a mediana do canal ({median(outros):.0f}). "
+                         f"Use de molde: pilar {l['pilar']}, gancho {l['gancho']}, molde {l['molde']}, com outro assunto.")
+    return saida
 
 
 def hipoteses(db):

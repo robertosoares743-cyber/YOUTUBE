@@ -83,6 +83,7 @@ jobs:
             [[ "$RETOMAR" =~ ^[0-9]{8}-[0-9]{4}$ ]] || { echo "ID inválido"; exit 1; }
             args+=(--retomar "$RETOMAR")
           fi
+          if [ "$comando" = run ]; then python main.py registro; fi   # mede o que está no ar, Shorts incluídos: sem isso a publicação é recusada
           python main.py "${args[@]}"
       - name: Apagar o login da máquina
         if: always()
