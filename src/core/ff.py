@@ -52,3 +52,9 @@ def congelados(arq, limite):
     ini = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r.stderr)]
     dur = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", r.stderr)]
     return [(i, dur[k] if k < len(dur) else limite) for k, i in enumerate(ini)]
+
+
+# Toda cena sai com a mesma cor de vídeo (BT.709, faixa de TV). Em 30/12/2026 o 3D saía com cor de foto e as outras cenas não: o vídeo mudava de parâmetro no meio.
+COR = "scale=out_color_matrix=bt709:out_range=tv"
+MARCA_COR = ["-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-chroma_sample_location", "left"]
+SELO_COR = "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709:chroma_location=left"

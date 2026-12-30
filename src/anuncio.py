@@ -15,7 +15,7 @@ from PIL import Image
 from . import animacao, gates
 from .animacao import fonte, ida, mola, prog, suave, tinta, traco
 from .core.erros import ErroModulo
-from .core.ff import ferramenta
+from .core.ff import ferramenta, COR, MARCA_COR
 
 PECAS = Path(__file__).resolve().parents[1] / "assets" / "produto"
 W, CIMA, FAIXA, BAIXO = 1080, 900, 120, 900   # metade de cima, faixa da legenda, metade de baixo: 1920 de altura
@@ -304,7 +304,7 @@ class Anuncio:
 def _parte(pedido):
     produto, frases, duracao, fps, de, ate, saida = pedido
     cmd = [ferramenta("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{FAIXA + BAIXO}", "-r", str(fps), "-i", "-",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-threads", "2", "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", saida]
+           "-vf", COR, *MARCA_COR, "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-threads", "2", "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", saida]
     ff, a = subprocess.Popen(cmd, stdin=subprocess.PIPE), Anuncio(produto, frases, duracao)
     for n in range(de, ate):
         ff.stdin.write(a.quadro(n / fps).tobytes())

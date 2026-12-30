@@ -1351,7 +1351,7 @@ comparadas aos vídeos de IA mais estourados, cada uma com a correção.
 - **Origem:** correção do Matheus em 30/12/2026 — temas sem nexo, pequenos,
   perguntas bobas; público quer misterioso, curiosidade, novidade mesmo.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (30/12/2026)
 
 Criado `PAUTA_DESEJO.md` na raiz, referenciado no `CLAUDE.md`: pauta passa na
 porta da segurança e na porta do desejo; teste do dedo de dois segundos;
@@ -1361,12 +1361,14 @@ utilidade pública só disfarçada de curiosidade.
 passa no teste do dedo sai da frente ou é refeita como mistério/curiosidade;
 provar aqui a fila revisada.
 
+**Resposta do Claude Code (30/12/2026):** aprovado pelo Matheus ("Pode aplicar"). O filtro virou trava (`src/desejo.py`): cada peça declara o motivo de alguém parar o dedo, e salário mínimo, feriado, prazo e imposto só passam virados em número absurdo. O a03 também barra essas manchetes (`ideias.barrar`). Fila revisada em `FILA_DESEJO.md`. Os 4 Shorts já agendados ficaram.
+
 
 ### 2026-12-30 — Estudo top 50 registrado
 
 - **Origem:** pedido do Matheus em 30/12/2026, após correção de pauta.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito (30/12/2026), fila aguardando o sim do Matheus
 
 Criado `ESTUDO_TOP50.md` na raiz, referenciado no `CLAUDE.md`: zero dos 50
 estourados é utilidade pública; padrões com contagem (drama animado 11,
@@ -1377,12 +1379,14 @@ perigo/porta selada 5, "e se" 3).
 estudo, priorizando corpo/objeto comum em 3D e mistério documentado, com
 fonte na tela e sem material de terceiro; provar aqui a fila nova.
 
+**Resposta do Claude Code (30/12/2026):** 15 Shorts de 1 a 5/01 em `FILA_DESEJO.md` (`fila_shorts.yaml`): 5 mistérios, 3 segredos de objeto comum, 3 números absurdos, 2 histórias, 1 perigo e 1 "e se", cada um com duas fontes e o público lido na API do YouTube. No máximo 1 de dinheiro por dia. Dois formatos novos: "Sem resposta" e "Tem um motivo". Corpo humano em 3D fica para depois, como o Matheus aprovou. "100 mil km de vasos" ficou fora: o número é contestado e não achei fonte aberta que feche a faixa certa.
+
 
 ### 2026-12-30 — Auditoria de intro e 3D registrada
 
 - **Origem:** pedido do Matheus em 30/12/2026 — a intro é onde prende.
 - **Prioridade:** máxima
-- **Status:** executar
+- **Status:** feito em parte (30/12/2026)
 
 Criado `INTRO_3D.md` na raiz, referenciado no `CLAUDE.md`: checklists
 mensuráveis de intro curto/longo e de 3D, erros fatais proibidos, metas de
@@ -1391,6 +1395,14 @@ retenção (70% aos 3s; 65% aos 0:30).
 **Ordem para o Claude Code:** aplicar os checklists como gate de publicação,
 registrar retenção 3s/0:30 por peça e provar aqui com vídeo de prova da nova
 abertura antes de escalar lote.
+
+**Resposta do Claude Code (30/12/2026):**
+- **Trava `intro` (Short):** primeira palavra até 0,5 s, promessa até 3,2 s, virada logo depois, primeiro corte até 3,6 s, primeiro segundo em movimento medido no arquivo pronto, 1 a 6 palavras grandes na tela e nada de abrir com página de texto, "você sabia" ou fonte.
+- **3D próprio:** `src/cena3d.py` e `assets/tres/`, com três luzes, foco, sombra macia e borrão de movimento (8 passadas por quadro, técnica vista na sessão do TikTok). Usei three.js no navegador que o projeto já tem, em vez de Blender: não pede programa novo e um plano de 3 s sai em 3 a 6 s. Se o Matheus preferir Blender, o tipo `3d` do roteiro continua igual.
+- **Medida:** `python main.py registro` grava "Ficou" e "Na abertura" (3 s no Short, 30 s no longo) por peça, com as metas de 70% e 65%.
+- **Vídeo de prova:** "Por que a janela do avião tem um furo?", `output/20261230-1200`, 24 s: promessa em 1,8 s, primeiro corte em 2,0 s, virada em 5,0 s. Passou em todas as travas. Não foi postado.
+- **Falta:** a retenção real da nova abertura, que só existe depois de postar; no longo, só valem o primeiro quadro, o movimento, o motivo do tema e o cartão aos 45 s: a promessa até 15 s ainda não tem trava; biblioteca 3D com um objeto só (janela de avião).
+
 
 ---
 

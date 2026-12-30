@@ -6,7 +6,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta
 
-from . import anuncio, criacao, direcao, gates, pacote, registro, relatorio, variacao
+from . import anuncio, criacao, desejo, direcao, gates, intro, pacote, registro, relatorio, variacao
 from .agents import (a01_radar, a02_engenharia, a03_estrategista, a04_pesquisador, a05_roteirista,
                      a06_titulo_thumb, a07_voz, a08_editor, a09_publicador, a10_analista, a11_reaproveitador,
                      a12_espiao, a13_ideias, a14_anatomia, a15_calendario)
@@ -105,6 +105,8 @@ def nome_da_conta(ctx):
 
 def _eh_video(ctx, v):
     """Imagem real em movimento: vídeo oficial, vídeo livre ou tela gravada quadro a quadro. Print parado conta como foto."""
+    if direcao.tres(v):
+        return True
     b = v.get("broll", "").split("|")[0].split("@")[0]
     if v["tipo"] == "tela":
         return (ctx.pasta / "telas" / v["texto"]).is_dir()
@@ -172,6 +174,7 @@ def _checar(ctx, d):
         "estatico": gates.estatico([(n, ff.congelados(ctx.pasta / n, ctx.cfg["video"]["parado_max_s"])) for n in ("longo.mp4", *(s["arquivo"] for s in d["08_shorts"]["shorts"]))]),
         "relevancia": direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), ctx.ler("telas") or {}),
         "criacao": criacao.conferir(r, ctx.cfg["formatos"]) + _demanda(ctx, r),
+        "intro": intro.tempos(d["08_shorts"]["shorts"], d["07_voz"]["shorts"]) + intro.parado([(n, intro.movimento(ctx.pasta / n)) for n in ("longo.mp4", *(s["arquivo"] for s in d["08_shorts"]["shorts"]))]),
         "capa": gates.capa_do_assunto(titulo, r, ctx.cfg["mostrar"]["nomes"]),
     }
     ctx.salvar("10_gates", resultado)
@@ -213,6 +216,8 @@ def shorts_avulsos(ctx):
         "estatico": gates.estatico([(x["arquivo"], ff.congelados(ctx.pasta / x["arquivo"], ctx.cfg["video"]["parado_max_s"])) for x in feitos]),
         "relevancia": direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), telas),
         "direcao": direcao.conferir(r, telas=telas),
+        "desejo": desejo.pecas(r),
+        "intro": intro.texto(r) + intro.imagem(r) + intro.tempos(feitos, ctx.ler("07_voz")["shorts"]) + intro.parado([(x["arquivo"], intro.movimento(ctx.pasta / x["arquivo"])) for x in feitos]),
     }
     ctx.salvar("10_gates", resultado)
     if not any(resultado.values()):

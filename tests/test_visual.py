@@ -63,8 +63,8 @@ def test_item_aparece_na_palavra_que_o_nomeia():
 def _roteiro_bom():
     fala = ["A conta do banco perdeu 10 milhões de reais em um dia. Quem paga?", "Os clientes pagam a tarifa. Ela custa 30 reais.", "Só que a tarifa caiu para 12 reais em maio.", "O banco pagou a conta com o caixa."]
     return {"formato": "conta", "historia": {"termos": ["banco"]}, "gancho": "O banco perdeu 10 milhões em um dia.", "cta": "",
-            "embalagem": {"titulo": "Como o banco perdeu 10 milhões", "capa": "10 milhões", "promessa": "entender quem paga", "demanda": [{"url": "https://y", "views": 90000, "media_canal": 20000}]},
-            "blocos": [{"narracao": f, "visuais": []} for f in fala], "shorts": [{"gancho": "O banco perdeu 10 milhões.", "narracao": "Foi em um dia. Se inscreva: o próximo mostra quem ficou com esses 10 milhões.", "visuais": []}]}
+            "embalagem": {"titulo": "Como o banco perdeu 10 milhões", "capa": "10 milhões", "promessa": "entender quem paga", "desejo": {"motivo": "numero", "para": "quero saber quem paga essa conta"}, "demanda": [{"url": "https://y", "views": 90000, "media_canal": 20000}]},
+            "blocos": [{"narracao": f, "visuais": []} for f in fala], "shorts": [{"titulo": "O banco perdeu 10 milhões", "desejo": {"motivo": "numero", "para": "quero saber quem ficou com isso"}, "gancho": "O banco perdeu 10 milhões.", "narracao": "Só que foi em um dia. Se inscreva: o próximo mostra quem ficou com esses 10 milhões.", "visuais": []}]}
 
 
 def test_criacao_cobra_embalagem_gancho_virada_numero_e_volta():

@@ -1,0 +1,60 @@
+# Fila de Shorts pelo filtro de desejo (PAUTA_DESEJO.md + ESTUDO_TOP50.md), pedida pelo Matheus em 30/12/2026 ("Pode aplicar").
+# 3 por dia, no máximo 1 de dinheiro (com a planilha embaixo) e sempre com número absurdo. Conferida por src/desejo.py::fila.
+# Radar do dia do MESTRE.md que passe no mesmo filtro entra na frente; o item que sair vai para o dia seguinte.
+# publico: vídeo em português mais visto sobre o tema, publicado desde 01/06/2025, lido na API do YouTube em 30/12/2026.
+# situacao: proposta | aprovada | pronta | no ar. Nada sai de "proposta" sem o sim do Matheus.
+itens:
+- {dia: 2027-01-01, titulo: "Por que a janela do avião tem um furo?", gancho: "Por que a janela do avião tem um furo?", virada: "Não é defeito: a janela já sai assim de fábrica.",
+   desejo: {motivo: segredo, para: "Eu já vi esse furo e nunca soube para que serve."}, imagem: "janela em 3D aberta em camadas, vídeo real e página", formato: segredo, situacao: proposta, amostra: output/20261230-1200,
+   publico: {vis: 947510, id: 0bOxleQsVQc}, fontes: ["https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows", "https://www.correiobraziliense.com.br/cbradar/o-pequeno-furo-na-janela-do-aviao-esta-ali-por-uma-razao-que-envolve-a-pressao-da-cabine/"]}
+- {dia: 2027-01-01, titulo: "A noite em que caças do Brasil perseguiram 21 OVNIs", gancho: "Cinco caças do Brasil perseguiram 21 objetos que ninguém explicou.", virada: "Não é lenda: quem contou foi o ministro da Aeronáutica.",
+   desejo: {motivo: misterio, para: "Isso aconteceu mesmo no Brasil, com documento oficial?"}, imagem: "documento do Arquivo Nacional, caça em 3D no radar", formato: misterio, situacao: proposta,
+   publico: {vis: 4826449, id: Udehu0OVtkM}, fontes: ["https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/", "https://www.tnh1.com.br/noticia/nid/40-anos-da-noite-em-que-cacas-da-forca-aerea-perseguiram-21-ovnis/"]}
+- {dia: 2027-01-01, titulo: "1 milhão são 11 dias. E 1 bilhão?", gancho: "1 milhão de segundos são 11 dias, e 1 bilhão?", virada: "Não são meses: são 31 anos.", dinheiro: true,
+   desejo: {motivo: numero, para: "Nunca imaginei que a diferença fosse desse tamanho."}, imagem: "pilha de notas em 3D crescendo ao lado de um prédio", formato: conta, situacao: proposta,
+   publico: {vis: 170848, id: 0mCLZrkevMY}, fontes: ["https://www.languagesandnumbers.com/articles/en/one-billion", "https://en.wikipedia.org/wiki/1,000,000,000"]}
+- {dia: 2027-01-02, titulo: "Ele pulou do avião com o dinheiro e sumiu", gancho: "Ele pulou do avião com o dinheiro e nunca mais foi visto.", virada: "Mas parte das notas apareceu enterrada na beira de um rio.",
+   desejo: {motivo: misterio, para: "Como alguém some assim e o FBI desiste?"}, imagem: "retrato falado do FBI, Boeing 727 em 3D com a escada aberta", formato: misterio, situacao: proposta,
+   publico: {vis: 15970631, id: eRF1Glil20g}, fontes: ["https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery", "https://globalnews.ca/news/2821499/fbi-closes-unsolved-d-b-cooper-skyjacking-case-after-45-years"]}
+- {dia: 2027-01-02, titulo: "Por que a caixa-preta do avião não é preta?", gancho: "Por que a caixa-preta do avião não é preta?", virada: "Na verdade, ela é laranja de propósito.",
+   desejo: {motivo: segredo, para: "A vida toda eu achei que ela era preta."}, imagem: "caixa-preta em 3D, aberta por dentro, no fogo e no fundo do mar", formato: segredo, situacao: proposta,
+   publico: {vis: 281410, id: 0Hff5ucfhd4}, fontes: ["https://www.cnnbrasil.com.br/curiosidades/caixas-pretas-por-que-as-dos-avioes-sao-laranjas/", "https://canaltech.com.br/avioes/o-que-e-a-caixa-preta-de-um-aviao-223000/"]}
+- {dia: 2027-01-02, titulo: "Brasil e França quase entraram em guerra por lagosta", gancho: "Brasil e França quase entraram em guerra por causa de lagosta.", virada: "Não é piada: havia navio de guerra dos dois lados.",
+   desejo: {motivo: historia, para: "Isso parece mentira e ninguém me contou na escola."}, imagem: "mapa com os navios em 3D, jornal da época", formato: prova, situacao: proposta,
+   publico: {vis: 3131842, id: 6geOephc5qA}, fontes: ["https://www.correiobraziliense.com.br/cbradar/guerra-da-lagosta-brasil-franca-1963/", "https://www.gazetadopovo.com.br/vida-e-cidadania/a-lagosta-e-nossa-24v9shy09i5lw3gg583pln8em/"]}
+- {dia: 2027-01-03, titulo: "E se a Terra parasse de girar agora?", gancho: "E se a Terra parasse de girar agora?", virada: "O chão para, mas você não.",
+   desejo: {motivo: e_se, para: "O que ia acontecer comigo neste segundo?"}, imagem: "Terra em 3D freando, vento varrendo a cidade", formato: conta, situacao: proposta,
+   publico: {vis: 10050829, id: M7ZtDYquViU}, fontes: ["https://super.abril.com.br/mundo-estranho/o-que-aconteceria-se-a-terra-parasse-de-girar/", "https://canaltech.com.br/espaco/o-que-aconteceria-se-a-terra-parasse-de-girar-165155/"]}
+- {dia: 2027-01-03, titulo: "Levaram R$ 164 milhões por um túnel. E o resto?", gancho: "R$ 164 milhões saíram do Banco Central por um túnel.", virada: "Mas o banco só recuperou R$ 24 milhões.", dinheiro: true,
+   desejo: {motivo: numero, para: "Onde foi parar todo o resto do dinheiro?"}, imagem: "túnel de 80 metros em 3D, em corte, e o prédio real", formato: conta, situacao: proposta,
+   publico: {vis: 454957, id: gFiEOeP2WYU}, fontes: ["https://mais.opovo.com.br/reportagens-especiais/furto-banco-central-fortaleza-15-anos/2020/08/07/do-que-a-quadrilha-levou--banco-central-conseguiu-recuperar-r--24-9-milhoes.html", "https://diariodonordeste.verdesmares.com.br/seguranca/furto-ao-banco-central-em-fortaleza-o-crime-que-entrou-para-a-historia-completa-20-anos-relembre-1.3677472"]}
+- {dia: 2027-01-03, titulo: "O livro que ninguém no mundo consegue ler", gancho: "Este livro existe há 600 anos e ninguém consegue ler.", virada: "Mas um estudo de 2026 diz que as páginas estão fora de ordem.",
+   desejo: {motivo: misterio, para: "Como nem os computadores conseguem ler isso?"}, imagem: "páginas reais do manuscrito (domínio público), livro em 3D se remontando", formato: misterio, situacao: proposta,
+   publico: {vis: 853760, id: ukMFpWIX77k}, fontes: ["https://www.livescience.com/archaeology/undeciphered-voynich-manuscript-may-have-been-bound-out-of-order-study-finds", "https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript"]}
+- {dia: 2027-01-04, titulo: "O exército que perdeu a guerra para pássaros", gancho: "Como um exército com metralhadora perdeu para pássaros?", virada: "Não é piada: foi uma ordem do governo da Austrália.",
+   desejo: {motivo: historia, para: "Um exército perdeu mesmo para passarinho?"}, imagem: "foto de 1932 em domínio público, emu em 3D correndo", formato: prova, situacao: proposta,
+   publico: {vis: 586952, id: jfgLAfF0sPY}, fontes: ["https://www.nationalgeographic.com/history/article/australian-emu-war-history", "https://www.mentalfloss.com/history/when-australia-went-war-its-emus"]}
+- {dia: 2027-01-04, titulo: "O bolso da calça jeans que quase ninguém usa", gancho: "Para que serve o bolsinho escondido da calça jeans?", virada: "Não é para moeda.",
+   desejo: {motivo: segredo, para: "Eu uso calça jeans todo dia e nunca soube."}, imagem: "bolso em 3D em corte com o relógio entrando", formato: segredo, situacao: proposta,
+   publico: {vis: 563041, id: UvYHXfoP6Ew}, fontes: ["https://olhardigital.com.br/2026/02/25/curiosidades/para-que-serve-pequeno-bolso-calca-jeans/", "https://catracalivre.com.br/noticias/para-que-serve-o-pequeno-bolso-dentro-do-bolso-da-calca-jeans/"]}
+- {dia: 2027-01-04, titulo: "O navio achado no mar sem ninguém dentro", gancho: "Acharam o navio inteiro no mar, sem ninguém dentro.", virada: "Não foi roubo: a carga estava lá.",
+   desejo: {motivo: misterio, para: "Para onde foram todas as pessoas do navio?"}, imagem: "pintura de 1861 em domínio público, navio em 3D na neblina", formato: misterio, situacao: proposta,
+   publico: {vis: 1872870, id: TfZLe4PO9xw}, fontes: ["https://en.wikipedia.org/wiki/Mary_Celeste", "https://www.britannica.com/topic/Mary-Celeste"]}
+- {dia: 2027-01-05, titulo: "A ilha do Brasil onde é proibido pisar", gancho: "É proibido pisar nesta ilha do Brasil.", virada: "Mas não é base militar: são milhares de cobras.",
+   desejo: {motivo: perigo, para: "O que acontece com quem descer lá?"}, imagem: "vídeo ou foto livre da ilha, relevo em 3D", formato: prova, situacao: proposta,
+   publico: {vis: 1941496, id: cVKcRgAa5lM}, fontes: ["https://www.correio24horas.com.br/em-alta/conheca-ilha-no-litoral-brasileiro-em-que-os-humanos-foram-expulsos-por-cobras-e-precisou-ser-fechada-para-turistas-0726", "https://pt.wikipedia.org/wiki/Ilha_da_Queimada_Grande"]}
+- {dia: 2027-01-05, titulo: "Ele jogou 8.000 bitcoins no lixo", gancho: "Ele jogou 8.000 bitcoins no lixo sem querer.", virada: "Mas ele sabe onde estão, e a Justiça não deixa cavar.", dinheiro: true,
+   desejo: {motivo: numero, para: "Eu ia enlouquecer sabendo que está lá."}, imagem: "HD em 3D afundando nas camadas do lixão", formato: conta, situacao: proposta,
+   publico: {vis: 31168, id: JL_krLWPwos}, fontes: ["https://en.wikipedia.org/wiki/Bitcoin_buried_in_Newport_landfill", "https://www.pcgamer.com/hardware/graphics-cards/man-who-chucked-usd750-million-of-bitcoin-into-a-dump-now-wants-to-buy-the-whole-dump"]}
+- {dia: 2027-01-05, titulo: "O sinal do espaço que nunca se repetiu", gancho: "O espaço mandou um sinal de 72 segundos e nunca mais.", virada: "Mas ninguém provou de onde ele veio.",
+   desejo: {motivo: misterio, para: "Era alguém tentando falar com a gente?"}, imagem: "folha real com o Wow! escrito à mão, antena em 3D", formato: misterio, situacao: proposta,
+   publico: {vis: 691179, id: cyfQLDs4C-Q}, fontes: ["https://www.nationalgeographic.com/science/article/wow-radio-signal-aliens-mystery", "https://www.space.com/space-exploration/search-for-life/that-mysterious-wow-signal-from-space-scientists-may-finally-know-where-it-came-from-and-its-probably-not-aliens"]}
+reservas:  # medidas em 30/12/2026, para trocar por item reprovado
+- {titulo: "Cicada 3301, o enigma que ninguém sabe quem criou", vis: 2214872}
+- {titulo: "O caso Varginha e o que o inquérito militar concluiu", vis: 1039961}
+- {titulo: "Cacareco, o rinoceronte eleito em São Paulo", vis: 3539}
+fora:  # e por quê
+- {titulo: "Mancha de anéis nas notas de real", motivo: "nenhuma fonte confirmou o padrão no real"}
+- {titulo: "100 mil km de vasos no corpo", motivo: "o número é contestado e a faixa certa não foi confirmada em fonte aberta"}
+- {titulo: "Furinho da tampa da caneta", motivo: "já é peça da sessão TikTok"}
+- {titulo: "Todo mundo sacando no mesmo dia, micro-ondas, serrilha da moeda, cadeado, tampinha, elevador", motivo: "maior vídeo em português desde junho/2025 com menos de 20 mil visualizações"}

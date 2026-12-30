@@ -21,7 +21,7 @@ GANCHOS_PILAR = {
     "C": ["decisao_sala", "aposta", "consequencia", "ponto_virada", "promessa_direta"],
     "E": ["desafio", "resultado_primeiro", "erro_escondido", "custo_oculto", "promessa_direta", "relogio"],
     "F": ["bastidor", "numero_choque", "paradoxo", "produto_cotidiano", "mito_quebrado", "escala"],
-    "G": ["promessa_direta", "numero_choque", "mito_quebrado", "contraste_datas", "paradoxo", "comeco_pelo_fim", "escala"],
+    "G": ["promessa_direta", "numero_choque", "mito_quebrado", "contraste_datas", "paradoxo", "comeco_pelo_fim", "escala", "sem_resposta", "detalhe_escondido", "e_se"],
     "D": ["placar", "rival_inesperado", "linha_que_cruza", "escala", "paradoxo"],
 }
 PALETAS = {
@@ -29,6 +29,8 @@ PALETAS = {
     "marinho_laranja": {"fundo": "#111c2b", "destaque": "#e76624"},
     "petroleo_agua": {"fundo": "#0f2022", "destaque": "#00a888"},
     "ameixa_magenta": {"fundo": "#20161f", "destaque": "#e24d8b"},
+    "noite_violeta": {"fundo": "#14122a", "destaque": "#8b6cff"},
+    "cobalto_ambar": {"fundo": "#0c2046", "destaque": "#f2a516"},
 }
 RITMOS = {"calmo": 7, "medio": 6, "rapido": 5}  # segundos por cena, em média
 

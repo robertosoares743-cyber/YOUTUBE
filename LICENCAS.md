@@ -8,6 +8,7 @@
 | Voz Piper `en_US-joe-medium` (versão em inglês) | baixada no primeiro uso | voz: CC0, mesma fonte e data. Não usar `en_US-ryan` nem `hfc_*`: uso não comercial |
 | Voz Supertonic 3, Supertone (usada até 28/12/2026; fora de uso) | baixada na instalação | código MIT; modelo OpenRAIL-M, que exige avisar que o áudio é gerado por máquina |
 | skia-python e Skia | dependência | BSD de 3 cláusulas |
+| three.js 0.180, © three.js authors (cenas em 3D) | `assets/tres/` | MIT (`assets/tres/LICENSE-three.txt`) |
 | Logos de empresas | baixados por vídeo do Wikimedia Commons | só domínio público, CC0 ou CC BY; crédito na descrição do vídeo |
 | Fotos | baixadas por vídeo do Wikimedia Commons, a maior parte da coleção do Unsplash guardada lá | só domínio público, CC0 ou CC BY; crédito na descrição do vídeo |
 | Letra Anton, © The Anton Project Authors | `src/letras/` | SIL Open Font License 1.1 (`src/letras/Anton-OFL.txt`) |

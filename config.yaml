@@ -18,7 +18,7 @@ video:
   altura: 1080
   fps: 30
   abertura_s: 2               # cartão curto com o título do episódio, sempre depois do gancho; 0 desliga (ESTUDO_MELHORIAS.md, item 6)
-  abertura_apos_s: 10         # ela entra depois do gancho, perto deste segundo
+  abertura_apos_s: 45         # INTRO_3D.md, 30/12/2026: cartão só depois de 45 s, quando a história já prendeu (até então era aos 10 s)
   imagem_real_min: 0.6        # parte do longo e de cada Short com foto, vídeo ou tela de verdade (REALIDADE_VISUAL.md)
   video_real_min: 0.3         # parte de cada peça com imagem real em movimento: vídeo oficial, vídeo livre ou página gravada; print parado não conta
   parado_max_s: 2.5           # nenhum trecho congelado passa disto (NUNCA_ESTATICO.md)
@@ -143,6 +143,10 @@ ideias:
     - quem: "."
       o_que: "estupr|su[ií]c[ií]d|massacre|chacina|porn[ôo]|\\bnud(a|as|es|ez)\\b|sexual|onlyfans|como (hackear|invadir|clonar|piratear)|\\baimbot\\b"
       motivo: "tema que o YouTube limita ou tira dos anúncios"
+    # filtro de tema aprovado pelo Matheus em 30/12/2026 (PAUTA_DESEJO.md): zero dos 50 vídeos mais vistos do estudo é utilidade pública
+    - quem: "."
+      o_que: "sal[áa]rio m[íi]nimo|\\bferiad|\\bINSS\\b|\\bFGTS\\b|\\bIPVA\\b|\\bIPTU\\b|imposto de renda|calend[áa]rio d|o que muda|novas regras|como (sacar|declarar|consultar|solicitar)|\\bconcurso|previs[ãa]o do tempo"
+      motivo: "utilidade pública: não dá vontade de ver; só entra virada em número absurdo, mistério ou dilema, escrita à mão na fila"
     # jogos da Rockstar: segredos, easter eggs e missões liberados pelo dono em 26/12/2026; o resto daqui segue fora
     - quem: "GTA|Rockstar|Red Dead"
       o_que: "final d|ending|cutscene|gameplay|falha|glitch|\\bbug|cheat|trapa[çc]a|c[óo]digo|\\bmods?\\b|vazad|vazou|leak|unreleased|m[úu]sica|music"
@@ -173,6 +177,8 @@ formatos:                      # MILHOES.md, item 4: o público reconhece o cana
   prova: {nome: "Fato ou boato", serve: "uma afirmação que circula, a prova na tela e o veredito", paleta: marinho_laranja}
   placar: {nome: "O placar", serve: "dois lados disputando com dados, ponto a ponto", paleta: petroleo_agua}
   bastidor: {nome: "Por dentro", serve: "como funciona de verdade aquilo que todo mundo usa ou vê", paleta: ameixa_magenta}
+  misterio: {nome: "Sem resposta", serve: "um caso real que ninguém explicou, com o documento na tela e sem inventar resposta", paleta: noite_violeta}
+  segredo: {nome: "Tem um motivo", serve: "o detalhe escondido num objeto que todo mundo usa, aberto em 3D", paleta: cobalto_ambar}
 
 produto:                       # o que o dono do canal vende. Pedido do Matheus em 30/12/2026: a tela dividida com o produto entra só em Short,
                                # nunca em vídeo longo, e só quando o conteúdo é financeiro. O produto é só visual: a voz não fala dele

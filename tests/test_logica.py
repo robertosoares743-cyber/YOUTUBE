@@ -31,8 +31,8 @@ def test_reais():
     assert reais(-2.3e6) == "-R$ 2,3 milhões"
 
 
-def test_25_ganchos():
-    assert len(GANCHOS) == 25
+def test_28_ganchos():
+    assert len(GANCHOS) == 28
 
 
 def test_variacao_nunca_repete_em_seguida():

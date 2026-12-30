@@ -2,9 +2,10 @@
 import re
 import unicodedata
 
+from . import cena3d
 from .animacao import ACOES, BRASIL, CATALOGO, TRACOS
 
-TIPOS = ["foto", "tela", "documento", "cena", "numero", "barras", "barras_h", "linha", "linha_tempo", "grade", "mapa", "logo"]
+TIPOS = ["foto", "tela", "documento", "cena", "numero", "barras", "barras_h", "linha", "linha_tempo", "grade", "mapa", "logo", "3d"]
 GRAFICOS = ("barras", "barras_h", "linha", "linha_tempo", "grade")
 ACOES_LOGO = ("une", "troca", "cai", "")
 MINIMO_ICONES = {"desenha": 2, "fluxo": 2, "ciclo": 3, "comparacao": 2, "balanca": 2, "aperta": 3}
@@ -17,6 +18,7 @@ MAX_FONTE = .25     # parte da fala do longo sobre páginas do mesmo site: acima
 MAX_SEGUIDAS = 5    # páginas gravadas em sequência: depois disso o vídeo vira leitura de site
 MIN_PALAVRAS = 4
 MAX_FOTO = 16       # foto parada cansa depressa: troca a cada 6 s, no máximo
+REAL_COM_3D = .2    # peça em 3D ainda mostra a coisa de verdade ou a página que prova em um quinto da fala
 MAX_ICONES = .15    # parte do vídeo que pode ser só ícone
 GENTE = re.compile(r"\b(man|men|woman|women|people|person|businessm[ae]n|workers?|executives?|crowd|team|staff|portrait|customers?)\b", re.I)
 ACUSACAO = re.compile(r"\b(culpad|condenad|investigad|denunciad|fraud|crim|pres[oa]\b|corrup|desvi)")  # a fala chega sem acento
@@ -75,6 +77,12 @@ def _uma(v, onde):
         e.append(f"{nome}: evento com mais de 7 palavras")
     if t == "foto" and not v["broll"]:
         e.append(f"{nome}: foto pede em 'broll' o que mostrar")
+    elif t == "3d":
+        planos = cena3d.objetos().get(v["broll"].partition(":")[2])
+        if not v["broll"].startswith("3d:") or planos is None:
+            e.append(f"{nome}: o 3D '{v['broll']}' não existe na biblioteca: use {', '.join('3d:' + o for o in cena3d.objetos())}")
+        elif a not in planos:
+            e.append(f"{nome}: {v['broll']} não tem o plano '{a}': use {', '.join(planos)}")
     elif t == "tela" and not v["texto"]:
         e.append(f"{nome}: tela pede em 'texto' o nome da gravação")
     elif t == "documento" and not (v["texto"] and v["titulo"]):
@@ -113,7 +121,7 @@ def _sequencia(visuais, fala, onde, primeira=True):
     if primeira and pos[0] > 3:
         e.append(f"{onde}: a primeira cena precisa entrar junto com a primeira frase")
     for v, a, b in zip(visuais, pos, pos[1:] + [len(fala)]):
-        teto = MAX_TELA if v["tipo"] == "tela" else MAX_GRAFICO if v["tipo"] in (*GRAFICOS, "documento") else MAX_FOTO if v["tipo"] == "foto" else MAX_PALAVRAS
+        teto = MAX_TELA if v["tipo"] == "tela" else MAX_GRAFICO if v["tipo"] in (*GRAFICOS, "documento") else MAX_FOTO if v["tipo"] in ("foto", "3d") else MAX_PALAVRAS
         if onde.startswith("short"):
             teto = min(teto, MAX_CURTO)
         if b - a > teto:
@@ -129,6 +137,11 @@ def _sequencia(visuais, fala, onde, primeira=True):
 def imagem_real(v):
     """O assunto de verdade ocupando a tela: foto, vídeo, tela gravada ou mapa. Animação e gráfico nossos explicam, mas não contam."""
     return v["tipo"] == "tela" or v["tipo"] == "foto" and not v["broll"].startswith("animação:")
+
+
+def tres(v):
+    """Objeto em 3D desenhado pelo canal. Não é prova, mas mostra o que câmera nenhuma mostra, sempre em movimento (INTRO_3D.md)."""
+    return v["tipo"] == "3d"
 
 
 def partes(r):
@@ -183,10 +196,13 @@ def realidade(r, minimo, oficial_max=.6):
     """Pedido do dono em 26/12/2026: todo vídeo e todo Short mostra o assunto de verdade, desde a primeira cena (REALIDADE_VISUAL.md)."""
     e, oficial = [], lambda v: v["broll"].startswith("oficial:")
     for onde, x in _pecas(r):
-        if (p := _parte(x, imagem_real)) < minimo:
+        com3d = _parte(x, tres)  # peça em 3D: o objeto conta como imagem do assunto, desde que ao menos um quinto da fala mostre a coisa ou a fonte de verdade
+        if com3d and (p := _parte(x, imagem_real)) < REAL_COM_3D:
+            e.append(f"{onde[2:]} usa 3D e só {p:.0%} mostra o real; precisa de {REAL_COM_3D:.0%}: ponha o vídeo da coisa de verdade ou a página que prova")
+        if (p := _parte(x, imagem_real) + com3d) < minimo:
             e.append(f"só {p:.0%} de {onde[2:]} mostra imagem real; precisa de {minimo:.0%}: troque animação por foto, vídeo ou tela do assunto")
-        if x[0][0] and not imagem_real(completar(x[0][0][0])):
-            e.append(f"{onde[2:]}: a primeira cena precisa ser imagem real do assunto")
+        if x[0][0] and not (imagem_real(completar(x[0][0][0])) or tres(x[0][0][0])):
+            e.append(f"{onde[2:]}: a primeira cena precisa ser imagem real do assunto ou o objeto dele em 3D")
         if (p := _parte(x, oficial)) > oficial_max:
             e.append(f"{p:.0%} de {onde[2:]} é material oficial da empresa; o limite é {oficial_max:.0%}: comente com mapa, número ou foto")
         usados = [v["broll"].split("|")[0] for vis, _ in x for v in vis if v.get("broll", "").startswith("oficial:")]
@@ -200,7 +216,7 @@ COMUNS = {"sobre", "entre", "quando", "porque", "depois", "antes", "ainda", "tod
 
 def termos_de_foto(v):
     """Tudo o que será procurado em acervo de fotos, em qualquer tipo de cena: tela cheia, reserva da animação e fundo de número ou gráfico."""
-    return [t.strip() for t in v["broll"].split("|") if t.strip() and not t.strip().startswith(("animação:", "oficial:", "livre:"))]
+    return [t.strip() for t in v["broll"].split("|") if t.strip() and not t.strip().startswith(("animação:", "oficial:", "livre:", "3d:"))]
 
 
 def nomeada(termo, dito, original, nomes):
@@ -292,7 +308,7 @@ def repeticao(r):
     e = []
     for onde, x in _pecas(r):
         vis, teto = [completar(v) for b, _ in x for v in b], MAX_REPETE if onde == "o vídeo" else 1
-        chaves = [v["texto"] if v["tipo"] == "tela" else b if (b := v["broll"].split("|")[0].split("@")[0]).startswith("livre:") else None for v in vis]
+        chaves = [v["texto"] if v["tipo"] == "tela" else b if (b := v["broll"].split("|")[0].split("@")[0]).startswith("livre:") else f"{b} {v['acao']}" if v["tipo"] == "3d" else None for v in vis]
         e += [f"{onde[2:]}: '{k}' aparece {chaves.count(k)} vezes; o limite é {teto}: mostre outra prova" for k in dict.fromkeys(filter(None, chaves)) if chaves.count(k) > teto]
         e += [f"{onde[2:]}: '{a}' aparece duas vezes seguidas" for a, b in zip(chaves, chaves[1:]) if a and a == b]
         fila = 0
@@ -347,6 +363,6 @@ def conferir(r, real_min=.6, telas=None):
 
 def foto_e_video(r, eh_video):
     """Por peça: parte da fala sobre foto real e sobre vídeo real, contadas em separado (AUDITORIA_CORRECOES.md, item 9)."""
-    video = lambda v: imagem_real(v) and eh_video(v)
+    video = lambda v: (imagem_real(v) or tres(v)) and eh_video(v)
     foto = lambda v: imagem_real(v) and not eh_video(v)
     return [(onde[2:], _parte(x, foto), _parte(x, video)) for onde, x in _pecas(r)]

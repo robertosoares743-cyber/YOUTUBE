@@ -4,7 +4,7 @@ Origem: entrada "Sistema de 8 agentes" do `MESTRE.md`, de 26/12/2026. A receita 
 
 | Agente do post | No projeto | Situação |
 |---|---|---|
-| 1. Roteirista com fórmulas de gancho | `a05_roteirista`, `src/ganchos.py`, `a14_anatomia`, `src/moldes.json` | Já existia. São 25 fórmulas com nome, separadas por pilar em `src/variacao.py`, e o rodízio impede repetir em seguida. |
+| 1. Roteirista com fórmulas de gancho | `a05_roteirista`, `src/ganchos.py`, `a14_anatomia`, `src/moldes.json` | Já existia. São 28 fórmulas com nome, separadas por pilar em `src/variacao.py`, e o rodízio impede repetir em seguida. |
 | 2. Título e capa | `a06_titulo_thumb` | Já existia: 4 pares, cada um com a hipótese de clique. |
 | 3. Editor | `a08_editor`, `src/direcao.py` | Já existia. Segue a trava `realidade`. |
 | 4. Planejador | `a03_estrategista`, `a15_calendario`, `BANCO_30_DIAS.md` | Já existia. |

@@ -67,6 +67,7 @@ evidência curta, comentada e transformada dentro do gate GTA/Rockstar — nunca
 gameplay/guia/cutscene como produto; vídeo com imagem da Rockstar fica sem anúncio.
 Vale para todo vídeo e Short, de qualquer tema (pedido do Matheus, 26/12/2026): a
 trava `realidade` reprova menos de 60% de imagem real ou abertura com animação.
+**3D próprio (30/12/2026, `INTRO_3D.md`):** o objeto do assunto em 3D pode abrir e conta nos 60%, desde que ao menos 20% da fala mostre a coisa de verdade ou a página que prova.
 Imagem oficial baixada fica em `data/oficial/` (fora do Git) e entra como `oficial:nome`. Em IA, mostrar a sessão real escrevendo e
 o resultado sendo testado, sem simulação.
 
@@ -233,7 +234,15 @@ teste do dedo de dois segundos; tema pequeno e pergunta boba proibidos.
 Leia e siga o `ESTUDO_TOP50.md`: padrões dos 50 vídeos estourados; título sem
 mistério, segredo, número absurdo, perigo, dilema ou "e se" não é pauta.
 
+Trava `desejo` (`src/desejo.py`): todo Short, e a `embalagem` do longo, leva `desejo: {motivo, para}`. No máximo 1 dos 3 Shorts do dia é de dinheiro, sempre com
+número absurdo (aprovado pelo Matheus em 30/12/2026). A fila está em `fila_shorts.yaml`, legível em `FILA_DESEJO.md`; item `proposta` só é produzido com o sim dele.
+Radar do dia que passe no filtro entra na frente da fila.
+
 ## Intro e 3D (gate obrigatório)
 
 Leia e siga o `INTRO_3D.md`: frame 1 em movimento, primeira palavra até 0,5s
 no curto, promessa até 15s no longo; peça que falha no checklist não publica.
+
+Trava `intro` (`src/intro.py`): o Short abre com o assunto em movimento (vídeo real, 3D ou foto do próprio assunto) e 1 a 6 palavras grandes; gancho de uma frase com
+pergunta, segredo ou absurdo até 3 s; virada na frase seguinte; fonte, data e quem calculou só da terceira frase em diante. Cena 3D: `{"tipo": "3d", "broll": "3d:janela_aviao",
+"acao": "furo", "texto": "Um furo?"}`; objeto novo entra em `assets/tres/objetos/` com seus planos. Antes de lote novo, leia "Na abertura" no `REGISTRO_PECAS.md`.

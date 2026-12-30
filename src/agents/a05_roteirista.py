@@ -1,7 +1,7 @@
 """Agente 5: roteiro com tese própria, preso aos fatos do dossiê. Primeiro a história inteira, revisada; só depois a tela."""
 import re
 
-from .. import cenas_proprias, criacao, direcao, gates
+from .. import cena3d, cenas_proprias, criacao, desejo, direcao, gates, intro
 from ..animacao import ACOES, BRASIL, CATALOGO, TRACOS
 from ..core import livres, llm
 from ..core.erros import GateReprovado
@@ -16,8 +16,9 @@ VISUAL = llm.obj(
     eventos=llm.lista(llm.TXT), fatos=llm.lista(llm.TXT), broll=llm.TXT, foco=llm.lista(llm.NUM))
 BLOCO = llm.obj(parte={"type": "string", "enum": ["comeco", "meio", "fim"]}, titulo=llm.TXT, mini_gancho=llm.TXT, narracao=llm.TXT,
                 fatos=llm.lista(llm.TXT))
+DESEJO = llm.obj(motivo={"type": "string", "enum": list(desejo.MOTIVOS)}, para=llm.TXT)
 SHORT = llm.obj(titulo=llm.TXT, texto_capa=llm.TXT, destaque_capa=llm.TXT, gancho=llm.TXT, narracao=llm.TXT, fatos=llm.lista(llm.TXT),
-                comentario=llm.TXT)
+                comentario=llm.TXT, desejo=DESEJO)
 HISTORIA = llm.obj(assunto=llm.TXT, termos=llm.lista(llm.TXT), pergunta=llm.TXT, resposta=llm.TXT)
 LOOP = llm.obj(pergunta=llm.TXT, abre_bloco={"type": "integer"}, fecha_bloco={"type": "integer"})
 REVISAO = llm.obj(desvios=llm.lista(llm.obj(onde=llm.TXT, trecho=llm.TXT, motivo=llm.TXT)))
@@ -41,7 +42,7 @@ Não liste pergunta, convite, opinião apresentada como opinião, comparação d
 CONSERTO = """Reescreva só a parte pedida do roteiro, corrigindo cada problema apontado. O resto do vídeo já foi aprovado e não muda:
 a parte nova continua a anterior, prepara a seguinte e conta a mesma história. Afirmação sem fato sai do texto; não invente fato novo.
 Mantenha o tamanho aproximado, o que já estava certo e as regras do canal."""
-EMBALAGEM = llm.obj(titulo=llm.TXT, capa=llm.TXT, promessa=llm.TXT, demanda=llm.lista(llm.obj(titulo=llm.TXT, url=llm.TXT, views=llm.NUM, media_canal=llm.NUM)))
+EMBALAGEM = llm.obj(titulo=llm.TXT, capa=llm.TXT, promessa=llm.TXT, desejo=DESEJO, demanda=llm.lista(llm.obj(titulo=llm.TXT, url=llm.TXT, views=llm.NUM, media_canal=llm.NUM)))
 ESQUEMA = llm.obj(formato=llm.TXT, embalagem=EMBALAGEM, historia=HISTORIA, tese=llm.TXT, gancho=llm.TXT, blocos=llm.lista(BLOCO), loops=llm.lista(LOOP), cta=llm.TXT, shorts=llm.lista(SHORT))
 TELA = llm.obj(visuais=llm.lista(VISUAL))
 ESQUEMA_TELA = llm.obj(blocos=llm.lista(TELA), shorts=llm.lista(TELA))  # não tem campo de narração: esta passada não consegue mexer nela
@@ -111,6 +112,11 @@ Regras de formato:
 - No meio há uma virada: um "só que" com dado novo. Perto dos 3 e dos 6 minutos entra uma revelação.
 - Quantidade sempre com o número: nunca "muitas pessoas" ou "milhões de reais" sem dizer quantos.
 - A última frase de cada Short retoma a palavra ou o número da primeira, para o vídeo emendar em outra volta.
+- Abertura do Short, a parte que decide tudo: metade de quem vê passa o dedo nos primeiros segundos. "gancho" é uma frase só, de até 8 palavras (3 segundos),
+  que abre uma pergunta, um segredo ou um número absurdo ("Por que a janela do avião tem um furo?"). A frase seguinte já contraria o esperado ("Não é defeito").
+  Fonte, data, lugar e quem calculou só entram da terceira frase em diante. Nunca "você sabia", nunca "segundo a pesquisa" no começo.
+- "desejo": o motivo de alguém parar o dedo, um destes: §MOTIVOS§. Em "para", a frase que a pessoa pensaria.
+  Utilidade pública (salário mínimo, feriado, prazo, lei, imposto) não é tema, a não ser virada em número absurdo.
 - Frases de até 25 palavras, 14 em média, ritmo de fala. "mini_gancho" repete a última frase da narração.
 - Campo que não se aplica fica vazio.
 - O gancho e o primeiro bloco contam a promessa em até 30 segundos; a vinheta do canal entra logo depois, sozinha.
@@ -123,7 +129,7 @@ O fio da história. Quem assiste só sabe o que a voz já contou:
 - Cada Short se entende sozinho, sem o vídeo longo.
 - Capa do Short: "texto_capa" e "destaque_capa" somam de 1 a 4 palavras, dizem o assunto sem repetir o título e o vídeo cumpre o que elas prometem.
   O destaque é o número ou a palavra mais forte e pode ficar vazio. Número na capa é número da narração.
-- Dica prática também é afirmação: só entra se um fato a confirma."""
+- Dica prática também é afirmação: só entra se um fato a confirma.""".replace("§MOTIVOS§", "; ".join(f"{k} ({v})" for k, v in desejo.MOTIVOS.items()))
 
 SISTEMA_TELA = f"""Você dirige a imagem de um vídeo em português brasileiro cuja narração já está pronta e aprovada. Não mude nenhuma palavra dela:
 devolva só as cenas ("visuais") de cada bloco e de cada Short, na mesma ordem e na mesma quantidade em que chegaram.
@@ -164,6 +170,9 @@ Tipos:
   Nomes: {", ".join(cenas_proprias.CENAS)}. A mesma animação só volta depois de 15 cenas.
   Jogo: use "oficial:nome", com os trechos oficiais que o pedido lista, cada um uma vez só e até 8 segundos, com a voz comentando o que aparece.
   Nunca peça gameplay, trailer ou captura de outra origem.
+- "3d": objeto da biblioteca do canal, em 3D e em movimento. "broll" é o objeto e "acao", o plano: {"; ".join(f"3d:{o} ({chr(44).join(ps)})" for o, ps in cena3d.objetos().items())}. "titulo" e "texto" como na foto.
+  Serve para mostrar o que câmera nenhuma mostra (por dentro, em corte, em partes). Peça com 3D ainda mostra a coisa de verdade ou a página que prova em 20% da fala.
+- Primeira cena do Short: vídeo real, foto do assunto ou 3D, já em movimento, com "texto" de 1 a 4 palavras. Nunca página de texto. O primeiro corte vem até 3 segundos.
 - "tela": gravação do sistema ou da página real, em movimento; "texto" traz o nome da gravação, entre as que o pedido lista. "foco" [x0, y0, x1, y1],
   de 0 a 1, aproxima uma parte; vazio mostra a tela inteira. "unidade" traz só o nome do site e a data ("CNN Brasil, 04/08/2026")
   ou "Jogabilidade própria: editora".
@@ -351,9 +360,9 @@ def executar(ctx, entrada):
             aprendizados + lista_fatos)
     texto = lambda r: (gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r, False)
                        + gates.historia(r) + gates.molde(r, plano)
-                       + criacao.embalagem(r, ctx.cfg["formatos"]) + criacao.texto(r))
+                       + criacao.embalagem(r, ctx.cfg["formatos"]) + criacao.texto(r) + desejo.pecas(r) + intro.texto(r))
     imagem = lambda r: (gates.fatos(r, dossie) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], telas)
                         + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
                         + direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), telas)
-                        + criacao.sincronia(r) + criacao.reengajamento(r))
+                        + criacao.sincronia(r) + criacao.reengajamento(r) + intro.imagem(r))
     return dirigir(ctx, escrever(ctx, base, dossie, texto), tela, imagem)

@@ -4,6 +4,7 @@ O pedido à IA não basta: muita peça é escrita à mão, na sessão, e só o q
 """
 import re
 
+from . import desejo, intro
 from .direcao import _pecas, assuntos, completar, falas, localizar, palavras
 
 FRASE_MAX, FRASE_MEDIA = 25, 14
@@ -107,4 +108,4 @@ def reengajamento(r, minutos=(3, 6)):
 
 
 def conferir(r, formatos):
-    return embalagem(r, formatos) + texto(r) + sincronia(r) + reengajamento(r)
+    return embalagem(r, formatos) + desejo.pecas(r) + intro.texto(r) + intro.imagem(r) + texto(r) + sincronia(r) + reengajamento(r)

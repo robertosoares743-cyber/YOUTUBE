@@ -5,17 +5,18 @@ import re
 import unicodedata
 import wave
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 import requests
 
-from .. import animacao, anuncio, cenas_proprias, direcao, fontes as letras
+from .. import animacao, anuncio, cena3d, cenas_proprias, direcao, fontes as letras
 from ..core import fotos, livres, logos, oficial
 from ..core.config import env
 from ..core.erros import ErroModulo
 from ..core.fala import por_extenso
 from ..core.ff import ffmpeg
+from ..variacao import PALETAS
 
 ACORDES = {"calmo": [(220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7), (164.8, 207.7, 246.9)],
            "medio": [(146.8, 174.6, 220), (174.6, 220, 261.6), (130.8, 164.8, 196), (196, 233.1, 293.7)],
@@ -204,6 +205,8 @@ def _efeito(nome, sr):
 def _som_da_cena(v, d):
     """Som só onde algo acontece na tela: impacto, dinheiro, viagem de câmera."""
     tipo, acao = v["tipo"], v["acao"]
+    if tipo == "3d":
+        return ("batida", .55) if acao == "reserva" else ("vento", .02)
     if acao == "quebra":
         return "batida", min(1.5, d * .4)
     if acao == "troca":
@@ -315,9 +318,9 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
 def fundo_da_capa(pedido):
     """Quadro limpo da primeira cena, sem legenda nem chamada, para virar a capa do Short."""
     v = pedido["visual"]
-    v = {**v, "titulo": "", "texto": ""} if v["tipo"] == "foto" else v  # na tela e no documento, "texto" é o que aparece
+    v = {**v, "titulo": "", "texto": ""} if v["tipo"] in ("foto", "3d") else v  # na tela e no documento, "texto" é o que aparece
     q = min(pedido["quadros"], 3 * pedido["fps"])
-    meio = q * 3 // 5  # no começo a cena ainda está entrando e no fim ela já se apaga
+    meio = q * 9 // 10 if v["tipo"] == "3d" else q * 3 // 5  # no 3D, o fim do plano: o detalhe já está grande e acima das letras da capa; no começo a cena ainda está entrando e no fim ela já se apaga
     animacao.gravar({**pedido, "visual": v, "estilo": "", "origem": "", "quadros": q, "saida": "capa.mp4"})
     ffmpeg(["-i", "capa.mp4", "-vf", f"select=eq(n\\,{meio})", "-frames:v", "1", "capa.png"], cwd=pedido["pasta"])
     return "capa.png"
@@ -371,10 +374,14 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=Fals
     if (vertical or ctx.cfg["video"]["legenda_no_longo"]) and not produto:
         estilo = (f"FontName={letras.FAMILIA}," + ("Alignment=2,Bold=1,FontSize=13,MarginV=52" if vertical else "Alignment=2,Bold=1,FontSize=13,MarginV=9") +
                   ",PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0")
-    pedidos, visto, usadas = [], set(), []
+    pedidos, visto, usadas, paleta = [], set(), [], PALETAS[combo["paleta"]]
+    tres = {n: pasta / f"t{n:03d}.mp4" for n, c in enumerate(cenas) if direcao.tres(c["visual"])}
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(lambda n: cena3d.gravar(cenas[n]["visual"]["broll"].partition(":")[2], cenas[n]["visual"]["acao"], quadro, cenas[n]["quadros"], fps, tres[n], paleta), tres))
     for n, c in enumerate(cenas):
         v = c["visual"]
-        real = imagem_real(ctx, v, vertical and not produto, pasta, n, usadas)
+        real = ({"arquivo": str(tres[n]), "obra": "Animação em 3D", "autor": "arte do próprio canal", "licenca": "própria", "url": f"canal:{v['broll']}"} if n in tres
+                else imagem_real(ctx, v, vertical and not produto, pasta, n, usadas))
         if real:
             usadas.append(real.get("imagem") or real["url"])
             creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem", "legenda")})
@@ -408,7 +415,7 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=Fals
             *imagem, "-map", "[a]", *(["-c:v", "libx264", "-preset", "medium", "-crf", "19"] if produto else ["-c:v", "copy"]),
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
     fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa({**pedidos[0], "tam": tam})}"} if vertical else {}
-    return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "efeitos": efeitos,
+    return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "cortes": [round(c["ini"] / fps, 2) for c in cenas], "efeitos": efeitos,
             "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1),
             "creditos": [c for n, c in enumerate(creditos) if c not in creditos[:n]]}
 

@@ -13,7 +13,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 from . import marca
 from .core.erros import ErroModulo
-from .core.ff import ferramenta
+from .core.ff import ferramenta, COR, MARCA_COR, SELO_COR
 from .variacao import PALETAS
 from .fontes import arquivo
 
@@ -923,6 +923,15 @@ class Palco:
         u, w, h = self.u, self.w, self.h
         if not (v["titulo"] or v["texto"]):
             return
+        if v.get("no_alto"):  # 3D: o objeto fica no meio e as palavras em cima dele, já no primeiro quadro, sem escurecer a cena
+            base, p = h * (.24 if not self.alto else .19), 1
+            self.c.drawRect(skia.Rect.MakeLTRB(-w, -h, 2 * w, base + 170 * u), skia.Paint(Shader=skia.GradientShader.MakeLinear(
+                [(0, base - 60 * u), (0, base + 170 * u)], [cor("#05070b", .38).toColor(), cor("#05070b", 0).toColor()])))
+            if v["texto"]:
+                self.chamada(v["texto"], self.cx, base, (150 if not self.alto else 190) * u, AMARELO, p, "c", w * .86)
+            if v["titulo"]:
+                self.paragrafo(v["titulo"], self.cx, base + 74 * u, w * .86, 50 * u, 1, TINTA, p, True, "c")
+            return
         p = suave(prog(t, .25, .45))
         base = h * (.86 if not self.alto else .66)
         sombra = skia.GradientShader.MakeLinear([(0, base - 330 * u), (0, base + 60 * u)], [cor("#05070b", 0).toColor(), cor("#05070b", .82).toColor()])
@@ -1445,6 +1454,8 @@ class Palco:
         self.escrita(texto, x + 44 * u, (71 - 30 * (1 - p)) * u, 28 * u, TINTA2, p, True, "e")
 
     def desenhar(self, v, t, d, T, origem="", capitulo="", primeira=False, limpo=False):
+        if v["tipo"] == "3d":  # o objeto já vem gravado como vídeo; aqui só entram as palavras grandes, como na foto
+            v = {**v, "tipo": "foto", "no_alto": True}
         c, self.agora, self.real, self.horas = self.c, T, bool(limpo or self.foto), v.get("horas") or []
         if v["tipo"] not in ("foto", "tela", "abertura"):  # a cena já entra desenhada: nenhum corte abre em tela vazia
             t, d, self.horas = t + ADIANTE, d + ADIANTE, [h if h is None else h + ADIANTE for h in self.horas]
@@ -1483,17 +1494,17 @@ def gravar(pedido):
     palco.centro = (foco[0] + foco[2]) / 2 if foco else .5  # em pé, o corte acompanha o assunto
     w, h = p["tam"]
     fps, q, ini = p["fps"], p["quadros"], p["ini"]
-    leg = "format=yuv420p[v]"
+    leg = f"format=yuv420p,{SELO_COR}[v]"
     if p["estilo"]:
         leg = f"setpts=PTS+{ini:.6f}/TB,subtitles=leg.srt:force_style='{p['estilo']}',setpts=PTS-{ini:.6f}/TB," + leg
     crus = ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
     if p.get("video"):
         ent = ["-stream_loop", "-1", "-ss", str(p.get("desde", 0)), "-i", p["video"], *crus]
-        fx = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}:'clip({palco.centro:.3f}*in_w-{w}/2,0,in_w-{w})':(in_h-{h})/2,fps={fps},eq=saturation=1.05[b];[b][1:v]overlay=alpha=premultiplied,{leg}")
+        fx = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}:'clip({palco.centro:.3f}*in_w-{w}/2,0,in_w-{w})':(in_h-{h})/2,{COR},format=yuv420p,fps={fps},eq=saturation=1.05[b];[1:v]{COR},format=yuva420p[p];[b][p]overlay=alpha=premultiplied,{leg}")
     else:
-        ent, fx = crus, f"[0:v]{leg}"
+        ent, fx = crus, f"[0:v]{COR},{leg}"
     cmd = [ferramenta("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", *ent, "-filter_complex", fx, "-map", "[v]", "-frames:v", str(q),
-           "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "2", "-video_track_timescale", "15360", p["saida"]]
+           "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "2", *MARCA_COR, "-video_track_timescale", "15360", p["saida"]]
     ff = subprocess.Popen(cmd, cwd=p["pasta"], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         for n in range(q):

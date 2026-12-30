@@ -4,6 +4,9 @@ import re
 from datetime import datetime, timedelta, timezone
 
 ETAPAS = (("apoio dos fãs (compras e clubes)", 500), ("anúncios", 1000))  # inscritos pedidos em cada etapa do Programa de Parcerias
+ABERTURA_S = {"Short": 3, "longo": 30}   # segundos em que a abertura é medida
+META_ABERTURA = {"Short": 70, "longo": 65}  # % que ainda assiste nesse ponto (meta do INTRO_3D.md)
+MEDIR_DESDE = 50   # visualizações: com menos que isso a curva do YouTube não diz nada
 SP = timezone(timedelta(hours=-3))
 
 
@@ -49,6 +52,14 @@ def peca(v, conta, medido=None):
             "retencao": m.get("retencao"), "inscritos": m.get("inscritos"), "views_medidas": m.get("views")}
 
 
+def abertura(an, p, fim):
+    """O que a abertura segurou (INTRO_3D.md): "ficou" é quanto de quem viu o vídeo aparecer não passou reto; "na_abertura", quanto ainda assistia aos 3 s do Short ou aos 30 s do longo."""
+    ler = lambda **k: an.reports().query(ids="channel==MINE", startDate="2026-01-01", endDate=fim, filters=f"video=={p['id']}", **k).execute().get("rows") or []
+    geral, marco = ler(metrics="views,engagedViews"), ABERTURA_S[p["formato"]]
+    curva = [l for l in ler(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio") if l[0] * p["duracao_s"] >= marco]
+    return {"ficou": round(100 * geral[0][1] / geral[0][0], 1) if geral and geral[0][0] else None, "na_abertura": round(100 * curva[0][1], 1) if curva else None}
+
+
 def coletar(yt, an, conta, outras=None, hoje=None):
     """Lê o canal do login e, das outras contas, só os dados públicos dos vídeos registrados no repositório."""
     c = yt.channels().list(part="snippet,statistics,status,contentDetails", mine=True).execute()["items"][0]
@@ -62,6 +73,9 @@ def coletar(yt, an, conta, outras=None, hoje=None):
         d = an.reports().query(ids="channel==MINE", startDate="2026-01-01", endDate=fim, dimensions="day", metrics="views").execute().get("rows") or []
         ate = d[-1][0] if d else None
     pecas = [peca(v, conta, medido.get(v["id"])) for v in _videos(yt, ids)]
+    for p in pecas:
+        if an and (p["views_medidas"] or 0) >= MEDIR_DESDE:
+            p.update(abertura(an, p, fim))
     for nome, vids in (outras or {}).items():
         pecas += [peca(v, nome) for v in _videos(yt, vids)]
     return {"canal": {"conta": conta, "inscritos": int(c["statistics"]["subscriberCount"]), "views": int(c["statistics"]["viewCount"]),
@@ -103,13 +117,17 @@ def texto(d, quando):
           f"({gta / len(minhas):.0%}). Tema que pode ter anúncio: {len(minhas) - gta}." if minhas else "- Nenhuma peça no ar.", "",
           "## Por conta, formato e tema", "", "| Conta | Grupo | Peças | Visualizações | Retenção média | Inscritos por 100 views | Peças medidas |", "|---|---|---|---|---|---|---|"]
     l += [f"| {r['conta']} | {r['grupo']} | {r['pecas']} | {_n(r['views'])} | {_n(r['retencao'], '%')} | {_n(r['inscritos_100'])} | {r['medidas']} |" for r in resumo(pecas)]
-    l += ["", "## Peças", "", "| Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Inscritos | Título | Link |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for f, s in ABERTURA_S.items():
+        x = [p["na_abertura"] for p in minhas if p["formato"] == f and p.get("na_abertura") is not None]
+        if x:
+            l.append(f"\nAbertura ({f}): em média {_n(round(sum(x) / len(x), 1), '%')} ainda assistem aos {s} s, em {len(x)} peças medidas; a meta é {META_ABERTURA[f]}%.")
+    l += ["", "## Peças", "", f"'Ficou': de quem viu a peça aparecer, quantos não passaram reto. 'Na abertura': quantos ainda assistem aos 3 s (Short) ou 30 s (longo); só com {MEDIR_DESDE} visualizações ou mais.", "", "| Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Ficou | Na abertura | Inscritos | Título | Link |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in pecas:
         dia = datetime.fromisoformat(p["publicado"].replace("Z", "+00:00")).astimezone(SP).strftime("%d/%m/%Y %Hh%M")
         dur = f"{p['duracao_s'] // 60}min{p['duracao_s'] % 60:02d}" if p["duracao_s"] >= 60 else f"{p['duracao_s']}s"
         l.append(f"| {dia} | {p['conta']} | {p['formato']} | {dur} | {p['tema']} | {p['verificacao']} | {'sim' if p['capa_propria'] else 'não'} | {_n(p['views'])} | "
-                 f"{p['curtidas']} | {p['comentarios']} | {_n(p['retencao'], '%')} | {_n(p['inscritos'])} | {p['titulo'].replace('|', '/')} | https://youtu.be/{p['id']} |")
+                 f"{p['curtidas']} | {p['comentarios']} | {_n(p['retencao'], '%')} | {_n(p.get('ficou'), '%')} | {_n(p.get('na_abertura'), '%')} | {_n(p['inscritos'])} | {p['titulo'].replace('|', '/')} | https://youtu.be/{p['id']} |")
     return "\n".join(l) + "\n"
 
 
