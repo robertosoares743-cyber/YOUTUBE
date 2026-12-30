@@ -28,10 +28,11 @@ Público: vídeo em português mais visto sobre o tema desde 01/06/2025, lido na
 |---|---|---|
 | Por que a janela do avião tem um furo? | `20261230-1200` | pronto no computador |
 | 1 milhão são 11 dias. E 1 bilhão? | `20261230-1202` | pronto no computador |
-| Em 1834, o Rio tomou sorvete com gelo de navio | `20261230-1109` | no canal, privado e sem hora (`ZpSUqDu4ih0`) |
-| Saíram 34 mil jogos na Steam. Quase ninguém viu | `20261230-1110` | no canal, privado e sem hora (`-iAxd1J_BbA`) |
+| Como o Rio tomou sorvete em 1834, sem geladeira? | `20261230-1203` | pronto no computador |
+| 34 mil jogos saíram em 2026. Onde foram parar? | `20261230-1204` | pronto no computador |
 
-Os dois últimos foram feitos antes do `PADRAO_SHORTS.md` e abrem com página de texto, fora do padrão aprovado. Postar ou refazer é escolha do Matheus.
+Os dois últimos foram refeitos no `PADRAO_SHORTS.md` em 30/12/2026 ("Pode refazer"). As versões antigas (`20261230-1109`, `ZpSUqDu4ih0`, e `20261230-1110`, `-iAxd1J_BbA`) seguem privadas no canal e o
+publicador recusa postá-las (`roteiros/<peça>/substituido_por.txt`). Apagar do canal só com o sim do Matheus.
 
 ## Reservas
 

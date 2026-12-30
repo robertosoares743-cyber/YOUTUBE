@@ -349,6 +349,23 @@ def test_pendente_so_vai_ao_ar_uma_vez_e_dentro_do_limite(ctx, monkeypatch):
     assert len(mudou) == 1 and mudou[0]["privacyStatus"] == "public" and mudou[0]["containsSyntheticMedia"] and "publishAt" not in mudou[0]
 
 
+def test_versao_refeita_nao_vai_ao_ar_nem_conta_como_repetida(ctx, monkeypatch, tmp_path):
+    """30/12/2026: sorvete e Steam foram refeitos no padrão. A versão antiga, privada no canal, não pode sair junto com a nova."""
+    entrada, _ = _avulso(ctx, monkeypatch)
+    ctx.raiz = tmp_path
+    ctx.salvar("05_roteiro", entrada["roteiro"])
+    ctx.salvar("09_shorts", [{"n": 1, "id": "abc", "pendente": True}])
+    a09_publicador.selar(ctx, entrada)
+    velha = tmp_path / "roteiros" / ctx.video_id
+    velha.mkdir(parents=True)
+    (velha / "05_roteiro.json").write_text(json.dumps(entrada["roteiro"]), encoding="utf-8")
+    assert len(pacote.guardados(tmp_path)) == 1
+    (velha / "substituido_por.txt").write_text("nova", encoding="utf-8")
+    assert pacote.guardados(tmp_path) == []
+    with pytest.raises(ErroModulo, match="foi refeita"):
+        a09_publicador.publicar_pendente(ctx, None, 0)
+
+
 def test_descricao_do_short_avulso_nao_promete_video_completo(ctx):
     s = {"titulo": "x", "gancho": "Olhe.", "narracao": "", "visuais": [], "fontes": [{"fonte": "Banco Central", "url": "https://bcb.gov.br/x"}]}
     d = a09_publicador.descricao_short(ctx, s, "x", None)

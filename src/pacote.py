@@ -25,10 +25,11 @@ def _md(video_id, titulo, r, dossie):
 
 
 def guardados(raiz, fora=None):
-    """Cada roteiro guardado: (conta ou None, título, tudo o que a voz diz, textos de capa). Serve à conferência entre contas."""
+    """Cada roteiro guardado: (conta ou None, título, tudo o que a voz diz, textos de capa). Serve à conferência entre contas.
+    Versão refeita antes de ir ao ar (tem substituido_por.txt) não conta: ela nunca mais sai (`a09_publicador.publicar_pendente` recusa)."""
     saida = []
     for arq in sorted((raiz / "roteiros").glob("*/05_roteiro.json")):
-        if arq.parent.name == fora:
+        if arq.parent.name == fora or (arq.parent / "substituido_por.txt").exists():
             continue
         r = json.loads(arq.read_text(encoding="utf-8"))
         ficha = json.loads(f.read_text(encoding="utf-8")) if (f := arq.parent / "peca.json").exists() else {}

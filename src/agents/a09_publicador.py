@@ -399,6 +399,8 @@ def publicar_pendente(ctx, yt, no_dia):
     falhas = [m for l in (ctx.ler("10_gates") or {}).values() for m in l]
     if falhas or not ctx.ler("10_selo"):
         raise ErroModulo(f"publicação recusada: {falhas[0] if falhas else 'a peça não passou pelas travas'}")
+    if (nova := ctx.raiz / "roteiros" / ctx.video_id / "substituido_por.txt").exists():
+        raise ErroModulo(f"publicação recusada: esta versão foi refeita e quem vai ao ar é {nova.read_text(encoding='utf-8').strip()}")
     shorts, falado, falta = ctx.ler("09_shorts") or [], ctx.ler("05_roteiro")["shorts"], []
     dia = datetime.now(ZoneInfo(ctx.cfg["canal"]["fuso"])).date().isoformat()
     for k, feito in enumerate(x for x in shorts if x.get("pendente")):
