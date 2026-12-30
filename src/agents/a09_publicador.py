@@ -129,6 +129,8 @@ def cadencia(ctx, ja_no_dia, dia, tipo="longos"):
     pub = ctx.cfg["publicacao"]
     extra = pub.get("lote_extra") or {}
     teto = pub.get(f"{tipo}_por_dia", 3) + (extra.get(tipo, 0) if str(extra.get("dia")) == dia else 0)
+    if tipo == "shorts" and ja_no_dia >= (entregues := pub.get("shorts_entregues", 9)):  # nem com lote autorizado (PEDIDOS_E_ERROS.md, E28 e E34)
+        raise ErroModulo(f"cadência: já há {ja_no_dia} Shorts no ar em {dia}, e do {entregues + 1}º em diante o YouTube não entregou nenhum. Agende para outro dia")
     if ja_no_dia >= teto:
         nome = "vídeo(s) longo(s)" if tipo == "longos" else "Short(s) avulso(s)"
         raise ErroModulo(f"cadência: {ja_no_dia} {nome} já publicados em {dia} e o aprovado é {teto} por dia. "

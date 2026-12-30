@@ -116,6 +116,14 @@ def test_cadencia_segura_o_segundo_longo_do_dia(ctx):
         a09_publicador.cadencia(ctx, 1, "2026-12-30")  # a ordem vale só para o dia dela
 
 
+def test_do_decimo_short_do_dia_em_diante_nao_sai_nem_com_lote(ctx):
+    """O teto estava só na documentação: em 30/12/2026 o 10º Short do dia foi ao ar."""
+    ctx.cfg["publicacao"]["lote_extra"] = {"dia": "2026-12-30", "shorts": 8, "ordem": "crie 10 shorts e poste"}
+    a09_publicador.cadencia(ctx, 8, "2026-12-30", "shorts")
+    with pytest.raises(ErroModulo, match="Shorts no ar"):
+        a09_publicador.cadencia(ctx, 9, "2026-12-30", "shorts")
+
+
 def test_video_recusado_pelo_youtube_volta_a_privado():
     mudou = []
     yt = lambda st: N(videos=lambda: N(list=lambda **k: N(execute=lambda: {"items": [{"status": st}]}),
