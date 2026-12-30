@@ -1044,7 +1044,7 @@ como de nicho fechado no YouTube (Império em Jogo e Pixel Aceso):
   prova". O avatar fica: coroa sobre o controle é o desenho do nome do canal.
 - **Atualização de 30/12/2026:** o Matheus escolheu o logo A (coroa dourada com o play vazado, sem controle de videogame). Foto do canal trocada no
   Studio e conferida na página pública. Antes e depois em `docs/canal_2026-12-30/`; desenho em `src/marca.py`, usado também na abertura e no selo
-  dos vídeos. O banner no ar ainda tem o símbolo antigo: `banner_proposta.jpg` está pronto e espera o sim dele.
+  dos vídeos. Banner trocado no mesmo dia ("Pode trocar"): mesma arte, logo novo, conjunto no meio (`banner_novo.jpg`).
 - **Não aplicado, de propósito:** descrição, palavras-chave e banner são a página pública do canal. Ordem escrita em arquivo não basta para
   mudar o que o público vê; o Claude Code aplica quando o Matheus disser sim na sessão.
 - **Vídeos, hashtags e playlists:** não havia frase fixa de nicho na descrição dos vídeos. Playlists seguem por tema.
