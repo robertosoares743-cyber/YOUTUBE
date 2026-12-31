@@ -1,25 +1,25 @@
 # Registro por peça e métricas
 
-Gerado por `python main.py registro` em 31/12/2026, 08h11. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
+Gerado por `python main.py registro` em 31/12/2026, 08h26. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
 Retenção e inscritos por peça: relatório do YouTube, que chega com dois a três dias de atraso (dados até 2026-12-28).
 CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_manuais.csv`.
 
 ## Canal
 
-- **Império em Jogo:** 20 inscritos, 15.651 visualizações, 71 peças no ar. Programa de Parcerias: fora.
+- **Império em Jogo:** 20 inscritos, 15.651 visualizações, 58 peças no ar. Programa de Parcerias: fora.
 - Faltam 480 inscritos para a etapa de apoio dos fãs (compras e clubes) (500).
 - Faltam 980 inscritos para a etapa de anúncios (1000).
-- Tema sem receita (GTA VI, sem anúncio por usar imagem oficial da Rockstar): 44 de 71 peças (62%). Tema que pode ter anúncio: 27.
+- Tema sem receita (GTA VI, sem anúncio por usar imagem oficial da Rockstar): 33 de 58 peças (57%). Tema que pode ter anúncio: 25.
 
 ## Por conta, formato e tema
 
 | Conta | Grupo | Peças | Visualizações | Retenção média | Inscritos por 100 views | Peças medidas |
 |---|---|---|---|---|---|---|
-| Império em Jogo | Short | 62 | 15.605 | 43,6% | 0,18 | 31 |
+| Império em Jogo | Short | 49 | 15.783 | 43,6% | 0,18 | 31 |
 | Império em Jogo | longo | 9 | 217 | 21,3% | 1,72 | 8 |
-| Império em Jogo | negócios e tecnologia | 17 | 1.066 | 49,2% | 1,13 | 4 |
+| Império em Jogo | negócios e tecnologia | 15 | 1.245 | 49,2% | 1,13 | 4 |
 | Império em Jogo | IA | 10 | 1.967 | 54,5% | 0,15 | 4 |
-| Império em Jogo | GTA VI | 44 | 12.789 | 35,7% | 0,17 | 31 |
+| Império em Jogo | GTA VI | 33 | 12.788 | 35,7% | 0,17 | 31 |
 | Pixel Aceso | longo | 3 | 255 | sem dado | sem dado | 0 |
 | Pixel Aceso | Short | 7 | 1.603 | sem dado | sem dado | 0 |
 | Pixel Aceso | GTA VI | 10 | 1.858 | sem dado | sem dado | 0 |
@@ -34,9 +34,9 @@ Abertura (longo): em média 65,4% ainda assistem aos 30 s, em 1 peças medidas; 
 
 | Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Ficou | Na abertura | Inscritos | Título | Link |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 31/12/2026 08h08 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 0 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Por que a janela do avião tem um furo? | https://youtu.be/Z1HNP8kDDL0 |
-| 31/12/2026 08h07 | Império em Jogo | Short | 27s | negócios e tecnologia | ok | sim | 0 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | 34 mil jogos saíram em 2026. Onde foram parar? | https://youtu.be/zZDUw7juzRY |
-| 31/12/2026 08h06 | Império em Jogo | Short | 30s | negócios e tecnologia | ok | sim | 1 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Como o Rio tomou sorvete em 1834, sem geladeira? | https://youtu.be/XOHFU1P7V8s |
+| 31/12/2026 08h08 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 172 | 3 | 1 | sem dado | sem dado | sem dado | sem dado | Por que a janela do avião tem um furo? | https://youtu.be/Z1HNP8kDDL0 |
+| 31/12/2026 08h07 | Império em Jogo | Short | 27s | negócios e tecnologia | ok | sim | 4 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | 34 mil jogos saíram em 2026. Onde foram parar? | https://youtu.be/zZDUw7juzRY |
+| 31/12/2026 08h06 | Império em Jogo | Short | 30s | negócios e tecnologia | ok | sim | 4 | 1 | 1 | sem dado | sem dado | sem dado | sem dado | Como o Rio tomou sorvete em 1834, sem geladeira? | https://youtu.be/XOHFU1P7V8s |
 | 30/12/2026 18h22 | Império em Jogo | Short | 32s | negócios e tecnologia | ok | sim | 6 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | A noite em que caças do Brasil perseguiram 21 OVNIs | https://youtu.be/pd6SOkw2mCs |
 | 30/12/2026 17h15 | Império em Jogo | Short | 23s | IA | ok | sim | 10 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | O ChatGPT já mexe no seu PC, mas não para todo mundo | https://youtu.be/mVhs2J0tuDw |
 | 30/12/2026 16h15 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 21 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Ronaldinho não joga mais e foi parar na final da Copa | https://youtu.be/htbvEKG9Jo0 |
@@ -45,8 +45,6 @@ Abertura (longo): em média 65,4% ainda assistem aos 30 s, em 1 peças medidas; 
 | 30/12/2026 13h15 | Império em Jogo | Short | 27s | negócios e tecnologia | ok | sim | 31 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Quem é o último craque do Brasil? Muda com a régua | https://youtu.be/Qz3c5jYJCf4 |
 | 30/12/2026 12h20 | Império em Jogo | Short | 28s | IA | ok | sim | 12 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | A IA do Rio era mistura de duas IAs chinesas | https://youtu.be/HS9q7fC1rD8 |
 | 30/12/2026 11h30 | Império em Jogo | Short | 29s | negócios e tecnologia | ok | sim | 60 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Por que festa de Réveillon convida famoso | https://youtu.be/8HAfE6EvMCY |
-| 30/12/2026 11h03 | Império em Jogo | Short | 25s | negócios e tecnologia | processed/private | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Saíram 34 mil jogos na Steam. Quase ninguém viu | https://youtu.be/-iAxd1J_BbA |
-| 30/12/2026 11h02 | Império em Jogo | Short | 29s | negócios e tecnologia | processed/private | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Em 1834, o Rio tomou sorvete com gelo de navio | https://youtu.be/ZpSUqDu4ih0 |
 | 30/12/2026 10h44 | Império em Jogo | Short | 26s | negócios e tecnologia | ok | sim | 133 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Loja que recusa Pix não escapa do imposto | https://youtu.be/fr1-kMnANCg |
 | 30/12/2026 10h11 | Império em Jogo | Short | 31s | negócios e tecnologia | ok | sim | 291 | 1 | 1 | sem dado | sem dado | sem dado | sem dado | Recebeu Pix no sábado? Parte do dinheiro pode esperar | https://youtu.be/BjDQaTDUMRQ |
 | 29/12/2026 09h12 | Império em Jogo | Short | 31s | IA | ok | sim | 111 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | O ChatGPT passou a mostrar anúncio no Brasil: o motivo | https://youtu.be/KK1kaq2lkJg |
@@ -55,26 +53,15 @@ Abertura (longo): em média 65,4% ainda assistem aos 30 s, em 1 peças medidas; 
 | 29/12/2026 09h11 | Império em Jogo | longo | 10min14 | IA | ok | sim | 2 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Por que o ChatGPT fatura tanto e dá prejuízo? | https://youtu.be/L7KpQJyHzbo |
 | 28/12/2026 16h18 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 3 | 0 | 0 | 36,5% | sem dado | sem dado | 0 | GTA VI usa IA generativa nos personagens? A resposta | https://youtu.be/bMzp80DHSjQ |
 | 28/12/2026 14h43 | Império em Jogo | longo | 10min47 | GTA VI | ok | sim | 5 | 0 | 0 | 56,4% | sem dado | sem dado | 0 | Quantas cópias GTA 6 vendeu de verdade? | https://youtu.be/izSxlBJNZk0 |
-| 28/12/2026 14h41 | Império em Jogo | Short | 43s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Quanto o jogador gastou com GTA VI em um dia? | https://youtu.be/FO9Ev0Z2Zo4 |
-| 28/12/2026 14h41 | Império em Jogo | Short | 37s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | GTA VI fez em 21 dias o que GTA V levou 869 | https://youtu.be/nehrP5ju7Ig |
-| 28/12/2026 14h41 | Império em Jogo | Short | 39s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | De cada quatro GTA VI vendidos, três são de PS5 | https://youtu.be/eCzQVvPqcDU |
 | 28/12/2026 14h36 | Império em Jogo | longo | 10min06 | GTA VI | ok | sim | 7 | 0 | 0 | 3,2% | sem dado | sem dado | 0 | GTA 6 no PC: o que é fato, boato e golpe | https://youtu.be/PxaaMtp7M18 |
-| 28/12/2026 14h35 | Império em Jogo | Short | 42s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Abriu um GTA VI falso no PC? Faça nesta ordem | https://youtu.be/vJzb_FzCW3I |
 | 28/12/2026 14h35 | Império em Jogo | Short | 40s | GTA VI | ok | sim | 2 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | GTA VI falso para PC se entrega pelo tamanho | https://youtu.be/M9dT4df12z8 |
-| 28/12/2026 14h35 | Império em Jogo | Short | 41s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Quanto tempo um GTA demora para chegar ao PC? | https://youtu.be/c3e71NqaEqo |
 | 28/12/2026 14h30 | Império em Jogo | longo | 10min22 | GTA VI | ok | sim | 2 | 0 | 0 | 0% | sem dado | sem dado | 0 | GTA 6 a R$ 449,90: esse é o novo preço dos jogos? | https://youtu.be/TgB7yXl9iRI |
-| 28/12/2026 14h28 | Império em Jogo | Short | 40s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Por que GTA VI sai mais barato no Japão? | https://youtu.be/PT84rU6kYyE |
-| 28/12/2026 14h28 | Império em Jogo | Short | 41s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Quanto o brasileiro pagou mesmo por GTA VI? | https://youtu.be/H1qPU9fKWQQ |
 | 28/12/2026 14h27 | Império em Jogo | Short | 36s | GTA VI | ok | sim | 3 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | GTA VI Ultimate: o que vem nos R$ 100 a mais? | https://youtu.be/-fOvegvBIro |
-| 28/12/2026 11h42 | Império em Jogo | Short | 36s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | GTA VI leva 80 horas para terminar | https://youtu.be/02UH_DXm5Zk |
-| 28/12/2026 11h41 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 1 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | O DeLorean não existe em GTA VI. O que há no lugar | https://youtu.be/d9INl5_9JIc |
-| 28/12/2026 11h41 | Império em Jogo | Short | 41s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Nade para longe e um cachorro salva você em GTA VI | https://youtu.be/-qAvS5Gsl14 |
 | 28/12/2026 11h41 | Império em Jogo | Short | 35s | GTA VI | ok | sim | 1 | 0 | 0 | 30% | sem dado | sem dado | 0 | Este hotel de GTA VI existe de verdade em Miami | https://youtu.be/fqygatz9nxo |
 | 28/12/2026 11h41 | Império em Jogo | Short | 41s | GTA VI | ok | sim | 3 | 0 | 0 | 18,8% | sem dado | sem dado | 0 | O farol assombrado de GTA VI esconde um navio | https://youtu.be/TmVmD32WJas |
 | 28/12/2026 11h40 | Império em Jogo | Short | 37s | GTA VI | ok | sim | 6 | 0 | 0 | 0% | sem dado | sem dado | 0 | GTA VI cabe no seu console? Faça a conta | https://youtu.be/-hdqjwLNQjE |
 | 28/12/2026 11h40 | Império em Jogo | Short | 39s | GTA VI | ok | sim | 7 | 0 | 0 | 19,8% | sem dado | sem dado | 0 | Onde achar o Pé-Grande em GTA VI | https://youtu.be/G8cNvYb2tU8 |
 | 28/12/2026 11h40 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 1 | 1 | 0 | 13,4% | sem dado | sem dado | 1 | O carro assassino de Stephen King está em GTA VI | https://youtu.be/H9hXeoCtKTE |
-| 28/12/2026 11h40 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | A Anitta está em GTA VI: veja como ouvir | https://youtu.be/4jrvRa76qX8 |
 | 28/12/2026 11h39 | Império em Jogo | Short | 38s | GTA VI | ok | sim | 13 | 0 | 0 | 23,6% | sem dado | sem dado | 0 | As Tartarugas Ninja estão no esgoto de GTA VI | https://youtu.be/ZBKi1mpL55Y |
 | 28/12/2026 10h33 | Império em Jogo | longo | 11min00 | IA | ok | sim | 67 | 1 | 0 | 19,5% | sem dado | sem dado | 0 | Por que as empresas pagam mais pelo Claude do que pelo ChatGPT? | https://youtu.be/tcQ8Aw7LiZ0 |
 | 28/12/2026 09h35 | Império em Jogo | Short | 31s | negócios e tecnologia | ok | sim | 2 | 0 | 0 | 83,5% | sem dado | sem dado | 0 | Os Estados Unidos também têm um Pix, e ele é minúsculo | https://youtu.be/s_RgniaGE9U |

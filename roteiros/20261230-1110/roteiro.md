@@ -1,7 +1,7 @@
 # Saíram 34 mil jogos na Steam. Quase ninguém viu
 
 - **Vídeo:** 20261230-1110 (Short avulso, tela cheia, 24 s)
-- **Link:** https://youtu.be/-iAxd1J_BbA (agendado para 31/12/2026, 09:30)
+- **Link:** https://youtu.be/-iAxd1J_BbA [apagado em 31/12/2026] (agendado para 31/12/2026, 09:30)
 - **Pauta:** radar de 28/12, Short 3 do `MESTRE.md`
 - **Assunto:** Jogos na Steam
 - **Voz:** Piper pt_BR-faber-medium (CC0)

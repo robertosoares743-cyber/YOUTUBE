@@ -4,7 +4,7 @@ Publicados no Império em Jogo em 28/12/2026. Têm imagem oficial da Rockstar: a
 
 ## 1. A Anitta está em GTA VI: veja como ouvir
 
-https://youtu.be/4jrvRa76qX8 · 28/12/2026
+https://youtu.be/4jrvRa76qX8 [apagado em 31/12/2026] · 28/12/2026
 
 **Capa:** Anitta no GTA VI
 
@@ -52,7 +52,7 @@ Fontes:
 
 ## 5. Nade para longe e um cachorro salva você em GTA VI
 
-https://youtu.be/-qAvS5Gsl14 · 28/12/2026
+https://youtu.be/-qAvS5Gsl14 [apagado em 31/12/2026] · 28/12/2026
 
 **Capa:** Cachorro de jet ski
 
@@ -76,7 +76,7 @@ Fontes:
 
 ## 7. O DeLorean não existe em GTA VI. O que há no lugar
 
-https://youtu.be/d9INl5_9JIc · 28/12/2026
+https://youtu.be/d9INl5_9JIc [fora do ar desde 31/12/2026] · 28/12/2026
 
 **Capa:** DeLorean em GTA VI?
 
@@ -105,7 +105,7 @@ Fontes:
 
 ## 9. GTA VI leva 80 horas para terminar
 
-https://youtu.be/02UH_DXm5Zk · 28/12/2026
+https://youtu.be/02UH_DXm5Zk [apagado em 31/12/2026] · 28/12/2026
 
 **Capa:** 80 horas de jogo
 

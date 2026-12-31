@@ -29,8 +29,8 @@ Público: vídeo em português mais visto sobre o tema desde 01/06/2025, lido na
 | 1 milhão são 11 dias. E 1 bilhão? | `20261230-1202` | pronto no computador |
 
 Em 31/12/2026 foram ao ar, por ordem do Matheus, a janela do avião (`Z1HNP8kDDL0`), o sorvete (`XOHFU1P7V8s`) e a Steam (`zZDUw7juzRY`): são os 3 do dia. O de 1 bilhão espera.
-O sorvete e a Steam foram refeitos no `PADRAO_SHORTS.md` em 30/12/2026 ("Pode refazer"). As versões antigas (`20261230-1109`, `ZpSUqDu4ih0`, e `20261230-1110`, `-iAxd1J_BbA`) seguem privadas no canal e o
-publicador recusa postá-las (`roteiros/<peça>/substituido_por.txt`). Apagar do canal só com o sim do Matheus.
+O sorvete e a Steam foram refeitos no `PADRAO_SHORTS.md` em 30/12/2026 ("Pode refazer"). As versões antigas (`20261230-1109`, `ZpSUqDu4ih0`, e `20261230-1110`, `-iAxd1J_BbA`) foram apagadas do canal em 31/12/2026, por ordem dele, e o
+publicador recusa postá-las (`roteiros/<peça>/substituido_por.txt`).
 
 ## Reservas
 

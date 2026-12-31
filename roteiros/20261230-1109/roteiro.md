@@ -1,7 +1,7 @@
 # Em 1834, o Rio tomou sorvete com gelo de navio
 
 - **Vídeo:** 20261230-1109 (Short avulso, tela cheia, 28 s)
-- **Link:** https://youtu.be/ZpSUqDu4ih0 (agendado para 31/12/2026, 08:00)
+- **Link:** https://youtu.be/ZpSUqDu4ih0 [apagado em 31/12/2026] (agendado para 31/12/2026, 08:00)
 - **Pauta:** radar de 28/12, Short 2 do `MESTRE.md`
 - **Assunto:** Gelo no Rio em 1834
 - **Voz:** Piper pt_BR-faber-medium (CC0)
