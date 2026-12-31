@@ -8,7 +8,7 @@ Público: vídeo em português mais visto sobre o tema desde 01/06/2025, lido na
 |---|---|---|---|---|---|---|---|---|
 | 01/01 | Por que a janela do avião tem um furo? | no ar | Por que a janela do avião tem um furo? | Não é defeito: a janela já sai assim de fábrica. | segredo | janela em 3D aberta em camadas, vídeo real e página | [947.510](https://youtu.be/0bOxleQsVQc) | [1](https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows), [2](https://www.correiobraziliense.com.br/cbradar/o-pequeno-furo-na-janela-do-aviao-esta-ali-por-uma-razao-que-envolve-a-pressao-da-cabine/) |
 | 01/01 | A noite em que caças do Brasil perseguiram 21 OVNIs | no ar | Caças do Brasil seguiram 21 OVNIs que ninguém explicou. | Não é lenda: quem contou foi o ministro da Aeronáutica. | misterio | caça e radar em 3D, F-5 real da FAB e duas páginas de notícia | [4.826.449](https://youtu.be/Udehu0OVtkM) | [1](https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/), [2](https://www.tnh1.com.br/noticia/nid/40-anos-da-noite-em-que-cacas-da-forca-aerea-perseguiram-21-ovnis/) |
-| 01/01 | 1 milhão são 11 dias. E 1 bilhão? **(dinheiro)** | pendente postagem | 1 milhão de segundos são 11 dias, e 1 bilhão? | Não são meses: são 31 anos. | numero | 1 milhão em um cubo e 1 bilhão em mil cubos iguais, em 3D e na escala certa, com a planilha embaixo | [170.848](https://youtu.be/0mCLZrkevMY) | [1](https://www.languagesandnumbers.com/articles/en/one-billion), [2](https://www.nsctotal.com.br/economia/quanto-tempo-leva-para-contar-e-gastar-r-1-bilhao-de-reais) |
+| 01/01 | 1 milhão são 11 dias. E 1 bilhão? **(dinheiro)** | no ar | 1 milhão de segundos são 11 dias, e 1 bilhão? | Não são meses: são 31 anos. | numero | 1 milhão em um cubo e 1 bilhão em mil cubos iguais, em 3D e na escala certa, com a planilha embaixo | [170.848](https://youtu.be/0mCLZrkevMY) | [1](https://www.languagesandnumbers.com/articles/en/one-billion), [2](https://www.nsctotal.com.br/economia/quanto-tempo-leva-para-contar-e-gastar-r-1-bilhao-de-reais) |
 | 02/01 | Ele pulou do avião com o dinheiro e sumiu | proposta | Ele pulou do avião com o dinheiro e nunca apareceu. | Mas parte das notas apareceu enterrada na beira de um rio. | misterio | retrato falado do FBI, Boeing 727 em 3D com a escada aberta | [15.970.631](https://youtu.be/eRF1Glil20g) | [1](https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery), [2](https://globalnews.ca/news/2821499/fbi-closes-unsolved-d-b-cooper-skyjacking-case-after-45-years) |
 | 02/01 | Por que a caixa-preta do avião não é preta? | proposta | Por que a caixa-preta do avião não é preta? | Na verdade, ela é laranja de propósito. | segredo | caixa-preta em 3D, aberta por dentro, no fogo e no fundo do mar | [281.410](https://youtu.be/0Hff5ucfhd4) | [1](https://www.cnnbrasil.com.br/curiosidades/caixas-pretas-por-que-as-dos-avioes-sao-laranjas/), [2](https://canaltech.com.br/avioes/o-que-e-a-caixa-preta-de-um-aviao-223000/) |
 | 02/01 | Brasil e França quase entraram em guerra por lagosta | proposta | Brasil e França quase entraram em guerra por lagosta. | Não é piada: havia navio de guerra dos dois lados. | historia | mapa com os navios em 3D, jornal da época | [3.131.842](https://youtu.be/6geOephc5qA) | [1](https://www.correiobraziliense.com.br/cbradar/guerra-da-lagosta-brasil-franca-1963/), [2](https://www.gazetadopovo.com.br/vida-e-cidadania/a-lagosta-e-nossa-24v9shy09i5lw3gg583pln8em/) |
@@ -24,11 +24,9 @@ Público: vídeo em português mais visto sobre o tema desde 01/06/2025, lido na
 
 ## Pendentes de postagem
 
-| Short | Projeto | Onde está |
-|---|---|---|
-| 1 milhão são 11 dias. E 1 bilhão? | `20261230-1202` | pronto no computador |
+Nenhum em 31/12/2026.
 
-Em 31/12/2026 foram ao ar, por ordem do Matheus, a janela do avião (`Z1HNP8kDDL0`), o sorvete (`XOHFU1P7V8s`) e a Steam (`zZDUw7juzRY`): são os 3 do dia. O de 1 bilhão espera.
+Em 31/12/2026 foram ao ar, por ordem do Matheus, a janela do avião (`Z1HNP8kDDL0`), o sorvete (`XOHFU1P7V8s`) e a Steam (`zZDUw7juzRY`): são os 3 do dia. O de 1 bilhão (`7tmYD31rLuM`) saiu como 4º, com ordem dele para passar do limite.
 O sorvete e a Steam foram refeitos no `PADRAO_SHORTS.md` em 30/12/2026 ("Pode refazer"). As versões antigas (`20261230-1109`, `ZpSUqDu4ih0`, e `20261230-1110`, `-iAxd1J_BbA`) foram apagadas do canal em 31/12/2026, por ordem dele, e o
 publicador recusa postá-las (`roteiros/<peça>/substituido_por.txt`).
 

@@ -1,0 +1,103 @@
+{
+ "empresa": "1 milhão e 1 bilhão",
+ "resumo": "1 bilhão é mil vezes 1 milhão, e o tempo mostra o tamanho disso.",
+ "fatos": [
+  {
+   "id": "dias",
+   "texto": "1 milhão de segundos são 11 dias e meio.",
+   "trecho": "One million seconds last 16,666 minutes, or 277 hours, or rather 11.5 days",
+   "fonte": "Languages and Numbers",
+   "url": "https://www.languagesandnumbers.com/articles/en/one-billion",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1000000.0,
+    11.0
+   ]
+  },
+  {
+   "id": "anos",
+   "texto": "1 bilhão de segundos são mais de 31 anos.",
+   "trecho": "one billion seconds last 11,574 days, hence more than 31 years",
+   "fonte": "Languages and Numbers",
+   "url": "https://www.languagesandnumbers.com/articles/en/one-billion",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1000000000.0,
+    31.0
+   ]
+  },
+  {
+   "id": "vezes",
+   "texto": "1 bilhão é mil (1.000) vezes 1 milhão.",
+   "trecho": "1 bilhão, que é 1.000 vezes R$ 1 milhão",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/?p=7183549",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1000000000.0,
+    1000.0,
+    1000000.0
+   ]
+  },
+  {
+   "id": "gasta1",
+   "texto": "Gastando R$ 1.000 (mil) por dia, R$ 1 milhão dura 1.000 (mil) dias, menos de 3 anos.",
+   "trecho": "1 bilhão dividido por 1.000 dá 1.000.000",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/?p=7183549",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1000.0,
+    1000000.0,
+    1000.0,
+    3.0
+   ]
+  },
+  {
+   "id": "gasta2",
+   "texto": "Gastando R$ 1.000 (mil) por dia, R$ 1 bilhão dura cerca de 2.740 anos, mais de 2.700 anos.",
+   "trecho": "Uma pessoa levaria cerca de 2.740 anos para gastar R$ 1 bilhão se gastasse mil reais por dia",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/?p=7183549",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1000.0,
+    1000000000.0,
+    2740.0,
+    2700.0
+   ]
+  },
+  {
+   "id": "cristo",
+   "texto": "2.740 anos antes de 2027 é o ano 714 antes de Cristo, mais de 700 anos antes de Cristo.",
+   "trecho": "Uma pessoa levaria cerca de 2.740 anos para gastar R$ 1 bilhão",
+   "fonte": "conta própria sobre o dado do NSC Total",
+   "url": "https://www.nsctotal.com.br/?p=7183549",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2740.0,
+    2027.0,
+    714.0,
+    700.0
+   ]
+  }
+ ]
+}

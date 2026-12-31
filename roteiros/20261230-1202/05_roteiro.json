@@ -1,0 +1,142 @@
+{
+ "formato": "conta",
+ "tese": "1 bilhão é mil vezes 1 milhão, e o tempo mostra o tamanho disso.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "1 bilhão",
+  "matemática",
+  "curiosidades"
+ ],
+ "shorts": [
+  {
+   "titulo": "1 milhão são 11 dias. E 1 bilhão?",
+   "gancho": "1 milhão de segundos são 11 dias, e 1 bilhão?",
+   "narracao": "Não são meses: são 31 anos. Agora em dinheiro, gastando mil reais por dia: 1 milhão acaba em mil dias. E 1 bilhão dura mais de 2.700 anos. Para gastar 1 bilhão até hoje, só começando mais de 700 anos antes de Cristo. 1 milhão parece perto de 1 bilhão, mas não chega nem perto.",
+   "fatos": [
+    "dias",
+    "anos",
+    "vezes",
+    "gasta1",
+    "gasta2",
+    "cristo"
+   ],
+   "texto_capa": "11 dias",
+   "destaque_capa": "1 bilhão?",
+   "comentario": "Antes do vídeo, quantos anos você achava que davam 1 bilhão de segundos?",
+   "desejo": {
+    "motivo": "numero",
+    "para": "Nunca imaginei que a diferença fosse desse tamanho."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "pergunta",
+     "titulo": "",
+     "texto": "E 1 bilhão?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "dias",
+      "anos"
+     ],
+     "broll": "3d:bilhao",
+     "trecho": "1 milhão de segundos são 11",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "revela",
+     "titulo": "",
+     "texto": "31 anos",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "anos"
+     ],
+     "broll": "3d:bilhao",
+     "trecho": "Não são meses são 31 anos",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "gasta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "gasta1"
+     ],
+     "broll": "3d:bilhao",
+     "trecho": "Agora em dinheiro gastando mil reais",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "anos",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "gasta2"
+     ],
+     "broll": "3d:bilhao",
+     "trecho": "E 1 bilhão dura mais de",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "conta",
+     "unidade": "NSC Total",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "gasta2",
+      "cristo"
+     ],
+     "broll": "",
+     "trecho": "Para gastar 1 bilhão até hoje",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "vezes"
+     ],
+     "broll": "3d:bilhao",
+     "trecho": "1 milhão parece perto de 1",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

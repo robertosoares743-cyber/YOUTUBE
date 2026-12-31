@@ -1,28 +1,28 @@
 # Registro por peça e métricas
 
-Gerado por `python main.py registro` em 31/12/2026, 08h26. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
+Gerado por `python main.py registro` em 31/12/2026, 08h40. Contagem de visualizações, curtidas e comentários: ao vivo, pela API do YouTube.
 Retenção e inscritos por peça: relatório do YouTube, que chega com dois a três dias de atraso (dados até 2026-12-28).
 CTR da capa: a API não entrega; copie do YouTube Studio para `data/metricas_manuais.csv`.
 
 ## Canal
 
-- **Império em Jogo:** 20 inscritos, 15.651 visualizações, 58 peças no ar. Programa de Parcerias: fora.
-- Faltam 480 inscritos para a etapa de apoio dos fãs (compras e clubes) (500).
-- Faltam 980 inscritos para a etapa de anúncios (1000).
-- Tema sem receita (GTA VI, sem anúncio por usar imagem oficial da Rockstar): 33 de 58 peças (57%). Tema que pode ter anúncio: 25.
+- **Império em Jogo:** 22 inscritos, 15.651 visualizações, 59 peças no ar. Programa de Parcerias: fora.
+- Faltam 478 inscritos para a etapa de apoio dos fãs (compras e clubes) (500).
+- Faltam 978 inscritos para a etapa de anúncios (1000).
+- Tema sem receita (GTA VI, sem anúncio por usar imagem oficial da Rockstar): 33 de 59 peças (56%). Tema que pode ter anúncio: 26.
 
 ## Por conta, formato e tema
 
 | Conta | Grupo | Peças | Visualizações | Retenção média | Inscritos por 100 views | Peças medidas |
 |---|---|---|---|---|---|---|
-| Império em Jogo | Short | 49 | 15.783 | 43,6% | 0,18 | 31 |
+| Império em Jogo | Short | 50 | 15.948 | 43,6% | 0,18 | 31 |
 | Império em Jogo | longo | 9 | 217 | 21,3% | 1,72 | 8 |
-| Império em Jogo | negócios e tecnologia | 15 | 1.245 | 49,2% | 1,13 | 4 |
+| Império em Jogo | negócios e tecnologia | 16 | 1.410 | 49,2% | 1,13 | 4 |
 | Império em Jogo | IA | 10 | 1.967 | 54,5% | 0,15 | 4 |
 | Império em Jogo | GTA VI | 33 | 12.788 | 35,7% | 0,17 | 31 |
-| Pixel Aceso | longo | 3 | 255 | sem dado | sem dado | 0 |
+| Pixel Aceso | longo | 3 | 258 | sem dado | sem dado | 0 |
 | Pixel Aceso | Short | 7 | 1.603 | sem dado | sem dado | 0 |
-| Pixel Aceso | GTA VI | 10 | 1.858 | sem dado | sem dado | 0 |
+| Pixel Aceso | GTA VI | 10 | 1.861 | sem dado | sem dado | 0 |
 
 Abertura (Short): em média 115,2% ainda assistem aos 3 s, em 20 peças medidas; a meta é 70%.
 
@@ -34,9 +34,10 @@ Abertura (longo): em média 65,4% ainda assistem aos 30 s, em 1 peças medidas; 
 
 | Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Ficou | Na abertura | Inscritos | Título | Link |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 31/12/2026 08h08 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 172 | 3 | 1 | sem dado | sem dado | sem dado | sem dado | Por que a janela do avião tem um furo? | https://youtu.be/Z1HNP8kDDL0 |
-| 31/12/2026 08h07 | Império em Jogo | Short | 27s | negócios e tecnologia | ok | sim | 4 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | 34 mil jogos saíram em 2026. Onde foram parar? | https://youtu.be/zZDUw7juzRY |
-| 31/12/2026 08h06 | Império em Jogo | Short | 30s | negócios e tecnologia | ok | sim | 4 | 1 | 1 | sem dado | sem dado | sem dado | sem dado | Como o Rio tomou sorvete em 1834, sem geladeira? | https://youtu.be/XOHFU1P7V8s |
+| 31/12/2026 08h38 | Império em Jogo | Short | 21s | negócios e tecnologia | ok | sim | 0 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | 1 milhão são 11 dias. E 1 bilhão? | https://youtu.be/7tmYD31rLuM |
+| 31/12/2026 08h08 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 318 | 7 | 1 | sem dado | sem dado | sem dado | sem dado | Por que a janela do avião tem um furo? | https://youtu.be/Z1HNP8kDDL0 |
+| 31/12/2026 08h07 | Império em Jogo | Short | 27s | negócios e tecnologia | ok | sim | 9 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | 34 mil jogos saíram em 2026. Onde foram parar? | https://youtu.be/zZDUw7juzRY |
+| 31/12/2026 08h06 | Império em Jogo | Short | 30s | negócios e tecnologia | ok | sim | 18 | 1 | 1 | sem dado | sem dado | sem dado | sem dado | Como o Rio tomou sorvete em 1834, sem geladeira? | https://youtu.be/XOHFU1P7V8s |
 | 30/12/2026 18h22 | Império em Jogo | Short | 32s | negócios e tecnologia | ok | sim | 6 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | A noite em que caças do Brasil perseguiram 21 OVNIs | https://youtu.be/pd6SOkw2mCs |
 | 30/12/2026 17h15 | Império em Jogo | Short | 23s | IA | ok | sim | 10 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | O ChatGPT já mexe no seu PC, mas não para todo mundo | https://youtu.be/mVhs2J0tuDw |
 | 30/12/2026 16h15 | Império em Jogo | Short | 25s | negócios e tecnologia | ok | sim | 21 | 0 | 1 | sem dado | sem dado | sem dado | sem dado | Ronaldinho não joga mais e foi parar na final da Copa | https://youtu.be/htbvEKG9Jo0 |
@@ -78,9 +79,9 @@ Abertura (longo): em média 65,4% ainda assistem aos 30 s, em 1 peças medidas; 
 | 28/12/2026 09h22 | Império em Jogo | Short | 32s | GTA VI | ok | sim | 1.196 | 14 | 0 | 55,0% | 16,3% | 120,1% | 2 | O disco voador escondido em GTA VI | https://youtu.be/ca-r_EdVr58 |
 | 28/12/2026 09h22 | Império em Jogo | Short | 31s | GTA VI | ok | sim | 496 | 8 | 0 | 39,8% | 32,9% | 104,9% | 0 | O ovo de Páscoa de verdade em GTA VI | https://youtu.be/1myixrJNSQg |
 | 28/12/2026 09h22 | Império em Jogo | Short | 34s | GTA VI | ok | sim | 531 | 13 | 0 | 60,4% | 36,4% | 109,0% | 1 | O portal secreto de GTA VI para a Vice City antiga | https://youtu.be/yfWldMXbAzU |
-| 27/12/2026 22h19 | Pixel Aceso | longo | 10min09 | GTA VI | ok | sim | 40 | 2 | 0 | sem dado | sem dado | sem dado | sem dado | GTA 6 em caixa sem disco: quem ganha com isso? | https://youtu.be/dxeRfgjARcQ |
+| 27/12/2026 22h19 | Pixel Aceso | longo | 10min09 | GTA VI | ok | sim | 41 | 2 | 0 | sem dado | sem dado | sem dado | sem dado | GTA 6 em caixa sem disco: quem ganha com isso? | https://youtu.be/dxeRfgjARcQ |
 | 27/12/2026 22h16 | Pixel Aceso | Short | 29s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | GTA VI: como uma caixa sem disco virou recorde | https://youtu.be/6UtWo689oSI |
-| 27/12/2026 22h16 | Pixel Aceso | longo | 10min08 | GTA VI | ok | sim | 115 | 3 | 1 | sem dado | sem dado | sem dado | sem dado | GTA 6 Online: por que a Rockstar está segurando? | https://youtu.be/nHWrl2deqsE |
+| 27/12/2026 22h16 | Pixel Aceso | longo | 10min08 | GTA VI | ok | sim | 117 | 3 | 1 | sem dado | sem dado | sem dado | sem dado | GTA 6 Online: por que a Rockstar está segurando? | https://youtu.be/nHWrl2deqsE |
 | 27/12/2026 22h14 | Pixel Aceso | Short | 38s | GTA VI | ok | sim | 0 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | SixM: o nome que a dona de GTA pediu no Natal | https://youtu.be/N8XkIjm_AMY |
 | 27/12/2026 22h14 | Pixel Aceso | Short | 31s | GTA VI | ok | sim | 3 | 0 | 0 | sem dado | sem dado | sem dado | sem dado | Por que a estreia de GTA Online ainda pesa em GTA VI | https://youtu.be/qcOlKs6jdj0 |
 | 27/12/2026 22h14 | Pixel Aceso | longo | 10min10 | GTA VI | ok | sim | 100 | 3 | 0 | sem dado | sem dado | sem dado | sem dado | GTA 6 um mês depois: o que mudou e o que ainda falta | https://youtu.be/HTMSAZ7lS60 |
