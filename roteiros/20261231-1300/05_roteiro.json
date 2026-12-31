@@ -1,0 +1,175 @@
+{
+ "formato": "misterio",
+ "tese": "A Lagoa Misteriosa, no Mato Grosso do Sul, já foi descida até 220 metros e ninguém chegou ao fundo.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "Lagoa Misteriosa",
+  "lugares do Brasil",
+  "mergulho"
+ ],
+ "shorts": [
+  {
+   "titulo": "O lago do Brasil que ninguém achou o fundo",
+   "gancho": "Ninguém achou o fundo deste lago do Brasil.",
+   "narracao": "Mas um mergulhador já desceu 220 metros nele. É a Lagoa Misteriosa, uma caverna inundada no Mato Grosso do Sul. 220 metros são quase seis Cristos Redentores, um em cima do outro. O mergulho levou oito horas, e nem assim ele viu o fundo. A água é tão clara que, a 40 metros, dá para ver as árvores lá fora. Até hoje, ninguém sabe a profundidade certa. E o fundo do lago continua lá, sem ninguém ver.",
+   "fatos": [
+    "fundo",
+    "mergulho",
+    "naoviu",
+    "copa",
+    "caverna",
+    "cristo"
+   ],
+   "texto_capa": "Ninguém achou",
+   "destaque_capa": "o fundo",
+   "comentario": "Você teria coragem de mergulhar nesse lago?",
+   "desejo": {
+    "motivo": "misterio",
+    "para": "O que será que tem lá embaixo?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "fundo",
+     "titulo": "",
+     "texto": "Cadê o fundo?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fundo"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "Ninguém achou o fundo deste lago",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "desce",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mergulho"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "Mas um mergulhador já desceu 220",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "caverna",
+     "unidade": "Correio do Estado",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "caverna"
+     ],
+     "broll": "",
+     "trecho": "É a Lagoa Misteriosa uma caverna",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "cristos",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "cristo"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "220 metros são quase seis Cristos",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "horas",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mergulho",
+      "naoviu"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "O mergulho levou oito horas e",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "copa",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "copa"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "A água é tão clara que",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "fundo",
+     "unidade": "Melhores Destinos",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fundo"
+     ],
+     "broll": "",
+     "trecho": "Até hoje ninguém sabe a profundidade",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "naoviu"
+     ],
+     "broll": "3d:lago_fundo",
+     "trecho": "E o fundo do lago continua",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

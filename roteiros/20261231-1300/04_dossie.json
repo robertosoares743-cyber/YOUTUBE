@@ -1,0 +1,93 @@
+{
+ "empresa": "Lagoa Misteriosa",
+ "resumo": "A Lagoa Misteriosa, no Mato Grosso do Sul, já foi descida até 220 metros e ninguém chegou ao fundo.",
+ "fatos": [
+  {
+   "id": "fundo",
+   "texto": "Ninguém sabe ao certo a profundidade da Lagoa Misteriosa; o mais fundo registrado é 220 metros.",
+   "trecho": "Ninguém sabe ao certo qual é sua profundidade, o mais fundo que conseguiram registrar é 220 metros",
+   "fonte": "Melhores Destinos",
+   "url": "https://guia.melhoresdestinos.com.br/lagoa-misteriosa-bonito-100-1789-l.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    220.0
+   ]
+  },
+  {
+   "id": "mergulho",
+   "texto": "Em 1998, um mergulhador atingiu 220 metros, num mergulho de 8 (oito) horas ao todo.",
+   "trecho": "Em 1998, Gilberto Menezes atingiu 220 metros de profundidade",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/viagem-livre/conheca-a-lagoa-misteriosa-no-mato-grosso-do-sul/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    1998.0,
+    220.0,
+    8.0
+   ]
+  },
+  {
+   "id": "naoviu",
+   "texto": "O mergulhador dos 220 metros não atingiu o fundo.",
+   "trecho": "Sua profundidade final ainda é um mistério já que ele não atingiu o fundo",
+   "fonte": "Viagens e Caminhos",
+   "url": "https://www.viagensecaminhos.com/lagoa-misteriosa-bonito-ms/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    220.0
+   ]
+  },
+  {
+   "id": "copa",
+   "texto": "A 40 metros de profundidade é possível ver a copa das árvores em volta.",
+   "trecho": "a 40 metros de profundidade, é possível ver a copa das árvores que contornam o local",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/cidades/lagoa-misteriosa-se-torna-reserva-particular-do-patrimonio-natural/429035/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    40.0
+   ]
+  },
+  {
+   "id": "caverna",
+   "texto": "A Lagoa Misteriosa é uma caverna inundada, em Jardim, no Mato Grosso do Sul.",
+   "trecho": "A Lagoa Misteriosa é uma caverna inundada com profundidade desconhecida",
+   "fonte": "Correio do Estado",
+   "url": "https://correiodoestado.com.br/cidades/lagoa-misteriosa-se-torna-reserva-particular-do-patrimonio-natural/429035/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "cristo",
+   "texto": "O Cristo Redentor tem 38 metros com o pedestal: 220 metros dão 5,8 deles, quase 6 (seis).",
+   "trecho": "o monumento de 30m (38m com pedestal)",
+   "fonte": "Riotur",
+   "url": "https://www.riotur.rio/que_fazer/cristo-redentor/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    38.0,
+    220.0,
+    5.8,
+    6.0
+   ]
+  }
+ ]
+}

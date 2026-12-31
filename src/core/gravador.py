@@ -8,6 +8,7 @@ from .erros import ErroModulo
 QPS = 15  # o mesmo ritmo de animacao.QPS_TELA
 TELA = {"width": 1600, "height": 900}
 VERIFICACAO = ("um momento", "just a moment", "attention required", "access denied")
+PROMOVIDOS = '[id^="taboola"],.trc_related_container,.OUTBRAIN,.adsbygoogle,[id^="google_ads"],[id^="div-gpt-ad"]'  # "links promovidos" no meio da matéria
 LIMPAR = """() => {
   for (const e of document.querySelectorAll('iframe,ins,video')) e.style.setProperty('visibility', 'hidden', 'important');
   for (const e of document.querySelectorAll('img,picture,figure')) if (e.getBoundingClientRect().width > 300) e.style.setProperty('display', 'none', 'important');  // foto da matéria tem dono
@@ -49,6 +50,7 @@ MEDIR = "() => { const c = __marcas[0].getBoundingClientRect(), b = __bloco.getB
 
 ABRIR = """() => {  // o que flutua por cima do texto some, mesmo quando chega depois ou já estava na página escondido
   const m = window.__marcas || [];
+  for (const e of document.querySelectorAll('PROMOVIDOS')) if (!m.some(x => e.contains(x))) e.style.setProperty('display', 'none', 'important');
   for (const e of document.querySelectorAll('html > :not(head), html > :not(head) *')) {
     const p = getComputedStyle(e).position;  // aviso de notificação costuma morar numa caixa fechada (shadowRoot)
     if ((p === 'fixed' || p === 'sticky' || e.shadowRoot || e.tagName === 'IFRAME') && !m.some(x => e.contains(x))) {
@@ -56,7 +58,7 @@ ABRIR = """() => {  // o que flutua por cima do texto some, mesmo quando chega d
       if (e.shadowRoot) e.shadowRoot.replaceChildren();  // o aviso do TNH1 desfazia o "display: none" sozinho
     }
   }
-}"""
+}""".replace("PROMOVIDOS", PROMOVIDOS)
 VISTA = """() => __marcas.every(m => { const r = m.getClientRects()[0], e = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
   return e && (m.contains(e) || e.contains(m)) && r.left >= 0 && r.right <= innerWidth + 2 && getComputedStyle(m).visibility === 'visible'; })"""
 
@@ -89,6 +91,7 @@ def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=F
             pag.evaluate("z => { document.body.style.zoom = z }", zoom)
             alvo = pag.evaluate(MARCAR, frase) if frase else None
             pag.evaluate(LIMPAR)
+            pag.evaluate(ABRIR)
             pag.wait_for_timeout(500)
             alvo = pag.evaluate(MEDIR) if alvo else None
             if alvo and em_pe and alvo["x"] + alvo["l"] > ecra["width"]:  # página que não se ajusta ao celular: diminui até a linha inteira caber

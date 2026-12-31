@@ -1467,6 +1467,8 @@ horas no ar, e a ordem do Matheus para produzir. Voynich e Queimada Grande foram
 - [ ] Status desta entrada atualizado aqui, com commit e prova do que foi produzido ou bloqueado
 
 **Resposta do Claude Code (31/12/2026):** os três temas abrem a fila de Shorts, na ordem do radar, como `proposta`; nada produzido, por ordem do Matheus. Maior vídeo em português no YouTube desde junho/2025: Lagoa Misteriosa 14,4 milhões, caso da chaminé 189 mil, ornitorrinco 68 mil.
+
+**Atualização do Claude Code (31/12/2026):** por ordem do Matheus, o lago (`20261231-1300`) e o ornitorrinco (`20261231-1301`) foram produzidos no `PADRAO_SHORTS.md` e estão pendentes de postagem, junto com o furo do cabo da panela (`20261231-1302`, que não é do radar). Ficaram de fora do roteiro, por falta de fonte lida: o som estranho, o lugar da lagoa no ranking de profundidade, o Lago Azul de Niquelândia e a tesoura do ornitorrinco. A chaminé continua `proposta`.
 O Lago Azul de Niquelândia ficou fora até ter fonte. O da chaminé leva aviso: morte real, com família viva, sem corpo nem teoria. Os longos esperam ordem dele.
 
 ---

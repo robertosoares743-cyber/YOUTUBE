@@ -1,0 +1,191 @@
+{
+ "formato": "bastidor",
+ "tese": "O furo do cabo serve para pendurar e, em parte das panelas, para apoiar a colher.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "cozinha",
+  "objetos do dia a dia",
+  "para que serve"
+ ],
+ "shorts": [
+  {
+   "titulo": "O furo no cabo da panela que você nunca usou",
+   "gancho": "Para que serve o furo no cabo da panela?",
+   "narracao": "Não é só para pendurar: dá para encaixar a colher ali. Ela fica em cima da panela, e o molho pinga de volta. Sem isso, a colher vai para o fogão e mancha tudo. A ideia é velha: em 1882, um americano já patenteou um jeito de prender a colher. Só que a dele era uma fenda na borda. Mas nem todo furo foi pensado para a colher. Em muitas panelas, ele é só para pendurar mesmo. Agora olhe o furo no cabo da sua panela.",
+   "fatos": [
+    "encaixa",
+    "pinga",
+    "mancha",
+    "patente",
+    "fenda",
+    "nem"
+   ],
+   "texto_capa": "O furo",
+   "destaque_capa": "da panela",
+   "comentario": "A colher da sua casa encaixa no furo da panela? Testa e me conta.",
+   "desejo": {
+    "motivo": "segredo",
+    "para": "Eu cozinho todo dia e nunca reparei nisso."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "furo",
+     "titulo": "",
+     "texto": "Esse furo?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "encaixa"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Para que serve o furo no",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "encaixa",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "encaixa"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Não é só para pendurar dá",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "pinga",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pinga"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Ela fica em cima da panela",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "mancha",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mancha"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Sem isso a colher vai para",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "patente",
+     "unidade": "Correio Braziliense",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "patente"
+     ],
+     "broll": "",
+     "trecho": "A ideia é velha em 1882",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "fenda",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fenda"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Só que a dele era uma",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "nem",
+     "unidade": "Correio Braziliense",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nem"
+     ],
+     "broll": "",
+     "trecho": "Mas nem todo furo foi pensado",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "pendura",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nem"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Em muitas panelas ele é só",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "encaixa"
+     ],
+     "broll": "3d:panela_colher",
+     "trecho": "Agora olhe o furo no cabo",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

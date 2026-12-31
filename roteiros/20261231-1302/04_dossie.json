@@ -1,0 +1,83 @@
+{
+ "empresa": "O furo da panela",
+ "resumo": "O furo do cabo serve para pendurar e, em parte das panelas, para apoiar a colher.",
+ "fatos": [
+  {
+   "id": "encaixa",
+   "texto": "O cabo da colher encaixa no furo e ela fica suspensa sobre a panela.",
+   "trecho": "o cabo de uma colher de pau ou de uma espátula encaixa no furo",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/para-que-serve-o-pequeno-furo-na-ponta-do-cabo-das-panelas/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "pinga",
+   "texto": "Com a colher no furo, o molho escorre de volta para dentro da panela.",
+   "trecho": "Ao encaixar o cabo da colher dentro desse pequeno orifício",
+   "fonte": "TudoGostoso",
+   "url": "https://www.tudogostoso.com.br/noticias/inacreditavel-mas-verdade-as-pessoas-so-agora-estao-descobrindo-para-que-serve-o-furo-da-panela-a26979.htm",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "mancha",
+   "texto": "Colher apoiada na bancada deixa a área cheia de manchas.",
+   "trecho": "o que rapidamente deixa a área de preparo cheia de manchas",
+   "fonte": "TudoGostoso",
+   "url": "https://www.tudogostoso.com.br/noticias/inacreditavel-mas-verdade-as-pessoas-so-agora-estao-descobrindo-para-que-serve-o-furo-da-panela-a26979.htm",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "patente",
+   "texto": "Em 12 de dezembro de 1882, um americano recebeu a patente de um suporte de colher para panela.",
+   "trecho": "Patente de 1882 já previa a colher presa à panela",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/para-que-serve-o-pequeno-furo-na-ponta-do-cabo-das-panelas/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    12.0,
+    1882.0
+   ]
+  },
+  {
+   "id": "fenda",
+   "texto": "Na patente de 1882, a colher ficava presa numa fenda perto da borda da panela.",
+   "trecho": "O mecanismo era uma fenda perto da borda da panela",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/para-que-serve-o-pequeno-furo-na-ponta-do-cabo-das-panelas/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    1882.0
+   ]
+  },
+  {
+   "id": "nem",
+   "texto": "Nem todo furo foi pensado para a colher: em muitas linhas ele serve só para pendurar.",
+   "trecho": "em muitas linhas a abertura serve só para pendurar",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/para-que-serve-o-pequeno-furo-na-ponta-do-cabo-das-panelas/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  }
+ ]
+}

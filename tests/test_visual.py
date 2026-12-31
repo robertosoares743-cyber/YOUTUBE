@@ -509,3 +509,18 @@ def test_aviso_em_caixa_fechada_nao_cobre_a_pagina():
         assert pag.evaluate("document.getElementById('x').shadowRoot.children.length") == 0 and pag.evaluate(gravador.VISTA)
         assert pag.evaluate("getComputedStyle(document.querySelector('body > span')).visibility") == "hidden"
         nav.close()
+
+
+def test_gravador_tira_os_links_promovidos_do_meio_da_materia(tmp_path):
+    """31/12/2026: a página da Lagoa Misteriosa saía com um bloco de anúncios logo acima da frase grifada."""
+    from playwright.sync_api import sync_playwright
+
+    from src.core import gravador
+    with sync_playwright() as p:
+        nav = p.chromium.launch(channel="chrome", headless=True)
+        pag = nav.new_page()
+        pag.set_content('<article><p>Antes</p><div id="taboola-mid-article">Links promovidos</div><div class="OUTBRAIN"><p>o lago tem 220 metros</p></div></article>')
+        assert pag.evaluate(gravador.MARCAR, "o lago tem 220 metros")
+        pag.evaluate(gravador.ABRIR)
+        assert not pag.is_visible("#taboola-mid-article") and pag.is_visible(".OUTBRAIN p")  # a frase citada nunca some junto
+        nav.close()

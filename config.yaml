@@ -214,6 +214,8 @@ produto:                       # o que o dono do canal vende. Pedido do Matheus 
 mostrar:                       # o público quer ver o assunto na tela, não só ouvir falar dele
   nomes:                       # foto parada só do próprio assunto, quando a voz diz o nome dele: termo do acervo -> regex da fala, sem acento.
                                # Coisa parecida não entra: controle de videogame não é "um jogo", nota de dólar não é "a empresa faturou"
+    'ornitorrinco nadando': '\bornitorrinco\b'  # foto do próprio bicho, CC BY 2.0
+    'ornitorrinco desenho de 1799': '\bdesenho\b'  # a primeira gravura publicada dele, CC0
     openai: openai
     caça f-5 da fab: \bf 5\b
     chatgpt: chatgpt

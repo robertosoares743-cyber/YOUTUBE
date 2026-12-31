@@ -1,0 +1,83 @@
+{
+ "empresa": "Ornitorrinco",
+ "resumo": "O primeiro ornitorrinco levado à Inglaterra foi tratado como fraude, e procuraram a costura do bico.",
+ "fatos": [
+  {
+   "id": "corte",
+   "texto": "O cientista George Shaw cortou o exemplar em alguns pontos, procurando costura.",
+   "trecho": "even cutting into it here and there to see if he could discover stitches",
+   "fonte": "Discover Magazine",
+   "url": "https://discovermagazine.com/planet-earth/when-scientists-believed-the-adorable-platypus-was-a-hoax",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "pele",
+   "texto": "Em 1799, a pele de um ornitorrinco chegou ao Museu Britânico, em Londres.",
+   "trecho": "In 1799 the naturalist George Shaw, Keeper of the Department of Natural History at the British Museum",
+   "fonte": "Museum of Hoaxes",
+   "url": "https://hoaxes.org/archive/permalink/the_duckbilled_platypus",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    1799.0
+   ]
+  },
+  {
+   "id": "partes",
+   "texto": "Tinha bico de pato, pelo de toupeira e rabo de castor.",
+   "trecho": "fur like a mole, an otter-like body and a beaver’s tail",
+   "fonte": "Discover Magazine",
+   "url": "https://discovermagazine.com/planet-earth/when-scientists-believed-the-adorable-platypus-was-a-hoax",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "embuste",
+   "texto": "O primeiro exemplar levado para a Inglaterra foi classificado pela comunidade científica como um embuste, uma farsa.",
+   "trecho": "fosse classificado pela comunidade científica como um embuste",
+   "fonte": "Wikipédia",
+   "url": "https://pt.wikipedia.org/wiki/Ornitorrinco",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "ovo",
+   "texto": "É um mamífero que bota ovo, e o filhote toma leite.",
+   "trecho": "É um animal ovíparo, cuja fêmea põe cerca de dois ovos",
+   "fonte": "Wikipédia",
+   "url": "https://pt.wikipedia.org/wiki/Ornitorrinco",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": []
+  },
+  {
+   "id": "sensor",
+   "texto": "O bico tem cerca de 40.000 (40 mil) sensores que percebem a eletricidade das presas.",
+   "trecho": "possuindo cerca de 40 000 eletrorreceptores",
+   "fonte": "Wikipédia",
+   "url": "https://pt.wikipedia.org/wiki/Ornitorrinco",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 31/12/2026",
+   "valores": [
+    40000.0,
+    40000.0
+   ]
+  }
+ ]
+}

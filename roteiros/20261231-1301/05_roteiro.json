@@ -1,0 +1,191 @@
+{
+ "formato": "segredo",
+ "tese": "O primeiro ornitorrinco levado à Inglaterra foi tratado como fraude, e procuraram a costura do bico.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "ornitorrinco",
+  "animais",
+  "história da ciência"
+ ],
+ "shorts": [
+  {
+   "titulo": "O bicho que os cientistas acharam que era costurado",
+   "gancho": "Por que acharam que este bicho era costurado?",
+   "narracao": "Não era piada: cortaram a pele procurando a costura. Em 1799, a pele chegou a um museu de Londres. Este desenho é da época. Bico de pato, pelo de toupeira e rabo de castor. A comunidade científica classificou o bicho como embuste. Mas o ornitorrinco existe. Ele bota ovo e dá leite. E o bico tem 40 mil sensores que sentem a eletricidade da presa. O bicho parecia costurado, mas nasceu assim.",
+   "fatos": [
+    "corte",
+    "pele",
+    "partes",
+    "embuste",
+    "ovo",
+    "sensor"
+   ],
+   "texto_capa": "Bicho",
+   "destaque_capa": "costurado?",
+   "comentario": "Se você visse esse bicho em 1799, também acharia que era montagem?",
+   "desejo": {
+    "motivo": "historia",
+    "para": "Um cientista achou mesmo que era montagem?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "costura",
+     "titulo": "",
+     "texto": "Costurado?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "embuste"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "Por que acharam que este bicho",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "lupa",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "corte"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "Não era piada cortaram a pele",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pele"
+     ],
+     "broll": "ornitorrinco desenho de 1799",
+     "trecho": "Em 1799 a pele chegou a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "partes",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "partes"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "Bico de pato pelo de toupeira",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "embuste",
+     "unidade": "Wikipédia",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "embuste"
+     ],
+     "broll": "",
+     "trecho": "A comunidade científica classificou o bicho",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ovo"
+     ],
+     "broll": "ornitorrinco nadando",
+     "trecho": "Mas o ornitorrinco existe",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "ovos",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ovo"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "Ele bota ovo e dá leite",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "sente",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sensor"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "E o bico tem 40 mil",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "corte"
+     ],
+     "broll": "3d:ornitorrinco",
+     "trecho": "O bicho parecia costurado mas nasceu",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}
