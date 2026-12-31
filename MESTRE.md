@@ -1407,6 +1407,20 @@ abertura antes de escalar lote.
 - **Atualização (30/12/2026, mais tarde):** o Matheus disse "Pode produzir" e os 3 Shorts de 1º de janeiro estão prontos, com o selo das travas e sem postar: furo na janela do avião, 21 OVNIs perseguidos por caças do Brasil e 1 milhão contra 1 bilhão (este com a planilha embaixo). A biblioteca 3D passou a três objetos: `janela_aviao`, `caca_ovni` e `bilhao`. O dos OVNIs foi ao ar em 30/12/2026, às 18h20 (`pd6SOkw2mCs`), como 10º Short do dia: a visualização dele hoje não serve para julgar a abertura nova. **No mesmo dia o Matheus aprovou os três como base rígida** ("intro que da curiosidade ganha o usuario"): `PADRAO_SHORTS.md`, trava `padrao`. Muse: pauta nova de Short já vem com gancho de até 10 palavras que deixa pergunta, virada na frase seguinte e o objeto que dá para mostrar em 3D. **Sem agendamento (30/12/2026, ordem dele):** nada tem mais hora marcada, nem o sorvete e a Steam, que estavam para 31/12. O que está pronto fica `pendente postagem` em `FILA_DESEJO.md` até ele mandar.
 
 
+
+### 2026-12-31 — Nicho de curiosidades
+
+- **Origem:** decisão do Matheus em 31/12/2026 — vídeo do furo na janela do
+  avião viralizou bem; manter curiosidades nos dois projetos.
+- **Prioridade:** máxima
+- **Status:** executar
+
+Criado `CURIOSIDADES.md` na raiz, referenciado no `CLAUDE.md`: curiosidade
+como formato/filtro principal sobre qualquer tema de público grande.
+
+**Ordem para o Claude Code:** fila nova só de curiosidades nas famílias do
+documento, lendo retenção do lote anterior antes do próximo; provar aqui.
+
 ---
 
 ## Modelo de nova entrada (para o Mestre)
