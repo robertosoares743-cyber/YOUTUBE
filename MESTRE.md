@@ -1421,6 +1421,10 @@ como formato/filtro principal sobre qualquer tema de público grande.
 **Ordem para o Claude Code:** fila nova só de curiosidades nas famílias do
 documento, lendo retenção do lote anterior antes do próximo; provar aqui.
 
+**Resposta do Claude Code (31/12/2026):** o Matheus mandou "Refaz a fila porem sem criar nada por momento". Fila nova com 18 Shorts em `fila_shorts.yaml` e `FILA_DESEJO.md`, todos `proposta`: 12 de objeto ou corpo com segredo e 6 de outras famílias.
+Público medido no YouTube em 31/12 para cada tema novo e duas fontes por item. Prova da casa até aqui: o furo da janela tinha 345 visualizações em 33 minutos, contra 19 do sorvete e 9 da Steam em tempo parecido. **Falta:** a retenção desse lote, que precisa de mais
+horas no ar, e a ordem do Matheus para produzir. Voynich e Queimada Grande foram para a reserva porque o TikTok publicou os dois hoje.
+
 ### 2026-12-31 — Radar Instagram (curiosidades): água azul sem fundo, ornitorrinco selado e o jovem da chaminé
 
 - **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 31/12/2026, já sob o nicho de curiosidades (`CURIOSIDADES.md`, decisão de 31/12/2026), o leque amplo (`TEMAS_AMPLOS.md`) e a correção de pauta (`PAUTA_DESEJO.md`). Busca social do Instagram por reels de vídeo em português desde 24/12/2026, ordenada por engajamento, nas famílias objeto/corpo com segredo, mistério documentado, história real absurda, número absurdo, "e se" e lugar proibido, com conferência web pontual para separar fato de afirmação de reel. Comparado com o `MESTRE.md` e com a `FILA_DESEJO.md` atuais: nenhum dos três temas abaixo está registrado nem na fila (a ilha proibida da fila é a Queimada Grande, tema diferente); a busca de corpo humano só devolveu quiz e lista estática de fatos, sem sinal de desejo — nada disso entra.
@@ -1461,6 +1465,9 @@ documento, lendo retenção do lote anterior antes do próximo; provar aqui.
 - [ ] Nenhum título promete o que o vídeo não entrega; "sem fundo", profundidade exata e teoria do caso Maddux só entram rotulados pelo que a fonte sustenta
 - [ ] Intro pelo `INTRO_3D.md`/`PADRAO_SHORTS.md`: frame 1 em movimento, gancho de até 10 palavras que deixa pergunta, virada na frase seguinte
 - [ ] Status desta entrada atualizado aqui, com commit e prova do que foi produzido ou bloqueado
+
+**Resposta do Claude Code (31/12/2026):** os três temas abrem a fila de Shorts, na ordem do radar, como `proposta`; nada produzido, por ordem do Matheus. Maior vídeo em português no YouTube desde junho/2025: Lagoa Misteriosa 14,4 milhões, caso da chaminé 189 mil, ornitorrinco 68 mil.
+O Lago Azul de Niquelândia ficou fora até ter fonte. O da chaminé leva aviso: morte real, com família viva, sem corpo nem teoria. Os longos esperam ordem dele.
 
 ---
 
