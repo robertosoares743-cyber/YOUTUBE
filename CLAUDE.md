@@ -256,3 +256,8 @@ no curto, promessa até 15s no longo; peça que falha no checklist não publica.
 Trava `intro` (`src/intro.py`): o Short abre com o assunto em movimento (vídeo real, 3D ou foto do próprio assunto) e 1 a 6 palavras grandes; gancho de uma frase com
 pergunta, segredo ou absurdo até 3 s; virada na frase seguinte; fonte, data e quem calculou só da terceira frase em diante. Cena 3D: `{"tipo": "3d", "broll": "3d:janela_aviao",
 "acao": "furo", "texto": "Um furo?"}`; objeto novo entra em `assets/tres/objetos/` com seus planos. Antes de lote novo, leia "Na abertura" no `REGISTRO_PECAS.md`.
+
+## Nicho de curiosidades (obrigatório)
+
+Leia e siga o `CURIOSIDADES.md`: curiosidade é o formato/filtro principal;
+tema que não vira mistério/segredo/número absurdo fica fora.
