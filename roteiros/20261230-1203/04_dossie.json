@@ -1,0 +1,89 @@
+{
+ "empresa": "Gelo no Rio em 1834",
+ "resumo": "O primeiro sorvete do Rio dependeu de gelo de lago americano, trazido de navio e isolado com serragem.",
+ "fatos": [
+  {
+   "id": "rio",
+   "texto": "Em 23 de agosto de 1834, duas (2) casas abriram no Rio para vender sorvete.",
+   "trecho": "No dia 23 de agosto de 1834, o empresário Lourenço Fallas inaugurou na cidade do Rio de Janeiro dois estabelecimentos",
+   "fonte": "Diário do Rio",
+   "url": "https://diariodorio.com/historia-cariocas-foram-os-primeiros-brasileiros-a-tomar-sorvete/index.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    23.0,
+    1834.0,
+    2.0
+   ]
+  },
+  {
+   "id": "lagos",
+   "texto": "O gelo era retirado de lagos congelados perto de Boston.",
+   "trecho": "trabalhadores retiravam grandes blocos de gelo dos lagos congelados",
+   "fonte": "Brasil Paralelo",
+   "url": "https://www.brasilparalelo.com.br/noticias/como-dom-pedro-ii-tomava-sorvete-antes-da-invencao-das-geladeiras-eletricas",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "ton",
+   "texto": "O navio americano Madagascar trouxe 217 toneladas de gelo.",
+   "trecho": "foram trazidas de Boston (EUA), pelo navio americano Madagascar, 217 toneladas de gelo",
+   "fonte": "Diário do Rio",
+   "url": "https://diariodorio.com/historia-cariocas-foram-os-primeiros-brasileiros-a-tomar-sorvete/index.html",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    217.0
+   ]
+  },
+  {
+   "id": "serragem",
+   "texto": "Os blocos viajavam envoltos em serragem.",
+   "trecho": "envolta em materiais como serragem, que segurava o calor do lado de fora",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/emfoco/?p=287704",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "covas",
+   "texto": "No Rio, o gelo era guardado em covas e durava até 5 (cinco) meses.",
+   "trecho": "Nessas condições, poderia ser conservado por até cinco meses",
+   "fonte": "Brasil Paralelo",
+   "url": "https://www.brasilparalelo.com.br/noticias/como-dom-pedro-ii-tomava-sorvete-antes-da-invencao-das-geladeiras-eletricas",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    5.0
+   ]
+  },
+  {
+   "id": "carta",
+   "texto": "Em 1834, aos 8 anos, Dom Pedro II escreveu à irmã que já tinha tomado sorvete de limão e de baunilha.",
+   "trecho": "Já tomei sorvete de limão e de baunilha",
+   "fonte": "Brasil Paralelo",
+   "url": "https://www.brasilparalelo.com.br/noticias/como-dom-pedro-ii-tomava-sorvete-antes-da-invencao-das-geladeiras-eletricas",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    1834.0,
+    8.0
+   ]
+  }
+ ]
+}

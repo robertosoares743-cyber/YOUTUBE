@@ -1,0 +1,90 @@
+{
+ "empresa": "Jogos na Steam",
+ "resumo": "Lançar jogo ficou fácil; ser descoberto é o problema.",
+ "fatos": [
+  {
+   "id": "mil",
+   "texto": "Até 16 de dezembro, o SteamDB contava mais de 34 mil jogos lançados em 2026, contra cerca de 21 mil em 2025.",
+   "trecho": "SteamDB contabiliza mais de 34 mil lançamentos em 2026",
+   "fonte": "O Vício",
+   "url": "https://www.gamevicio.com/noticias/2026/12/steam-replay-2026-tempo-jogo-lancamentos/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    16.0,
+    34000.0,
+    2026.0,
+    21000.0,
+    2025.0
+   ]
+  },
+  {
+   "id": "dez",
+   "texto": "Jogos lançados em 2026 ficaram com 10% do tempo de jogo.",
+   "trecho": "representaram apenas 10% do tempo de jogo registrado na Steam Replay",
+   "fonte": "Critical Hits, 16/12/2026",
+   "url": "https://criticalhits.com.br/games/lancamentos-de-2026-somaram-so-10-do-tempo-de-jogo-na-steam/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0,
+    10.0
+   ]
+  },
+  {
+   "id": "metade",
+   "texto": "Jogos com 8 (oito) anos ou mais ficaram com 46% das horas; os de 1 a 7 anos, com 42%; os lançados em 2026, com 10%.",
+   "trecho": "games lançados há oito anos ou mais responderam por 46%",
+   "fonte": "Critical Hits, 16/12/2026",
+   "url": "https://criticalhits.com.br/games/lancamentos-de-2026-somaram-so-10-do-tempo-de-jogo-na-steam/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    8.0,
+    46.0,
+    1.0,
+    7.0,
+    42.0,
+    2026.0,
+    10.0
+   ]
+  },
+  {
+   "id": "semana",
+   "texto": "Em uma semana de agosto de 2026 saíram 720 jogos, e 530 tiveram menos de 10 avaliações.",
+   "trecho": "530 títulos obtiveram menos de 10 análises de usuários",
+   "fonte": "Canaltech, 02/09/2026",
+   "url": "https://canaltech.com.br/games/steam-atinge-700-jogos-lancados-em-uma-semana-mas-74-sao-ignorados/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    2026.0,
+    720.0,
+    530.0,
+    10.0
+   ]
+  },
+  {
+   "id": "taxa",
+   "texto": "Publicar um jogo na Steam custa US$ 100.",
+   "trecho": "A taxa de US$ 100 do Steam Direct é baixa o suficiente",
+   "fonte": "Hardware.com.br",
+   "url": "https://www.hardware.com.br/?p=344704",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    100.0
+   ]
+  }
+ ]
+}

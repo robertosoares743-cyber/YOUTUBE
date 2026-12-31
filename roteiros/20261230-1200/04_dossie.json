@@ -1,0 +1,73 @@
+{
+ "empresa": "Furo na janela do avião",
+ "resumo": "O furo deixa a camada de fora segurar a pressão e guarda a do meio como reserva.",
+ "fatos": [
+  {
+   "id": "fabrica",
+   "texto": "O furo da janela do avião não é defeito: é parte do projeto.",
+   "trecho": "These holes are intentionally incorporated into every commercial airplane",
+   "fonte": "Mental Floss",
+   "url": "https://www.mentalfloss.com/transportation/planes-airports/why-airplane-windows-have-tiny-holes",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "camadas",
+   "texto": "A janela tem três (3) camadas, e o furo fica na do meio.",
+   "trecho": "The middle pane is the one with the bleed hole",
+   "fonte": "ScienceAlert",
+   "url": "https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    {
+     "texto": "3",
+     "valor": 3.0,
+     "precisao": 0.5,
+     "marcado": false
+    }
+   ]
+  },
+  {
+   "id": "pressao",
+   "texto": "O furo deixa a pressão da cabine passar, e só a camada de fora recebe a força.",
+   "trecho": "so that the cabin pressure during flight is applied to only the outer pane",
+   "fonte": "ScienceAlert",
+   "url": "https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "reserva",
+   "texto": "A ABEAR explica que a camada do meio é reserva se a de fora sofrer avaria.",
+   "trecho": "A ABEAR explica que o painel intermediário funciona como uma camada de reserva caso o externo sofra uma avaria",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/o-pequeno-furo-na-janela-do-aviao-esta-ali-por-uma-razao-que-envolve-a-pressao-da-cabine/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "umidade",
+   "texto": "O furo também libera umidade e ajuda a janela a não embaçar.",
+   "trecho": "permite que a janela permaneça praticamente livre de névoa",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/viagem-livre/voce-sabe-para-que-serve-aquele-buraquinho-na-janela-do-aviao/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

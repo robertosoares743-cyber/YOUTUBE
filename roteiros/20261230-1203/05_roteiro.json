@@ -1,0 +1,174 @@
+{
+ "formato": "segredo",
+ "tese": "O primeiro sorvete do Rio dependeu de gelo de lago americano, trazido de navio e isolado com serragem.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "história do Brasil",
+  "sorvete",
+  "Dom Pedro II"
+ ],
+ "shorts": [
+  {
+   "titulo": "Como o Rio tomou sorvete em 1834, sem geladeira?",
+   "gancho": "Como o Rio tomou sorvete sem geladeira?",
+   "narracao": "Mas o gelo veio de navio, dos Estados Unidos. Trabalhadores cortavam blocos enormes em lagos congelados perto de Boston. Em 1834, um navio só trouxe 217 toneladas. O segredo para derreter menos era serragem em volta de cada bloco. Aqui, o gelo era enterrado em covas e durava até cinco meses. Dom Pedro II, aos 8 anos, escreveu: já tomei sorvete de limão e de baunilha. Foi assim que o Rio tomou sorvete sem geladeira.",
+   "fatos": [
+    "rio",
+    "lagos",
+    "ton",
+    "serragem",
+    "covas",
+    "carta"
+   ],
+   "texto_capa": "Sorvete",
+   "destaque_capa": "de navio",
+   "comentario": "Se você estivesse no Rio naquele ano, provava primeiro o de limão ou o de baunilha?",
+   "desejo": {
+    "motivo": "historia",
+    "para": "Como tinha sorvete se nem existia geladeira?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "taca",
+     "titulo": "",
+     "texto": "Sem geladeira?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "Como o Rio tomou sorvete sem",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "navio",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ton"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "Mas o gelo veio de navio",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "corte",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lagos"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "Trabalhadores cortavam blocos enormes em lagos",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "porao",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ton"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "Em 1834 um navio só trouxe",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "serragem",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "serragem"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "O segredo para derreter menos era",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "covas",
+     "unidade": "Brasil Paralelo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "covas"
+     ],
+     "broll": "",
+     "trecho": "Aqui o gelo era enterrado em",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "carta"
+     ],
+     "broll": "Dom Pedro II",
+     "trecho": "Dom Pedro II aos 8 anos",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "3d:gelo_navio",
+     "trecho": "Foi assim que o Rio tomou",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

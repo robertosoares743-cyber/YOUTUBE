@@ -1,0 +1,174 @@
+{
+ "formato": "conta",
+ "tese": "Lançar jogo ficou fácil; ser descoberto é o problema.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "Steam",
+  "jogos",
+  "indústria de jogos"
+ ],
+ "shorts": [
+  {
+   "titulo": "34 mil jogos saíram em 2026. Onde foram parar?",
+   "gancho": "Onde foram parar 34 mil jogos novos?",
+   "narracao": "Na verdade, continuam na Steam, um por cima do outro. Em 2026, de cada dez horas jogadas, só uma foi em jogo novo. Quase metade foi em jogos lançados há oito anos ou mais. Numa semana de agosto, saíram 720 jogos. E 530 deles não chegaram a dez avaliações. Colocar um jogo lá custa só 100 dólares. E muitos dos 34 mil jogos foram parar no fundo da pilha.",
+   "fatos": [
+    "mil",
+    "dez",
+    "metade",
+    "semana",
+    "taxa"
+   ],
+   "texto_capa": "34 mil",
+   "destaque_capa": "onde estão?",
+   "comentario": "Qual jogo lançado em 2026 você realmente jogou até o fim?",
+   "desejo": {
+    "motivo": "numero",
+    "para": "Saiu tudo isso e eu não ouvi falar de quase nenhum."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "chuva",
+     "titulo": "",
+     "texto": "34 mil jogos",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mil"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "Onde foram parar 34 mil jogos",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "soterra",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mil"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "Na verdade continuam na Steam um",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "horas",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "dez"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "Em 2026 de cada dez horas",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "metade",
+     "unidade": "Critical Hits, 16/12/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "metade"
+     ],
+     "broll": "",
+     "trecho": "Quase metade foi em jogos lançados",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "semana",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "semana"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "Numa semana de agosto saíram 720",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "semana",
+     "unidade": "Canaltech, 02/09/2026",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "semana"
+     ],
+     "broll": "",
+     "trecho": "E 530 deles não chegaram a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "taxa",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "taxa"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "Colocar um jogo lá custa só",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "mil",
+      "semana"
+     ],
+     "broll": "3d:pilha_jogos",
+     "trecho": "E muitos dos 34 mil jogos",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

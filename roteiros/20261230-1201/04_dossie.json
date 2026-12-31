@@ -1,0 +1,98 @@
+{
+ "empresa": "Noite Oficial dos OVNIs",
+ "resumo": "Em 19 de maio de 1986, caças da FAB perseguiram objetos que o próprio ministro disse não saber explicar.",
+ "fatos": [
+  {
+   "id": "cacas",
+   "texto": "Cinco (5) caças da FAB perseguiram 21 objetos não identificados.",
+   "trecho": "os cinco caças perseguiram 21 objetos não identificados",
+   "fonte": "TNH1",
+   "url": "https://www.tnh1.com.br/noticia/nid/40-anos-da-noite-em-que-cacas-da-forca-aerea-perseguiram-21-ovnis/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    5.0,
+    21.0
+   ]
+  },
+  {
+   "id": "noite",
+   "texto": "Radares detectaram os objetos na noite de 19 de maio de 1986.",
+   "trecho": "radares do Centro Integrado de Defesa Aérea e de Controle de Tráfego Aéreo (Cindacta) detectaram OVNIs",
+   "fonte": "Olhar Digital",
+   "url": "https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    19.0,
+    1986.0
+   ]
+  },
+  {
+   "id": "jatos",
+   "texto": "Eram caças F-5 e Mirage, que decolaram de Anápolis, em Goiás, e de Santa Cruz, no Rio.",
+   "trecho": "cinco caças F-5 e Mirage decolaram das bases aéreas de Anápolis (GO) e de Santa Cruz",
+   "fonte": "TNH1",
+   "url": "https://www.tnh1.com.br/noticia/nid/40-anos-da-noite-em-que-cacas-da-forca-aerea-perseguiram-21-ovnis/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": [
+    5.0
+   ]
+  },
+  {
+   "id": "some",
+   "texto": "Quando os caças chegavam perto, os objetos sumiam da vista e dos radares.",
+   "trecho": "Conforme os caças se aproximavam dos alvos, eles sumiam da vista e dos radares, depois reapareciam em outro lugar",
+   "fonte": "Olhar Digital",
+   "url": "https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "desencontro",
+   "texto": "Às vezes o piloto via e o radar não registrava; às vezes era o contrário.",
+   "trecho": "Sometimes, the pilots had visual contact with the targets, but the radars did not register anything",
+   "fonte": "Governo do Brasil",
+   "url": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "ministro",
+   "texto": "O ministro da Aeronáutica disse que não havia explicação técnica.",
+   "trecho": "Tecnicamente, diria aos senhores que não temos explicação",
+   "fonte": "Olhar Digital",
+   "url": "https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  },
+  {
+   "id": "hoje",
+   "texto": "O caso segue sem explicação oficial conclusiva.",
+   "trecho": "o caso segue sem uma explicação oficial conclusiva",
+   "fonte": "Olhar Digital",
+   "url": "https://olhardigital.com.br/2026/05/19/ciencia-e-espaco/noite-dos-ovnis-misterio-que-intriga-o-brasil-completa-40-anos/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 30/12/2026",
+   "valores": []
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "formato": "misterio",
+ "tese": "Em 19 de maio de 1986, caças da FAB perseguiram objetos que o próprio ministro disse não saber explicar.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "OVNI",
+  "Noite Oficial dos OVNIs",
+  "Força Aérea Brasileira"
+ ],
+ "shorts": [
+  {
+   "titulo": "A noite em que caças do Brasil perseguiram 21 OVNIs",
+   "gancho": "Caças do Brasil seguiram 21 OVNIs que ninguém explicou.",
+   "narracao": "Não é lenda: quem contou foi o ministro da Aeronáutica. Na noite de 19 de maio de 1986, os radares acharam os objetos. Cinco caças, F-5 e Mirage, decolaram de Goiás e do Rio. Quando o caça chegava perto, a luz sumia da vista e do radar. Às vezes o piloto via e o radar não. Às vezes, o contrário. E o ministro disse na frente da imprensa: não temos explicação. Até hoje ninguém explicou o que aqueles caças perseguiram.",
+   "fatos": [
+    "cacas",
+    "noite",
+    "jatos",
+    "some",
+    "desencontro",
+    "ministro",
+    "hoje"
+   ],
+   "texto_capa": "21 OVNIs",
+   "destaque_capa": "no Brasil",
+   "comentario": "Para você, o que eram aquelas luzes que os pilotos seguiram?",
+   "desejo": {
+    "motivo": "misterio",
+    "para": "Isso aconteceu mesmo no Brasil, com documento oficial?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "perseguicao",
+     "titulo": "",
+     "texto": "21 OVNIs",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "cacas"
+     ],
+     "broll": "3d:caca_ovni",
+     "trecho": "Caças do Brasil seguiram 21 OVNIs",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "ministro",
+     "unidade": "TNH1",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "cacas"
+     ],
+     "broll": "",
+     "trecho": "Não é lenda quem contou foi",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "radar",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "noite",
+      "cacas"
+     ],
+     "broll": "3d:caca_ovni",
+     "trecho": "Na noite de 19 de maio",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "jatos"
+     ],
+     "broll": "caça F-5 da FAB",
+     "trecho": "Cinco caças F-5 e Mirage decolaram",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "some",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "some"
+     ],
+     "broll": "3d:caca_ovni",
+     "trecho": "Quando o caça chegava perto a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "desencontro",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "desencontro"
+     ],
+     "broll": "3d:caca_ovni",
+     "trecho": "Às vezes o piloto via e",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "explica",
+     "unidade": "Olhar Digital",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "ministro"
+     ],
+     "broll": "",
+     "trecho": "E o ministro disse na frente",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "hoje"
+     ],
+     "broll": "3d:caca_ovni",
+     "trecho": "Até hoje ninguém explicou o que",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

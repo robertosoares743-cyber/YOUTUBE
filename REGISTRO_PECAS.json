@@ -1,13 +1,115 @@
 {
- "gerado": "30/12/2026, 15h29",
+ "gerado": "31/12/2026, 08h11",
  "canal": {
   "conta": "Império em Jogo",
   "inscritos": 20,
-  "views": 14949,
+  "views": 15651,
   "monetizado": false
  },
- "medido_ate": "2026-12-27",
+ "medido_ate": "2026-12-28",
  "pecas": [
+  {
+   "id": "Z1HNP8kDDL0",
+   "conta": "Império em Jogo",
+   "titulo": "Por que a janela do avião tem um furo?",
+   "publicado": "2026-12-31T11:08:21Z",
+   "formato": "Short",
+   "duracao_s": 25,
+   "tema": "negócios e tecnologia",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 0,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
+  {
+   "id": "zZDUw7juzRY",
+   "conta": "Império em Jogo",
+   "titulo": "34 mil jogos saíram em 2026. Onde foram parar?",
+   "publicado": "2026-12-31T11:07:34Z",
+   "formato": "Short",
+   "duracao_s": 27,
+   "tema": "negócios e tecnologia",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 0,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
+  {
+   "id": "XOHFU1P7V8s",
+   "conta": "Império em Jogo",
+   "titulo": "Como o Rio tomou sorvete em 1834, sem geladeira?",
+   "publicado": "2026-12-31T11:06:31Z",
+   "formato": "Short",
+   "duracao_s": 30,
+   "tema": "negócios e tecnologia",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 1,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
+  {
+   "id": "pd6SOkw2mCs",
+   "conta": "Império em Jogo",
+   "titulo": "A noite em que caças do Brasil perseguiram 21 OVNIs",
+   "publicado": "2026-12-30T21:22:39Z",
+   "formato": "Short",
+   "duracao_s": 32,
+   "tema": "negócios e tecnologia",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 6,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
+  {
+   "id": "mVhs2J0tuDw",
+   "conta": "Império em Jogo",
+   "titulo": "O ChatGPT já mexe no seu PC, mas não para todo mundo",
+   "publicado": "2026-12-30T20:15:03Z",
+   "formato": "Short",
+   "duracao_s": 23,
+   "tema": "IA",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 10,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
+  {
+   "id": "htbvEKG9Jo0",
+   "conta": "Império em Jogo",
+   "titulo": "Ronaldinho não joga mais e foi parar na final da Copa",
+   "publicado": "2026-12-30T19:15:14Z",
+   "formato": "Short",
+   "duracao_s": 25,
+   "tema": "negócios e tecnologia",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 21,
+   "curtidas": 0,
+   "comentarios": 1,
+   "retencao": null,
+   "inscritos": null,
+   "views_medidas": null
+  },
   {
    "id": "aPFBxOj_c_A",
    "conta": "Império em Jogo",
@@ -18,8 +120,8 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 7,
-   "curtidas": 0,
+   "views": 78,
+   "curtidas": 1,
    "comentarios": 1,
    "retencao": null,
    "inscritos": null,
@@ -35,7 +137,7 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 21,
+   "views": 62,
    "curtidas": 0,
    "comentarios": 1,
    "retencao": null,
@@ -52,7 +154,7 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 16,
+   "views": 31,
    "curtidas": 0,
    "comentarios": 1,
    "retencao": null,
@@ -69,7 +171,7 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 4,
+   "views": 12,
    "curtidas": 0,
    "comentarios": 1,
    "retencao": null,
@@ -86,7 +188,7 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 36,
+   "views": 60,
    "curtidas": 0,
    "comentarios": 1,
    "retencao": null,
@@ -128,40 +230,6 @@
    "views_medidas": null
   },
   {
-   "id": "htbvEKG9Jo0",
-   "conta": "Império em Jogo",
-   "titulo": "Ronaldinho não joga mais e foi parar na final da Copa",
-   "publicado": "2026-12-30T14:01:31Z",
-   "formato": "Short",
-   "duracao_s": 25,
-   "tema": "negócios e tecnologia",
-   "verificacao": "processed/private",
-   "capa_propria": true,
-   "views": 0,
-   "curtidas": 0,
-   "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
-  },
-  {
-   "id": "mVhs2J0tuDw",
-   "conta": "Império em Jogo",
-   "titulo": "O ChatGPT já mexe no seu PC, mas não para todo mundo",
-   "publicado": "2026-12-30T13:52:26Z",
-   "formato": "Short",
-   "duracao_s": 23,
-   "tema": "IA",
-   "verificacao": "processed/private",
-   "capa_propria": true,
-   "views": 0,
-   "curtidas": 0,
-   "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
-  },
-  {
    "id": "fr1-kMnANCg",
    "conta": "Império em Jogo",
    "titulo": "Loja que recusa Pix não escapa do imposto",
@@ -171,7 +239,7 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 113,
+   "views": 133,
    "curtidas": 0,
    "comentarios": 1,
    "retencao": null,
@@ -188,7 +256,7 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 227,
+   "views": 291,
    "curtidas": 1,
    "comentarios": 1,
    "retencao": null,
@@ -205,7 +273,7 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 110,
+   "views": 111,
    "curtidas": 0,
    "comentarios": 0,
    "retencao": null,
@@ -222,7 +290,7 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 837,
+   "views": 963,
    "curtidas": 16,
    "comentarios": 0,
    "retencao": null,
@@ -276,9 +344,9 @@
    "views": 3,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 36.5,
+   "inscritos": 0,
+   "views_medidas": 3
   },
   {
    "id": "izSxlBJNZk0",
@@ -293,9 +361,9 @@
    "views": 5,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 56.4,
+   "inscritos": 0,
+   "views_medidas": 4
   },
   {
    "id": "FO9Ev0Z2Zo4",
@@ -361,9 +429,9 @@
    "views": 7,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 3.2,
+   "inscritos": 0,
+   "views_medidas": 4
   },
   {
    "id": "vJzb_FzCW3I",
@@ -429,9 +497,9 @@
    "views": 2,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 0,
+   "inscritos": 0,
+   "views_medidas": 1
   },
   {
    "id": "PT84rU6kYyE",
@@ -548,9 +616,9 @@
    "views": 1,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 30,
+   "inscritos": 0,
+   "views_medidas": 1
   },
   {
    "id": "TmVmD32WJas",
@@ -562,12 +630,12 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 2,
+   "views": 3,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 18.8,
+   "inscritos": 0,
+   "views_medidas": 2
   },
   {
    "id": "-hdqjwLNQjE",
@@ -582,9 +650,9 @@
    "views": 6,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 0,
+   "inscritos": 0,
+   "views_medidas": 6
   },
   {
    "id": "G8cNvYb2tU8",
@@ -596,12 +664,12 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 6,
+   "views": 7,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 19.8,
+   "inscritos": 0,
+   "views_medidas": 3
   },
   {
    "id": "H9hXeoCtKTE",
@@ -616,9 +684,9 @@
    "views": 1,
    "curtidas": 1,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 13.4,
+   "inscritos": 1,
+   "views_medidas": 1
   },
   {
    "id": "4jrvRa76qX8",
@@ -650,9 +718,9 @@
    "views": 13,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 23.6,
+   "inscritos": 0,
+   "views_medidas": 7
   },
   {
    "id": "tcQ8Aw7LiZ0",
@@ -664,12 +732,12 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 53,
+   "views": 67,
    "curtidas": 1,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 19.5,
+   "inscritos": 0,
+   "views_medidas": 9
   },
   {
    "id": "s_RgniaGE9U",
@@ -684,9 +752,9 @@
    "views": 2,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 83.5,
+   "inscritos": 0,
+   "views_medidas": 2
   },
   {
    "id": "tQEjoJ16XB8",
@@ -701,9 +769,9 @@
    "views": 1,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 23.8,
+   "inscritos": 0,
+   "views_medidas": 1
   },
   {
    "id": "rV2XQ8WE3Lk",
@@ -718,9 +786,11 @@
    "views": 265,
    "curtidas": 6,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 62.5,
+   "inscritos": 0,
+   "views_medidas": 251,
+   "ficou": 29.1,
+   "na_abertura": 113.7
   },
   {
    "id": "IeYeUPoMyd8",
@@ -735,9 +805,11 @@
    "views": 393,
    "curtidas": 5,
    "comentarios": 1,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 42.5,
+   "inscritos": 2,
+   "views_medidas": 379,
+   "ficou": 42.7,
+   "na_abertura": 111.7
   },
   {
    "id": "gXirjXwEYPc",
@@ -752,9 +824,11 @@
    "views": 298,
    "curtidas": 3,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 53.9,
+   "inscritos": 1,
+   "views_medidas": 275,
+   "ficou": 43.3,
+   "na_abertura": 118.6
   },
   {
    "id": "EunOhMwgGcE",
@@ -769,9 +843,11 @@
    "views": 764,
    "curtidas": 8,
    "comentarios": 1,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 42.0,
+   "inscritos": 2,
+   "views_medidas": 767,
+   "ficou": 56.2,
+   "na_abertura": 108.1
   },
   {
    "id": "6HLwquUdLYE",
@@ -786,9 +862,11 @@
    "views": 295,
    "curtidas": 5,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 47.8,
+   "inscritos": 2,
+   "views_medidas": 295,
+   "ficou": 31.9,
+   "na_abertura": 106.4
   },
   {
    "id": "F2uFIVkzVzA",
@@ -800,12 +878,14 @@
    "tema": "negócios e tecnologia",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 72,
+   "views": 85,
    "curtidas": 3,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 41.8,
+   "inscritos": 2,
+   "views_medidas": 56,
+   "ficou": 46.4,
+   "na_abertura": 65.4
   },
   {
    "id": "hawkj5n03ko",
@@ -820,9 +900,9 @@
    "views": 6,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 11.1,
+   "inscritos": 0,
+   "views_medidas": 6
   },
   {
    "id": "x9nVgLVqCQE",
@@ -834,12 +914,14 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 265,
+   "views": 267,
    "curtidas": 2,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 42.1,
+   "inscritos": 1,
+   "views_medidas": 261,
+   "ficou": 31.4,
+   "na_abertura": 108.5
   },
   {
    "id": "unrTFAGido4",
@@ -851,12 +933,14 @@
    "tema": "IA",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 164,
+   "views": 165,
    "curtidas": 4,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 93.8,
+   "inscritos": 0,
+   "views_medidas": 157,
+   "ficou": 24.8,
+   "na_abertura": 153.8
   },
   {
    "id": "ca-r_EdVr58",
@@ -868,12 +952,33 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 1202,
+   "views": 1196,
    "curtidas": 14,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 55.0,
+   "inscritos": 2,
+   "views_medidas": 976,
+   "ficou": 16.3,
+   "na_abertura": 120.1
+  },
+  {
+   "id": "1myixrJNSQg",
+   "conta": "Império em Jogo",
+   "titulo": "O ovo de Páscoa de verdade em GTA VI",
+   "publicado": "2026-12-28T12:22:30Z",
+   "formato": "Short",
+   "duracao_s": 31,
+   "tema": "GTA VI",
+   "verificacao": "ok",
+   "capa_propria": true,
+   "views": 496,
+   "curtidas": 8,
+   "comentarios": 0,
+   "retencao": 39.8,
+   "inscritos": 0,
+   "views_medidas": 496,
+   "ficou": 32.9,
+   "na_abertura": 104.9
   },
   {
    "id": "yfWldMXbAzU",
@@ -885,12 +990,14 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 530,
+   "views": 531,
    "curtidas": 13,
    "comentarios": 0,
-   "retencao": null,
-   "inscritos": null,
-   "views_medidas": null
+   "retencao": 60.4,
+   "inscritos": 1,
+   "views_medidas": 519,
+   "ficou": 36.4,
+   "na_abertura": 109.0
   },
   {
    "id": "dxeRfgjARcQ",
@@ -902,7 +1009,7 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 19,
+   "views": 40,
    "curtidas": 2,
    "comentarios": 0,
    "retencao": null,
@@ -936,9 +1043,9 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 75,
+   "views": 115,
    "curtidas": 3,
-   "comentarios": 0,
+   "comentarios": 1,
    "retencao": null,
    "inscritos": null,
    "views_medidas": null
@@ -987,7 +1094,7 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 76,
+   "views": 100,
    "curtidas": 3,
    "comentarios": 0,
    "retencao": null,
@@ -1094,7 +1201,7 @@
    "comentarios": 0,
    "retencao": 0,
    "inscritos": 0,
-   "views_medidas": 1
+   "views_medidas": 2
   },
   {
    "id": "iKxOtrOwaII",
@@ -1111,7 +1218,9 @@
    "comentarios": 0,
    "retencao": 37.6,
    "inscritos": 0,
-   "views_medidas": 607
+   "views_medidas": 647,
+   "ficou": 30.4,
+   "na_abertura": 107.1
   },
   {
    "id": "CBjkOxXQxuo",
@@ -1126,9 +1235,11 @@
    "views": 644,
    "curtidas": 12,
    "comentarios": 0,
-   "retencao": 41.5,
+   "retencao": 41.0,
    "inscritos": 3,
-   "views_medidas": 620
+   "views_medidas": 650,
+   "ficou": 31.4,
+   "na_abertura": 112.8
   },
   {
    "id": "k9mG3BeBeOk",
@@ -1143,9 +1254,11 @@
    "views": 1215,
    "curtidas": 13,
    "comentarios": 0,
-   "retencao": 47.8,
+   "retencao": 47.4,
    "inscritos": 1,
-   "views_medidas": 1173
+   "views_medidas": 1216,
+   "ficou": 44.0,
+   "na_abertura": 110.3
   },
   {
    "id": "iXAucPk9yhY",
@@ -1160,9 +1273,11 @@
    "views": 814,
    "curtidas": 12,
    "comentarios": 0,
-   "retencao": 43.9,
+   "retencao": 43.1,
    "inscritos": 0,
-   "views_medidas": 712
+   "views_medidas": 812,
+   "ficou": 50.4,
+   "na_abertura": 107.8
   },
   {
    "id": "w0B9xaywdwk",
@@ -1174,12 +1289,12 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 27,
+   "views": 28,
    "curtidas": 0,
    "comentarios": 0,
-   "retencao": 32.7,
+   "retencao": 33.4,
    "inscritos": 0,
-   "views_medidas": 10
+   "views_medidas": 21
   },
   {
    "id": "Ql_RchAxgDA",
@@ -1191,12 +1306,14 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 1167,
+   "views": 1166,
    "curtidas": 29,
    "comentarios": 1,
-   "retencao": 36.7,
-   "inscritos": 0,
-   "views_medidas": 585
+   "retencao": 39.2,
+   "inscritos": 1,
+   "views_medidas": 1165,
+   "ficou": 55.9,
+   "na_abertura": 107.7
   },
   {
    "id": "CUu5zCfbe30",
@@ -1211,9 +1328,11 @@
    "views": 361,
    "curtidas": 7,
    "comentarios": 0,
-   "retencao": 57.6,
+   "retencao": 57.5,
    "inscritos": 0,
-   "views_medidas": 359
+   "views_medidas": 361,
+   "ficou": 27.7,
+   "na_abertura": 120.0
   },
   {
    "id": "xWMbgRMbO1U",
@@ -1225,12 +1344,14 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 607,
+   "views": 611,
    "curtidas": 7,
    "comentarios": 0,
-   "retencao": 76.3,
+   "retencao": 74.8,
    "inscritos": 0,
-   "views_medidas": 582
+   "views_medidas": 604,
+   "ficou": 36.4,
+   "na_abertura": 137.3
   },
   {
    "id": "VknojXYtxHQ",
@@ -1262,9 +1383,11 @@
    "views": 1174,
    "curtidas": 9,
    "comentarios": 0,
-   "retencao": 82.3,
+   "retencao": 77.9,
    "inscritos": 1,
-   "views_medidas": 1073
+   "views_medidas": 1172,
+   "ficou": 43.2,
+   "na_abertura": 136.8
   },
   {
    "id": "pJ8MPh2VwBc",
@@ -1276,12 +1399,14 @@
    "tema": "GTA VI",
    "verificacao": "ok",
    "capa_propria": true,
-   "views": 1222,
+   "views": 1223,
    "curtidas": 27,
    "comentarios": 0,
    "retencao": 44.5,
    "inscritos": 5,
-   "views_medidas": 1217
+   "views_medidas": 1216,
+   "ficou": 50.2,
+   "na_abertura": 103.4
   },
   {
    "id": "HO-Sxo4kqA8",
@@ -1296,9 +1421,11 @@
    "views": 1149,
    "curtidas": 19,
    "comentarios": 0,
-   "retencao": 41.7,
+   "retencao": 41.1,
    "inscritos": 1,
-   "views_medidas": 919
+   "views_medidas": 1149,
+   "ficou": 39.9,
+   "na_abertura": 105.0
   }
  ]
 }

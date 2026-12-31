@@ -1,0 +1,169 @@
+{
+ "formato": "segredo",
+ "tese": "O furo faz a camada de fora segurar a pressão e guarda a do meio como reserva.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "avião",
+  "janela de avião",
+  "curiosidades"
+ ],
+ "shorts": [
+  {
+   "titulo": "Por que a janela do avião tem um furo?",
+   "gancho": "Por que a janela do avião tem um furo?",
+   "narracao": "Não é defeito: a janela já sai assim de fábrica. Ela tem três camadas, e o furo fica só na do meio. O ar da cabine passa por ele, e a força fica toda na camada de fora. E se a de fora quebrar? A do meio segura. As empresas aéreas explicam: ela é a camada de reserva. O furo ainda ajuda a janela a não embaçar. Agora você já sabe por que a janela do avião tem um furo.",
+   "fatos": [
+    "fabrica",
+    "camadas",
+    "pressao",
+    "reserva",
+    "umidade"
+   ],
+   "texto_capa": "O furo",
+   "destaque_capa": "na janela",
+   "comentario": "Você já tinha reparado nesse furo na janela do avião?",
+   "desejo": {
+    "motivo": "segredo",
+    "para": "Eu já vi esse furo e nunca soube para que ele serve."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "furo",
+     "titulo": "",
+     "texto": "Um furo?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "3d:janela_aviao",
+     "trecho": "Por que a janela do avião",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fabrica"
+     ],
+     "broll": "livre:janela_real@1",
+     "trecho": "Não é defeito a janela já",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "camadas",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "camadas"
+     ],
+     "broll": "3d:janela_aviao",
+     "trecho": "Ela tem três camadas e o",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "pressao",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pressao"
+     ],
+     "broll": "3d:janela_aviao",
+     "trecho": "O ar da cabine passa por",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "reserva",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "reserva"
+     ],
+     "broll": "3d:janela_aviao",
+     "trecho": "E se a de fora quebrar",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "reserva",
+     "unidade": "Correio Braziliense",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "reserva"
+     ],
+     "broll": "",
+     "trecho": "As empresas aéreas explicam ela é",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "umidade",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "umidade"
+     ],
+     "broll": "3d:janela_aviao",
+     "trecho": "O furo ainda ajuda a janela",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [],
+     "broll": "3d:janela_aviao",
+     "trecho": "Agora você já sabe por que",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

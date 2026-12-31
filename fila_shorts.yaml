@@ -5,7 +5,7 @@
 # situacao: proposta | aprovada | pendente postagem | no ar. Sem agendamento: "dia" é a ordem de produção, não hora de postar. Nada sai de "proposta" sem o sim do Matheus.
 itens:
 - {dia: 2027-01-01, titulo: "Por que a janela do avião tem um furo?", gancho: "Por que a janela do avião tem um furo?", virada: "Não é defeito: a janela já sai assim de fábrica.",
-   desejo: {motivo: segredo, para: "Eu já vi esse furo e nunca soube para que serve."}, imagem: "janela em 3D aberta em camadas, vídeo real e página", formato: segredo, situacao: pendente postagem, peca: output/20261230-1200,
+   desejo: {motivo: segredo, para: "Eu já vi esse furo e nunca soube para que serve."}, imagem: "janela em 3D aberta em camadas, vídeo real e página", formato: segredo, situacao: no ar, video: Z1HNP8kDDL0, peca: output/20261230-1200,
    publico: {vis: 947510, id: 0bOxleQsVQc}, fontes: ["https://www.sciencealert.com/here-s-why-there-s-a-tiny-hole-in-airplane-windows", "https://www.correiobraziliense.com.br/cbradar/o-pequeno-furo-na-janela-do-aviao-esta-ali-por-uma-razao-que-envolve-a-pressao-da-cabine/"]}
 - {dia: 2027-01-01, titulo: "A noite em que caças do Brasil perseguiram 21 OVNIs", gancho: "Caças do Brasil seguiram 21 OVNIs que ninguém explicou.", virada: "Não é lenda: quem contou foi o ministro da Aeronáutica.",
    desejo: {motivo: misterio, para: "Isso aconteceu mesmo no Brasil, com documento oficial?"}, imagem: "caça e radar em 3D, F-5 real da FAB e duas páginas de notícia", formato: misterio, situacao: no ar, video: pd6SOkw2mCs, peca: output/20261230-1201,
