@@ -1473,6 +1473,47 @@ O Lago Azul de Niquelândia ficou fora até ter fonte. O da chaminé leva aviso:
 
 ---
 
+### 2027-01-01 — Radar Instagram (curiosidades): o bicho azul que não é um só e a vila no fundo do lago de Brasília
+
+- **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 01/01/2027, sob o nicho de curiosidades (`CURIOSIDADES.md`, decisão de 31/12/2026), o leque amplo (`TEMAS_AMPLOS.md`) e a correção de pauta (`PAUTA_DESEJO.md`). Busca social do Instagram por reels de vídeo em português desde 28/12/2026, ordenada por engajamento, nas famílias objeto/corpo com segredo, mistério documentado, história real absurda, número absurdo, "e se" e lugar proibido, com conferência web pontual para separar fato de afirmação de reel. Comparado com o `MESTRE.md` e com a `FILA_DESEJO.md` atuais: nenhum dos dois temas abaixo está registrado nem na fila; lago sem fundo, ornitorrinco, chaminé, Voynich e Queimada Grande reapareceram na busca e foram descartados por duplicação.
+- **Prioridade:** alta para a caravela (janela de verão, praia cheia agora); média para a Vila Amaury (evergreen, pode esperar a fila). Fila atual já tem propostas até 06/01 e 3 peças pendentes de postagem: nada aqui fura a fila sem o a03 pontuar e sem ler a retenção do lote anterior — caravela só entra trocando com proposta mais fraca, não empilhando.
+- **Status:** pendente
+
+**Lei aplicada:** `MONETIZACAO.md` prevalece sobre o nicho. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel ou material de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas na tela, imagem real do assunto desde a primeira cena dentro dos direitos de cada material, IA realista declarada, sem persona especialista em tema sensível e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Perigo de verão com segredo de corpo — o bicho azul da praia não é um bicho só** — @tvguararapesoficial, 28/12/2026, 17.069 curtidas e 202 comentários, caravelas-portuguesas registradas na água e na areia em Candeias (Jaboatão dos Guararapes) e Itapuama (Cabo de Santo Agostinho), com recomendação de não tocar e lavar só com água do mar (https://www.instagram.com/reel/DhgsJ8pg9D-/). Conferência fora do reel: em Aracaju, o Corpo de Bombeiros registrou mais de 100 atendimentos por queimaduras de caravela só no feriado de Natal, 25/12/2026 (https://www.encontraaracaju.com.br/sobre/mais-de-100-pessoas-sao-atendidas-por-queimaduras-de-caravelas-em-aracaju-no-feriado-de-natal/). O segredo que vira curiosidade: a caravela-portuguesa (*Physalia physalis*) não é uma água-viva nem um indivíduo só — é uma colônia de zooides especializados (flutuador, tentáculos de caça, digestão, reprodução) funcionando como um organismo; o flutuador visível tem dezenas de centímetros, mas os tentáculos têm em média cerca de 10 metros e podem passar de 30; e ela queima mesmo morta na areia, porque o disparo dos nematocistos é reflexo de contato, não ordem do animal vivo. Ângulo nosso: Short em corte 3D próprio descendo do flutuador aos tentáculos com escala na tela (pessoa ao lado), selos "colônia, não indivíduo" e "queima morta: reflexo, não ataque". **Verificação obrigatória antes do roteiro:** NOAA (fonte primária dos números de tentáculo e do "queima semanas depois de encalhar") e orientação oficial brasileira de primeiros socorros (Ministério da Saúde/Corpo de Bombeiros) lidas diretamente; há divergência sobre vinagre entre orientação brasileira e manuais estrangeiros — se a peça der qualquer orientação prática, ela vem da fonte oficial brasileira citada na tela, sem persona especialista nossa e sem receita caseira.
+2. **Cidade submersa brasileira, padrão repetido em três contas na mesma semana** — @j1m.historias, 28/12/2026, 680 curtidas e 19 comentários, mergulho nas ruínas da Vila Amaury sob o Lago Paranoá, em Brasília (https://www.instagram.com/reel/DhgFdsXODAE/); @nossafmrn, 28/12/2026, 140 curtidas, São Rafael, "a cidade que vive debaixo d'água" no sertão do RN (https://www.instagram.com/reel/DhfJY61NqdK/); @mapasemfoco44, 31/12/2026, 36 curtidas, Petrolândia (PE) submersa pela represa do São Francisco (https://www.instagram.com/reel/DhnvC5opMH2/). Engajamento individual baixo, mas o padrão se repete: lugar conhecido com uma cidade inteira escondida embaixo. A Vila Amaury é a mais forte das três porque junta número absurdo e documento oficial: vila de candangos da construção de Brasília, com aproximadamente 16 mil operários, inundada com a formação do Lago Paranoá a partir do fechamento da barragem em 12/09/1959; hoje restam vestígios no fundo, a até cerca de 38 metros, vistos por mergulhadores (Agência Brasília/Arquivo Público do DF: https://www.gdfsaude.df.gov.br/web/guest/w/encheu-viu-e-e-hoje-um-dos-mais-belos-cartoes-postais-de-bsb e https://www.agenciabrasilia.df.gov.br/w/e-surgem-as-cidades-satelites?p_l_back_url=%2Fweb%2Fguest%2Ftopicos%3Ftag%3DGama%26sort%3DcreateDate-%26delta%3D40%26start%3D21&p_l_back_url_title=T%C3%B3picos). Ângulo nosso: reconstrução 3D própria em camadas — vila viva em 1959, comportas fechando, água subindo, corte do lago hoje com a rua no fundo — com foto de arquivo só com direito registrado. **Trava de precisão:** a vila foi esvaziada antes da inundação planejada; nunca dizer que a cidade "afundou com as pessoas dentro" nem inventar ônibus, parque ou objeto no fundo sem documento lido; número de moradores e profundidade só com a fonte na tela, divergência entra como divergência.
+
+**Excluído de propósito (não entra, mesmo viral):** terror 3D de folclore — @_fitaperdida, 31/12/2026, 55 mil curtidas e 380 comentários, história animada de Corpo-Seco (https://www.instagram.com/reel/DhndiuQBvmJ/), com o mesmo tema em @miguel.cln e @sombradosaber na mesma semana: é ficção/lenda em molde repetido, sem fato verificável — formato que segura, pauta que não passa na porta de segurança nem na lei de monetização. OSNI do @canalhistory, 31/12/2026, 6.179 curtidas (https://www.instagram.com/reel/DhnjdCRBWcw/): relato único de 2014 sem documento que feche o fato; mistério bom tem documento. Onça-parda nadando no Rio São Francisco (@bombeirosmg, 31/12/2026, 23 mil curtidas): o registro foi feito durante busca por homem desaparecido — usar tragédia em andamento como gancho de curiosidade fica fora. Saturação de molde: a busca devolveu pelo menos 9 reels de "furo na janela do avião" e 7 de "furo na tampa da caneta" entre 28 e 31/12, quase todos com dezenas de curtidas — o tema que viralizou para a casa já virou cópia em massa; repetir furo de objeto sem ângulo novo é molde genérico, proibido.
+
+**Títulos candidatos — vídeo longo, para o a03 estrategista pontuar:**
+1. "A vila de 16 mil pessoas que ficou no fundo do lago de Brasília" (história real absurda com documento, reconstrução 3D em camadas)
+2. "O bicho azul da praia não é um bicho só" (só se o Short da caravela provar retenção)
+
+**Títulos/ganchos candidatos — Shorts originais, derivados da nossa análise:**
+1. "Isso na areia não é água-viva. E queima mesmo morta" (caravela em corte 3D, frame 1 em movimento)
+2. "Você vê 30 centímetros. Embaixo, são até 30 metros" (escala na tela; números só com NOAA lida)
+3. "Tem uma vila inteira no fundo do Lago Paranoá" (corte 3D do lago, rua aparecendo no fundo)
+4. "16 mil pessoas moravam onde hoje é o lago de Brasília" (número com fonte oficial na tela)
+
+**Melhorias de forma espelhadas (sem copiar material de ninguém):**
+- Perigo sazonal entra pela janela do calendário: praia cheia em janeiro é o desejo; fora da estação, o mesmo tema perde força.
+- O segredo de corpo se mostra em corte com escala: o que se vê (flutuador) contra o que não se vê (tentáculos), número com selo de fonte.
+- Cidade submersa se conta em camadas do tempo no mesmo enquadramento: vila viva, água subindo, fundo hoje — sem trocar de lugar.
+- Padrão repetido em contas pequenas diferentes vale como sinal de tema; molde repetido com engajamento morto (furo da janela/tampa) vale como aviso de saturação.
+
+**Critérios de aceite:**
+- [ ] a03 pontua os títulos acima dentro do nicho de curiosidades e da cadência aprovada, sem duplicar a `FILA_DESEJO.md`, sem furar a proporção de GTA e lendo a retenção do lote anterior antes de escalar
+- [ ] a04 confere cada fato em fonte primária/oficial (NOAA e orientação oficial brasileira para a caravela; Agência Brasília/Arquivo Público do DF para a Vila Amaury) e registra a fonte por número antes do roteiro
+- [ ] Nenhuma peça usa reel ou material de terceiro como base; imagem real do assunto com direito registrado, 3D próprio, IA realista declarada
+- [ ] Nenhum título promete o que o vídeo não entrega; caravela não vira conselho médico nosso e Vila Amaury não vira "cidade que afundou com gente dentro"
+- [ ] Intro pelo `INTRO_3D.md`/`PADRAO_SHORTS.md`: frame 1 em movimento, gancho de até 10 palavras que deixa pergunta, virada na frase seguinte
+- [ ] Status desta entrada atualizado aqui, com commit e prova do que foi produzido ou bloqueado
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto
