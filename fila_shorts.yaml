@@ -37,10 +37,10 @@ itens:
    desejo: {motivo: "segredo", para: "Eu vejo isso todo dia e nunca perguntei."}, imagem: "para-brisa em 3D descolando da lataria, sol batendo na cola", formato: segredo, familia: objeto ou corpo com segredo, situacao: proposta,
    publico: {vis: 1936128, id: "Nav7H88vCGQ"},
    fontes: ["https://autopapo.com.br/noticia/pontinhos-pretos-vidros/", "https://www.nsctotal.com.br/noticias/entenda-a-funcao-essencial-dos-pontinhos-pretos-no-para-brisa"]}
-- {dia: 2027-01-02, titulo: "Por que a janela do avião é redonda?", gancho: "Por que a janela do avião é redonda?", virada: "Não é por beleza: antes disso, dois aviões se partiram no ar.",
-   desejo: {motivo: "perigo", para: "Será que o meu avião pode quebrar assim?"}, imagem: "avião a jato de 1954 em 3D, a força se juntando no canto da abertura e a rachadura andando", formato: segredo, familia: objeto ou corpo com segredo, situacao: proposta,
-   publico: {vis: 569531, id: "d4uWXjhKXFI"},
-   fontes: ["https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV", "https://aeroxplorer.com/articles/the-de-havilland-comet-a-pioneer-with-a-fatal-flaw"], cuidado: "No acidente de Elba a rachadura começou na abertura da antena, no teto, e não na janela dos passageiros, que já tinha cantos arredondados. Dizer \"abertura com canto\", nunca \"janela quadrada derrubou o avião\"."}
+- {dia: 2027-01-02, titulo: "O bicho azul da praia não é um bicho só", gancho: "Por que este bicho azul queima até depois de morto?", virada: "Não é água-viva: são vários bichos grudados, e o veneno continua armado.",
+   desejo: {motivo: "perigo", para: "Eu já vi isso na areia e quase peguei na mão."}, imagem: "caravela em 3D na água, a câmera descendo do balão azul pelos tentáculos, com uma pessoa do lado para dar a escala", formato: segredo, familia: objeto ou corpo com segredo, situacao: proposta,
+   publico: {vis: 856237, id: "9qqN5uFQX0o"},
+   fontes: ["https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html", "https://www.encontraaracaju.com.br/sobre/mais-de-100-pessoas-sao-atendidas-por-queimaduras-de-caravelas-em-aracaju-no-feriado-de-natal/"], cuidado: "Números só da NOAA: tentáculos de 10 metros em média, até 30, e queima até semanas depois de encalhar. Sem conselho médico: as orientações de socorro divergem (vinagre ou só água do mar); dizer apenas para não tocar e chamar o guarda-vidas. Sem ferida na tela."}
 - {dia: 2027-01-03, titulo: "Todo pneu novo tem cabelinhos. Para quê?", gancho: "Para que servem os cabelinhos do pneu novo?", virada: "Na verdade, para nada: eles são sobra da fábrica.",
    desejo: {motivo: "segredo", para: "Eu achava que era para o pneu grudar mais."}, imagem: "molde em 3D fechando no pneu e a borracha saindo pelos furinhos", formato: segredo, familia: objeto ou corpo com segredo, situacao: proposta,
    publico: {vis: 8974626, id: "Ciwo-hmmUj4"},
