@@ -1,7 +1,7 @@
 # O lago do Brasil que ninguém achou o fundo
 
 - **Vídeo:** 20261231-1300 (Short avulso, tela cheia, 27 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/clMQfXtBL84 (publicado em 01/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** Lagoa Misteriosa
 - **Voz:** Piper pt_BR-faber-medium (CC0)

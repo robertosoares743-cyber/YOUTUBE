@@ -1,7 +1,7 @@
 # O bicho que os cientistas acharam que era costurado
 
 - **Vídeo:** 20261231-1301 (Short avulso, tela cheia, 27 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/9_R0gvQar4o (publicado em 01/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** Ornitorrinco
 - **Voz:** Piper pt_BR-faber-medium (CC0)

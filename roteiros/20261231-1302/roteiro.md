@@ -1,7 +1,7 @@
 # O furo no cabo da panela que você nunca usou
 
 - **Vídeo:** 20261231-1302 (Short avulso, tela cheia, 27 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/JraYHlaI0fA (publicado em 01/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** O furo da panela
 - **Voz:** Piper pt_BR-faber-medium (CC0)
