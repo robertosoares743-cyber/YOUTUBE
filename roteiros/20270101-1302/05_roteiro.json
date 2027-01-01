@@ -1,0 +1,193 @@
+{
+ "formato": "prova",
+ "tese": "A caravela-portuguesa é uma colônia de bichos grudados e queima até semanas depois de morta.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "caravela-portuguesa",
+  "praia",
+  "animais"
+ ],
+ "shorts": [
+  {
+   "titulo": "O bicho azul da praia não é um bicho só",
+   "gancho": "Por que este bicho azul queima até depois de morto?",
+   "narracao": "Não é água-viva: são vários bichos grudados, e o veneno continua armado. É a caravela-portuguesa, e ela aparece nas praias do Brasil. Um bicho boia, outro caça, outro digere e outro se reproduz. Os tentáculos têm 10 metros em média, e podem chegar a 30. Cada um tem milhares de cápsulas de veneno, que disparam sozinhas. Por isso ela pode queimar por semanas, mesmo ressecada. Viu uma? Não toque e chame o guarda-vidas. Esse bicho azul nem é um bicho só.",
+   "fatos": [
+    "colonia",
+    "praia",
+    "partes",
+    "metros",
+    "capsula",
+    "morta",
+    "aviso"
+   ],
+   "texto_capa": "São vários",
+   "destaque_capa": "bichos",
+   "comentario": "Você já viu uma dessas na praia? Em qual?",
+   "desejo": {
+    "motivo": "perigo",
+    "para": "Eu já vi isso na areia e quase peguei na mão."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "areia",
+     "titulo": "",
+     "texto": "Morto e queima?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "morta"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Por que este bicho azul queima",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "colonia",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "colonia",
+      "capsula"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Não é água-viva são vários bichos",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "praia"
+     ],
+     "broll": "caravela na praia",
+     "trecho": "É a caravela-portuguesa e ela aparece",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "partes",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "partes"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Um bicho boia outro caça outro",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "escala",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "metros"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Os tentáculos têm 10 metros em",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "capsula",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "capsula"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Cada um tem milhares de cápsulas",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "morta",
+     "unidade": "Estado de Minas",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "morta"
+     ],
+     "broll": "",
+     "trecho": "Por isso ela pode queimar por",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "aviso",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "aviso"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Viu uma Não toque e chame",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "colonia"
+     ],
+     "broll": "3d:caravela",
+     "trecho": "Esse bicho azul nem é um",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

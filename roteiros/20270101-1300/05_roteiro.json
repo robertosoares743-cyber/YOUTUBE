@@ -1,0 +1,193 @@
+{
+ "formato": "misterio",
+ "tese": "Um rapaz de 18 anos sumiu em 2008 e só foi achado em 2015, na chaminé de uma cabana perto de casa.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "mistério",
+  "casos reais",
+  "história real"
+ ],
+ "shorts": [
+  {
+   "titulo": "Ele sumiu por 7 anos e estava na chaminé",
+   "gancho": "Ele sumiu por 7 anos e estava dentro da chaminé.",
+   "narracao": "Mas ninguém sabe ao certo como ele entrou ali. Em 2008, um rapaz de 18 anos saiu para andar e não voltou. A cabana ficava a menos de 2 quilômetros da casa dele. Estava vazia, e um móvel grande tampava a lareira. Só em 2015, na demolição, ele foi achado. O legista falou em acidente: ele deve ter tentado descer e ficou preso. Mas nem a família sabe por que ele estava lá. E a chaminé guardou essa resposta por 7 anos.",
+   "fatos": [
+    "achado",
+    "sumiu",
+    "perto",
+    "movel",
+    "demolicao",
+    "legista",
+    "familia"
+   ],
+   "texto_capa": "7 anos na",
+   "destaque_capa": "chaminé",
+   "comentario": "Você teria olhado a chaminé? O que acha que aconteceu?",
+   "desejo": {
+    "motivo": "misterio",
+    "para": "Como ninguém procurou na casa do lado?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "boca",
+     "titulo": "",
+     "texto": "Na chaminé?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "achado"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "Ele sumiu por 7 anos e",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "corte",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "legista"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "Mas ninguém sabe ao certo como",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "achado",
+     "unidade": "CBS News",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sumiu",
+      "achado"
+     ],
+     "broll": "",
+     "trecho": "Em 2008 um rapaz de 18",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "perto",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "perto"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "A cabana ficava a menos de",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "movel",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "movel"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "Estava vazia e um móvel grande",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "demole",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "demolicao"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "Só em 2015 na demolição ele",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "preso",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "legista"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "O legista falou em acidente ele",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "familia",
+     "unidade": "CBS News",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "familia"
+     ],
+     "broll": "",
+     "trecho": "Mas nem a família sabe por",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "achado"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "E a chaminé guardou essa resposta",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

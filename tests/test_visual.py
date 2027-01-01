@@ -428,6 +428,15 @@ def test_gravador_espera_o_texto_que_chega_depois_e_grava_na_medida_da_metade(tm
         assert im.size == (1280, 892)
 
 
+def test_gravador_abre_o_texto_recolhido_sem_sair_da_pagina(tmp_path):
+    """01/01/2027: a frase do AutoPapo ficava atrás do "continuar lendo" e a gravação era recusada."""
+    (tmp_path / "outra.html").write_text("<meta charset=utf-8><title>Outra</title><p>outra página</p>", encoding="utf-8")
+    pag = tmp_path / "p.html"
+    pag.write_text("<meta charset=utf-8><title>Vidro</title><p>A borda preta.</p><a href=outra.html>Leia mais</a><p id=r style='display:none'>Ela protege da radiação.</p>"
+                   "<div><div onclick=\"r.style.display='block'\">CONTINUAR LENDO</div></div>", encoding="utf-8")
+    assert gravador.gravar(pag.as_uri(), tmp_path / "q", "protege da radiação", 1, em_pe=True) == 15
+
+
 def test_credito_da_foto_nao_sai_com_palavra_partida():
     assert fotos.curto("Edifício 'Sede' do Banco Central do Brasil em Brasília", 50) == "Edifício 'Sede' do Banco Central do Brasil"
     assert fotos.curto("Banco Central", 50) == "Banco Central"

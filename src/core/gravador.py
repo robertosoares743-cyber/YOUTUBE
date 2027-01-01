@@ -45,6 +45,13 @@ MARCAR = """(frase) => {
   }
   return null;
 }"""
+CONTINUAR = """() => {  // texto recolhido: aperta o mesmo botão que o leitor apertaria; link que leva a outra página fica quieto
+  for (const e of [...document.querySelectorAll('button,a,div,span')].reverse()) {  // de dentro para fora: o botão costuma morar numa caixa com o mesmo texto
+    if (!/^(continuar? lendo|(leia|ler|ver|mostrar) mais|ler (a )?matéria completa)$/i.test((e.innerText || '').trim()) || !e.getBoundingClientRect().width) continue;
+    const h = e.closest('a')?.getAttribute('href');
+    if (!h || h.startsWith('#') || h.startsWith('javascript')) return e.click();
+  }
+}"""
 MEDIR = "() => { const c = __marcas[0].getBoundingClientRect(), b = __bloco.getBoundingClientRect(); return {topo: c.top + scrollY, x: b.left, l: b.width, a: __marcas.at(-1).getBoundingClientRect().bottom - c.top}; }"
 
 
@@ -87,6 +94,7 @@ def gravar(url, destino, frase="", segundos=2.6, zoom=1.35, largura=900, em_pe=F
             for _ in range(10 if frase else 0):  # página que busca o texto depois de abrir, como a de normas do Banco Central
                 if pag.evaluate("f => document.body.innerText.replace(/\\s/g, ' ').includes(f)", frase):
                     break
+                pag.evaluate(CONTINUAR)
                 pag.wait_for_timeout(1500)
             pag.evaluate("z => { document.body.style.zoom = z }", zoom)
             alvo = pag.evaluate(MARCAR, frase) if frase else None

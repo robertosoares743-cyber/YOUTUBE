@@ -1,0 +1,78 @@
+{
+ "empresa": "Os pontinhos do para-brisa",
+ "resumo": "A borda preta e os pontinhos do para-brisa protegem a cola que segura o vidro e espalham o calor.",
+ "fatos": [
+  {
+   "id": "protege",
+   "texto": "Os pontinhos e a faixa preta protegem a cola que prende o vidro.",
+   "trecho": "esses pontos protegem a cola que prende o vidro",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/noticias/entenda-a-funcao-essencial-dos-pontinhos-pretos-no-para-brisa",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "colado",
+   "texto": "O para-brisa é colado ao monobloco, a lataria do carro, na fabricação.",
+   "trecho": "são colados ao monobloco",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/pontinhos-pretos-vidros/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "sol",
+   "texto": "Sem esse acabamento o vidro poderia se soltar com o tempo, porque o sol tira o efeito da cola.",
+   "trecho": "já que a ação do sol tiraria o efeito da cola",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/pontinhos-pretos-vidros/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "uv",
+   "texto": "A parte preta é uma pintura cerâmica que protege a cola da radiação ultravioleta.",
+   "trecho": "o protege da radiação ultravioleta",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/pontinhos-pretos-vidros/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "calor",
+   "texto": "A cor preta retém mais calor, e as bolinhas fazem uma transição suave.",
+   "trecho": "a cor preta retém mais calor",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/pontinhos-pretos-vidros/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "espalha",
+   "texto": "Os pontinhos ajudam a distribuir o calor, evitando rachaduras ou descolamento.",
+   "trecho": "evitando rachaduras ou descolamento",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/noticias/entenda-a-funcao-essencial-dos-pontinhos-pretos-no-para-brisa",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  }
+ ]
+}

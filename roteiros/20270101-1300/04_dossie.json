@@ -1,0 +1,102 @@
+{
+ "empresa": "O caso da chaminé",
+ "resumo": "Um rapaz de 18 anos sumiu em 2008 e só foi achado em 2015, na chaminé de uma cabana perto de casa.",
+ "fatos": [
+  {
+   "id": "achado",
+   "texto": "O rapaz de 18 anos, desaparecido havia 7 (sete) anos, foi achado na chaminé de uma cabana abandonada.",
+   "trecho": "reported missing seven years ago were found in the chimney of an abandoned cabin",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    18.0,
+    7.0
+   ]
+  },
+  {
+   "id": "sumiu",
+   "texto": "Ele desapareceu em 2008, depois de sair de casa para andar.",
+   "trecho": "disappeared in 2008 after he left home to go for a walk",
+   "fonte": "UPI",
+   "url": "https://www.upi.com/Top_News/US/2015/10/01/Colorado-teen-missing-for-seven-years-found-dead-in-chimney/8831443702070/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    2008.0
+   ]
+  },
+  {
+   "id": "perto",
+   "texto": "A cabana ficava a menos de uma milha da casa dele, ou seja, menos de 2 (dois) quilômetros.",
+   "trecho": "less than a mile",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    2.0
+   ]
+  },
+  {
+   "id": "movel",
+   "texto": "A chaminé ficava atrás de um móvel grande, e a cabana estava vazia havia mais de 10 anos.",
+   "trecho": "The chimney was located behind a large piece of furniture",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    10.0
+   ]
+  },
+  {
+   "id": "demolicao",
+   "texto": "Os restos foram achados em 7 de agosto de 2015, na demolição da cabana.",
+   "trecho": "during the demolition of a cabin in Woodland Park",
+   "fonte": "UPI",
+   "url": "https://www.upi.com/Top_News/US/2015/10/01/Colorado-teen-missing-for-seven-years-found-dead-in-chimney/8831443702070/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    7.0,
+    2015.0
+   ]
+  },
+  {
+   "id": "legista",
+   "texto": "O legista considerou a morte acidental: ele provavelmente tentava descer pela chaminé e ficou preso. Não se sabe ao certo.",
+   "trecho": "His death was ruled accidental",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "familia",
+   "texto": "A família não sabe por que ele estava na cabana.",
+   "trecho": "Family members say Maddux was bright and doing well in school, and they are not sure why he was at the cabin",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "formato": "segredo",
+ "tese": "A borda preta e os pontinhos do para-brisa protegem a cola que segura o vidro e espalham o calor.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "carros",
+  "objetos do dia a dia",
+  "para que serve"
+ ],
+ "shorts": [
+  {
+   "titulo": "Os pontinhos pretos do vidro do carro",
+   "gancho": "Por que o vidro do carro tem esses pontinhos pretos?",
+   "narracao": "Não é enfeite: eles protegem a cola que segura o vidro. Hoje, o para-brisa é colado direto na lataria. E o sol estraga essa cola com o tempo. Por isso a borda leva uma tinta de cerâmica, que barra o ultravioleta. Só que o preto esquenta mais que o resto do vidro. Aí entram os pontinhos: eles vão diminuindo e espalham o calor aos poucos. Sem isso, o vidro pode rachar ou descolar. Agora olhe os pontinhos pretos do seu carro.",
+   "fatos": [
+    "protege",
+    "colado",
+    "sol",
+    "uv",
+    "calor",
+    "espalha"
+   ],
+   "texto_capa": "Os pontinhos",
+   "destaque_capa": "do vidro",
+   "comentario": "Você já tinha reparado nesses pontinhos? Olha no seu carro e me conta.",
+   "desejo": {
+    "motivo": "segredo",
+    "para": "Eu vejo isso todo dia e nunca perguntei."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "pontos",
+     "titulo": "",
+     "texto": "Pra que isso?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "protege"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Por que o vidro do carro",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "cola",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "protege"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Não é enfeite eles protegem a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "encaixa",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "colado"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Hoje o para-brisa é colado direto",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "sol",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sol"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "E o sol estraga essa cola",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "uv",
+     "unidade": "AutoPapo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "uv"
+     ],
+     "broll": "",
+     "trecho": "Por isso a borda leva uma",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "calor",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "calor"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Só que o preto esquenta mais",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "degrade",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "calor",
+      "espalha"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Aí entram os pontinhos eles vão",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "racha",
+     "unidade": "NSC Total",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "espalha"
+     ],
+     "broll": "",
+     "trecho": "Sem isso o vidro pode rachar",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "protege"
+     ],
+     "broll": "3d:para_brisa",
+     "trecho": "Agora olhe os pontinhos pretos do",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}
