@@ -1,0 +1,210 @@
+{
+ "formato": "misterio",
+ "tese": "Em 1971, um homem sequestrou um avião, pulou com o resgate e nunca foi identificado.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "mistério",
+  "casos reais",
+  "aviação"
+ ],
+ "shorts": [
+  {
+   "titulo": "Ele pulou do avião com o dinheiro e sumiu",
+   "gancho": "Ele pulou do avião com o dinheiro e nunca apareceu.",
+   "narracao": "Mas parte das notas apareceu enterrada na beira de um rio. Em 1971, ele sequestrou um voo e pediu 200 mil dólares. Este é o retrato falado que o FBI fez dele. No ar, ele abriu a escada de trás e pulou. Em 1980, um menino achou estas notas na areia. O número de série era o mesmo do resgate. O FBI investigou mais de 800 suspeitos. Depois de 45 anos, encerrou o caso sem resposta. E o homem que pulou do avião nunca apareceu.",
+   "fatos": [
+    "pulou",
+    "rio",
+    "pedido",
+    "retrato",
+    "escada",
+    "serie",
+    "suspeitos",
+    "fim"
+   ],
+   "texto_capa": "Pulou",
+   "destaque_capa": "e sumiu",
+   "comentario": "Ele sobreviveu ao pulo? O que você acha?",
+   "desejo": {
+    "motivo": "misterio",
+    "para": "Como alguém some assim e o FBI desiste?"
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "salto",
+     "titulo": "",
+     "texto": "Cadê ele?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pulou"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "Ele pulou do avião com o",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "areia",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "Mas parte das notas apareceu enterrada",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "pedido",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pedido"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "Em 1971 ele sequestrou um voo",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "retrato"
+     ],
+     "broll": "retrato falado do caso cooper",
+     "trecho": "Este é o retrato falado que",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "escada",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "escada"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "No ar ele abriu a escada",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "notas do resgate do caso cooper",
+     "trecho": "Em 1980 um menino achou estas",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "serie",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "serie"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "O número de série era o",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "arquivo",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "suspeitos"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "O FBI investigou mais de 800",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "fim",
+     "unidade": "CBS News",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "fim"
+     ],
+     "broll": "",
+     "trecho": "Depois de 45 anos encerrou o",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "pulou"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "E o homem que pulou do",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

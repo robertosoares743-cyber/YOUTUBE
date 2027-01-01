@@ -1,0 +1,83 @@
+{
+ "empresa": "O dedo enrugado",
+ "resumo": "O dedo enruga na água porque o sistema nervoso manda os vasos sob a pele se contraírem.",
+ "fatos": [
+  {
+   "id": "nervo",
+   "texto": "Os vasos sob a pele se contraem, e quem comanda é o sistema nervoso. Não é a pele que só incha.",
+   "trecho": "os vasos sob a pele se contraem, e o sistema nervoso comanda esse ajuste",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "sangue",
+   "texto": "Com menos sangue no tecido sob a pele, a superfície perde sustentação e forma sulcos.",
+   "trecho": "a superfície perde sustentação e forma sulcos temporários",
+   "fonte": "Correio Braziliense",
+   "url": "https://www.correiobraziliense.com.br/cbradar/estudo-mostra-por-que-a-agua-nao-enruga-os-dedos-por-absorcao-e-revela-o-verdadeiro-mecanismo-ativado-pelo-sistema-nervoso-no-corpo/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "lesao",
+   "texto": "Quando há lesão no nervo do dedo, o enrugamento não acontece. Isso é conhecido desde os anos 1930.",
+   "trecho": "the effect does not occur when there is nerve damage in the fingers",
+   "fonte": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    1930.0
+   ]
+  },
+  {
+   "id": "teste",
+   "texto": "Pesquisadores deixaram os dedos na água por 30 minutos e repetiram pelo menos 24 horas depois.",
+   "trecho": "fingers in water for 30 minutes",
+   "fonte": "Binghamton University",
+   "url": "https://www.binghamton.edu/news/story/5547/your-skin-can-wrinkle-the-same-way-every-time-you-are-in-the-water-too-long",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    30.0,
+    24.0
+   ]
+  },
+  {
+   "id": "igual",
+   "texto": "O desenho das rugas se manteve o mesmo depois de várias imersões.",
+   "trecho": "the topography patterns remain constant after multiple immersions",
+   "fonte": "Binghamton University",
+   "url": "https://www.binghamton.edu/news/story/5547/your-skin-can-wrinkle-the-same-way-every-time-you-are-in-the-water-too-long",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "segura",
+   "texto": "A melhora para segurar objetos molhados segue como hipótese: um estudo encontrou o efeito, e outro não confirmou.",
+   "trecho": "a melhora de aderência segue como hipótese",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "formato": "segredo",
+ "tese": "Os fios do pneu novo são borracha que entrou nos furinhos do molde, na fábrica, e não têm função na rua.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "carros",
+  "pneu",
+  "para que serve"
+ ],
+ "shorts": [
+  {
+   "titulo": "Todo pneu novo tem cabelinhos. Para quê?",
+   "gancho": "Para que servem os cabelinhos do pneu novo?",
+   "narracao": "Na verdade, para nada: é borracha que escapou na fábrica. O pneu chega liso e entra num molde quente. Por dentro, o vapor empurra a borracha contra o molde. Para o ar sair, o molde é cheio de furinhos. O ar sai por eles, e a borracha entra atrás. O molde abre, e cada furinho virou um fio. Eles não mudam o desempenho, a tração nem o desgaste. Rodando, os de baixo somem, e os do lado ficam. Pneu novo tem cabelinhos porque respirou na fábrica.",
+   "fatos": [
+    "nada",
+    "molde",
+    "vapor",
+    "furos",
+    "entra",
+    "freio",
+    "somem"
+   ],
+   "texto_capa": "Cabelo",
+   "destaque_capa": "no pneu?",
+   "comentario": "Você já arrancou um desses? Achava que servia para quê?",
+   "desejo": {
+    "motivo": "segredo",
+    "para": "Eu achava que era para o pneu grudar mais."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "fios",
+     "titulo": "",
+     "texto": "Cabelo no pneu?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nada"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "Para que servem os cabelinhos do",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "brota",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nada",
+      "entra"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "Na verdade para nada é borracha",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "molde",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "molde"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "O pneu chega liso e entra",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "vapor",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "vapor"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "Por dentro o vapor empurra a",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "furos",
+     "unidade": "AutoPapo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "furos"
+     ],
+     "broll": "",
+     "trecho": "Para o ar sair o molde",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "furinho",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "entra"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "O ar sai por eles e",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "abre",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "entra"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "O molde abre e cada furinho",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "freio",
+     "unidade": "AutoPapo",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "freio"
+     ],
+     "broll": "",
+     "trecho": "Eles não mudam o desempenho a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "roda",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "somem"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "Rodando os de baixo somem e",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "furos"
+     ],
+     "broll": "3d:pneu_fios",
+     "trecho": "Pneu novo tem cabelinhos porque respirou",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

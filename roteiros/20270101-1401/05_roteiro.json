@@ -1,0 +1,191 @@
+{
+ "formato": "segredo",
+ "tese": "O dedo enruga na água porque o sistema nervoso manda os vasos sob a pele se contraírem.",
+ "gancho": "",
+ "cta": "",
+ "blocos": [],
+ "historia": {},
+ "loops": [],
+ "tags": [
+  "corpo humano",
+  "curiosidades",
+  "ciência"
+ ],
+ "shorts": [
+  {
+   "titulo": "O dedo enruga na água, e não é a pele inchando",
+   "gancho": "Por que seus dedos enrugam na água?",
+   "narracao": "Não é a pele inchando: é uma ordem dos seus nervos. O sistema nervoso manda, e os vasos sob a pele se contraem. Com menos sangue ali, a pele perde apoio e dobra. A prova: com o nervo machucado, o dedo não enruga. Cientistas deixaram dedos na água por 30 minutos, e repetiram outro dia. As rugas voltaram no mesmo lugar. Pode ser para segurar coisa molhada, mas os estudos discordam. Seus dedos enrugam porque o corpo mandou.",
+   "fatos": [
+    "nervo",
+    "sangue",
+    "lesao",
+    "teste",
+    "igual",
+    "segura"
+   ],
+   "texto_capa": "Por que",
+   "destaque_capa": "enruga?",
+   "comentario": "Quanto tempo na água até o seu dedo enrugar?",
+   "desejo": {
+    "motivo": "segredo",
+    "para": "Meu corpo faz isso desde sempre e eu não sabia."
+   },
+   "visuais": [
+    {
+     "tipo": "3d",
+     "acao": "ruga",
+     "titulo": "",
+     "texto": "Por que enruga?",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nervo"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Por que seus dedos enrugam na",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "ordem",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nervo"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Não é a pele inchando é",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "nervo",
+     "unidade": "Catraca Livre",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nervo"
+     ],
+     "broll": "",
+     "trecho": "O sistema nervoso manda e os",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "vasos",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sangue"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Com menos sangue ali a pele",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "lesao",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lesao"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "A prova com o nervo machucado",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "teste",
+     "unidade": "Binghamton University",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "teste"
+     ],
+     "broll": "",
+     "trecho": "Cientistas deixaram dedos na água por",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "igual",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "igual"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "As rugas voltaram no mesmo lugar",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "segura",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "segura"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Pode ser para segurar coisa molhada",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "volta",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "nervo"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Seus dedos enrugam porque o corpo",
+     "foco": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "empresa": "Os cabelinhos do pneu",
+ "resumo": "Os fios do pneu novo são borracha que entrou nos furinhos do molde, na fábrica, e não têm função na rua.",
+ "fatos": [
+  {
+   "id": "nada",
+   "texto": "Os cabelinhos do pneu não têm função específica: saem do processo de fabricação.",
+   "trecho": "portanto, não possuem uma função específica",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/auto/por-que-pneus-novos-vem-com-cabelinhos-o-real-o-motivo-da-fabricacao",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "molde",
+   "texto": "O pneu cru, ainda sem banda de rodagem nem marcações, é colocado em um molde aquecido.",
+   "trecho": "o pneu passa por um molde aquecido",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/auto/por-que-pneus-novos-vem-com-cabelinhos-o-real-o-motivo-da-fabricacao",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "vapor",
+   "texto": "Dentro do molde, bexigas quentes e cheias de vapor pressionam o pneu contra a forma.",
+   "trecho": "pressurizadas a vapor que pressionam o pneu",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "furos",
+   "texto": "O molde é perfurado com muitos orifícios pequenos de ventilação, por onde o ar escapa.",
+   "trecho": "o molde é perfurado com inúmeros pequenos orifícios de ventilação",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "entra",
+   "texto": "Junto com o ar, um pouco de borracha passa por esses canais e endurece em forma de fio.",
+   "trecho": "uma pequena quantidade de borracha também passa por esses canais",
+   "fonte": "NSC Total",
+   "url": "https://www.nsctotal.com.br/auto/por-que-pneus-novos-vem-com-cabelinhos-o-real-o-motivo-da-fabricacao",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "freio",
+   "texto": "Eles não afetam o desempenho, a tração nem o desgaste do pneu.",
+   "trecho": "Eles não afetam o desempenho, a tração, o desgaste do pneu",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "somem",
+   "texto": "Rodando, somem os que tocam o chão; os das laterais ficam.",
+   "trecho": "eles ainda estarão por todas as paredes laterais",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  }
+ ]
+}

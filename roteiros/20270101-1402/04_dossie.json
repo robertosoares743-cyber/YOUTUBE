@@ -1,0 +1,119 @@
+{
+ "empresa": "O caso D.B. Cooper",
+ "resumo": "Em 1971, um homem sequestrou um avião, pulou com o resgate e nunca foi identificado.",
+ "fatos": [
+  {
+   "id": "pulou",
+   "texto": "O sequestrador pulou pela traseira do avião com um paraquedas e o dinheiro do resgate, e sumiu.",
+   "trecho": "He jumped out of the back of the plane with a parachute and the ransom money",
+   "fonte": "FBI",
+   "url": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "rio",
+   "texto": "Em 1980, um menino que cavava numa praia do rio Columbia achou 3 (três) maços de notas de 20 dólares.",
+   "trecho": "a boy digging on a Columbia River beach in 1980 discovered three bundles of weathered $20 bills",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    1980.0,
+    3.0,
+    20.0
+   ]
+  },
+  {
+   "id": "pedido",
+   "texto": "Em 24 de novembro de 1971, ele exigiu quatro paraquedas e 200 mil dólares.",
+   "trecho": "demanded four parachutes and $200,000 in twenty-dollar bills",
+   "fonte": "FBI",
+   "url": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    24.0,
+    1971.0,
+    200000.0
+   ]
+  },
+  {
+   "id": "retrato",
+   "texto": "O FBI divulgou um retrato falado do sequestrador.",
+   "trecho": "FBI artist rendering of so-called D.B. Cooper",
+   "fonte": "FBI",
+   "url": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "escada",
+   "texto": "Ele baixou a escada traseira do Boeing 727 e pulou.",
+   "trecho": "lowered the aircraft's rear stairs and jumped",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    727.0
+   ]
+  },
+  {
+   "id": "serie",
+   "texto": "As notas, 5.800 dólares no total, tinham os números de série do resgate.",
+   "trecho": "that matched the ransom money serial numbers",
+   "fonte": "FBI",
+   "url": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    5800.0
+   ]
+  },
+  {
+   "id": "suspeitos",
+   "texto": "Em cinco anos, o FBI considerou mais de 800 suspeitos.",
+   "trecho": "considered more than 800 suspects",
+   "fonte": "FBI",
+   "url": "https://www.fbi.gov/history/famous-cases/db-cooper-hijacking",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    800.0
+   ]
+  },
+  {
+   "id": "fim",
+   "texto": "Em julho de 2016, depois de 45 anos, o FBI encerrou a investigação sem descobrir quem era.",
+   "trecho": "The FBI is no longer investigating the enduring mystery of the skyjacker known as D.B. Cooper, nearly 45 years after",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    2016.0,
+    45.0
+   ]
+  }
+ ]
+}
