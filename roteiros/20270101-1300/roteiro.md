@@ -1,7 +1,7 @@
 # Ele sumiu por 7 anos e estava na chaminé
 
 - **Vídeo:** 20270101-1300 (Short avulso, tela cheia, 30 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/AEVDoVqLCfk (publicado em 02/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** O caso da chaminé
 - **Voz:** Piper pt_BR-faber-medium (CC0)

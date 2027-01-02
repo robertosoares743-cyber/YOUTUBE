@@ -1,7 +1,7 @@
 # Por que pneu novo tem cabelinhos?
 
 - **Vídeo:** 20270101-1400 (Short avulso, tela cheia, 26 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/TAG27a3yOkw (publicado em 02/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** Os cabelinhos do pneu
 - **Voz:** Piper pt_BR-faber-medium (CC0)

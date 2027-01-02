@@ -1,7 +1,7 @@
 # O bicho azul da praia que queima depois de morto
 
 - **Vídeo:** 20270101-1302 (Short avulso, tela cheia, 28 s)
-- **Link:** ainda não existe (pendente de postagem)
+- **Link:** https://youtu.be/45AYX9XJCxk (publicado em 02/01/2027)
 - **Pauta:** `fila_shorts.yaml`
 - **Assunto:** Caravela-portuguesa
 - **Voz:** Piper pt_BR-faber-medium (CC0)
