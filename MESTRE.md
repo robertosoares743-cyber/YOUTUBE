@@ -1518,6 +1518,47 @@ O Lago Azul de Niquelândia ficou fora até ter fonte. O da chaminé leva aviso:
 
 ---
 
+### 2027-01-02 — Radar Instagram (curiosidades): a assassina que nunca existiu e a capital dividida por uma rua
+
+- **Origem:** Radar Instagram recorrente autorizado pelo Matheus em 26/12/2026, executado pelo Mestre em 02/01/2027, sob o nicho de curiosidades (`CURIOSIDADES.md`, decisão de 31/12/2026), o leque amplo (`TEMAS_AMPLOS.md`) e a correção de pauta (`PAUTA_DESEJO.md`). Busca social do Instagram por reels de vídeo desde 29/12/2026, ordenada por engajamento, nas famílias objeto/corpo com segredo, mistério documentado, história real absurda, número absurdo, "e se" e lugar proibido, com conferência web pontual para separar fato de afirmação de reel. Comparado com o `MESTRE.md` e com a `FILA_DESEJO.md` atuais: nenhum dos dois temas abaixo está registrado nem na fila. **Fila cheia, sem empilhar:** são 6 Shorts pendentes de postagem, propostas até 06/01 e reservas já nomeadas, com a Vila Amaury como primeira reserva de história. Nada aqui é ordem de produção nem fura a fila: os dois temas entram como reserva para o a03 pontuar contra as reservas atuais, e só sobem trocando com tema mais fraco ou quando abrir vaga, depois de ler a retenção do lote pendente.
+- **Prioridade:** média (temas fortes, mas evergreen e sem janela de calendário; a fila atual manda)
+- **Status:** pendente
+
+**Lei aplicada:** `MONETIZACAO.md` prevalece sobre o nicho. Reel é sinal de pauta e formato, nunca fonte. Nada de reutilizar reel ou material de terceiro como base; nada de molde genérico repetido; roteiro e visual originais, fontes verificadas na tela, imagem real do assunto desde a primeira cena dentro dos direitos de cada material, IA realista declarada, sem persona especialista em tema sensível e gate GTA/Rockstar quando aplicável. Na dúvida entre viralizar e monetizar, monetizar ganha.
+
+**O que está estourando (padrões observados, com exemplos):**
+
+1. **Mistério documentado com virada absurda — a mulher procurada em 40 cenas de crime trabalhava na fábrica do cotonete** — @zackdfilms, 30/12/2026, 41.929 curtidas e 196 comentários, animação em inglês intitulada "The Factory Worker Linked To 40 Crimes" (https://www.instagram.com/reel/DhlCLXcBRpW/). O sinal aqui é o tema, não a conta: é o caso conhecido como Fantasma de Heilbronn. Conferência fora do reel: entre 1993 e 2009, o mesmo DNA feminino apareceu em material coletado em 40 cenas de crime na Alemanha, Áustria e França, incluindo homicídios, e a polícia caçou uma suposta assassina serial; em março de 2009 concluiu-se que ela não existia — o DNA era de uma trabalhadora da fábrica dos cotonetes usados na coleta, que eram estéreis, mas não certificados para coleta de DNA humano; a pista que quebrou o caso foi o mesmo DNA aparecer nas digitais de um pedido de asilo de um homem (https://en.wikipedia.org/wiki/Phantom_of_Heilbronn, com referências a BBC News de 28/03/2009, Der Spiegel e Time de 27/03/2009). O desejo está na pergunta que o documento fecha com uma resposta impossível de adivinhar: como a mesma mulher estava em 40 cenas em três países? Ângulo nosso: Short em 3D próprio — mapa com os pontos acendendo, o cotonete em corte ampliado virando a prova, e a virada "a polícia levava o DNA dela para a cena". Sem corpo, sem reencenação de homicídio, sem nomear vítimas como gancho: o assunto é o erro de coleta, não os crimes. **Verificação obrigatória antes do roteiro:** ler BBC/Time/Der Spiegel da época diretamente (não só a página que os cita) e confirmar cada número que for para a tela — 40 cenas, período, recompensa e horas de investigação só entram com a fonte lida; a trabalhadora nunca é tratada como criminosa nem identificada além do que a fonte pública sustenta.
+2. **Capital brasileira dividida por uma rua — de um lado português, do outro inglês** — @segredodascidades, 30/12/2026, 10.494 curtidas e 137 comentários numa conta de 816 seguidores, episódio 026 da série "Toda Cidade Tem Um Segredo", sobre Porto Velho (RO) (https://www.instagram.com/reel/DhkteGnCNgV/). O engajamento desproporcional ao tamanho da conta e os comentários pedindo a próxima cidade são o sinal de desejo. Conferência fora do reel: o IBGE registra que Porto Velho nasceu das instalações da Estrada de Ferro Madeira-Mamoré e que nos primórdios havia como duas cidades — a área de concessão da ferrovia e a área pública — separadas pela Avenida Divisória, atual Avenida Presidente Dutra; na área da ferrovia predominavam inglês e espanhol, inclusive em ordens de serviço e correspondência da companhia, e cada povoação tinha comércio, segurança e quase leis próprias (https://cidades.ibge.gov.br/brasil/ro/porto-velho/historico). Ângulo nosso: Short em mapa 3D próprio descendo na avenida que ainda existe, com a rua como linha divisória acendendo entre os dois lados e os idiomas trocando ao atravessar; foto de arquivo da ferrovia só com direito registrado. **Trava de precisão:** eram duas povoações dentro da mesma cidade em formação, não dois países nem fronteira oficial; "quase leis próprias" entra com o "quase", como a fonte diz.
+
+**Excluído de propósito (não entra, mesmo viral):** molde de furo saturado e morto — a busca de objeto devolveu uma enxurrada de reels de "pra que serve esse furo" (janela do avião, tampa de caneta, cadeado, banquinho) quase todos com dezenas de curtidas: repetir furo de objeto agora é molde genérico, proibido. Roupa branca do Réveillon e origem da Umbanda (@pedrodoria, 30 e 31/12/2026, 12 mil e 16 mil curtidas): janela de calendário já fechou e o tema encosta em religião sem necessidade. Lista de criaturas do fundo do mar em várias contas, com engajamento baixo em português e imagem de expedição de terceiro: sem direito de imagem e sem pergunta que segure, é lista estática. Caso de desaparecimento em andamento no Pernambuco, repetido em várias contas de notícia: tragédia aberta não vira gancho de curiosidade e acusação sem documento é difamação. Filtro de barro e cartão telefônico: história de objeto sem mistério e sem sinal de desejo nesta semana.
+
+**Títulos candidatos — vídeo longo, para o a03 estrategista pontuar:**
+1. "A polícia caçou por 16 anos uma assassina que nunca existiu" (mistério documentado, mapa 3D, virada do cotonete)
+2. "A capital brasileira que já teve duas cidades separadas por uma rua" (história real absurda com documento do IBGE, mapa 3D da avenida)
+
+**Títulos/ganchos candidatos — Shorts originais, derivados da nossa análise:**
+1. "O DNA dela estava em 40 cenas de crime. Ela trabalhava na fábrica do cotonete" (número só com a fonte da época lida)
+2. "Procuraram uma assassina por 16 anos. Ela nunca existiu" (sem corpo, sem reencenação)
+3. "De um lado da rua, português. Do outro, inglês" (Porto Velho, a avenida acendendo no mapa)
+4. "Esta avenida já dividiu uma capital em duas cidades" (com o "como duas cidades" da fonte, sem exagerar)
+
+**Melhorias de forma espelhadas (sem copiar material de ninguém):**
+- Mistério bom pode ter resposta documentada e mesmo assim segurar: a pergunta impossível ("como ela estava em 40 cenas?") abre, e a resposta absurda só vem depois da escala do erro mostrada na tela.
+- Série numerada com universo finito e participação do público — episódio 026 de 5.571 cidades, com o comentário pedindo a próxima — transforma pauta em coleção: vale testar formato próprio de série numerada com pedido de tema nos comentários, sem copiar nome nem identidade da conta de referência.
+- Sinal relativo vale mais que número absoluto: 10 mil curtidas numa conta de 816 seguidores dizem mais sobre o tema do que 42 mil numa conta de 11 milhões.
+- Rua que ainda existe como prova visual: o lugar atual na tela, com a linha divisória acendendo, é a imagem real do assunto sem depender de foto de arquivo.
+
+**Critérios de aceite:**
+- [ ] a03 pontua os dois temas contra as reservas atuais da `FILA_DESEJO.md` (Vila Amaury continua primeira reserva de história até prova em contrário); nada é produzido por esta entrada e nada fura os 6 pendentes nem as propostas até 06/01 sem troca nomeada e retenção do lote lida
+- [ ] a04 confere cada fato em fonte lida diretamente (BBC/Time/Der Spiegel da época para Heilbronn; IBGE e fonte oficial de Rondônia para Porto Velho) e registra a fonte por número antes do roteiro
+- [ ] Nenhuma peça usa reel ou material de terceiro como base; imagem real do assunto com direito registrado, 3D próprio, IA realista declarada
+- [ ] Nenhum título promete o que o vídeo não entrega; em Heilbronn, sem corpo, sem reencenação de homicídio e sem tratar a trabalhadora como criminosa; em Porto Velho, sem transformar as duas povoações em dois países
+- [ ] Intro pelo `INTRO_3D.md`/`PADRAO_SHORTS.md`: frame 1 em movimento, gancho de até 10 palavras que deixa pergunta, virada na frase seguinte
+- [ ] Status desta entrada atualizado aqui, com commit e prova do que foi pontuado, produzido ou bloqueado
+
+---
+
 ## Modelo de nova entrada (para o Mestre)
 
 ### AAAA-MM-DD — Título curto
