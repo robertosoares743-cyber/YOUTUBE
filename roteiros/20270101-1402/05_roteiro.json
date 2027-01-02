@@ -15,13 +15,14 @@
   {
    "titulo": "Ele pulou do avião com o dinheiro e sumiu",
    "gancho": "Ele pulou do avião com o dinheiro e nunca apareceu.",
-   "narracao": "Mas parte das notas apareceu enterrada na beira de um rio. Em 1971, ele sequestrou um voo e pediu 200 mil dólares. Este é o retrato falado que o FBI fez dele. No ar, ele abriu a escada de trás e pulou. Em 1980, um menino achou estas notas na areia. O número de série era o mesmo do resgate. O FBI investigou mais de 800 suspeitos. Depois de 45 anos, encerrou o caso sem resposta. E o homem que pulou do avião nunca apareceu.",
+   "narracao": "Mas um dos paraquedas que ele levou estava costurado. Com um bilhete de bomba, ele tinha pedido 200 mil dólares. Era 1971, e este é o retrato falado dele. No ar, na chuva, abriu a escada e pulou. Em 1980, um menino cavou a beira de um rio. Achou estas notas, com a série do resgate. E o homem? O FBI investigou mais de 800 suspeitos. Depois de quase 45 anos, fechou o caso sem resposta. Ninguém sabe quem pulou daquele avião com o dinheiro.",
    "fatos": [
     "pulou",
-    "rio",
+    "costurado",
     "pedido",
     "retrato",
     "escada",
+    "rio",
     "serie",
     "suspeitos",
     "fim"
@@ -32,6 +33,13 @@
    "desejo": {
     "motivo": "misterio",
     "para": "Como alguém some assim e o FBI desiste?"
+   },
+   "sensivel": {
+    "pessoa_real": true,
+    "menor": false,
+    "duas_versoes": "não há contestação: o FBI encerrou o caso sem apontar culpado",
+    "nome_na_tela": false,
+    "comentario_neutro": true
    },
    "visuais": [
     {
@@ -53,7 +61,7 @@
     },
     {
      "tipo": "3d",
-     "acao": "areia",
+     "acao": "costurado",
      "titulo": "",
      "texto": "",
      "unidade": "",
@@ -62,10 +70,10 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "rio"
+      "costurado"
      ],
      "broll": "3d:salto_727",
-     "trecho": "Mas parte das notas apareceu enterrada",
+     "trecho": "Mas um dos paraquedas que ele",
      "foco": []
     },
     {
@@ -82,7 +90,7 @@
       "pedido"
      ],
      "broll": "3d:salto_727",
-     "trecho": "Em 1971 ele sequestrou um voo",
+     "trecho": "Com um bilhete de bomba ele",
      "foco": []
     },
     {
@@ -96,10 +104,11 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "retrato"
+      "retrato",
+      "pedido"
      ],
      "broll": "retrato falado do caso cooper",
-     "trecho": "Este é o retrato falado que",
+     "trecho": "Era 1971 e este é o",
      "foco": []
     },
     {
@@ -116,7 +125,24 @@
       "escada"
      ],
      "broll": "3d:salto_727",
-     "trecho": "No ar ele abriu a escada",
+     "trecho": "No ar na chuva abriu a",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "areia",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "rio"
+     ],
+     "broll": "3d:salto_727",
+     "trecho": "Em 1980 um menino cavou a",
      "foco": []
     },
     {
@@ -130,27 +156,11 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "rio"
-     ],
-     "broll": "notas do resgate do caso cooper",
-     "trecho": "Em 1980 um menino achou estas",
-     "foco": []
-    },
-    {
-     "tipo": "3d",
-     "acao": "serie",
-     "titulo": "",
-     "texto": "",
-     "unidade": "",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
+      "rio",
       "serie"
      ],
-     "broll": "3d:salto_727",
-     "trecho": "O número de série era o",
+     "broll": "notas do resgate do caso cooper",
+     "trecho": "Achou estas notas com a série",
      "foco": []
     },
     {
@@ -167,7 +177,7 @@
       "suspeitos"
      ],
      "broll": "3d:salto_727",
-     "trecho": "O FBI investigou mais de 800",
+     "trecho": "E o homem O FBI investigou",
      "foco": []
     },
     {
@@ -184,25 +194,27 @@
       "fim"
      ],
      "broll": "",
-     "trecho": "Depois de 45 anos encerrou o",
+     "trecho": "Depois de quase 45 anos fechou",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "Cadê ele?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
      "series": [],
      "eventos": [],
      "fatos": [
-      "pulou"
+      "pulou",
+      "fim"
      ],
      "broll": "3d:salto_727",
-     "trecho": "E o homem que pulou do",
-     "foco": []
+     "trecho": "Ninguém sabe quem pulou daquele avião",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

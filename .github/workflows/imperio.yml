@@ -1,8 +1,7 @@
 name: Império em Jogo
 # O horário automático só funciona com a variável ATIVO = sim (Settings > Secrets and variables > Actions > Variables).
 on:
-  schedule:
-    - cron: "0 11 * * *"     # todo dia, 8h em Brasília: produz o vídeo das 19h e os 3 Shorts
+  schedule:   # só leitura: vídeo longo e postagem saem por ordem do Matheus, nunca por horário (30/12/2026)
     - cron: "0 23 * * *"     # todo dia, 20h em Brasília: métricas e notícias
   workflow_dispatch:
     inputs:
@@ -67,17 +66,13 @@ jobs:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
           MANUAL: ${{ inputs.comando }}
           RETOMAR: ${{ inputs.retomar }}
-          HORARIO: ${{ github.event.schedule }}
         run: |
           if [ -n "$YOUTUBE_TOKEN" ]; then
             mkdir -p secrets
             (umask 077 && printf '%s' "$YOUTUBE_TOKEN" > secrets/token.json)
           fi
           unset YOUTUBE_TOKEN
-          comando="$MANUAL"
-          if [ -z "$comando" ]; then
-            if [ "$HORARIO" = "0 11 * * *" ]; then comando=run; else comando=analisar; fi
-          fi
+          comando="${MANUAL:-analisar}"   # pelo horário, só mede
           args=("$comando")
           if [ -n "$RETOMAR" ] && { [ "$comando" = run ] || [ "$comando" = dry-run ]; }; then
             [[ "$RETOMAR" =~ ^[0-9]{8}-[0-9]{4}$ ]] || { echo "ID inválido"; exit 1; }

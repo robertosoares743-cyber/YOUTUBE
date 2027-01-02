@@ -4,6 +4,11 @@
 viralizar bem: manter no nicho de curiosidades, TikTok e YouTube. Vale com
 `PAUTA_DESEJO.md`, `ESTUDO_TOP50.md`, `TEMAS_AMPLOS.md` e `MONETIZACAO.md`.
 
+Medida em 01/01/2027: a janela fez 1.254, o mesmo teto dos melhores Shorts de
+GTA (1.149 a 1.223). Dos 7 Shorts de curiosidade de 31/12 e 01/01, 2 passaram
+de 1.149; dos 10 primeiros de GTA, 5. Curiosidade ainda não provou que passa
+do teto: ler a retenção antes de escalar.
+
 ## O desenho certo
 
 Curiosidade é formato e filtro principal, não lista fechada de assuntos.

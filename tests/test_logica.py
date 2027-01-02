@@ -724,6 +724,25 @@ def test_historia_errada_refaz_o_roteiro_e_desiste_com_motivo(ctx, roteiro, doss
     assert "não interessa" in str(e.value.motivos) and [p[0] for p in pedidos].count("a05_roteirista") == 3 and "a05_conserto" not in [p[0] for p in pedidos]
 
 
+def test_roteirista_pede_o_tamanho_do_padrao_e_para_sem_pagina_gravada(ctx, roteiro, dossie, monkeypatch):
+    from src import padrao
+    pedidos = _llm(monkeypatch, {"a05_roteirista": [_sem_tela(roteiro)], "a05_revisor": [{"desvios": []}], "a05_checador": [{"desvios": []}], "a05_conserto": [_sem_tela(roteiro)["shorts"][0]]})
+    p = {"empresa": "X", "pilar": "F", "pilar_nome": "Histórias"}
+    combo = {"ordem": "o", "gancho": next(iter(a05_roteirista.GANCHOS)), "grafico": "barras", "ritmo": next(iter(a05_roteirista.RITMOS))}
+    entrada = {"pauta": p, "dossie": dossie, "combo": combo, "telas": {}}
+    with pytest.raises(ErroModulo, match="falta gravar a página"):
+        a05_roteirista.executar(ctx, entrada)
+    assert pedidos == []  # nada gasto com IA
+    with pytest.raises(GateReprovado) as e:
+        a05_roteirista.executar(ctx, {**entrada, "telas": {"p": 'Site: "a receita"'}})
+    assert f"de {padrao.FALA[0]} a {padrao.FALA[1]} palavras" in pedidos[0][1] and "70 a 110" not in pedidos[0][1]
+    assert any("o padrão vai de" in m for m in e.value.motivos)  # a fala fora do padrão volta já na primeira passada
+    ctx.conta = "roberto"  # o padrão é só deste canal
+    with pytest.raises(GateReprovado) as e:
+        a05_roteirista.executar(ctx, entrada)
+    assert not any("padrão aprovado" in m for m in e.value.motivos)
+
+
 def test_direcao_nao_consegue_mudar_a_narracao(ctx, roteiro, monkeypatch):
     texto = _sem_tela(roteiro)
     texto["revisao"] = {"assinatura": gates.assinatura(texto)}
@@ -792,6 +811,8 @@ def _canal_falso(monkeypatch, recusa=(), processando=()):
     from types import SimpleNamespace as N
 
     from googleapiclient.errors import HttpError
+
+    from src.core.config import carregar
     capas, ids = [], iter(["longo", "s1", "s2", "s3"])
     ok = lambda r=None: N(execute=lambda: r or {})
 
@@ -801,7 +822,8 @@ def _canal_falso(monkeypatch, recusa=(), processando=()):
                 raise HttpError(N(status=403, reason="forbidden"), b'{"error": {"message": "canal sem capa liberada"}}')
             capas.append((videoId, media_body._filename.replace("\\", "/").rsplit("/", 1)[-1]))
         return N(execute=execute)
-    yt = N(thumbnails=lambda: N(set=capa), captions=lambda: N(insert=lambda **k: ok()), playlistItems=lambda: N(insert=lambda **k: ok()),
+    dono = lambda **k: ok({"items": [{"id": carregar()["canal"]["id"]}]})  # o login é do canal certo
+    yt = N(channels=lambda: N(list=dono), thumbnails=lambda: N(set=capa), captions=lambda: N(insert=lambda **k: ok()), playlistItems=lambda: N(insert=lambda **k: ok(), list=lambda **k: ok({"items": []})),
            videos=lambda: N(list=lambda **k: ok({"items": [{"status": {"privacyStatus": "public", "uploadStatus": "uploaded"},
                                                                  "processingDetails": {"processingStatus": "processing" if k["id"] in processando else "succeeded"}}]})))
     monkeypatch.setattr(a09_publicador, "time", N(monotonic=iter(range(0, 10**6, 400)).__next__, sleep=lambda s: None))
@@ -809,15 +831,20 @@ def _canal_falso(monkeypatch, recusa=(), processando=()):
     monkeypatch.setattr(a09_publicador.youtube, "canal", lambda *a: yt)
     monkeypatch.setattr(a09_publicador, "_playlist", lambda *a: "p")
     monkeypatch.setattr(a09_publicador, "pagina_publica", lambda *a: None)  # sem rede nos testes
+    monkeypatch.setattr(a09_publicador, "_ultimos", lambda yt: [])
+    monkeypatch.setattr("src.internacional.enviar", lambda *a: None)
     monkeypatch.setattr(a09_publicador, "_enviar", lambda y, arq, *a: enviados.append(arq.name) or next(ids))
     return capas, enviados
 
 
-def _publicavel(ctx, capas=3):
+def _publicavel(ctx):
     (ctx.pasta / "thumbnail.png").write_bytes(b"x")
     (ctx.pasta / "longo.srt").write_text("x")
-    for n in range(1, capas + 1):
+    for n in range(1, 4):
         (ctx.pasta / f"short{n}_capa.jpg").write_bytes(b"x")
+        (ctx.pasta / f"short{n}.mp4").write_bytes(b"x")
+        for fim in (".srt", ".en.srt"):  # o Short que sai com o longo também leva as duas legendas
+            (ctx.pasta / f"short{n}{fim}").write_text("x")
     entrada = {"metadados": {"titulo": "T", "descricao": "D", "tags": []}, "pauta": {"pilar": "F"},
                "shorts": [{"arquivo": f"short{n}.mp4", "capa": f"short{n}_capa.jpg", "titulo": f"S{n}"} for n in (1, 2, 3)]}
     agora_ = a09_publicador.datetime.now(a09_publicador.registro.SP).strftime("%d/%m/%Y, %Hh%M")
@@ -835,15 +862,248 @@ def test_cada_short_publicado_recebe_a_propria_capa(ctx, monkeypatch):
 
 
 def test_capa_recusada_vira_pendencia_e_a_retomada_so_envia_o_que_falta(ctx, monkeypatch):
-    entrada = _publicavel(ctx, capas=2)
-    capas, enviados = _canal_falso(monkeypatch, recusa=("s1",))
+    entrada = _publicavel(ctx)  # capa que falta no disco nem chega aqui: o selo recusa (test_travas)
+    capas, enviados = _canal_falso(monkeypatch, recusa=("s1", "s3"))
     r = a09_publicador.executar(ctx, entrada)
     assert len(enviados) == 4 and capas[1:] == [("s2", "short2_capa.jpg")]  # uma capa recusada não segura os outros Shorts
     assert [p.split(":")[0] for p in r["pendente"]] == ["capa do short 1", "capa do short 3"]
     capas, enviados = _canal_falso(monkeypatch)
-    (ctx.pasta / "short3_capa.jpg").write_bytes(b"x")
     assert a09_publicador.executar(ctx, entrada)["pendente"] == []
     assert enviados == [] and capas == [("s1", "short1_capa.jpg"), ("s3", "short3_capa.jpg")]
+
+
+def test_short_enviado_privado_espera_a_ordem_e_vai_ao_ar_por_postar(ctx, monkeypatch):
+    """Ele ficava sem "pendente": postar() dizia que tinha publicado e o vídeo continuava privado."""
+    from types import SimpleNamespace as N
+
+    from src import pipeline
+    for n in range(5):
+        ctx.db.salvar_video(f"v{n}", youtube_id=f"y{n}")
+    entrada = _publicavel(ctx)
+    _canal_falso(monkeypatch)
+    a09_publicador.executar(ctx, entrada)
+    assert [s["pendente"] for s in ctx.ler("09_shorts")] == [True] * 3 and not pipeline._toda_no_ar({"shorts": [1, 2, 3]}, ctx.ler("09_shorts"))
+    yt, mudou, ditos = a09_publicador.youtube.canal(), [], []
+    videos = N(list=yt.videos().list, update=lambda part, body: N(execute=lambda: mudou.append((body["id"], body["status"]["privacyStatus"]))))
+    yt.videos = lambda: videos
+    monkeypatch.setattr(a09_publicador, "_comentar", lambda c, y, vid, texto: ditos.append(texto) or "c")
+    monkeypatch.setattr(pipeline, "contexto", lambda *a: ctx)
+    monkeypatch.setattr(pipeline, "RAIZ", ctx.raiz)
+    ctx.salvar("05_roteiro", {"shorts": [{"titulo": f"S{n}", "comentario": "E você?"} for n in (1, 2, 3)]})
+    ctx.salvar("08_shorts", {"shorts": [{"titulo": "S1", "divisao": "metade"}, {"titulo": "S2"}, {"titulo": "S3"}]})
+    pipeline.postar(ctx.video_id)
+    assert mudou == [(f"s{n}", "public") for n in (1, 2, 3)] and not any("pendente" in s for s in ctx.ler("09_shorts"))
+    assert ditos == [ctx.cfg["produto"]["comentario"], "E você?", "E você?"]  # quem diz qual leva o produto é a montagem
+
+
+@pytest.fixture
+def a_postar(ctx, monkeypatch):
+    """Três Shorts que subiram privados com o longo, num canal de mentira que guarda o estado de cada vídeo. `cai` diz em quais a resposta se perde depois de o vídeo abrir."""
+    from types import SimpleNamespace as N
+
+    import httplib2
+
+    from src import pipeline
+    for n in range(5):
+        ctx.db.salvar_video(f"v{n}", youtube_id=f"y{n}")
+    ctx.cfg["publicacao"]["lote_extra"] = {}
+    entrada = _publicavel(ctx)
+    _canal_falso(monkeypatch, processando=("s1", "s2", "s3"))  # as capas ficam para depois
+    assert sum("capa do short" in p for p in a09_publicador.executar(ctx, entrada)["pendente"]) == 3
+    capas, _ = _canal_falso(monkeypatch)
+    estado, textos, cai, sem_comentario, abriu, ditos = {"longo": "public", **{f"s{n}": "private" for n in (1, 2, 3)}}, {}, set(), set(), [], []
+    hoje = a09_publicador.datetime.now(a09_publicador.timezone.utc).isoformat()
+
+    def abre(vid):
+        estado[vid] = "public"
+        abriu.append(vid)
+        if vid in cai:
+            raise httplib2.ServerNotFoundError("sem rede")
+
+    def comenta(c, y, vid, texto):
+        if vid in sem_comentario:
+            raise httplib2.ServerNotFoundError("sem rede")
+        ditos.append(vid)
+        return "c"
+    videos = N(list=lambda part, id: N(execute=lambda: {"items": [{"status": {"privacyStatus": estado[id], "uploadStatus": "processed"}, "processingDetails": {"processingStatus": "succeeded"}}] if id in estado else []}),
+               update=lambda part, body: N(execute=lambda: abre(body["id"])))
+    a09_publicador.youtube.canal().videos = lambda: videos
+    monkeypatch.setattr(a09_publicador, "_ultimos", lambda y: [{"id": f"s{n}", "snippet": {"title": f"S{n} #Shorts", "publishedAt": hoje, "description": textos.get(n, "Vídeo completo: https://youtu.be/longo")},
+                                                                "status": {"privacyStatus": estado[f"s{n}"]}} for n in (1, 2, 3)])
+    monkeypatch.setattr(a09_publicador, "_comentar", comenta)
+    monkeypatch.setattr(pipeline, "contexto", lambda *a: ctx)
+    monkeypatch.setattr(pipeline, "RAIZ", ctx.raiz)
+    ctx.salvar("05_roteiro", {"shorts": [{"titulo": f"S{n}", "comentario": "E você?"} for n in (1, 2, 3)]})
+    ctx.salvar("08_shorts", {"shorts": entrada["shorts"]})
+    return N(postar=lambda: pipeline.postar(ctx.video_id)[1], estado=estado, textos=textos, cai=cai, sem_comentario=sem_comentario, abriu=abriu, ditos=ditos, capas=capas)
+
+
+def test_queda_de_rede_ao_abrir_o_short_nao_trava_a_retomada(ctx, a_postar):
+    a_postar.cai.add("s3")
+    a_postar.sem_comentario.add("s1")
+    r = a_postar.postar()
+    assert any("short 3: não há certeza" in p for p in r["pendente"]) and [bool(s.get("pendente")) for s in ctx.ler("09_shorts")] == [False, False, True]
+    assert a_postar.abriu == ["s1", "s2", "s3"] and a_postar.ditos == ["s2"]
+    a_postar.sem_comentario.clear()
+    r = a_postar.postar()  # os três já contam na cadência do dia, e nenhum abre de novo
+    assert a_postar.abriu == ["s1", "s2", "s3"] and a_postar.ditos == ["s2", "s1", "s3"] and not any("pendente" in s for s in ctx.ler("09_shorts"))
+    assert all(p.startswith("fixar o comentário") for p in r["pendente"])
+
+
+def test_queda_no_primeiro_short_nao_segura_os_outros_e_conta_no_dia(ctx, a_postar):
+    a_postar.cai.add("s1")
+    a_postar.postar()
+    assert a_postar.abriu == ["s1", "s2", "s3"]
+    ctx.salvar("09_shorts", [{**s, "pendente": True} for s in ctx.ler("09_shorts")])
+    a_postar.estado["s1"], ctx.cfg["publicacao"]["shorts_por_dia"] = "private", 2
+    a_postar.ditos.clear()
+    for s in (feitos := ctx.ler("09_shorts")):
+        s.pop("comentario", None)
+    ctx.salvar("09_shorts", feitos)
+    with pytest.raises(ErroModulo, match="cadência"):
+        a_postar.postar()
+    assert a_postar.ditos == ["s2", "s3"] and len(a_postar.abriu) == 3  # o dia cheio barra o que está fechado, não o comentário dos que já abriram
+
+
+def test_capa_que_ficou_pendente_entra_quando_o_short_vai_ao_ar(ctx, a_postar):
+    a_postar.postar()
+    assert a_postar.capas == [(f"s{n}", f"short{n}_capa.jpg") for n in (1, 2, 3)] and all(s["capa"] for s in ctx.ler("09_shorts"))
+
+
+@pytest.mark.parametrize("longo", ["private", None])
+def test_short_que_aponta_para_longo_fora_do_ar_nao_sai(ctx, a_postar, longo):
+    a_postar.estado.pop("longo")
+    if longo:
+        a_postar.estado["longo"] = longo
+    with pytest.raises(ErroModulo, match="não está público"):
+        a_postar.postar()
+    assert a_postar.abriu == [] and all(s["pendente"] for s in ctx.ler("09_shorts"))
+    a_postar.textos.update({1: "Sem link", 2: "Sem link"})
+    with pytest.raises(ErroModulo, match="não está público"):
+        a_postar.postar()  # basta um com o link
+    a_postar.textos[3] = None  # descrição que não veio vale como se tivesse o link, pelo banco
+    with pytest.raises(ErroModulo, match="não está público"):
+        a_postar.postar()
+    a_postar.textos[3] = "Sem link"
+    a_postar.postar()
+    assert a_postar.abriu == ["s1", "s2", "s3"]
+
+
+def test_longo_privado_so_vai_ao_ar_com_a_ordem_do_dia_e_sozinho(ctx, monkeypatch):
+    from types import SimpleNamespace as N
+    entrada, hoje = _publicavel(ctx), a09_publicador.datetime.now(a09_publicador.registro.SP)
+    _canal_falso(monkeypatch)
+    a09_publicador.executar(ctx, entrada)
+    yt, mudou, canal = a09_publicador.youtube.canal(), [], []
+    videos = N(list=yt.videos().list, update=lambda part, body: N(execute=lambda: mudou.append(body["id"])))
+    yt.videos = lambda: videos
+    monkeypatch.setattr(a09_publicador, "_ultimos", lambda y: canal)
+    pub = ctx.cfg["publicacao"]
+    pub["lote_extra"] = {}
+    for ordem in ({}, {"dia": "2020-01-01", "ordem": "velha"}, {"dia": hoje.date().isoformat()}):
+        pub["longo_com_ordem"] = ordem
+        with pytest.raises(ErroModulo, match="aguarda ordem"):
+            a09_publicador.publicar_longo(ctx, yt)
+    pub["longo_com_ordem"] = {"dia": hoje.date().isoformat(), "ordem": "pode postar o longo"}
+    canal.append({"id": "outro", "snippet": {"title": "Outro longo", "publishedAt": hoje.isoformat()}, "status": {"privacyStatus": "public"}})
+    with pytest.raises(ErroModulo, match="cadência"):
+        a09_publicador.publicar_longo(ctx, yt)
+    canal.clear()
+    ctx.salvar("10_gates", {"fatos": ["número sem fonte"]})
+    with pytest.raises(ErroModulo, match="número sem fonte"):
+        a09_publicador.publicar_longo(ctx, yt)
+    assert mudou == []
+    ctx.salvar("10_gates", {"fatos": []})
+    a09_publicador.publicar_longo(ctx, yt)
+    assert mudou == ["longo"] and all(s["pendente"] for s in ctx.ler("09_shorts"))  # os Shorts dele esperam a própria ordem
+
+
+@pytest.fixture
+def longo_pela_metade(ctx, monkeypatch):
+    """O longo subiu privado e a capa, a legenda em português e a playlist falharam. O canal de mentira anota, na ordem, o que foi aplicado e quando abriu."""
+    from types import SimpleNamespace as N
+
+    from googleapiclient.errors import HttpError
+
+    from src import internacional
+    (ctx.pasta / "longo.en.srt").write_text("x")
+    entrada, hoje, feito, fora, na_lista = _publicavel(ctx), a09_publicador.datetime.now(a09_publicador.registro.SP), [], {"capa", "pt-BR", "playlist"}, []
+    _canal_falso(monkeypatch)
+    yt, estado = a09_publicador.youtube.canal(), {"longo": "private"}
+
+    def aplica(nome):
+        if nome in fora:
+            raise HttpError(N(status=503, reason="fora do ar"), b"{}")
+        feito.append(nome)
+        return {}
+    passo = lambda nome: N(execute=lambda: aplica(nome))
+    velha = yt.thumbnails
+    yt.thumbnails = lambda: N(set=lambda videoId, media_body: passo("capa") if videoId == "longo" else velha().set(videoId=videoId, media_body=media_body))
+    yt.playlistItems = lambda: N(insert=lambda **k: passo("playlist"), list=lambda **k: N(execute=lambda: {"items": na_lista}))
+    lista = yt.videos().list
+    yt.videos = lambda: N(list=lista, update=lambda part, body: N(execute=lambda: feito.append("abriu") or estado.update({body["id"]: "public"})))
+    monkeypatch.setattr(internacional, "enviar", lambda y, vid, trad, arq, idioma: vid == "longo" and aplica(idioma))
+    ctx.cfg["publicacao"].update(lote_extra={}, longo_com_ordem={"dia": hoje.date().isoformat(), "ordem": "pode postar o longo"})
+    ctx.salvar("03_estrategia", {"escolhida": entrada["pauta"]})
+    a09_publicador.executar(ctx, entrada)
+    monkeypatch.setattr(a09_publicador, "_ultimos", lambda y: [{"id": "longo", "snippet": {"title": "T", "publishedAt": hoje.isoformat()}, "status": {"privacyStatus": estado["longo"]}}])
+    assert feito == ["en"] and ctx.ler("09_passos") == ["legenda_en"]
+    return N(publicar=lambda: a09_publicador.publicar_longo(ctx, yt), feito=feito, fora=fora, na_lista=na_lista)
+
+
+def test_postar_longo_aplica_antes_de_abrir_o_que_falhou_no_envio(ctx, longo_pela_metade):
+    longo_pela_metade.fora.clear()
+    assert longo_pela_metade.publicar()["pendente"] == [] and longo_pela_metade.feito == ["en", "capa", "pt-BR", "playlist", "abriu"]
+    longo_pela_metade.publicar()
+    assert longo_pela_metade.feito.count("abriu") == longo_pela_metade.feito.count("capa") == 1  # já no ar e completo: não faz nada
+
+
+def test_postar_longo_avisa_o_que_ainda_falta_e_completa_com_ele_no_ar(ctx, longo_pela_metade):
+    r = longo_pela_metade.publicar()
+    assert [p.split(":")[0] for p in r["pendente"]] == ["thumbnail", "legendas", "playlist"] and longo_pela_metade.feito == ["en", "abriu"]
+    longo_pela_metade.fora.clear()
+    longo_pela_metade.na_lista.append({"id": "x"})  # a resposta tinha se perdido: o vídeo já está na playlist
+    assert longo_pela_metade.publicar()["pendente"] == [] and longo_pela_metade.feito == ["en", "abriu", "capa", "pt-BR"]
+
+
+def test_longo_antigo_sem_registro_dos_passos_nao_tem_a_capa_trocada(ctx, longo_pela_metade):
+    (ctx.pasta / "09_passos.json").unlink()
+    longo_pela_metade.fora.clear()
+    assert "confira no YouTube Studio" in longo_pela_metade.publicar()["pendente"][0] and longo_pela_metade.feito == ["en", "abriu"]
+
+
+def test_segundo_longo_do_dia_nao_sobe_mesmo_com_registro_atrasado(ctx, monkeypatch):
+    entrada = _publicavel(ctx)
+    ctx.cfg["publicacao"]["lote_extra"] = {}
+    _canal_falso(monkeypatch)
+    a09_publicador.executar(ctx, entrada)
+    ctx.video_id = "t2"
+    entrada, hoje = _publicavel(ctx), a09_publicador.datetime.now(a09_publicador.registro.SP).isoformat()
+    _, enviados = _canal_falso(monkeypatch)
+    with pytest.raises(ErroModulo, match="cadência"):  # quem diz é o banco
+        a09_publicador.executar(ctx, entrada)
+    ctx.db.exe("DELETE FROM videos")
+    monkeypatch.setattr(a09_publicador, "_ultimos", lambda yt: [{"id": "x", "snippet": {"title": "Longo", "publishedAt": hoje}, "status": {"privacyStatus": "private"}}])
+    with pytest.raises(ErroModulo, match="cadência"):  # e aqui, o YouTube
+        a09_publicador.executar(ctx, entrada)
+    assert enviados == []
+
+
+def test_versao_refeita_nao_sobe_com_o_longo_e_as_legendas_vao_junto(ctx, monkeypatch):
+    entrada, legendas = _publicavel(ctx), []
+    (ctx.pasta / "longo.en.srt").write_text("x")
+    _, enviados = _canal_falso(monkeypatch)
+    a09_publicador.selar(ctx, entrada)
+    monkeypatch.setattr("src.internacional.enviar", lambda yt, vid, trad, arq, idioma: legendas.append((vid, idioma)))
+    nova = ctx.raiz / "roteiros" / ctx.video_id / "substituido_por.txt"
+    nova.parent.mkdir(parents=True)
+    nova.write_text("outra", encoding="utf-8")
+    with pytest.raises(ErroModulo, match="foi refeita"):
+        a09_publicador.executar(ctx, entrada)
+    assert enviados == []
+    nova.unlink()
+    a09_publicador.executar(ctx, entrada)
+    assert legendas == [("longo", "pt-BR"), ("longo", "en"), *((f"s{n}", i) for n in (1, 2, 3) for i in ("pt-BR", "en"))]
 
 
 def test_short_com_produto_ganha_comentario_e_pede_para_fixar(ctx, monkeypatch):

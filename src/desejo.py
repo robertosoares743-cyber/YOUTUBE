@@ -39,6 +39,22 @@ def pecas(r):
     return e
 
 
+VIRADAS = (("nega", re.compile(r"^n[ãa]o\b", re.I)), ("mas", re.compile(r"^mas\b", re.I)))
+
+
+def viradas_iguais(itens, seguidos=4):
+    """O quarto Short seguido que vira do mesmo jeito ("Não é...", "Mas..."): cada um é bom sozinho, em série vira fórmula.
+    itens: na ordem da fila. Só cobra de quem ainda é proposta: peça produzida ou no ar não volta atrás."""
+    e, antes, n = [], None, 0
+    for i in itens:
+        f = next((nome for nome, rx in VIRADAS if rx.search((i.get("virada") or "").strip())), None)
+        n = n + 1 if f and f == antes else 1
+        antes = f
+        if f and n >= seguidos and i.get("situacao", "proposta") == "proposta":
+            e.append(f"'{i['titulo'][:50]}': {n}º Short seguido que vira com '{i['virada'].split()[0]}': mude a virada")
+    return e
+
+
 def fila(itens, dinheiro_max=1, por_dia=3):
     """A fila de Shorts antes de produzir. itens: [{dia, titulo, gancho, desejo, dinheiro, fontes, publico}]."""
     e, dias = [], {}
@@ -60,4 +76,4 @@ def fila(itens, dinheiro_max=1, por_dia=3):
         if len(ms) == por_dia and len(set(ms)) == 1:
             e.append(f"dia {dia}: os {por_dia} Shorts têm o mesmo motivo; varie")
     tits = [i["titulo"].lower() for i in itens]
-    return e + [f"'{t}' está duas vezes na fila" for t in dict.fromkeys(tits) if tits.count(t) > 1]
+    return e + viradas_iguais(itens) + [f"'{t}' está duas vezes na fila" for t in dict.fromkeys(tits) if tits.count(t) > 1]

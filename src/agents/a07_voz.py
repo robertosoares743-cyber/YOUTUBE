@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import requests
 
+from .. import som as sonoro
 from ..direcao import falas
 from ..core import custos
 from ..core.config import env
@@ -173,6 +174,18 @@ def ficha(cfg, prov=None, voz=None):
             "sapi": {"motor": "Windows SAPI", "voz": v["sapi_voz"], "licenca": "voz do sistema: só rascunho"}}[prov]
 
 
+def _pausa(cfg, textos, donos, n, curto):
+    """Silêncio depois da frase `n`. No Short ele muda com o que vem: respira antes da virada, corre entre frases comuns e quase some no fim, que emenda com o começo."""
+    base, acabou = cfg["pausa_s"], n + 1 == len(textos)
+    if not curto:
+        return base * (1 if acabou or donos[n + 1] == donos[n] else 2.5)
+    if acabou:
+        return cfg.get("pausa_fim_s", .12)
+    if sonoro.eh_virada(n + 1, textos[n + 1]):
+        return cfg.get("pausa_virada_s", .38)
+    return cfg.get("pausa_curta_s", .20) if textos[n].endswith("?") or len(textos[n].split()) <= 3 else cfg.get("pausa_normal_s", .24)
+
+
 def narrar(ctx, blocos, nome, voz=None, preparar=None):
     """blocos: lista de textos. Devolve o áudio e o tempo de cada frase. voz e preparar: faixa em outro idioma, sempre pelo Piper."""
     textos, donos = [], []
@@ -192,21 +205,21 @@ def narrar(ctx, blocos, nome, voz=None, preparar=None):
         _piper(ctx, textos, pasta, voz, preparar)
     else:
         {"piper": _piper, "google": _google, "local": _local, "sapi": _sapi}[prov](ctx, textos, pasta)
-    pausa, partes, t, linhas = ctx.cfg["voz"]["pausa_s"], [], 0.0, []
+    partes, t, linhas, curto = [], 0.0, [], nome.startswith("short")
     for n, texto in enumerate(textos):
         taxa, som = _ler(pasta / f"{n:04d}.wav")
         ativos = np.flatnonzero(np.abs(som) > 200)
         if not len(ativos):
             raise ErroModulo(f"Voz: frase sem som ({texto[:40]})")
-        som = som[max(ativos[0] - taxa // 50, 0):ativos[-1] + taxa // 20]
+        som = sonoro.nivelar(som[max(ativos[0] - taxa // 50, 0):ativos[-1] + taxa // 20], taxa)
         dur = len(som) / taxa
         linhas.append({"bloco": donos[n], "texto": texto, "ini": round(t, 3), "fim": round(t + dur, 3)})
-        extra = pausa * (2.5 if n + 1 < len(textos) and donos[n + 1] != donos[n] else 1)
+        extra = _pausa(ctx.cfg["voz"], textos, donos, n, curto)
         partes += [som, np.zeros(int(extra * taxa), np.int16)]
         t += dur + int(extra * taxa) / taxa
     audio = np.concatenate(partes)
     _gravar(ctx.pasta / f"{nome}.wav", audio, taxa)
-    return {"provedor": prov, **ficha(ctx.cfg, prov, voz), "arquivo": f"{nome}.wav", "duracao": round(len(audio) / taxa, 3), "frases": linhas}
+    return {"provedor": prov, **ficha(ctx.cfg, prov, voz), "arquivo": f"{nome}.wav", "duracao": round(len(audio) / taxa, 3), "nivel": sonoro.NIVEL, "frases": linhas}
 
 
 def executar(ctx, roteiro):

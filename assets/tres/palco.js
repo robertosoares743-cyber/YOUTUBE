@@ -31,13 +31,18 @@ export function placa(texto, { cor = "#ffffff", fundo = "#0b0f16", altura = 0.3 
   x.fillStyle = cor; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(texto, c.width / 2, c.height / 2 + 4);
   const m = new T.CanvasTexture(c); m.colorSpace = T.SRGBColorSpace; m.anisotropy = 8;
   const s = new T.Sprite(new T.SpriteMaterial({ map: m, transparent: true, depthTest: false, toneMapped: false }));
-  s.scale.set((altura * c.width) / c.height, altura, 1); s.renderOrder = 50; return s;
+  s.scale.set((altura * c.width) / c.height, altura, 1); s.renderOrder = 50;
+  s.layers.set(1); s.userData.r = c.width / c.height; s.name = texto; return s;   // camada 1: desenhada uma vez só, por cima das passadas somadas, e por isso nítida
 }
 
 // Passadas: cada quadro soma várias imagens com a câmera, a luz e o relógio um tico deslocados. Dá sombra macia, foco e borrão de movimento
-// (técnica que a sessão do TikTok provou no motor dela em 30/12/2026).
+// (técnica que a sessão do TikTok provou no motor dela em 30/12/2026). São 16, somadas em luz linear: com 8 o borrão virava cópias separadas.
+// O objeto pode pedir mais num plano rápido com `passadas: { plano: 24 }` ao lado de `planos`.
 const hal = (i, b) => { let f = 1, q = 0; while (i) { f /= b; q += f * (i % b); i = Math.floor(i / b); } return q; };
-let r, cena, cam, obj, p, chave, soma, copia, tela, junta, mostra;
+const semAcento = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// Segundo da cena em que a voz diz a palavra (basta o começo dela); sem a fala, vale a reserva. A placa e o gesto entram na palavra, não num palpite.
+const dita = (palavra, reserva) => { const a = semAcento(palavra), x = (p.ditas || []).find(([q]) => q.startsWith(a)); return x ? Math.max(0, x[1] - 0.1) : reserva; };
+let r, cena, cam, obj, p, chave, soma, copia, tela, junta, mostra, onde = [];
 window.preparar = async (pedido) => {
   p = pedido;
   r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -59,22 +64,24 @@ window.preparar = async (pedido) => {
   const alto = p.h > p.w * 1.3;
   cam.userData.sobe = alto ? 0.075 : 0;                                                 // sobe o assunto: a legenda fica embaixo
   const { montar } = await import(`./objetos/${p.objeto}.js`);
-  obj = montar({ T, cena, cam, p, alto, k: alto ? 1 : 0.72 });
+  obj = montar({ T, cena, cam, p, alto, k: alto ? 1 : 0.72, dita });
   if (!obj.planos[p.plano]) throw new Error(`o objeto ${p.objeto} não tem o plano ${p.plano}: use ${Object.keys(obj.planos).join(", ")}`);
   return Object.keys(obj.planos);
 };
 window.quadro = (t) => {
-  const N = p.passadas || 8, abre = 0.022, casa = new T.Vector3(-5, 6, 7), quina = new T.Vector3(), topo = new T.Vector3();
+  const N = p.passadas || obj.passadas?.[p.plano] || 16, abre = 0.022, casa = new T.Vector3(-5, 6, 7), quina = new T.Vector3(), topo = new T.Vector3();
   if (!soma) {
     soma = new T.WebGLRenderTarget(p.w, p.h, { type: T.HalfFloatType, depthBuffer: false }); copia = new T.FramebufferTexture(p.w, p.h);
-    const v = "varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}", f = (n) => `uniform sampler2D m;varying vec2 q;void main(){gl_FragColor=vec4(texture2D(m,q).rgb${n},1.);}`;
-    const mat = (m, n, mais) => new T.ShaderMaterial({ uniforms: { m: { value: m } }, vertexShader: v, fragmentShader: f(n), depthTest: false, depthWrite: false, toneMapped: false, ...mais });
-    junta = mat(copia, "", { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation }); mostra = mat(soma.texture, `/${N}.`);
+    const v = "varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}", f = (n) => `uniform sampler2D m;uniform float s;varying vec2 q;void main(){vec3 c=texture2D(m,q).rgb;${n}gl_FragColor=vec4(c,1.);}`;
+    const mat = (m, n, mais) => new T.ShaderMaterial({ uniforms: { m: { value: m }, s: { value: 0 } }, vertexShader: v, fragmentShader: f(n), depthTest: false, depthWrite: false, toneMapped: false, ...mais });
+    junta = mat(copia, "c=pow(c,vec3(2.2));", { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation }); // volta da luz linear, escurece de leve os cantos e põe um grão que muda a cada quadro: sem ele o degradê do fundo mostra faixas
+    mostra = mat(soma.texture, `c=pow(c/${N}.,vec3(1./2.2));vec2 z=q-.5;c*=1.-.09*smoothstep(.25,.95,length(z)*1.35);
+      c+=(fract(sin(dot(floor(q*vec2(${p.w}.,${p.h}.)),vec2(12.9898,78.233))+s*1.7)*43758.5453)-.5)*.022;`);
     tela = new T.Mesh(new T.PlaneGeometry(2, 2), junta); tela.frustumCulled = false; r.autoClear = false;
   }
   r.setRenderTarget(soma); r.setClearColor(0, 0); r.clear();
   for (let k = 1; k <= N; k++) {
-    obj.planos[p.plano](Math.max(0, t + (0.5 * (hal(k, 5) - 0.5)) / p.fps), p.dur);
+    obj.planos[p.plano](Math.max(0, t + (0.5 * (((k * 0.618034) % 1) - 0.5)) / p.fps), p.dur);
     const g = hal(k, 7) * 6.283, q = Math.sqrt(hal(k, 11)); cam.updateMatrixWorld(); cam.matrixWorld.extractBasis(quina, topo, new T.Vector3());
     if (cam.userData.foco) { cam.position.addScaledVector(quina, Math.cos(g) * q * abre).addScaledVector(topo, Math.sin(g) * q * abre); cam.lookAt(cam.userData.foco); }
     cam.setViewOffset(p.w, p.h, hal(k, 2) - 0.5, p.h * cam.userData.sobe + hal(k, 3) - 0.5, p.w, p.h);
@@ -82,7 +89,16 @@ window.quadro = (t) => {
     r.setRenderTarget(null); r.clear(); r.render(cena, cam); r.copyFramebufferToTexture(copia);
     tela.material = junta; r.setRenderTarget(soma); r.render(tela, cam);
   }
-  tela.material = mostra; r.setRenderTarget(null); r.clear(); r.render(tela, cam);
+  tela.material = mostra; r.setRenderTarget(null); mostra.uniforms.s.value = Math.round(t * p.fps) % 61; r.clear(); r.render(tela, cam);
+  obj.planos[p.plano](t, p.dur); if (cam.userData.foco) cam.lookAt(cam.userData.foco);                              // as placas, uma vez só e no instante exato
+  cam.updateMatrixWorld(); cam.setViewOffset(p.w, p.h, 0, p.h * cam.userData.sobe, p.w, p.h);
+  onde = [];                                                                                                       // a caixa de cada placa visível, em pixels: quem grava confere se ela encosta no selo, no título ou na borda
+  cena.traverseVisible((s) => { if (!s.isSprite || !s.userData.r || s.material.opacity < 0.4) return;
+    const a = s.getWorldPosition(new T.Vector3()).applyMatrix4(cam.matrixWorldInverse), [x0, y1, x1, y0] = [-0.5, 0.5].flatMap((l) => { const v = new T.Vector3(a.x + l * s.scale.x, a.y + l * s.scale.y, a.z).applyMatrix4(cam.projectionMatrix); return [(v.x + 1) / 2 * p.w, (1 - v.y) / 2 * p.h]; });
+    if (a.z < 0) onde.push([s.name, Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1)]); });
+  const fundo = cena.background; cena.background = null; r.shadowMap.autoUpdate = false; cam.layers.set(1); r.clearDepth(); r.render(cena, cam);
+  cam.layers.set(0); r.shadowMap.autoUpdate = true; cena.background = fundo;
   return r.domElement.toDataURL("image/jpeg", 0.95).slice(23);
 };
+window.placas = () => onde;
 window.pronto = true;

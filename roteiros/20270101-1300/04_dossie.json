@@ -19,17 +19,30 @@
   },
   {
    "id": "sumiu",
-   "texto": "Ele desapareceu em 2008, depois de sair de casa para andar.",
-   "trecho": "disappeared in 2008 after he left home to go for a walk",
-   "fonte": "UPI",
-   "url": "https://www.upi.com/Top_News/US/2015/10/01/Colorado-teen-missing-for-seven-years-found-dead-in-chimney/8831443702070/",
+   "texto": "Em maio de 2008, o rapaz de 18 anos estava em casa de manhã e nunca mais voltou.",
+   "trecho": "I got up one morning and he was there, then he just never came home",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,
    "metodo": "conferido na página em 01/01/2027",
    "valores": [
-    2008.0
+    2008.0,
+    18.0
    ]
+  },
+  {
+   "id": "procura",
+   "texto": "A família procurou por ele durante anos.",
+   "trecho": "the family searched for him for years",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
   },
   {
    "id": "perto",
@@ -47,8 +60,20 @@
   },
   {
    "id": "movel",
-   "texto": "A chaminé ficava atrás de um móvel grande, e a cabana estava vazia havia mais de 10 anos.",
+   "texto": "A chaminé ficava atrás de um móvel grande, e por isso não havia motivo para olhar a lareira.",
    "trecho": "The chimney was located behind a large piece of furniture",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "vazia",
+   "texto": "A cabana estava abandonada havia mais de 10 (dez) anos.",
+   "trecho": "had been abandoned for more than a decade",
    "fonte": "CBS News",
    "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
    "tipo": "noticia",
@@ -61,23 +86,34 @@
   },
   {
    "id": "demolicao",
-   "texto": "Os restos foram achados em 7 de agosto de 2015, na demolição da cabana.",
-   "trecho": "during the demolition of a cabin in Woodland Park",
-   "fonte": "UPI",
-   "url": "https://www.upi.com/Top_News/US/2015/10/01/Colorado-teen-missing-for-seven-years-found-dead-in-chimney/8831443702070/",
+   "texto": "Ele foi achado em 2015, quando a cabana era demolida.",
+   "trecho": "as contractors tore down the cabin",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,
    "metodo": "conferido na página em 01/01/2027",
    "valores": [
-    7.0,
     2015.0
    ]
   },
   {
    "id": "legista",
-   "texto": "O legista considerou a morte acidental: ele provavelmente tentava descer pela chaminé e ficou preso. Não se sabe ao certo.",
-   "trecho": "His death was ruled accidental",
+   "texto": "O legista considerou a morte acidental: ele provavelmente tentava descer pela chaminé e ficou preso.",
+   "trecho": "Maddux was probably trying to shimmy down the chimney when he got stuck",
+   "fonte": "CBS News",
+   "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "resposta",
+   "texto": "O legista disse que haverá perguntas que não têm resposta.",
+   "trecho": "There are going to be some questions out there that are unanswerable",
    "fonte": "CBS News",
    "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
    "tipo": "noticia",
@@ -89,7 +125,7 @@
   {
    "id": "familia",
    "texto": "A família não sabe por que ele estava na cabana.",
-   "trecho": "Family members say Maddux was bright and doing well in school, and they are not sure why he was at the cabin",
+   "trecho": "they are not sure why he was at the cabin",
    "fonte": "CBS News",
    "url": "https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney",
    "tipo": "noticia",

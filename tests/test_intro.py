@@ -3,10 +3,12 @@ import copy
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
 from src import animacao, cena3d, desejo, direcao, intro, padrao, registro
+from src.core.erros import ErroModulo
 from src.core.ff import ferramenta
 from src.variacao import PALETAS
 
@@ -114,7 +116,7 @@ def test_registro_mede_a_abertura():
             return self
         def execute(self):
             return {"rows": [[200, 80]] if "engagedViews" in self.k["metrics"] else [[i / 100, 1 - i / 200] for i in range(1, 101)]}
-    assert registro.abertura(An(), {"id": "x", "formato": "Short", "duracao_s": 30}, "2026-12-30") == {"ficou": 40.0, "na_abertura": 95.0}
+    assert registro.abertura(An(), {"id": "x", "formato": "Short", "duracao_s": 30}, "2026-12-30") == {"ficou": 40.0, "na_abertura": 95.5, "na_virada": 90.5}  # contra o primeiro ponto da curva
 
 
 BASE = [("Por que a janela do avião tem um furo?", dict(tipo="3d", broll="3d:janela_aviao", acao="furo", texto="Um furo?")),
@@ -166,3 +168,35 @@ def test_ganchos_da_fila_cabem_no_padrao():
     itens = yaml.safe_load((RAIZ / "fila_shorts.yaml").read_text(encoding="utf-8"))["itens"]
     r = {"shorts": [{"gancho": i["gancho"], "narracao": i["virada"], "visuais": []} for i in itens]}
     assert [x for x in padrao.roteiro(r) if "gancho com" in x or "curiosidade" in x or "a virada" in x] == []
+
+
+def test_placa_do_3d_nao_encosta_no_selo_no_titulo_nem_na_borda(tmp_path):
+    """Em 01/01/2027 quatro dos seis Shorts prontos tinham placa encostada no selo da fonte ou em cima do título da emenda, e nenhuma trava via."""
+    tam = (1080, 1920)
+    diz = lambda caixa, t=1.0, **k: " ".join(cena3d.esbarros([(t, ["vapor", *caixa])], tam, **k))
+    assert diz((300, 300, 700, 400), selo=1305, titulo=(3.5, 384)) == ""          # antes de o título voltar, o alto é da placa
+    assert "encosta no selo" in diz((300, 1210, 700, 1302), selo=1305)
+    assert "encosta" not in diz((300, 1210, 700, 1302))                            # sem selo na cena, o lugar é livre
+    assert "cobre o título" in diz((300, 300, 700, 400), t=3.6, titulo=(3.5, 384))
+    assert "sai pela borda" in diz((-4, 500, 300, 600)) and "sai pela borda" in diz((800, 500, 1090, 600))
+    assert "sai pela borda" in diz((300, -6, 700, 90)) and "sai pela borda" in diz((300, 1850, 700, 1924))  # no alto e embaixo também
+    assert diz((0, 0, 1080, 1920)) == ""
+    with pytest.raises(ErroModulo, match="para_brisa/solta.*encosta no selo"):     # a caixa vem mesmo do desenho: com o selo posto no alto, a placa bate nele
+        cena3d.gravar("para_brisa", "solta", (270, 480), 60, 30, tmp_path / "t.mp4", PALETAS["cobalto_ambar"], passo=6, ditas=[("sem", .2), ("borda", .5)], selo=60)
+
+
+@pytest.mark.parametrize("tam", [(1080, 1920), (1080, 900), (1920, 1080)])
+def test_medida_do_selo_e_do_titulo_bate_com_o_desenho(tam):
+    """A trava do 3D usa esta conta; aqui ela é comparada com os pixels desenhados, no Short em pé, no Short com produto e no vídeo deitado."""
+    curta, longa = "NSC", "Administração Federal de Aviação dos Estados Unidos; " * 3
+    def linhas(desenha):
+        p = animacao.Palco(tam, "cobalto_ambar")
+        desenha(p)
+        return np.flatnonzero((p.quadro[..., 3] > 200).any(axis=1))  # a sombra atrás das letras é mais fraca
+    topo = {o: animacao.topo_do_selo(tam, o, "FONTE") for o in (curta, longa)}
+    for o, y in topo.items():
+        assert abs(linhas(lambda p: p.selo(o, 2, "FONTE"))[0] - y) <= 1
+    assert topo[curta] - topo[longa] > 30 * min(tam) / 1080 and animacao.topo_do_selo(tam) == topo[curta]  # duas linhas: começa mais alto
+    for v in (dict(texto="Um furo?"), dict(titulo="Por que a janela tem isso"), dict(texto="Um furo?", titulo="Por que a janela tem isso")):
+        v, fim = {**direcao.VAZIO, "tipo": "3d", "no_alto": True, **v}, animacao.fim_do_titulo(tam, {**direcao.VAZIO, **v})
+        assert fim - .03 * tam[1] < linhas(lambda p: p.foto_(v, 1, 3))[-1] <= fim

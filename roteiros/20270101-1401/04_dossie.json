@@ -4,10 +4,10 @@
  "fatos": [
   {
    "id": "nervo",
-   "texto": "Os vasos sob a pele se contraem, e quem comanda é o sistema nervoso. Não é a pele que só incha.",
-   "trecho": "os vasos sob a pele se contraem, e o sistema nervoso comanda esse ajuste",
-   "fonte": "Catraca Livre",
-   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
+   "texto": "A mudança é uma reação involuntária do sistema nervoso, e as rugas vêm dos vasos de sangue que se contraem sob a pele.",
+   "trecho": "involuntary reaction by the body's autonomic nervous system",
+   "fonte": "Scientific American",
+   "url": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,
@@ -41,11 +41,40 @@
    ]
   },
   {
+   "id": "bolinha",
+   "texto": "Num teste, pessoas de dedos enrugados pegaram bolinhas de gude molhadas 12% mais rápido.",
+   "trecho": "pegaram bolinhas de gude molhadas 12% mais rápido",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    12.0
+   ]
+  },
+  {
+   "id": "segura",
+   "texto": "Outro estudo, de 2014, com 40 pessoas, não confirmou a vantagem.",
+   "trecho": "não melhoraram a destreza ao manusear objetos molhados",
+   "fonte": "Catraca Livre",
+   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": [
+    2014.0,
+    40.0
+   ]
+  },
+  {
    "id": "teste",
-   "texto": "Pesquisadores deixaram os dedos na água por 30 minutos e repetiram pelo menos 24 horas depois.",
-   "trecho": "fingers in water for 30 minutes",
-   "fonte": "Binghamton University",
-   "url": "https://www.binghamton.edu/news/story/5547/your-skin-can-wrinkle-the-same-way-every-time-you-are-in-the-water-too-long",
+   "texto": "Em outro estudo, participantes deixaram os dedos na água por 30 minutos e repetiram pelo menos 24 horas depois.",
+   "trecho": "participantes mergulharam os dedos em água por 30 minutos e tiveram as rugas fotografadas",
+   "fonte": "Viva",
+   "url": "https://viva.com.br/saude-e-bem-estar/por-que-seus-dedos-ficam-enrugados-na-agua-ciencia-revela-o-verdadeiro-motivo.html",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,
@@ -57,22 +86,10 @@
   },
   {
    "id": "igual",
-   "texto": "O desenho das rugas se manteve o mesmo depois de várias imersões.",
-   "trecho": "the topography patterns remain constant after multiple immersions",
+   "texto": "O desenho das rugas se repetiu nas duas vezes, e isso pode ajudar em investigação policial, como em impressão digital.",
+   "trecho": "found the same patterns of raised loops and ridges after both immersions",
    "fonte": "Binghamton University",
    "url": "https://www.binghamton.edu/news/story/5547/your-skin-can-wrinkle-the-same-way-every-time-you-are-in-the-water-too-long",
-   "tipo": "noticia",
-   "acusacao": false,
-   "verificado": true,
-   "metodo": "conferido na página em 01/01/2027",
-   "valores": []
-  },
-  {
-   "id": "segura",
-   "texto": "A melhora para segurar objetos molhados segue como hipótese: um estudo encontrou o efeito, e outro não confirmou.",
-   "trecho": "a melhora de aderência segue como hipótese",
-   "fonte": "Catraca Livre",
-   "url": "https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,

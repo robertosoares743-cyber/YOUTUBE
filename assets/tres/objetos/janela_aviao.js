@@ -3,7 +3,7 @@ import { prog, suave, chega, mola, misto, sorte, lim, borda, contorno, circulo, 
 
 const A = 1.1, B = 1.55, FURO = [0, -1.12], R = 0.05;   // meia largura e meia altura do vidro; centro e raio do furo
 
-export function montar({ T, cena, cam, p, k }) {
+export function montar({ T, cena, cam, p, alto, k }) {
   const vidro = (cor, op) => new T.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: op, roughness: 0.06, metalness: 0, clearcoat: 1, envMapIntensity: 1.5, side: T.DoubleSide, depthWrite: false });
   const aro = (a, b, cor, esp = 0.016) => {
     const c = new T.CatmullRomCurve3(contorno(a, b).getPoints(120).slice(0, -1).map((q) => new T.Vector3(q.x, q.y, 0)), true);
@@ -95,7 +95,7 @@ export function montar({ T, cena, cam, p, k }) {
     furo(t, d) { naCabine(t); pulsa(t); const x = chega(prog(t, 0, Math.min(d, 3.4))); olhar(misto(-1.7, -0.2, x) * k, misto(0.5, -0.72, x), misto(8.4, 2.5, x) * k, 0, misto(-0.05, -1.02, x), 0); },
     // as três camadas se separam
     camadas(t, d) { solto(); abre(mola(prog(t, 0.05, 1.1))); lado(t, d, 0.45, 1.12);
-      etiqueta(rot.fora, 0, B + 0.34, fora.position.z, prog(t, 0.7, 0.25)); etiqueta(rot.meio, 0, -B - 0.34, 0, prog(t, 1.0, 0.25)); etiqueta(rot.dentro, 0, B + 0.72, dentro.position.z, prog(t, 1.3, 0.25)); },
+      etiqueta(rot.fora, 0, B + 0.34, fora.position.z, prog(t, 0.7, 0.25)); etiqueta(rot.meio, 0, 0.02 - B, 0, prog(t, 1.0, 0.25)); etiqueta(rot.dentro, alto ? 0.25 : 0, B + (alto ? 0.72 : 0.34), dentro.position.z, prog(t, 1.3, 0.25)); },
     // o ar passa pelo furo e a pressão vai toda para o vidro de fora
     pressao(t, d) { solto(); abre(1); lado(t, d, 1.12, 0.86, 9.2, -0.78); dentro.visible = false; cena.add(ar, setas);
       for (let i = 0; i < NP; i++) { const c = (t * 0.55 + i / NP) % 1, a = sorte(i) * 6.283, q = Math.sqrt(sorte(i + 50)), z = misto(1.2, -1.2, c), f = Math.pow(Math.abs(z) / 1.2, 0.8), e = R * 0.5 * (1 - f) + f * (z > 0 ? 0.55 : 0.95);

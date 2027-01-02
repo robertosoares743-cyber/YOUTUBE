@@ -23,11 +23,13 @@ def viaja(cfg, pilar_ou_tema):
 
 
 def _numeros(t):
+    t = re.sub(r"(?<![\d.,])(\d{1,3}) (?:mil|thousand)\b", r"\g<1>000", t, flags=re.I)  # "200 mil" e "$200,000" são o mesmo número
     return sorted(re.sub(r"[.,]", "", n).lstrip("0") or "0" for n in re.findall(r"\d[\d.,]*\d|\d", t))
 
 
 def conferir(cfg, frases, trad, idioma, so_legenda=False):
     """A tradução acompanha a original frase a frase e não muda número nenhum. Voz sem licença registrada não dubla.
+    Medida convertida (2 km = a mile) é declarada no campo "equivale" da tradução: {"número da frase": "por quê"}.
 
     so_legenda: só a faixa de legenda opcional, que vai em todo vídeo (pedido do Matheus, 29/12/2026); dispensa voz, título e descrição."""
     erros, voz = [], cfg["voz"].get(f"piper_voz_{idioma}")
@@ -38,7 +40,7 @@ def conferir(cfg, frases, trad, idioma, so_legenda=False):
     if len(trad.get("frases", [])) != len(frases):
         return erros + [f"a tradução tem {len(trad.get('frases', []))} frases e a narração original tem {len(frases)}"]
     for n, (f, t) in enumerate(zip(frases, trad["frases"]), 1):
-        if _numeros(t) != _numeros(f["texto"]):
+        if _numeros(t) != _numeros(f["texto"]) and not (trad.get("equivale") or {}).get(str(n)):
             erros.append(f"frase {n}: os números da tradução ({', '.join(_numeros(t)) or 'nenhum'}) não batem com os da original ({', '.join(_numeros(f['texto'])) or 'nenhum'})")
     if so_legenda:
         return erros
@@ -124,8 +126,9 @@ def enviar(yt, video_id, trad, srt, idioma="en"):
             raise ErroModulo(f"o vídeo {video_id} não tem idioma padrão: defina pt-BR no YouTube Studio antes de traduzir")
         loc = {**loc, idioma: {"title": trad["titulo"][:100], "description": trad["descricao"][:4900]}}
         yt.videos().update(part="localizations", body={"id": video_id, "localizations": loc}).execute()
-    feitas = [c["snippet"]["language"] for c in yt.captions().list(part="snippet", videoId=video_id).execute().get("items", [])]
+    feitas = [c["snippet"]["language"] for c in yt.captions().list(part="snippet", videoId=video_id).execute().get("items", [])
+              if c["snippet"].get("trackKind", "").lower() != "asr"]  # a automática do YouTube não conta como nossa
     if idioma not in feitas:
-        yt.captions().insert(part="snippet", body={"snippet": {"videoId": video_id, "language": idioma, "name": {"en": "English", "es": "Español"}.get(idioma, idioma)}},
+        yt.captions().insert(part="snippet", body={"snippet": {"videoId": video_id, "language": idioma, "name": {"en": "English", "es": "Español", "pt-BR": "Português"}.get(idioma, idioma)}},
                              media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
     return {"video": video_id, "idioma": idioma, "titulo": loc.get(idioma, {}).get("title"), "legenda": True}

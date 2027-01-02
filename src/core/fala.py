@@ -11,6 +11,10 @@ _DEZENAS = "vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".sp
 _CENTENAS = "cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
 _ESCALAS = [(10**12, "trilhão", "trilhões"), (10**9, "bilhão", "bilhões"), (10**6, "milhão", "milhões"), (1000, "mil", "mil")]
 _MASCULINAS = {"dias", "problemas", "programas", "sistemas", "planetas", "mapas", "temas", "esquemas", "dia", "programa", "sistema"}
+_FEM = set("hora pessoa vez vezes noite noites mão mãos tonelada semana conta empresa loja cópia página milha volta parte partes morte mortes árvore árvores mulher mulheres "
+           "voz vozes torre torres nave naves vítima viagem viagens gota peça moeda nota cidade".split())  # singular só por lista: "reator 2 da usina" não é feminino
+_NAO = _MASCULINAS | set("gramas quilogramas cometas atletas protagonistas fantasmas pijamas mas apenas nas das às elas essas estas todas delas as umas aquelas pelas duas suas minhas nossas ambas quantas".split())
+_APOS_ANO = {"outras", "mesmas", "muitas", "algumas", "várias", "novas"}  # "em 2002 outras lojas" é ano; "2 outras vítimas" é contagem
 _NUM = r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?"
 
 
@@ -68,9 +72,12 @@ def _reais(m):
 
 
 def _solto(m):
-    prox = (m[2] or "").strip().lower()
-    fem = prox.endswith(("as", "ções", "sões", "dades")) and prox not in _MASCULINAS or prox in {"loja", "empresa", "pessoa", "vez"}
-    return _numero(m[1], fem) + (m[2] or "")
+    prox = (m[3] or "").strip().lower()
+    ano = prox in _APOS_ANO and not m[2] and re.fullmatch(r"1[5-9]\d\d|20\d\d", m[1])
+    fem = prox in _FEM or prox.endswith(("as", "ções", "sões", "dades")) and prox not in _NAO and not ano
+    if m[2] and "," not in m[1]:  # "200 mil toneladas": o "mil" não esconde a palavra que manda na concordância
+        return extenso(int(m[1].replace(".", "")) * 1000, fem) + (m[3] or "")
+    return _numero(m[1], fem) + (m[2] or "") + (m[3] or "")
 
 
 _LETRAS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "á bê cê dê é éfe gê agá i jota cá éle ême êne ó pê quê érre ésse tê u vê dáblio xis ípsilon zê".split()))
@@ -96,9 +103,12 @@ def por_extenso(t):
     t = re.sub(rf"R\$\s*({_NUM})(?:\s+(mil|milhão|milhões|bilhão|bilhões|trilhão|trilhões)\b(?:\s+de\s+reais)?)?", _reais, t)
     t = re.sub(rf"({_NUM})\s*%", lambda m: _numero(m[1]) + " por cento", t)
     t = re.sub(r"\b1º(?=\s+de\b)", "primeiro", t)
-    return re.sub(rf"(?<![\w,.])({_NUM})(?!\w)(\s+[a-zà-ú]+)?", _solto, t)
+    return re.sub(rf"(?<![\w,.])({_NUM})(?!\w)(\s+mil\b)?(\s+[a-zà-ú]+)?", _solto, t)
 
 
+# o que a voz lê errado quando vem em símbolo: a trava de pronúncia pede a forma falada
+SIMBOLO = ((re.compile(r"US\$"), "'US$': escreva '200 mil dólares'"), (re.compile(r"\bkm/h\b", re.I), "'km/h': escreva 'quilômetros por hora'"),
+           (re.compile(r"(?<![\w-])[-−–]\d"), "número negativo: escreva 'menos 50 graus'"))
 ESTRANHA = re.compile(r"[kwy]|th|sh|ck|oo|ee|ph|ll|tt|[bcdfgjkpqtvx]$", re.I)  # letras e finais que o português não tem
 PALAVRA = re.compile(r"[A-Za-zÀ-ú][A-Za-zÀ-ú0-9'’-]*")
 
@@ -114,6 +124,10 @@ def suspeitas(texto, dic=None):
     """Palavras que a voz em português pode ler errado e ainda não foram conferidas. Sigla curta em maiúsculas é soletrada, não entra."""
     dic = conferidas() if dic is None else dic
     return sorted({w for w in PALAVRA.findall(texto) if ESTRANHA.search(w) and not (w.isupper() and len(w) <= 5) and w.lower() not in dic})
+
+
+def simbolos(texto):
+    return [aviso for rx, aviso in SIMBOLO if rx.search(texto)]
 
 
 def falavel(texto, dic=None):

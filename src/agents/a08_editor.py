@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import numpy as np
 import requests
 
-from .. import animacao, anuncio, cena3d, cenas_proprias, direcao, fontes as letras
+from .. import animacao, anuncio, cena3d, cenas_proprias, direcao, fontes as letras, som
 from ..core import fotos, livres, logos, oficial
 from ..core.config import env
 from ..core.erros import ErroModulo
@@ -32,11 +32,11 @@ def trilha(destino, ritmo, sr=24000):
     env_ = np.minimum(np.minimum(t / 1.2, (dur - t) / 1.2), 1)
     partes = [env_ * sum(np.sin(2 * np.pi * f * t + i) + .35 * np.sin(4 * np.pi * f * t) for i, f in enumerate((a[0] / 2, *a)))
               for a in ACORDES[ritmo]]
-    som = np.concatenate(partes)
-    som = (som / np.abs(som).max() * 20000).astype(np.int16)
+    tudo = np.concatenate(partes)
+    tudo = (tudo / np.abs(tudo).max() * 20000).astype(np.int16)
     with wave.open(str(destino), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
-        w.writeframes(som.tobytes())
+        w.writeframes(tudo.tobytes())
 
 
 def tempo(s):
@@ -49,12 +49,39 @@ def _peso(palavra):
     return len(por_extenso(palavra)) + 1 + 3 * (palavra[-1] in ",;:")
 
 
+FRACA = set("e o a os as um uma de do da dos das na no nas nos em que é por pelo pela se ele ela eles são sem ter não esse essa este esta com cada tem têm nem para pra mesmo contra mas seu sua seus só mais quem este".split())
+
+
+def quebrar(texto, limite):
+    """Divide a frase em linhas parecidas: nenhuma palavra sobra sozinha, e o número não se separa do que ele conta."""
+    p = texto.split()
+    n = len(p)
+    m = [(0, 0)] + [(math.inf, 0)] * n
+    for j in range(1, n + 1):
+        ult = p[j - 1].lower()
+        for i in range(j):
+            t = " ".join(p[i:j])
+            if len(t) > limite and j - i > 1:
+                continue
+            c = 10 + 6 * ((limite - len(t)) / limite) ** 2 + 12 * (j - i == 1 and n > 1)
+            if j < n:
+                c += 11 * (ult in FRACA) + 10 * (ult[-1].isdigit() or ult in ("mil", "milhão", "milhões", "bilhão", "bilhões")) - 3 * (ult[-1] in ",:;")
+            if m[i][0] + c < m[j][0]:
+                m[j] = (m[i][0] + c, i)
+    linhas, j = [], n
+    while j:
+        i = m[j][1]
+        linhas.append(p[i:j])
+        j = i
+    return linhas[::-1]
+
+
 def legendas(frases, limite, destaque=""):
     """Quebra frases longas e divide o tempo pelo que se fala em cada pedaço. Com `destaque`, a palavra falada ganha essa cor."""
     itens = []
     for f in frases:
-        pedacos = [[]]
-        for p in f["texto"].split():
+        pedacos = quebrar(f["texto"], limite) if limite <= 30 else [[]]  # só na tela em pé; a linha larga do vídeo longo enche até o limite
+        for p in f["texto"].split() if limite > 30 else ():
             if pedacos[-1] and len(" ".join(pedacos[-1])) + 1 + len(p) > limite:
                 pedacos.append([])
             pedacos[-1].append(p)
@@ -135,14 +162,18 @@ def horas_dos_itens(v, ini, fim, relogio):
 
 
 def _relogio(frases):
-    """Cada palavra da narração com o instante em que é dita."""
+    """Cada palavra da narração com o instante em que é dita, pelo mesmo peso da legenda: número e vírgula demoram mais do que as letras deles."""
     saida = []
     for f in frases:
-        ps = direcao.palavras(f["texto"])
-        total, lido = sum(len(p) + 1 for p in ps) or 1, 0
+        ps, t = f["texto"].split(), f["ini"]
+        passo = (f["fim"] - f["ini"]) / (sum(map(_peso, ps)) or 1)
         for p in ps:
-            saida.append((p, f["ini"] + (f["fim"] - f["ini"]) * lido / total))
-            lido += len(p) + 1
+            q = direcao.palavras(p)
+            total, lido = sum(len(x) + 1 for x in q) or 1, 0
+            for x in q:
+                saida.append((x, t + passo * _peso(p) * lido / total))
+                lido += len(x) + 1
+            t += passo * _peso(p)
     return saida
 
 
@@ -182,19 +213,18 @@ def _efeito(nome, sr):
         x = t(.7)
         esp = np.fft.rfft(rnd.normal(size=len(x)))
         fr = np.fft.rfftfreq(len(x), 1 / sr)
-        som = np.fft.irfft(esp * np.exp(-((np.log2(fr + 1) - 9.6) / .9) ** 2), len(x))
-        return .10 * som / np.abs(som).max() * np.sin(np.pi * x / .7) ** 2
+        ar = np.fft.irfft(esp * np.exp(-((np.log2(fr + 1) - 9.6) / .9) ** 2), len(x))
+        return .10 * ar / np.abs(ar).max() * np.sin(np.pi * x / .7) ** 2
     if nome == "batida":
-        x = t(.8)
-        return .34 * np.sin(2 * np.pi * (48 * x + 5 * (1 - np.exp(-x * 14)))) * np.exp(-x * 5.5) * np.minimum(x / .004, 1)
+        return .64 * som.onda("impacto", sr=sr)  # só grave não saía no celular; o pico continua o de antes
     if nome == "moedas":
-        x, som = t(.9), np.zeros(int(.9 * sr))
+        x, soma = t(.9), np.zeros(int(.9 * sr))
         for k in range(5):
             i = int(k * .1 * sr)
             y = x[:len(x) - i]
             f = 2600 + 450 * (k * 7 % 5)
-            som[i:] += (np.sin(2 * np.pi * f * y) + .5 * np.sin(2 * np.pi * f * 1.48 * y)) * np.exp(-y * 22)
-        return .045 * som
+            soma[i:] += (np.sin(2 * np.pi * f * y) + .5 * np.sin(2 * np.pi * f * 1.48 * y)) * np.exp(-y * 22)
+        return .045 * soma
     if nome == "clique":  # o número que fecha
         x = t(.12)
         return .16 * (np.sin(2 * np.pi * 1900 * x) + .6 * np.sin(2 * np.pi * 760 * x)) * np.exp(-x * 55)
@@ -223,7 +253,7 @@ def _som_da_cena(v, d):
 
 
 def sons(destino, cenas, fps, duracao, sr=48000, folga=3.5):
-    """Faixa de efeitos; nunca dois com menos de `folga` segundos entre si."""
+    """Faixa de efeitos do vídeo longo (a do Short é som.sonorizar); nunca dois com menos de `folga` segundos entre si."""
     faixa, ultimo, usados = np.zeros(int((duracao + 2) * sr)), -folga, 0
     def soar(nome, quando):
         onda = _efeito(nome, sr)
@@ -236,13 +266,13 @@ def sons(destino, cenas, fps, duracao, sr=48000, folga=3.5):
                 soar(nome, c["ini"] / fps + quando)
             ultimo, usados = c["ini"] / fps + animacao.POUSO, usados + 2
             continue
-        som = _som_da_cena(c["visual"], c["quadros"] / fps)
-        if not som:
+        efeito = _som_da_cena(c["visual"], c["quadros"] / fps)
+        if not efeito:
             continue
-        quando = c["ini"] / fps + som[1]
+        quando = c["ini"] / fps + efeito[1]
         if quando - ultimo < folga or quando >= duracao:
             continue
-        soar(som[0], quando)
+        soar(efeito[0], quando)
         ultimo, usados = quando, usados + 1
     with wave.open(str(destino), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
@@ -315,12 +345,17 @@ def imagem_real(ctx, v, vertical, pasta, n, usadas):
     return None
 
 
+# em que ponto do plano 3D o assunto aparece melhor atrás das letras da capa; o visual pode trazer o dele em "capa_em"
+CAPA_EM = {("3d:chamine", "boca"): .43, ("3d:para_brisa", "pontos"): .38, ("3d:pneu_fios", "fios"): .50, ("3d:salto_727", "salto"): .37}
+
+
 def fundo_da_capa(pedido):
     """Quadro limpo da primeira cena, sem legenda nem chamada, para virar a capa do Short."""
     v = pedido["visual"]
     v = {**v, "titulo": "", "texto": ""} if v["tipo"] in ("foto", "3d") else v  # na tela e no documento, "texto" é o que aparece
     q = min(pedido["quadros"], 3 * pedido["fps"])
-    meio = q * 9 // 10 if v["tipo"] == "3d" else q * 3 // 5  # no 3D, o fim do plano: o detalhe já está grande e acima das letras da capa; no começo a cena ainda está entrando e no fim ela já se apaga
+    # no 3D, perto do fim do plano: o detalhe já está grande e acima das letras da capa; no começo a cena ainda está entrando e no fim ela já se apaga
+    meio = min(q - 1, round(q * (v.get("capa_em") or CAPA_EM.get((v["broll"], v["acao"]), .9)))) if v["tipo"] == "3d" else q * 3 // 5
     animacao.gravar({**pedido, "visual": v, "estilo": "", "origem": "", "quadros": q, "saida": "capa.mp4"})
     ffmpeg(["-i", "capa.mp4", "-vf", f"select=eq(n\\,{meio})", "-frames:v", "1", "capa.png"], cwd=pedido["pasta"])
     return "capa.png"
@@ -344,8 +379,18 @@ def tensao(cenas, fps):
     return "+".join(["0", *(f"0.07*between(t,{t:.2f},{t + 6:.2f})*(1-(t-{t:.2f})/6)" for t in _viradas(cenas, fps))])
 
 
-def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=False):
-    """Com `produto`, o Short sai dividido: as cenas na metade de cima e o anúncio mudo na de baixo, com a legenda na faixa entre os dois."""
+def _selo(v, real, origens):
+    """(origem, palavra) do selo. Foto diz quem fotografou, e não a fonte da fala; 3D e animação são desenho nosso, e por isso a fonte não vira "prova"."""
+    fontes = [origens[i] for i in v["fatos"] if i in origens]
+    if v["tipo"] == "foto" and real:
+        fontes = fontes + [f"{real['autor']}, imagem oficial"] if "editora" in real else [real["autor"]] if real["licenca"] != "própria" else fontes
+    origem = creditar(fontes)
+    return origem, "CONTA" if origem.startswith("Conta do canal") else {"foto": "FONTE" if real and real["licenca"] == "própria" else "FOTO", "3d": "FONTE"}.get(v["tipo"], "PROVA")
+
+
+def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=False, formato="prova", evitar=()):
+    """Com `produto`, o Short sai dividido: as cenas na metade de cima e o anúncio mudo na de baixo, com a legenda na faixa entre os dois.
+    `formato` escolhe a trilha do Short, e `evitar` traz as assinaturas das trilhas que já tocaram há pouco."""
     pasta = ctx.pasta / f"cenas_{nome}"
     pasta.mkdir(exist_ok=True)
     fps, vertical = ctx.cfg["video"]["fps"], tam[1] > tam[0]
@@ -372,12 +417,24 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=Fals
     estilo = ""
     quadro = (anuncio.W, anuncio.CIMA) if produto else tam
     if (vertical or ctx.cfg["video"]["legenda_no_longo"]) and not produto:
-        estilo = (f"FontName={letras.FAMILIA}," + ("Alignment=2,Bold=1,FontSize=13,MarginV=52" if vertical else "Alignment=2,Bold=1,FontSize=13,MarginV=9") +
+        estilo = (f"FontName={letras.FAMILIA}," + ("Alignment=2,Bold=1,FontSize=13,MarginV=66" if vertical else "Alignment=2,Bold=1,FontSize=13,MarginV=9") +
                   ",PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,BorderStyle=1,Outline=2,Shadow=0")
+    relogio = _relogio(voz["frases"])
+    for c in cenas:  # a placa, o gesto e o som do 3D entram quando a voz diz a palavra
+        a, z = c["ini"] / fps, (c["ini"] + c["quadros"]) / fps
+        c["ditas"] = [(p, round(x - a, 2)) for p, x in relogio if a - .2 <= x < z]
     pedidos, visto, usadas, paleta = [], set(), [], PALETAS[combo["paleta"]]
     tres = {n: pasta / f"t{n:03d}.mp4" for n, c in enumerate(cenas) if direcao.tres(c["visual"])}
+    def grava(n):
+        c, v = cenas[n], cenas[n]["visual"]
+        em_pe, abre = vertical and not produto, n == 0
+        # o que entra por cima do 3D em todo formato: o selo da fonte (fora a abertura do Short em pé, que é limpa) e o título grande, que na última cena só volta no fim
+        origem, palavra = _selo(v, None, origens)
+        selo = animacao.topo_do_selo(quadro, origem, palavra) if origem and not (em_pe and abre) else None
+        titulo = ((c["quadros"] / fps - .45) if v.get("emenda") else 0, animacao.fim_do_titulo(quadro, v)) if v["texto"] or v["titulo"] else None
+        cena3d.gravar(v["broll"].partition(":")[2], v["acao"], quadro, c["quadros"], fps, tres[n], paleta, ditas=c["ditas"], selo=selo, titulo=titulo)
     with ThreadPoolExecutor(3) as ex:
-        list(ex.map(lambda n: cena3d.gravar(cenas[n]["visual"]["broll"].partition(":")[2], cenas[n]["visual"]["acao"], quadro, cenas[n]["quadros"], fps, tres[n], paleta), tres))
+        list(ex.map(grava, tres))
     for n, c in enumerate(cenas):
         v = c["visual"]
         real = ({"arquivo": str(tres[n]), "obra": "Animação em 3D", "autor": "arte do próprio canal", "licenca": "própria", "url": f"canal:{v['broll']}"} if n in tres
@@ -386,9 +443,15 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=Fals
             usadas.append(real.get("imagem") or real["url"])
             creditos.append({k: x for k, x in real.items() if k not in ("arquivo", "desde", "imagem", "legenda")})
         filme = real and real["arquivo"].endswith(".mp4") and real["arquivo"]
-        fontes = [origens[i] for i in v["fatos"] if i in origens] + ([f"{real['autor']}, imagem oficial"] if real and "editora" in real and v["tipo"] == "foto" else [])
+        origem, palavra = _selo(v, real, origens)
+        antes = pedidos[-1] if pedidos else None  # mesmo selo da cena anterior: ele fica aberto, sem se escrever de novo a cada corte
+        mostrou = antes and not (vertical and antes["primeira"]) and antes["visual"]["tipo"] != "tela"
+        atras = next((m for m in range(n - 1, -1, -1) if m in tres), None) if vertical and not produto and v["tipo"] == "tela" and not real else None
+        if atras is not None:  # o assunto continua atrás da página: o último quadro do 3D que veio antes, desfocado
+            ffmpeg(["-sseof", "-0.2", "-i", str(tres[atras]), "-vf", "gblur=sigma=14", "-update", "1", f"fundo_{n:03d}.jpg"], cwd=pasta)
         pedidos.append({"visual": v, "tam": quadro, "paleta": combo["paleta"], "logos": marcas, "fps": fps, "quadros": c["quadros"],
-                        "ini": c["ini"] / fps, "origem": creditar(fontes), "desde": real.get("desde", 0) if real else 0,
+                        "ini": c["ini"] / fps, "origem": origem, "palavra": palavra, "aberto": bool(mostrou and origem and (antes["origem"], antes["palavra"]) == (origem, palavra)),
+                        "fundo_img": str(pasta / f"fundo_{n:03d}.jpg") if atras is not None else None, "desde": real.get("desde", 0) if real else 0,
                         "capitulo": blocos[c["bloco"]].get("titulo", "") if c["bloco"] >= 0 else "", "primeira": c["bloco"] not in visto,
                         "estilo": estilo, "pasta": str(pasta), "saida": f"c{n:04d}.mp4", "video": filme or None, "foto": real["arquivo"] if real and not filme else None})
         visto.add(c["bloco"])
@@ -402,20 +465,30 @@ def montar(ctx, nome, blocos, voz, combo, dossie, tam, abertura="", produto=Fals
     if produto:
         anuncio.gravar(pasta, ctx.cfg["produto"], voz["frases"], voz["duracao"], fps, sum(c["quadros"] for c in cenas))
         imagem, de_baixo = ["-map", "[v]"], ["-f", "concat", "-safe", "0", "-i", f"cenas_{nome}/anuncio.txt"]
-    trilha(pasta / "trilha.wav", combo["ritmo"])
-    efeitos = sons(pasta / "efeitos.wav", cenas, fps, voz["duracao"])
+    ganho = (som.NIVEL if vertical else som.ANTIGA) - voz.get("nivel", som.ANTIGA)  # voz gravada antes do nivelamento vinha mais alta
+    if vertical:
+        marca = som.trilha(pasta / "trilha.wav", formato, voz["duracao"], som.semente(f"{ctx.video_id}{nome}"), evitar)
+        for c in cenas:
+            c["grifo"] = c["visual"]["tipo"] == "tela" and animacao.tem_grifo(ctx.pasta / "telas" / c["visual"]["texto"])
+        feitos = som.sonorizar(pasta / "efeitos.wav", cenas, fps, voz["duracao"])
+        mistura = som.mistura(voz["frases"], ganho)
+    else:
+        trilha(pasta / "trilha.wav", combo["ritmo"])
+        marca, feitos = None, sons(pasta / "efeitos.wav", cenas, fps, voz["duracao"])
+        mistura = (f"[f]volume={ganho:.2f}dB[voz];[2:a]aresample=48000,volume='(0.07+{tensao(cenas, fps)})*{silencio(cenas, fps)}+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia na abertura; some antes do número e volta com ele
+                   "[3:a]aresample=48000[e];")
     ffmpeg(["-f", "concat", "-safe", "0", "-i", f"cenas_{nome}/lista.txt", "-i", voz["arquivo"],
-            "-stream_loop", "-1", "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", *de_baixo, "-filter_complex",
+            *([] if vertical else ["-stream_loop", "-1"]), "-i", f"cenas_{nome}/trilha.wav", "-i", f"cenas_{nome}/efeitos.wav", *de_baixo, "-filter_complex",
             ("[0:v][4:v]vstack=inputs=2,format=yuv420p[v];" if produto else "") +
             f"[1:a]aresample=48000,aformat=channel_layouts=mono,asplit[f1][f2];[f1]atrim=0:{max(entra, .001):.3f},apad=pad_dur={espera}[fa];"
             f"[f2]atrim={entra:.3f},asetpts=PTS-STARTPTS[fb];[fa][fb]concat=n=2:v=0:a=1[f];"
-            f"[2:a]aresample=48000,volume='(0.07+{tensao(cenas, fps)})*{silencio(cenas, fps)}+0.20*clip((t-{entra:.3f})/0.3,0,1)*clip(({entra + espera:.3f}-t)/0.8,0,1)':eval=frame[m];"  # música cheia na abertura; some antes do número e volta com ele
-            "[3:a]aresample=48000[e];"
-            "[f][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
+            + mistura +
+            "[voz][m][e]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
             *imagem, "-map", "[a]", *(["-c:v", "libx264", "-preset", "medium", "-crf", "19"] if produto else ["-c:v", "copy"]),
             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", voz["duracao"], f"{nome}.mp4"], cwd=ctx.pasta)
     fundo = {"fundo_capa": f"cenas_{nome}/{fundo_da_capa({**pedidos[0], "tam": tam})}"} if vertical else {}
-    return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "cortes": [round(c["ini"] / fps, 2) for c in cenas], "efeitos": efeitos,
+    return {**fundo, "arquivo": f"{nome}.mp4", "srt": f"{nome}.srt", "cenas": len(cenas), "cortes": [round(c["ini"] / fps, 2) for c in cenas], "efeitos": len(feitos) if vertical else feitos,
+            **({"sons": feitos, "trilha": marca} if vertical else {}),
             "abertura": [entra, espera], "maior_cena_s": round(max(c["quadros"] for c in cenas) / fps, 1),
             "creditos": [c for n, c in enumerate(creditos) if c not in creditos[:n]]}
 

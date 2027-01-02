@@ -226,6 +226,21 @@ def test_capa_nao_tampa_o_assunto(tmp_path):
     assert abs((letra[0] + letra[-1]) / 2 - 640) < 12
 
 
+def test_acento_da_linha_de_baixo_nao_encosta_na_de_cima_da_capa(tmp_path):
+    """Em 01/01/2027 o circunflexo de "PRA QUÊ?" entrou no pé de "ENRUGA". Só a capa com acento embaixo muda de lugar."""
+    from PIL import Image
+    Image.new("RGB", (1080, 1920), (30, 60, 90)).save(tmp_path / "f.png")
+    def linhas(cima, baixo):
+        animacao.capa_vertical(tmp_path / "c.png", "ameixa_magenta", cima, baixo, str(tmp_path / "f.png"))
+        q = np.asarray(Image.open(tmp_path / "c.png").convert("RGB")).astype(int)
+        return np.flatnonzero((q.min(axis=2) > 230).any(axis=1)), np.flatnonzero(((q[..., 0] > 230) & (q[..., 1] > 190) & (q[..., 2] < 80)).any(axis=1))
+    for par in (("Enruga", "pra quê?"), ("Força,", "programação"), ("Um furo", "à toa?")):
+        branca, amarela = linhas(*par)
+        assert amarela[0] - branca[-1] > 2 * 230 * .055 + 10 and branca[0] > 285, par  # sobram os dois contornos e uma folga
+    (sem, _), (com, _), (cedilha, _) = linhas("Enruga", "que?"), linhas("Enruga", "quê?"), linhas("Enruga", "roça?")
+    assert com[-1] < sem[-1] == cedilha[-1] == linhas("Só", "que?")[0][-1]  # cedilha e acento na linha de cima não mudam nada
+
+
 def test_gravador_grifa_a_frase_e_recusa_frase_que_nao_existe(tmp_path):
     (tmp_path / "p.html").write_text("<title>Matéria</title><article><h1>Título</h1>" + "<p>linha qualquer</p>" * 40 + "<p>A receita foi de <b>10 bilhões</b> no trimestre.</p></article>", encoding="utf-8")
     url = (tmp_path / "p.html").as_uri()
@@ -236,7 +251,7 @@ def test_gravador_grifa_a_frase_e_recusa_frase_que_nao_existe(tmp_path):
             pytest.skip("sem o Chrome nesta máquina")
         raise
     from PIL import Image
-    assert n == 2 * animacao.QPS_TELA == len(list((tmp_path / "q").iterdir()))
+    assert n == 2 * animacao.QPS_TELA == len(list((tmp_path / "q").glob("*.jpg")))  # a ficha.json fica ao lado dos quadros
     fim = np.asarray(Image.open(tmp_path / "q" / f"{n - 1:04d}.jpg").convert("RGB")).astype(int)
     assert ((fim[..., 0] > 230) & (fim[..., 1] > 190) & (fim[..., 2] < 120)).sum() > 500
     with pytest.raises(ErroModulo):

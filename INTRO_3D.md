@@ -59,7 +59,7 @@ capa, CTA antes da entrega.
   nada de plástico barato no sujeito principal.
 - Personagem atua: antecipação, follow-through, hold ~0,5s na expressão;
   rosto calmo -> curioso -> chocado na virada.
-- Blender Python + Eevee como padrão; Cycles só capa/plano-herói. Look em
+- three.js (`assets/tres/`) é o padrão da casa; Blender + Eevee é opção, e Cycles só capa/plano-herói. Look em
   still e movimento em preview antes do render final.
 - Biblioteca da casa reutilizável (personagem, fundo, luz, câmeras, objetos)
   com registro de direitos; cena nova entra para a biblioteca.

@@ -13,19 +13,20 @@
  ],
  "shorts": [
   {
-   "titulo": "O dedo enruga na água, e não é a pele inchando",
+   "titulo": "Por que o dedo enruga na água?",
    "gancho": "Por que seus dedos enrugam na água?",
-   "narracao": "Não é a pele inchando: é uma ordem dos seus nervos. O sistema nervoso manda, e os vasos sob a pele se contraem. Com menos sangue ali, a pele perde apoio e dobra. A prova: com o nervo machucado, o dedo não enruga. Cientistas deixaram dedos na água por 30 minutos, e repetiram outro dia. As rugas voltaram no mesmo lugar. Pode ser para segurar coisa molhada, mas os estudos discordam. Seus dedos enrugam porque o corpo mandou.",
+   "narracao": "Não é só inchaço: com o nervo machucado, o dedo nem enruga. Quem manda enrugar é o sistema nervoso, sem você pedir. Ele aperta os vasos de sangue, e a pele dobra. Para quê? Num teste, dedo enrugado pegou bolinha molhada 12% mais rápido. Outro teste não confirmou, e a dúvida continua. Em outro estudo, voluntários molharam os dedos por 30 minutos, em dois dias. As rugas voltaram no mesmo desenho, e isso pode ajudar a polícia. Seus dedos enrugam na água porque o nervo mandou.",
    "fatos": [
     "nervo",
     "sangue",
     "lesao",
+    "bolinha",
+    "segura",
     "teste",
-    "igual",
-    "segura"
+    "igual"
    ],
-   "texto_capa": "Por que",
-   "destaque_capa": "enruga?",
+   "texto_capa": "Enruga",
+   "destaque_capa": "pra quê?",
    "comentario": "Quanto tempo na água até o seu dedo enrugar?",
    "desejo": {
     "motivo": "segredo",
@@ -51,6 +52,23 @@
     },
     {
      "tipo": "3d",
+     "acao": "lesao",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "lesao"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "Não é só inchaço com o",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
      "acao": "ordem",
      "titulo": "",
      "texto": "",
@@ -63,24 +81,7 @@
       "nervo"
      ],
      "broll": "3d:mao_ruga",
-     "trecho": "Não é a pele inchando é",
-     "foco": []
-    },
-    {
-     "tipo": "tela",
-     "acao": "",
-     "titulo": "",
-     "texto": "nervo",
-     "unidade": "Catraca Livre",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "nervo"
-     ],
-     "broll": "",
-     "trecho": "O sistema nervoso manda e os",
+     "trecho": "Quem manda enrugar é o sistema",
      "foco": []
     },
     {
@@ -94,61 +95,28 @@
      "series": [],
      "eventos": [],
      "fatos": [
+      "nervo",
       "sangue"
      ],
      "broll": "3d:mao_ruga",
-     "trecho": "Com menos sangue ali a pele",
-     "foco": []
-    },
-    {
-     "tipo": "3d",
-     "acao": "lesao",
-     "titulo": "",
-     "texto": "",
-     "unidade": "",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "lesao"
-     ],
-     "broll": "3d:mao_ruga",
-     "trecho": "A prova com o nervo machucado",
+     "trecho": "Ele aperta os vasos de sangue",
      "foco": []
     },
     {
      "tipo": "tela",
      "acao": "",
      "titulo": "",
-     "texto": "teste",
-     "unidade": "Binghamton University",
+     "texto": "bolinha",
+     "unidade": "Catraca Livre",
      "icones": [],
      "rotulos": [],
      "series": [],
      "eventos": [],
      "fatos": [
-      "teste"
+      "bolinha"
      ],
      "broll": "",
-     "trecho": "Cientistas deixaram dedos na água por",
-     "foco": []
-    },
-    {
-     "tipo": "3d",
-     "acao": "igual",
-     "titulo": "",
-     "texto": "",
-     "unidade": "",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "igual"
-     ],
-     "broll": "3d:mao_ruga",
-     "trecho": "As rugas voltaram no mesmo lugar",
+     "trecho": "Para quê Num teste dedo enrugado",
      "foco": []
     },
     {
@@ -165,14 +133,48 @@
       "segura"
      ],
      "broll": "3d:mao_ruga",
-     "trecho": "Pode ser para segurar coisa molhada",
+     "trecho": "Outro teste não confirmou e a",
+     "foco": []
+    },
+    {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "teste",
+     "unidade": "Viva",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "teste"
+     ],
+     "broll": "",
+     "trecho": "Em outro estudo voluntários molharam os",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "igual",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "igual"
+     ],
+     "broll": "3d:mao_ruga",
+     "trecho": "As rugas voltaram no mesmo desenho",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "Por que enruga?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
@@ -182,8 +184,9 @@
       "nervo"
      ],
      "broll": "3d:mao_ruga",
-     "trecho": "Seus dedos enrugam porque o corpo",
-     "foco": []
+     "trecho": "Seus dedos enrugam na água porque",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

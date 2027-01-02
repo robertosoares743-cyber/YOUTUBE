@@ -13,20 +13,22 @@
  ],
  "shorts": [
   {
-   "titulo": "Todo pneu novo tem cabelinhos. Para quê?",
+   "titulo": "Por que pneu novo tem cabelinhos?",
    "gancho": "Para que servem os cabelinhos do pneu novo?",
-   "narracao": "Na verdade, para nada: é borracha que escapou na fábrica. O pneu chega liso e entra num molde quente. Por dentro, o vapor empurra a borracha contra o molde. Para o ar sair, o molde é cheio de furinhos. O ar sai por eles, e a borracha entra atrás. O molde abre, e cada furinho virou um fio. Eles não mudam o desempenho, a tração nem o desgaste. Rodando, os de baixo somem, e os do lado ficam. Pneu novo tem cabelinhos porque respirou na fábrica.",
+   "narracao": "Não é para grudar na pista: cada fio é um vazamento. O pneu entra liso num molde quente. O vapor empurra a borracha, mas sobra bolha de ar. Como tirar esse ar? O molde é cheio de furinhos. O ar foge, e a borracha vaza atrás. O molde abre, e saem centenas de fios. Eles não mudam a tração nem o desgaste do pneu. Rodando, os que tocam o chão somem. Os do lado ficam. Cada cabelinho do pneu novo é a marca de um furo.",
    "fatos": [
     "nada",
     "molde",
     "vapor",
+    "bolha",
     "furos",
     "entra",
+    "centenas",
     "freio",
     "somem"
    ],
-   "texto_capa": "Cabelo",
-   "destaque_capa": "no pneu?",
+   "texto_capa": "Pra que",
+   "destaque_capa": "isso?",
    "comentario": "Você já arrancou um desses? Achava que servia para quê?",
    "desejo": {
     "motivo": "segredo",
@@ -65,7 +67,7 @@
       "entra"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "Na verdade para nada é borracha",
+     "trecho": "Não é para grudar na pista",
      "foco": []
     },
     {
@@ -82,7 +84,7 @@
       "molde"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "O pneu chega liso e entra",
+     "trecho": "O pneu entra liso num molde",
      "foco": []
     },
     {
@@ -96,10 +98,11 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "vapor"
+      "vapor",
+      "bolha"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "Por dentro o vapor empurra a",
+     "trecho": "O vapor empurra a borracha mas",
      "foco": []
     },
     {
@@ -116,7 +119,7 @@
       "furos"
      ],
      "broll": "",
-     "trecho": "Para o ar sair o molde",
+     "trecho": "Como tirar esse ar O molde",
      "foco": []
     },
     {
@@ -133,7 +136,7 @@
       "entra"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "O ar sai por eles e",
+     "trecho": "O ar foge e a borracha",
      "foco": []
     },
     {
@@ -147,10 +150,10 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "entra"
+      "centenas"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "O molde abre e cada furinho",
+     "trecho": "O molde abre e saem centenas",
      "foco": []
     },
     {
@@ -167,7 +170,7 @@
       "freio"
      ],
      "broll": "",
-     "trecho": "Eles não mudam o desempenho a",
+     "trecho": "Eles não mudam a tração nem",
      "foco": []
     },
     {
@@ -184,25 +187,27 @@
       "somem"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "Rodando os de baixo somem e",
+     "trecho": "Rodando os que tocam o chão",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "Cabelo no pneu?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
      "series": [],
      "eventos": [],
      "fatos": [
-      "furos"
+      "furos",
+      "entra"
      ],
      "broll": "3d:pneu_fios",
-     "trecho": "Pneu novo tem cabelinhos porque respirou",
-     "foco": []
+     "trecho": "Cada cabelinho do pneu novo é",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

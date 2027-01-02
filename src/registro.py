@@ -1,11 +1,17 @@
 """Registro por peça: conta, formato, duração, verificação do YouTube e métricas de tudo o que foi ao ar (AUDITORIA_CORRECOES.md, itens 1 e 12)."""
 import json
 import re
+import statistics
 from datetime import datetime, timedelta, timezone
+
+import yaml
 
 ETAPAS = (("apoio dos fãs (compras e clubes)", 500), ("anúncios", 1000))  # inscritos pedidos em cada etapa do Programa de Parcerias
 ABERTURA_S = {"Short": 3, "longo": 30}   # segundos em que a abertura é medida
-META_ABERTURA = {"Short": 70, "longo": 65}  # % que ainda assiste nesse ponto (meta do INTRO_3D.md)
+VIRADA_S = 6   # no Short, aos 3 s quase todo mundo ainda está (92% a 99% nas dez curvas lidas); é aos 6 s que a virada segura ou perde
+META_VIRADA = (65, 75)   # abaixo da primeira a virada falhou; da segunda em diante é bom. Provisório, de 10 peças
+META_ABERTURA = {"longo": 65}  # % que ainda assiste nesse ponto (meta do INTRO_3D.md)
+FICOU_BOM = 41   # % de quem viu a peça aparecer e não passou reto
 MEDIR_DESDE = 50   # visualizações: com menos que isso a curva do YouTube não diz nada
 SP = timezone(timedelta(hours=-3))
 
@@ -53,11 +59,14 @@ def peca(v, conta, medido=None):
 
 
 def abertura(an, p, fim):
-    """O que a abertura segurou (INTRO_3D.md): "ficou" é quanto de quem viu o vídeo aparecer não passou reto; "na_abertura", quanto ainda assistia aos 3 s do Short ou aos 30 s do longo."""
+    """O que a abertura segurou (INTRO_3D.md): "ficou" é quanto de quem viu o vídeo aparecer não passou reto; "na_abertura", quanto ainda assistia aos 3 s do Short ou aos 30 s do longo;
+    "na_virada", aos 6 s do Short. A curva do YouTube passa de 100% no começo (quem volta conta de novo): por isso tudo é medido contra o primeiro ponto dela."""
     ler = lambda **k: an.reports().query(ids="channel==MINE", startDate="2026-01-01", endDate=fim, filters=f"video=={p['id']}", **k).execute().get("rows") or []
     geral, marco = ler(metrics="views,engagedViews"), ABERTURA_S[p["formato"]]
-    curva = [l for l in ler(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio") if l[0] * p["duracao_s"] >= marco]
-    return {"ficou": round(100 * geral[0][1] / geral[0][0], 1) if geral and geral[0][0] else None, "na_abertura": round(100 * curva[0][1], 1) if curva else None}
+    curva = sorted(ler(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio"))
+    base = curva[0][1] if curva else 0
+    no = lambda s: next((round(100 * v / base, 1) for t, v in curva if t * p["duracao_s"] >= s), None) if base else None
+    return {"ficou": round(100 * geral[0][1] / geral[0][0], 1) if geral and geral[0][0] else None, "na_abertura": no(marco), "na_virada": no(VIRADA_S) if p["formato"] == "Short" else None}
 
 
 def coletar(yt, an, conta, outras=None, hoje=None):
@@ -98,6 +107,30 @@ def resumo(pecas):
     return linhas
 
 
+def da_fila(raiz, lista):
+    """Põe em cada Short a família e o motivo que a fila deu a ele: `tema` chama toda curiosidade de "negócios e tecnologia" e não ensina o que funciona."""
+    arq = raiz / "fila_shorts.yaml"
+    itens = (yaml.safe_load(arq.read_text(encoding="utf-8")) or {}).get("itens") or [] if arq.exists() else []
+    fila = {i["video"]: i for i in itens if i.get("video")}
+    for p in lista:
+        if i := fila.get(p["id"]):
+            p.update(familia=i.get("familia"), motivo=(i.get("desejo") or {}).get("motivo"))
+    return lista
+
+
+def por_familia(lista, agora=None):
+    """Shorts da fila por família e por motivo: quantos, mediana de visualizações e média dos 6 s. Só com mais de 48 horas no ar: vídeo de ontem não se compara com o de hoje."""
+    limite, linhas = (agora or datetime.now(SP)) - timedelta(hours=48), []
+    x = [p for p in lista if p["formato"] == "Short" and p.get("familia") and datetime.fromisoformat(p["publicado"].replace("Z", "+00:00")) <= limite]
+    for chave in ("familia", "motivo"):
+        for g in dict.fromkeys(p[chave] for p in x if p.get(chave)):
+            y = [p for p in x if p.get(chave) == g]
+            ab = [p["na_virada"] for p in y if p.get("na_virada") is not None]
+            linhas.append({"grupo": f"{chave.replace('familia', 'família')}: {g}", "pecas": len(y), "mediana": int(statistics.median(p["views"] for p in y)),
+                           "na_virada": round(sum(ab) / len(ab), 1) if ab else None})
+    return linhas
+
+
 def _n(x, sufixo=""):
     return "sem dado" if x is None else f"{x:,}".replace(",", ".") + sufixo if isinstance(x, int) else f"{x}".replace(".", ",") + sufixo
 
@@ -117,17 +150,21 @@ def texto(d, quando):
           f"({gta / len(minhas):.0%}). Tema que pode ter anúncio: {len(minhas) - gta}." if minhas else "- Nenhuma peça no ar.", "",
           "## Por conta, formato e tema", "", "| Conta | Grupo | Peças | Visualizações | Retenção média | Inscritos por 100 views | Peças medidas |", "|---|---|---|---|---|---|---|"]
     l += [f"| {r['conta']} | {r['grupo']} | {r['pecas']} | {_n(r['views'])} | {_n(r['retencao'], '%')} | {_n(r['inscritos_100'])} | {r['medidas']} |" for r in resumo(pecas)]
-    for f, s in ABERTURA_S.items():
-        x = [p["na_abertura"] for p in minhas if p["formato"] == f and p.get("na_abertura") is not None]
+    if grupos := por_familia(minhas):
+        l += ["", "## Shorts por família e motivo", "", "Só peças da fila com mais de 48 horas no ar.", "", "| Grupo | Peças | Mediana de visualizações | Aos 6 s |", "|---|---|---|---|"]
+        l += [f"| {g['grupo']} | {g['pecas']} | {_n(g['mediana'])} | {_n(g['na_virada'], '%')} |" for g in grupos]
+    for f, campo, s, meta in (("Short", "na_virada", VIRADA_S, f"abaixo de {META_VIRADA[0]}% a virada falhou, {META_VIRADA[1]}% ou mais é bom (faixas provisórias, de 10 peças)"),
+                              ("longo", "na_abertura", ABERTURA_S["longo"], f"a meta é {META_ABERTURA['longo']}%")):
+        x = [p[campo] for p in minhas if p["formato"] == f and p.get(campo) is not None]
         if x:
-            l.append(f"\nAbertura ({f}): em média {_n(round(sum(x) / len(x), 1), '%')} ainda assistem aos {s} s, em {len(x)} peças medidas; a meta é {META_ABERTURA[f]}%.")
-    l += ["", "## Peças", "", f"'Ficou': de quem viu a peça aparecer, quantos não passaram reto. 'Na abertura': quantos ainda assistem aos 3 s (Short) ou 30 s (longo); só com {MEDIR_DESDE} visualizações ou mais.", "", "| Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Ficou | Na abertura | Inscritos | Título | Link |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            l.append(f"\nAbertura ({f}): em média {_n(round(sum(x) / len(x), 1), '%')} ainda assistem aos {s} s, em {len(x)} peças medidas; {meta}.")
+    l += ["", "## Peças", "", f"'Ficou': de quem viu a peça aparecer, quantos não passaram reto; {FICOU_BOM}% é bom. 'Na abertura': quantos ainda assistem aos 3 s (Short) ou 30 s (longo). 'Aos 6 s': quantos passaram da virada do Short. Só com {MEDIR_DESDE} visualizações ou mais.", "", "| Publicado | Conta | Formato | Duração | Tema | Verificação do YouTube | Capa própria | Visualizações | Curtidas | Comentários | Retenção | Ficou | Na abertura | Aos 6 s | Inscritos | Título | Link |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for p in pecas:
         dia = datetime.fromisoformat(p["publicado"].replace("Z", "+00:00")).astimezone(SP).strftime("%d/%m/%Y %Hh%M")
         dur = f"{p['duracao_s'] // 60}min{p['duracao_s'] % 60:02d}" if p["duracao_s"] >= 60 else f"{p['duracao_s']}s"
         l.append(f"| {dia} | {p['conta']} | {p['formato']} | {dur} | {p['tema']} | {p['verificacao']} | {'sim' if p['capa_propria'] else 'não'} | {_n(p['views'])} | "
-                 f"{p['curtidas']} | {p['comentarios']} | {_n(p['retencao'], '%')} | {_n(p.get('ficou'), '%')} | {_n(p.get('na_abertura'), '%')} | {_n(p['inscritos'])} | {p['titulo'].replace('|', '/')} | https://youtu.be/{p['id']} |")
+                 f"{p['curtidas']} | {p['comentarios']} | {_n(p['retencao'], '%')} | {_n(p.get('ficou'), '%')} | {_n(p.get('na_abertura'), '%')} | {_n(p.get('na_virada'), '%')} | {_n(p['inscritos'])} | {p['titulo'].replace('|', '/')} | https://youtu.be/{p['id']} |")
     return "\n".join(l) + "\n"
 
 
@@ -156,6 +193,7 @@ def hoje(lista, conta, formato, dia):
 
 def gravar(raiz, d, quando=None):
     quando = quando or datetime.now(SP).strftime("%d/%m/%Y, %Hh%M")
+    da_fila(raiz, d["pecas"])
     (raiz / "REGISTRO_PECAS.md").write_text(texto(d, quando), encoding="utf-8", newline="\n")
     (raiz / "REGISTRO_PECAS.json").write_text(json.dumps({"gerado": quando, **d}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return raiz / "REGISTRO_PECAS.md"

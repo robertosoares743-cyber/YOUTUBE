@@ -13,9 +13,9 @@
  ],
  "shorts": [
   {
-   "titulo": "Os pontinhos pretos do vidro do carro",
+   "titulo": "Por que o vidro do carro tem pontinhos pretos?",
    "gancho": "Por que o vidro do carro tem esses pontinhos pretos?",
-   "narracao": "Não é enfeite: eles protegem a cola que segura o vidro. Hoje, o para-brisa é colado direto na lataria. E o sol estraga essa cola com o tempo. Por isso a borda leva uma tinta de cerâmica, que barra o ultravioleta. Só que o preto esquenta mais que o resto do vidro. Aí entram os pontinhos: eles vão diminuindo e espalham o calor aos poucos. Sem isso, o vidro pode rachar ou descolar. Agora olhe os pontinhos pretos do seu carro.",
+   "narracao": "Não é enfeite: sem essa borda preta, o vidro pode se soltar. O para-brisa é colado direto na lataria. E o sol estraga essa cola com o tempo. Por isso a borda leva uma tinta preta, que barra o raio ultravioleta. Só que preto esquenta mais. Será que o vidro racha? Aí entram os pontinhos: eles vão diminuindo e espalham o calor aos poucos. Sem eles, o vidro pode rachar ou descolar. Por isso o vidro do carro tem esses pontinhos pretos.",
    "fatos": [
     "protege",
     "colado",
@@ -24,9 +24,9 @@
     "calor",
     "espalha"
    ],
-   "texto_capa": "Os pontinhos",
-   "destaque_capa": "do vidro",
-   "comentario": "Você já tinha reparado nesses pontinhos? Olha no seu carro e me conta.",
+   "texto_capa": "Viu esses",
+   "destaque_capa": "pontinhos?",
+   "comentario": "Já tinha reparado nesses pontinhos? Olha no seu carro e me conta se eles vão diminuindo.",
    "desejo": {
     "motivo": "segredo",
     "para": "Eu vejo isso todo dia e nunca perguntei."
@@ -51,7 +51,7 @@
     },
     {
      "tipo": "3d",
-     "acao": "cola",
+     "acao": "solta",
      "titulo": "",
      "texto": "",
      "unidade": "",
@@ -60,10 +60,11 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "protege"
+      "protege",
+      "sol"
      ],
      "broll": "3d:para_brisa",
-     "trecho": "Não é enfeite eles protegem a",
+     "trecho": "Não é enfeite sem essa borda",
      "foco": []
     },
     {
@@ -80,7 +81,7 @@
       "colado"
      ],
      "broll": "3d:para_brisa",
-     "trecho": "Hoje o para-brisa é colado direto",
+     "trecho": "O para-brisa é colado direto na",
      "foco": []
     },
     {
@@ -131,7 +132,7 @@
       "calor"
      ],
      "broll": "3d:para_brisa",
-     "trecho": "Só que o preto esquenta mais",
+     "trecho": "Só que preto esquenta mais Será",
      "foco": []
     },
     {
@@ -166,14 +167,14 @@
       "espalha"
      ],
      "broll": "",
-     "trecho": "Sem isso o vidro pode rachar",
+     "trecho": "Sem eles o vidro pode rachar",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "Pra que isso?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
@@ -183,8 +184,9 @@
       "protege"
      ],
      "broll": "3d:para_brisa",
-     "trecho": "Agora olhe os pontinhos pretos do",
-     "foco": []
+     "trecho": "Por isso o vidro do carro",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

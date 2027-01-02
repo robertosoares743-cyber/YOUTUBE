@@ -143,9 +143,9 @@ def medir_publico(ctx, pautas, medir=publico, extras=lambda termos: [], minimo=T
     return sorted(saida, key=lambda p: -p["nota"])
 
 
-def barrada(cfg, empresa, titulo):
-    """Motivo para não usar a manchete, conforme ideias.barrar no config; None quando ela pode entrar."""
-    return next((b["motivo"] for b in cfg["ideias"].get("barrar", []) if re.search(b["quem"], f"{empresa} {titulo}", re.I) and re.search(b["o_que"], titulo, re.I)), None)
+def barrada(cfg, empresa, titulo, fala=False):
+    """Motivo para não usar a manchete, conforme ideias.barrar no config; None quando ela pode entrar. fala: o texto é a fala da peça pronta, e regra `so_manchete` não vale."""
+    return next((b["motivo"] for b in cfg["ideias"].get("barrar", []) if not (fala and b.get("so_manchete")) and re.search(b["quem"], f"{empresa} {titulo}", re.I) and re.search(b["o_que"], titulo, re.I)), None)
 
 
 def noticia(ctx, pauta, pilar):

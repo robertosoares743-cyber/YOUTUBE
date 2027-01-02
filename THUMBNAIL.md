@@ -19,7 +19,8 @@ banco que não é o tema estão proibidas.
 
 ## Como fazer
 
-1. Imagem real primeiro (captura própria, material oficial permitido,
+1. Em Short do `PADRAO_SHORTS.md`, a capa pode ser o objeto em 3D da abertura; em
+   pessoa, lugar ou caso real, prefira a foto. Nos demais, imagem real primeiro (captura própria, material oficial permitido,
    documento/fonte), ilustração própria só para compor — nunca substituir o
    assunto.
 2. Texto da thumbnail: no máximo 3-4 palavras, grandes, legíveis no celular;

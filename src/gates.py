@@ -1,13 +1,15 @@
 """Checagens obrigatórias. Cada função devolve a lista de motivos de reprovação."""
 import hashlib
+import json
 import re
 import unicodedata
 
 from PIL import Image
 
-from . import direcao
-from .core.fala import suspeitas
-from .core.numeros import casa, dispensado, extrair
+from . import cena3d, direcao
+from .core.fala import simbolos, suspeitas
+from .core.gravador import ingles
+from .core.numeros import casa, dispensado, escritos, extrair, por_palavra
 from .variacao import DIMENSOES, diferencas, trio
 
 PROIBIDO = [
@@ -43,23 +45,36 @@ def _trechos(r):
         yield f"bloco {n}", f"{b['narracao']} {b['mini_gancho']}", b["fatos"], b.get("visuais", [])
     yield "CTA", r["cta"], None, []
     for n, s in enumerate(r["shorts"], 1):
-        yield f"short {n}", f"{s['titulo']} {s.get('texto_capa', '')} {s.get('destaque_capa', '')} {s['gancho']} {s['narracao']}", s["fatos"], s.get("visuais", [])
+        yield f"short {n}", f"{s['titulo']} {s.get('texto_capa', '')} {s.get('destaque_capa', '')} {s['gancho']} {s['narracao']} {s.get('resumo') or ''}".strip(), s["fatos"], s.get("visuais", [])
+
+
+def _refs(citados):
+    return [{"valor": x["valor"] if isinstance(x, dict) else x} for f in citados for x in f["valores"]]
+
+
+def _sem_fonte(texto, base, citados):
+    """Os números do texto que nenhum fato citado sustenta: em algarismo, por extenso e em proporção (metade, 1/3, 3x)."""
+    e = [n["texto"] for n in extrair(texto) if not dispensado(n) and not casa(n, base)]
+    ditos = [_sem_acento(" ".join([f["texto"], f.get("trecho") or "", *f.get("expressoes", [])])) for f in citados]
+    for n in por_palavra(texto):
+        tem = n["valor"] is not None and casa(n, base) or n["faixa"] and any(n["faixa"][0] <= b["valor"] <= n["faixa"][1] for b in base)
+        if not tem and not any(re.search(rf"(?<!\w){re.escape(_sem_acento(n['texto']))}(?!\w)", d) for d in ditos):
+            e.append(f"{n['texto']} (escreva em algarismo ou declare em 'expressoes' do fato)")
+    return e
 
 
 def fatos(r, dossie):
     por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
     todos = list(por_id)
-    refs = lambda ids: [{"valor": x} for i in ids if i in por_id for x in por_id[i]["valores"]]
+    dos = lambda ids: [por_id[i] for i in ids if i in por_id]
+    refs = lambda ids: _refs(dos(ids))
     lidos = set().union(*(_janelas(f.get("trecho") or "", 15) for f in dossie["fatos"]))
     for onde, texto, ids, visuais in _trechos(r):
         citados = todos if ids is None else ids
         for i in citados:
             if i not in por_id:
                 erros.append(f"{onde}: cita o fato inexistente {i}")
-        base = refs(citados)
-        for n in extrair(texto):
-            if not dispensado(n) and not casa(n, base):
-                erros.append(f"{onde}: número sem fonte: {n['texto']}")
+        erros += [f"{onde}: número sem fonte: {n}" for n in _sem_fonte(texto, refs(citados), dos(citados))]
         for v in visuais:
             for i in v["fatos"]:
                 if i not in por_id:
@@ -77,9 +92,8 @@ def fatos(r, dossie):
                 erros.append(f"{onde}: linha do tempo '{v['titulo']}' incompleta")
             if len(v["series"]) > 3:
                 erros.append(f"{onde}: gráfico '{v['titulo']}' com mais de 3 séries")
-            for n in extrair(" ".join([v["titulo"], v["texto"], *v["eventos"], *(v["rotulos"] if v["tipo"] == "cena" else [])])):
-                if not dispensado(n) and not casa(n, bv):
-                    erros.append(f"{onde}: número sem fonte no visual: {n['texto']}")
+            escrito = " ".join([v["titulo"], v["texto"], *v["eventos"], *(v["rotulos"] if v["tipo"] == "cena" else [])])
+            erros += [f"{onde}: número sem fonte no visual: {n}" for n in _sem_fonte(escrito, bv, dos(v["fatos"]))]
         if re.search(CRIME, texto, re.I) and not any(por_id[i]["acusacao"] for i in citados if i in por_id):
             erros.append(f"{onde}: termo criminal sem fato que documente a situação processual")
         if _janelas(texto, 15) & lidos:
@@ -175,7 +189,7 @@ COMERCIAL = re.compile(r"^(cc0|public domain|pd\b|cc[ -]by[ -]\d|pexels|própria
 DE_JOGO = re.compile(r"gameplay|trailer|cutscene|screenshot|screen shot|captura (?:de tela )?do jogo|cena do jogo|rockstar", re.I)
 
 
-INGLES = frozenset("the and with from this that your what how why when which are was were will have has can does not for you they their into about".split())
+INGLES = frozenset("the and with from this that your what how why when which are was were will have has can does not for you they their into about of in is by years old after found reported known".split())
 
 
 def portugues(textos):
@@ -266,6 +280,7 @@ def capas_dos_shorts(pasta, shorts, roteiro):
     """Todo Short sai com capa própria: sem ela, o YouTube alterna entre quadros do meio do vídeo (THUMBNAIL.md)."""
     erros = []
     for n, (s, r) in enumerate(zip(shorts, roteiro["shorts"]), 1):
+        capa = direcao.palavras(f"{r.get('texto_capa', '')} {r.get('destaque_capa', '')}")
         if len(f"{r.get('texto_capa', '')} {r.get('destaque_capa', '')}".split()) > 4:
             erros.append(f"short {n}: capa com mais de 4 palavras")
         if not s.get("capa") or not (pasta / s["capa"]).exists():
@@ -274,6 +289,8 @@ def capas_dos_shorts(pasta, shorts, roteiro):
         with Image.open(pasta / s["capa"]) as im:
             if im.size != (1080, 1920):
                 erros.append(f"short {n}: capa fora de 1080x1920")
+        if capa and r.get("visuais") and capa == direcao.palavras(" ".join(str(r["visuais"][0].get(k) or "") for k in ("titulo", "texto"))):
+            erros.append(f"short {n}: a capa repete as palavras da primeira cena ('{' '.join(capa)}'): cada uma dá um motivo diferente para parar")
     return erros
 
 
@@ -366,10 +383,12 @@ def tecnico(cfg, longo, volume, shorts, thumb, texto_thumb, meta):
 
 def pronuncia(r, dic=None):
     """E13: palavra estrangeira ou de marca só vai para a voz depois de conferida em pronuncia.yaml."""
-    erros = []
+    erros, falas = [], {f"short {n}": f"{s['gancho']} {s['narracao']}" for n, s in enumerate(r["shorts"], 1)}  # título, capa e resumo a voz não lê
     for onde, texto, _, _ in _trechos(r):
+        texto = falas.get(onde, texto)
         if novas := suspeitas(texto, dic):
             erros.append(f"{onde}: pronúncia não conferida de {', '.join(novas)}: confira a fonética e inclua em pronuncia.yaml")
+        erros += [f"{onde}: a voz lê errado {x}" for x in simbolos(texto)]
     return erros
 
 
@@ -445,6 +464,16 @@ def tem_produto(cfg, s):
     p = cfg.get("produto") or {}
     texto = " ".join(str(x) for x in [s.get("gancho"), s.get("narracao"), *(v.get(k) for v in s.get("visuais") or [] for k in ("titulo", "texto"))] if x)
     return bool(p) and bool(s.get("produto") or s.get("divisao") or re.search(p["sinal"], _sem_acento(texto)))
+
+
+def tema_financeiro(cfg, texto):
+    """O texto fala de finanças? Dinheiro, banco, gasto e conta aparecem em qualquer assunto ("achou dinheiro na areia", "o pneu gasta"):
+    destes, só dois diferentes juntos contam, ou um com quantia ou resultado de empresa ("o dinheiro não cobre: o prejuízo foi de 10,9 bilhões")."""
+    limpo = _sem_acento(texto)
+    ditos = set(re.findall((cfg.get("produto") or {}).get("financeiro", "$^"), limpo))
+    vagos = {m[:4] for m in ditos if re.match("dinheiro|banco|gast|conta", m)}
+    empresa = re.search(r"\b[mb]ilh(?:ao|oes)\b|\blucr\w+|\bprejuizo|\bfatur(?:a|ou|amento)\b|\bacoes d[ao]\b", limpo)
+    return len(vagos) > 1 or bool(vagos and empresa) or any(m[:4] not in vagos for m in ditos)
 
 
 def comentario(cfg, r):
@@ -558,3 +587,185 @@ def movimento(partes, minimo):
 def estatico(partes):
     """NUNCA_ESTATICO.md: nenhuma cena congelada. partes: [(arquivo, [(início, duração)])]."""
     return [f"{arq}: imagem parada por {dur:.1f} s a partir de {int(ini) // 60}:{int(ini) % 60:02d}" for arq, trechos in partes for ini, dur in trechos]
+
+# ---- Travas de 01/01/2027: o que passava sem ninguém conferir. Cada uma nasceu de um caso achado na auditoria dos seis Shorts ----
+
+def paginas(pasta, r, telas):
+    """O público é brasileiro: página em inglês só entra traduzida. Quem diz é a ficha.json que o gravador deixa; sem ela (gravação antiga), vale a frase de telas.json."""
+    erros = []
+    for n, s in enumerate(r["shorts"], 1):
+        for v in s["visuais"]:
+            if v["tipo"] != "tela":
+                continue
+            ficha = pasta / "telas" / v["texto"] / "ficha.json"
+            if ficha.exists():
+                if json.loads(ficha.read_text(encoding="utf-8")).get("em_ingles_visivel"):
+                    erros.append(f"short {n}: a página '{v['texto']}' deixa inglês à vista: grave de novo com a tradução")
+            elif ingles(" ".join(re.findall(r'"([^"]+)"', telas.get(v["texto"], "")))):
+                erros.append(f"short {n}: a página '{v['texto']}' está em inglês: grave de novo com a tradução (traducoes)")
+    return erros
+
+
+def _cenas(s):
+    """(fala, fatos_em): a fala do Short e a função que diz quais fatos a cena daquela letra cita."""
+    fala = f"{s['gancho']} {s['narracao']}"
+    pos = [p or 0 for p in direcao.localizar(direcao.palavras(fala), [v.get("trecho") or "" for v in s["visuais"]])]
+    def fatos_em(letra):
+        ate = len(direcao.palavras(fala[:letra]))
+        k = max((k for k, p in enumerate(pos) if p <= ate), default=None)
+        return s["fatos"] if k is None else s["visuais"][k]["fatos"] or s["fatos"]
+    return fala, fatos_em
+
+
+# a palavra absoluta e o que, no fato, a sustenta. "nunca", "ninguém" e "não é" ficam de fora: são o gancho e a virada do padrão aprovado
+ABSOLUTO = [(r"(?<!nem )\btod[oa]s?\b", r"\btod[oa]s?\b|\btudo\b|\bcada\b|\bso\b|somente|apenas|inteir|complet|\b(?:all|every|each|whole|entire|only)\b"),
+            (r"\bsempre\b", r"\bsempre\b|\btod[oa]s?\b|constante|permanente|\b(?:always|every|constant|permanent)"),
+            (r"\bnenhuma?\b", r"\bnenhuma?\b|ninguem|\bnao\b|\bsem\b|nunca|\b(?:no|none|never|not|without)\b"),
+            (r"\b[úu]nic[oa]\b", r"\bunic[oa]\b|\bso\b|somente|apenas|\b(?:only|single|sole|one)\b"),
+            (r"\bsozinh\w+", r"sozinh|automat|involunt|\b(?:alone|itself|themselves)\b")]
+
+
+def absolutos(r, dossie):
+    """"Todos", "sempre", "único" e parentes são afirmação de fato: ou a fonte diz, ou o fato traz em `absoluto_ok` o trecho literal que sustenta."""
+    por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
+    for n, s in enumerate(r["shorts"], 1):
+        fala, fatos_em = _cenas(s)
+        textos = [(fala, fatos_em), (f"{s['titulo']} {s.get('texto_capa', '')} {s.get('destaque_capa', '')} {s.get('resumo') or ''}", lambda _: s["fatos"])]
+        textos += [(t, lambda _, v=v: v["fatos"]) for v in s["visuais"] for t in (*_placas(v), f"{v.get('titulo', '')} {v.get('texto', '') if v['tipo'] != 'tela' else ''}")]
+        for texto, quais in textos:
+            for rx, prova in ABSOLUTO:
+                for m in re.finditer(rx, texto, re.I):
+                    citados = [por_id[i] for i in quais(m.start()) if i in por_id]
+                    if not any(f.get("absoluto_ok") or re.search(prova, _sem_acento(f"{f['texto']} {f.get('trecho') or ''}")) for f in citados):
+                        erros.append(f"short {n}: '{m[0]}' em '{texto[max(0, m.start() - 25):m.end() + 25].strip()}' é absoluto e o fato da cena não sustenta: troque a palavra ou ponha absoluto_ok no fato")
+    return list(dict.fromkeys(erros))
+
+
+def _placas(v):
+    return cena3d.placas(v["broll"].removeprefix("3d:"), v.get("acao", "")) if v["tipo"] == "3d" else []
+
+
+def textos_3d(r):
+    """Todas as placas que os Shorts mostram, para a trava de português."""
+    return [t for s in r["shorts"] for v in s["visuais"] for t in _placas(v)]
+
+
+LIGACAO = {"menos", "mais", "este", "esta", "esse", "essa", "aqui", "para", "nada", "como", "pelo", "pela", "outro", "outra", "voce", "muito", "isso", "fica", "ficam"}
+
+
+def placas(r, dossie, avisar=lambda t: None):
+    """A placa do 3D afirma como a fala: número e substantivo precisam estar na fala ou nos fatos do Short, ou a placa inteira em `rotulos_ok` de um fato."""
+    por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
+    for n, s in enumerate(r["shorts"], 1):
+        citados = [por_id[i] for i in dict.fromkeys([*s["fatos"], *(i for v in s["visuais"] for i in v["fatos"])]) if i in por_id]
+        fala = f"{s['titulo']} {s['gancho']} {s['narracao']}"
+        tudo = " ".join([fala, *(f["texto"] for f in citados)])
+        base = _refs(citados) + [{"valor": x} for x in escritos(tudo)]
+        montadas = []
+        livres = {_sem_acento(x) for f in citados for x in f.get("rotulos_ok", [])}
+        for v in s["visuais"]:
+            if v["tipo"] != "3d":
+                continue
+            onde = f"short {n}, {v['broll']}/{v.get('acao', '')}"
+            if cena3d.placas_montadas(v["broll"].removeprefix("3d:"), v.get("acao", "")):
+                montadas.append(v.get("acao", ""))
+            for t in _placas(v):
+                if _sem_acento(t) in livres:
+                    continue
+                erros += [f"{onde}: a placa '{t}' traz número que não está na fala nem nos fatos: {x['texto']}"
+                          for x in [*extrair(re.sub(r"\d+[ºª]", "", t)), *(p for p in por_palavra(t) if p["valor"] is not None)] if not casa(x, base)]
+                ps = [p for p in direcao.palavras(t) if p.isalpha() and len(p) > 3 and p not in LIGACAO]
+                fora = [p for p in ps if (p[:5] if len(p) > 5 else p[:4]) not in _sem_acento(tudo)]
+                if ps and len(fora) == len(ps) and not t.rstrip().endswith("?"):  # pergunta não afirma
+                    erros.append(f"{onde}: a placa '{t}' diz o que não está na fala nem nos fatos: troque o texto, ou registre o fato ou o rótulo (rotulos_ok)")
+                elif fora:
+                    avisar(f"{onde}: a placa '{t}' traz '{', '.join(fora)}', que a fala e os fatos não dizem: confira na fonte")
+        if montadas:
+            avisar(f"short {n}: o texto das placas de {', '.join(montadas)} é montado no código e não dá para ler aqui: confira no quadro")
+    return erros
+
+
+def grifo(pasta, r, dossie, telas):
+    """A página na tela prova a frase que a voz diz: o que está grifado nela é o trecho de um dos fatos daquela cena."""
+    por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
+    for n, s in enumerate(r["shorts"], 1):
+        for v in s["visuais"]:
+            if v["tipo"] != "tela" or not v["fatos"]:
+                continue
+            arq = pasta / "telas" / v["texto"] / "ficha.json"
+            ficha = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}  # com tradução na tela, o trecho original está na ficha
+            vistos = [set(direcao.palavras(t)) for t in (*re.findall(r'"([^"]+)"', telas.get(v["texto"], "")), ficha.get("trecho") or "") if t]
+            provas = [set(direcao.palavras(por_id[i].get("trecho") or "")) for i in v["fatos"] if i in por_id]
+            if vistos and not any(a and b and len(a & b) >= .5 * min(len(a), len(b)) for a in vistos for b in provas):
+                erros.append(f"short {n}: a página '{v['texto']}' grifa outra coisa: o grifo precisa ser o trecho de um fato da cena '{v['trecho'][:30]}'")
+    return erros
+
+
+MORTE = re.compile(r"\bmorr(?:eu|eram|ia|iam)\b|\bmortes?\b|restos mortais|acidente fatal|assassin|homic[íi]d|sequestr|legista|v[íi]timas? fata"
+                   r"|\bfalece(?:u|ram)\b|(?<!\bquase )\bperde(?:u|ram) (?:a|sua|a pr[óo]pria) vida\b(?! [úu]til)", re.I)
+_JOVEM = r"(?:menin[oa]s?|crian[çc]as?|beb[êe]s?|garot[oa]s?|adolescentes?|jovem|jovens)"
+_ACHADO = r"(?:apareceu|apareceram|ach(?:ou|aram|ad)|encontr(?:ou|aram|ad)|localiz|enterr|sepult|resgat|identificad|boiava|boiando|sem vida)"
+_OSSOS = r"\b(?:esqueletos?|ossadas?|ossos)\b(?! (?:gigantes? )?d[eoa]s? (?:uma? )?(?:dinossauro|mamute|baleia|anima(?:l|is)|bicho|peixe|aves?\b|pregui[çc]a|tubar))"  # osso achado de bicho é curiosidade
+MORTO = re.compile(MORTE.pattern + r"|(?<!\bmar )(?<!\bponto )\bmort[oa]s?\b|\bmat(?:ou|aram)\b(?! (?:(?:a|sua|minha|nossa|essa) )?(?:curiosidade|fome|sede|charada)\b)"  # mais larga: só vale junto de MENOR
+                   # corpo de criança, de alguém com nome ou achado; "o corpo do avião" e "o corpo do bebê tem 300 ossos" não são morte
+                   + rf"|\bcorpos? d(?:[oa]s?|e)(?: (?:uma?|dois|duas|tr[êe]s|\d+|outr[oa]s?|pequen[oa]s?))? {_JOVEM}\b(?! tem (?:[\w%]+ ){{0,3}}(?:ossos|m[úu]sculos|[óo]rg[ãa]os|c[ée]lulas)\b(?! (?:quebrad|fraturad|expost)))"
+                   + rf"|\bcorpos? d[oae] (?-i:[A-ZÀ-Ú])|\bcorpos?\b[^.!?]*\b{_ACHADO}|\b{_ACHADO}[^.!?]*\bcorpos?\b"
+                   # palavras comuns para morte; "não resistiu ao doce" e "os ossos da criança crescem" não são
+                   + r"|\bsem vida\b|(?<!\bquase )\bse afog(?:ou|aram)\b|\bafogad[oa]s?\b|\bn[ãa]o resisti(?:u|ram)\b(?! (?:e|a|à|às|aos?)\b(?! (?:\w+ )?(?:ferimento|les(?:ão|ões)|cirurgia|queda|queimadura|parada|infec)))"
+                   + rf"|{_OSSOS}[^.!?]*\b(?:{_ACHADO}(?! que\b)|estavam? (?:l[áa]|ali|dentro|debaixo|perto|junto|enterrad|em|n[oa]s?|h[áa])\b)|\b(?:{_ACHADO}(?! que\b)|estavam? [oa]s?\b)[^.!?]*{_OSSOS}", re.I)
+_IDADE = r"(?:\d|1[0-7]|um|dois|tr[êe]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete)"
+_SO = r"(?:(?:s[óo]|apenas|somente) )?"
+# "de 12 anos" é idade; "depois de 5 anos", "mais de 10 anos" e "com 5 anos de prisão" são tempo
+MENOR = re.compile(r"\bmenin[oa]s?\b|\bcrian[çc]as?\b|\bbeb[êe]s?\b|\bgarot[oa]s?\b|\badolescentes?\b|\b(?:aos|tinham?|com) " + _SO + _IDADE + r" anos?\b(?! de (?!idade|vida))|"
+                   + "".join(f"(?<!{p} )" for p in ("mais", "menos", "cerca", "perto", "depois", "antes", "partir")) + r"\bde " + _SO + _IDADE + r" anos\b", re.I)
+
+
+def sensivel(r, dossie, avisar=lambda t: None):
+    """Morte e crime de gente real: nunca menor de idade morto; o bloco `sensivel` do Short diz o que foi conferido. Sem o bloco, avisa quem vai aprovar.
+    Com `menor: false` escrito no bloco, alguém conferiu: a suspeita pelas palavras vira aviso. Sozinho, ele basta quando a fala não trata de morte."""
+    por_id, erros = {f["id"]: f for f in dossie["fatos"]}, []
+    for n, s in enumerate(r["shorts"], 1):
+        fs, fatos_ = [s["titulo"], *_frases(f"{s['gancho']} {s['narracao']}")], [por_id[i]["texto"] for i in s["fatos"] if i in por_id]
+        textos, b = [*fs, *fatos_], s.get("sensivel") or r.get("sensivel")
+        menor = (b or {}).get("menor")
+        suspeita = next((t for t in [*textos, *map(" ".join, zip(fs, fs[1:]))] if MORTO.search(t) and MENOR.search(t)), None)  # "O corpo do garoto apareceu. Ele morreu de frio."
+        if menor or suspeita and menor is not False:
+            erros.append(f"short {n}: morte de menor de idade não vira vídeo" + (f" ('{suspeita}'); se não é isso, confira e escreva sensivel.menor: false" if suspeita and not menor else ""))
+        elif suspeita:
+            avisar(f"short {n}: '{suspeita}' parece morte de menor de idade e o bloco diz que não é: confira antes de mandar postar")
+        grave = any(MORTE.search(t) for t in textos)
+        if not b or not grave and b == {"menor": False}:
+            if grave:
+                avisar(f"short {n}: tema de morte ou crime sem o bloco 'sensivel' (pessoa_real, menor, duas_versoes, nome_na_tela, comentario_neutro): confira antes de mandar postar")
+            continue
+        duas = b.get("duas_versoes")
+        if not (isinstance(duas, str) and "contesta" in duas or isinstance(duas, list) and len(set(duas)) > 1):
+            erros.append(f"short {n}: sensivel.duas_versoes pede o endereço da versão oficial e o da contestação, ou 'não há contestação'")
+        if b.get("nome_na_tela"):
+            erros.append(f"short {n}: tema de morte ou crime sem o nome da pessoa na tela")
+        if not b.get("comentario_neutro"):
+            erros.append(f"short {n}: tema de morte ou crime pede comentário neutro, conferido em sensivel.comentario_neutro")
+    return erros
+
+
+SAUDE = re.compile(r"\bnervos?\b|\bsangue\b|\bveneno|\bdoen[çc]a|\brem[ée]dio|\bcora[çc][ãa]o\b|\bc[ée]rebro\b|\bm[úu]sculo|\bpulm[ãõo]|\binfec[çc]|\bv[íi]rus\b|\bbact[ée]ria", re.I)
+PRIMARIA = re.compile(r"universi|scientific american|\bnature\b|\bscience\b|lancet|pubmed|fiocruz|butantan|minist[ée]rio|secretaria|bombeiros|\b(?:noaa|nih|oms|who|cdc|nhs|usp|unicamp|ufrj|anvisa)\b|//[^/]*\.(?:gov|edu|mil)\b|//[^/]*\.ac\.", re.I)
+
+
+def fonte_primaria(r, dossie):
+    """Fato de corpo e saúde não fica só em portal que repassa: a peça cita ao menos uma universidade, órgão oficial ou revista científica."""
+    por_id = {f["id"]: f for f in dossie["fatos"]}
+    tem = lambda s: any(PRIMARIA.search(f"{por_id[i].get('fonte')} {por_id[i].get('url')}") for i in s["fatos"] if i in por_id)
+    return [f"short {n}: fala de corpo ou saúde só com portal de notícia: cite também quem estudou (universidade, órgão oficial ou revista científica)"
+            for n, s in enumerate(r["shorts"], 1) if SAUDE.search(f"{s['gancho']} {s['narracao']}") and not tem(s)]
+
+
+def repetido(r, pecas, conta, meus=(), outros=()):
+    """Tema que o próprio canal já contou não é novidade. meus: ids desta peça no YouTube; outros: [(id da peça, objeto 3D que abre)] guardados em roteiros/."""
+    erros = []
+    for n, s in enumerate(r["shorts"], 1):
+        erros += [f"short {n}: título parecido com peça do canal: {p['titulo']}" for p in pecas if p["conta"] == conta and p["id"] not in meus and parecidos(s["titulo"], p["titulo"]) > .5]
+        abre = s["visuais"][0].get("broll", "") if s["visuais"] and s["visuais"][0]["tipo"] == "3d" else None
+        if abre and not (s.get("continua_de") or r.get("continua_de")):
+            erros += [f"short {n}: abre com o mesmo objeto da peça {i} ({abre}): mude a abertura, ou diga em 'continua_de' de qual ela é continuação" for i, o in outros if o == abre]
+    return erros

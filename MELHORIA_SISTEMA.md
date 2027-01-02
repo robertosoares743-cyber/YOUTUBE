@@ -26,7 +26,7 @@ Peça reprovada não publica.
 
 ## 4. Cadência aprovada
 
-YouTube 1 longo + 3 Shorts/dia; TikTok 6/dia. Sem lote de compensação e sem
+YouTube 3 Shorts/dia, e longo só com ordem do Matheus (30/12/2026); TikTok 6/dia. Sem lote de compensação e sem
 publicar sem verificação de conteúdo da plataforma.
 
 ## 5. Tema amplo com filtro

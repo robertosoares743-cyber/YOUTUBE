@@ -25,7 +25,9 @@
 3. **Imagem real como base, análise nossa por cima** (`REALIDADE_VISUAL.md` e
    pedido do Matheus em 26/12/2026: "somente imagem criada não deixa um vídeo
    interessante"). Pelo menos 60% do longo e de cada Short mostra o assunto de
-   verdade, desde a primeira cena; animação só explica ou resume. Material
+   verdade, desde a primeira cena (em Short do `PADRAO_SHORTS.md`, o 3D próprio
+   do objeto conta nesses 60%, com ao menos 20% de imagem real ou página: exceção
+   que já estava no `CLAUDE.md` e na trava `realidade`); animação só explica ou resume. Material
    oficial da empresa entra em trecho curto e comentado, até metade do vídeo,
    com a origem na tela. Gameplay/guia de GTA como produto segue proibido pelo
    gate GTA/Rockstar, e **vídeo com imagem da Rockstar fica com os anúncios

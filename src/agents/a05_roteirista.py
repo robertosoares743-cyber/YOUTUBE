@@ -1,10 +1,10 @@
 """Agente 5: roteiro com tese própria, preso aos fatos do dossiê. Primeiro a história inteira, revisada; só depois a tela."""
 import re
 
-from .. import cena3d, cenas_proprias, criacao, desejo, direcao, gates, intro
+from .. import cena3d, cenas_proprias, criacao, desejo, direcao, gates, intro, padrao
 from ..animacao import ACOES, BRASIL, CATALOGO, TRACOS
 from ..core import livres, llm
-from ..core.erros import GateReprovado
+from ..core.erros import ErroModulo, GateReprovado
 from .a14_anatomia import instrucoes
 from ..ganchos import GANCHOS
 from ..variacao import RITMOS
@@ -345,6 +345,8 @@ def executar(ctx, entrada):
     v = ctx.cfg["video"]
     alvo = round((v["duracao_min_s"] + v["duracao_max_s"]) / 120 * v["palavras_por_minuto"])
     plano, telas = entrada.get("molde"), entrada.get("telas")
+    if not ctx.conta and not telas:  # o padrão dos Shorts é deste canal e pede a página que prova; sem ela, nem gasta com IA
+        raise ErroModulo(f"falta gravar a página de prova dos Shorts: grave com src/core/gravador.py, anote em output/{ctx.video_id}/telas.json e rode python main.py run --retomar {ctx.video_id}")
     lista_fatos = "\n\nFatos verificados:\n" + "\n".join(f"[{f['id']}] {f['texto']} ({f['fonte']})" for f in dossie["fatos"])
     aprendizados = "Aprendizados de vídeos anteriores:\n" + ("\n".join(f"- {a}" for a in ctx.db.aprendizados()) or "- nenhum")
     casa = "Formatos da casa:\n" + "\n".join(f"- {k}: {f['nome']}: {f['serve']}" for k, f in ctx.cfg["formatos"].items())
@@ -354,17 +356,20 @@ def executar(ctx, entrada):
             f"Gancho ({combo['gancho']}): {GANCHOS[combo['gancho']]}\n"
             + (instrucoes(plano) + "\nO caminho do meio diz o conteúdo; o molde diz o tempo. Una partes do caminho se o molde tiver menos blocos.\n" if plano else "Não há molde de retenção: devolva \"loops\" vazio.\n") +
             f"Tamanho: cerca de {alvo} palavras de narração, somando todos os blocos.\n"
-            f"Shorts: {ctx.cfg['shorts']['por_video']}, de 70 a 110 palavras, cada um com gancho próprio.\n{aprendizados}{lista_fatos}")
+            f"Shorts: {ctx.cfg['shorts']['por_video']}, de {padrao.FALA[0]} a {padrao.FALA[1]} palavras contando o gancho, cada um com gancho próprio.\n{aprendizados}{lista_fatos}")
     tela = (f"Assunto: {p['empresa']}. Pilar: {p['pilar_nome']}.\nGráfico principal: {combo['grafico']}.\n"
             f"Ritmo visual: uma cena nova a cada {RITMOS[combo['ritmo']]} segundos, em média.\n"
             + ("Gravações de tela disponíveis:\n" + "\n".join(f"- {k}: {t}" for k, t in telas.items()) + "\n" if telas else "Não há gravação de tela: não use o tipo \"tela\".\n") +
+            ("" if ctx.conta else f"Cada Short, sem exceção: abre e fecha no mesmo objeto \"3d\", nunca no mesmo plano; a primeira cena leva de 1 a {padrao.TELA} palavras; no meio, ao menos {padrao.PROVA} cena \"tela\".\n") +
             "".join(f"- livre:{k}: {f['obra']} ({f.get('legenda', '')})\n" for k, f in livres.fichas(ctx.raiz).items()) +
             aprendizados + lista_fatos)
+    do_canal = lambda r, com_tela=True: [] if ctx.conta else padrao.roteiro(r, com_tela)
+    vazias = lambda r: {**r, **{k: [{"visuais": [], **x} for x in r[k]] for k in ("blocos", "shorts")}}  # na primeira passada ainda não há cena, e criacao.texto lê o campo
     texto = lambda r: (gates.fatos(r, dossie) + gates.linguagem(r, p.get("pilar") == "E") + gates.tamanho(ctx.cfg, r, False)
                        + gates.historia(r) + gates.molde(r, plano)
-                       + criacao.embalagem(r, ctx.cfg["formatos"]) + criacao.texto(r) + desejo.pecas(r) + intro.texto(r))
+                       + criacao.embalagem(r, ctx.cfg["formatos"]) + criacao.texto(vazias(r)) + desejo.pecas(r) + intro.texto(r) + do_canal(r, False))
     imagem = lambda r: (gates.fatos(r, dossie) + gates.tamanho(ctx.cfg, r) + direcao.conferir(r, v["imagem_real_min"], telas)
                         + direcao.autoria(r, v.get("imagem_propria_min", 0)) + direcao.realidade(r, v["imagem_real_min"], ctx.cfg["mostrar"]["oficial_max"])
                         + direcao.relevancia(r, ctx.cfg["mostrar"]["nomes"], livres.fichas(ctx.raiz), telas)
-                        + criacao.sincronia(r) + criacao.reengajamento(r) + intro.imagem(r))
+                        + criacao.sincronia(r) + criacao.reengajamento(r) + intro.imagem(r) + do_canal(r))
     return dirigir(ctx, escrever(ctx, base, dossie, texto), tela, imagem)

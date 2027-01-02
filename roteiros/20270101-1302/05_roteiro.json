@@ -13,9 +13,9 @@
  ],
  "shorts": [
   {
-   "titulo": "O bicho azul da praia não é um bicho só",
+   "titulo": "O bicho azul da praia que queima depois de morto",
    "gancho": "Por que este bicho azul queima até depois de morto?",
-   "narracao": "Não é água-viva: são vários bichos grudados, e o veneno continua armado. É a caravela-portuguesa, e ela aparece nas praias do Brasil. Um bicho boia, outro caça, outro digere e outro se reproduz. Os tentáculos têm 10 metros em média, e podem chegar a 30. Cada um tem milhares de cápsulas de veneno, que disparam sozinhas. Por isso ela pode queimar por semanas, mesmo ressecada. Viu uma? Não toque e chame o guarda-vidas. Esse bicho azul nem é um bicho só.",
+   "narracao": "Não é água-viva, e nem é um bicho só. É a caravela: um boia, outro caça, outro digere, outro se reproduz. Os tentáculos podem chegar a 30 metros. Eles têm milhares de cápsulas de veneno, que disparam ao menor toque. E mesmo com o bicho morto, o perigo pode durar semanas. Em Aracaju, a caravela queimou mais de 100 pessoas num só dia de Natal. Não toque, nem com graveto, e chame o guarda-vidas. Esse bicho azul está morto, e mesmo assim queima.",
    "fatos": [
     "colonia",
     "praia",
@@ -23,11 +23,12 @@
     "metros",
     "capsula",
     "morta",
+    "graveto",
     "aviso"
    ],
-   "texto_capa": "São vários",
-   "destaque_capa": "bichos",
-   "comentario": "Você já viu uma dessas na praia? Em qual?",
+   "texto_capa": "Morto",
+   "destaque_capa": "e queima?",
+   "comentario": "Você já viu uma dessas na praia? Não toque e chame o guarda-vidas.",
    "desejo": {
     "motivo": "perigo",
     "para": "Eu já vi isso na areia e quase peguei na mão."
@@ -37,7 +38,7 @@
      "tipo": "3d",
      "acao": "areia",
      "titulo": "",
-     "texto": "Morto e queima?",
+     "texto": "Morto ainda queima?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
@@ -61,28 +62,10 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "colonia",
-      "capsula"
+      "colonia"
      ],
      "broll": "3d:caravela",
-     "trecho": "Não é água-viva são vários bichos",
-     "foco": []
-    },
-    {
-     "tipo": "foto",
-     "acao": "",
-     "titulo": "",
-     "texto": "",
-     "unidade": "",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "praia"
-     ],
-     "broll": "caravela na praia",
-     "trecho": "É a caravela-portuguesa e ela aparece",
+     "trecho": "Não é água-viva e nem é",
      "foco": []
     },
     {
@@ -99,7 +82,7 @@
       "partes"
      ],
      "broll": "3d:caravela",
-     "trecho": "Um bicho boia outro caça outro",
+     "trecho": "É a caravela um boia outro",
      "foco": []
     },
     {
@@ -116,7 +99,7 @@
       "metros"
      ],
      "broll": "3d:caravela",
-     "trecho": "Os tentáculos têm 10 metros em",
+     "trecho": "Os tentáculos podem chegar a 30",
      "foco": []
     },
     {
@@ -133,7 +116,7 @@
       "capsula"
      ],
      "broll": "3d:caravela",
-     "trecho": "Cada um tem milhares de cápsulas",
+     "trecho": "Eles têm milhares de cápsulas de",
      "foco": []
     },
     {
@@ -150,7 +133,24 @@
       "morta"
      ],
      "broll": "",
-     "trecho": "Por isso ela pode queimar por",
+     "trecho": "E mesmo com o bicho morto",
+     "foco": []
+    },
+    {
+     "tipo": "foto",
+     "acao": "",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "praia"
+     ],
+     "broll": "caravela na praia",
+     "trecho": "Em Aracaju a caravela queimou mais",
      "foco": []
     },
     {
@@ -164,28 +164,30 @@
      "series": [],
      "eventos": [],
      "fatos": [
-      "aviso"
+      "aviso",
+      "graveto"
      ],
      "broll": "3d:caravela",
-     "trecho": "Viu uma Não toque e chame",
+     "trecho": "Não toque nem com graveto e",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "Morto ainda queima?",
      "unidade": "",
      "icones": [],
      "rotulos": [],
      "series": [],
      "eventos": [],
      "fatos": [
-      "colonia"
+      "morta"
      ],
      "broll": "3d:caravela",
-     "trecho": "Esse bicho azul nem é um",
-     "foco": []
+     "trecho": "Esse bicho azul está morto e",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

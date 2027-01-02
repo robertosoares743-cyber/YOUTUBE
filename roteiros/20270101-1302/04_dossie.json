@@ -16,7 +16,7 @@
   },
   {
    "id": "praia",
-   "texto": "No Natal de 2026, bombeiros atenderam mais de 100 pessoas queimadas por caravelas nas praias de Aracaju.",
+   "texto": "No dia de Natal, bombeiros atenderam mais de 100 pessoas queimadas por caravelas nas praias de Aracaju.",
    "trecho": "mais de 100 atendimentos relacionados a queimaduras causadas por caravelas-portuguesas",
    "fonte": "Encontra Aracaju",
    "url": "https://www.encontraaracaju.com.br/sobre/mais-de-100-pessoas-sao-atendidas-por-queimaduras-de-caravelas-em-aracaju-no-feriado-de-natal/",
@@ -25,7 +25,6 @@
    "verificado": true,
    "metodo": "conferido na página em 01/01/2027",
    "valores": [
-    2026.0,
     100.0
    ]
   },
@@ -44,13 +43,16 @@
   {
    "id": "metros",
    "texto": "Os tentáculos medem em média 10 metros e podem chegar a 30 metros.",
-   "trecho": "grow to an average of 10 meters",
-   "fonte": "NOAA",
-   "url": "https://oceanservice.noaa.gov/facts/portuguese-man-o-war.html",
+   "trecho": "podem alcançar 30",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/emfoco/2026/12/26/a-caravela-portuguesa-boia-como-agua-viva-e-queima-como-agua-viva-mas-a-biologia-dela-conta-outra-historia/",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,
    "metodo": "conferido na página em 01/01/2027",
+   "rotulos_ok": [
+    "10 andares"
+   ],
    "valores": [
     10.0,
     30.0
@@ -58,8 +60,8 @@
   },
   {
    "id": "capsula",
-   "texto": "Os tentáculos têm milhares de cápsulas de veneno, que funcionam sem ordem de ninguém.",
-   "trecho": "seus tentáculos têm milhares de cápsulas de veneno",
+   "texto": "Cada fio leva milhares de cápsulas minúsculas com veneno, que disparam ao menor toque.",
+   "trecho": "que disparam ao menor toque",
    "fonte": "Estado de Minas",
    "url": "https://www.em.com.br/emfoco/2026/12/26/a-caravela-portuguesa-boia-como-agua-viva-e-queima-como-agua-viva-mas-a-biologia-dela-conta-outra-historia/",
    "tipo": "noticia",
@@ -70,8 +72,20 @@
   },
   {
    "id": "morta",
-   "texto": "Mesmo morta ou ressecada, ela pode queimar por semanas.",
+   "texto": "Mesmo morta ou ressecada, ela continua perigosa, às vezes por semanas.",
    "trecho": "continuam perigosos, às vezes por semanas",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/emfoco/2026/12/26/a-caravela-portuguesa-boia-como-agua-viva-e-queima-como-agua-viva-mas-a-biologia-dela-conta-outra-historia/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "graveto",
+   "texto": "Não se deve tocar nela, nem com graveto.",
+   "trecho": "Não toque, nem com graveto",
    "fonte": "Estado de Minas",
    "url": "https://www.em.com.br/emfoco/2026/12/26/a-caravela-portuguesa-boia-como-agua-viva-e-queima-como-agua-viva-mas-a-biologia-dela-conta-outra-historia/",
    "tipo": "noticia",

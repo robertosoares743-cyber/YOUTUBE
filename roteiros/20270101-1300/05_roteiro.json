@@ -14,30 +14,40 @@
  "shorts": [
   {
    "titulo": "Ele sumiu por 7 anos e estava na chaminé",
-   "gancho": "Ele sumiu por 7 anos e estava dentro da chaminé.",
-   "narracao": "Mas ninguém sabe ao certo como ele entrou ali. Em 2008, um rapaz de 18 anos saiu para andar e não voltou. A cabana ficava a menos de 2 quilômetros da casa dele. Estava vazia, e um móvel grande tampava a lareira. Só em 2015, na demolição, ele foi achado. O legista falou em acidente: ele deve ter tentado descer e ficou preso. Mas nem a família sabe por que ele estava lá. E a chaminé guardou essa resposta por 7 anos.",
+   "gancho": "Ele sumiu por 7 anos e estava na chaminé.",
+   "narracao": "Mas a família procurou por anos, e ele estava perto de casa. Como ninguém viu? Um móvel grande tampava a lareira. E a cabana estava abandonada havia mais de 10 anos. Só em 2015, na demolição, ele foi achado. O rapaz de 18 anos saiu um dia e nunca mais voltou. Para o legista, foi acidente: ele deve ter tentado descer e ficou preso. Nem a família sabe por que ele estava naquela cabana. E o legista disse: há perguntas sem resposta. Ele estava na chaminé.",
    "fatos": [
     "achado",
     "sumiu",
+    "procura",
     "perto",
     "movel",
+    "vazia",
     "demolicao",
     "legista",
+    "resposta",
     "familia"
    ],
-   "texto_capa": "7 anos na",
+   "texto_capa": "Achado na",
    "destaque_capa": "chaminé",
-   "comentario": "Você teria olhado a chaminé? O que acha que aconteceu?",
+   "comentario": "O laudo fala em acidente, e a família ainda não sabe por que ele estava lá. Você já conhecia esse caso?",
    "desejo": {
     "motivo": "misterio",
-    "para": "Como ninguém procurou na casa do lado?"
+    "para": "Como ninguém achou ele estando tão perto?"
+   },
+   "sensivel": {
+    "pessoa_real": true,
+    "menor": false,
+    "duas_versoes": "não há contestação em jornal da época: a do dono da cabana só apareceu em site de 2026 e ficou fora",
+    "nome_na_tela": false,
+    "comentario_neutro": true
    },
    "visuais": [
     {
      "tipo": "3d",
      "acao": "boca",
      "titulo": "",
-     "texto": "Na chaminé?",
+     "texto": "7 anos sumido",
      "unidade": "",
      "icones": [],
      "rotulos": [],
@@ -52,41 +62,6 @@
     },
     {
      "tipo": "3d",
-     "acao": "corte",
-     "titulo": "",
-     "texto": "",
-     "unidade": "",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "legista"
-     ],
-     "broll": "3d:chamine",
-     "trecho": "Mas ninguém sabe ao certo como",
-     "foco": []
-    },
-    {
-     "tipo": "tela",
-     "acao": "",
-     "titulo": "",
-     "texto": "achado",
-     "unidade": "CBS News",
-     "icones": [],
-     "rotulos": [],
-     "series": [],
-     "eventos": [],
-     "fatos": [
-      "sumiu",
-      "achado"
-     ],
-     "broll": "",
-     "trecho": "Em 2008 um rapaz de 18",
-     "foco": []
-    },
-    {
-     "tipo": "3d",
      "acao": "perto",
      "titulo": "",
      "texto": "",
@@ -96,10 +71,11 @@
      "series": [],
      "eventos": [],
      "fatos": [
+      "procura",
       "perto"
      ],
      "broll": "3d:chamine",
-     "trecho": "A cabana ficava a menos de",
+     "trecho": "Mas a família procurou por anos",
      "foco": []
     },
     {
@@ -116,7 +92,24 @@
       "movel"
      ],
      "broll": "3d:chamine",
-     "trecho": "Estava vazia e um móvel grande",
+     "trecho": "Como ninguém viu Um móvel grande",
+     "foco": []
+    },
+    {
+     "tipo": "3d",
+     "acao": "corte",
+     "titulo": "",
+     "texto": "",
+     "unidade": "",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "vazia"
+     ],
+     "broll": "3d:chamine",
+     "trecho": "E a cabana estava abandonada havia",
      "foco": []
     },
     {
@@ -137,6 +130,24 @@
      "foco": []
     },
     {
+     "tipo": "tela",
+     "acao": "",
+     "titulo": "",
+     "texto": "saiu",
+     "unidade": "CBS News",
+     "icones": [],
+     "rotulos": [],
+     "series": [],
+     "eventos": [],
+     "fatos": [
+      "sumiu",
+      "achado"
+     ],
+     "broll": "",
+     "trecho": "O rapaz de 18 anos saiu",
+     "foco": []
+    },
+    {
      "tipo": "3d",
      "acao": "preso",
      "titulo": "",
@@ -150,7 +161,7 @@
       "legista"
      ],
      "broll": "3d:chamine",
-     "trecho": "O legista falou em acidente ele",
+     "trecho": "Para o legista foi acidente ele",
      "foco": []
     },
     {
@@ -167,25 +178,27 @@
       "familia"
      ],
      "broll": "",
-     "trecho": "Mas nem a família sabe por",
+     "trecho": "Nem a família sabe por que",
      "foco": []
     },
     {
      "tipo": "3d",
      "acao": "volta",
      "titulo": "",
-     "texto": "",
+     "texto": "7 anos sumido",
      "unidade": "",
      "icones": [],
      "rotulos": [],
      "series": [],
      "eventos": [],
      "fatos": [
+      "resposta",
       "achado"
      ],
      "broll": "3d:chamine",
-     "trecho": "E a chaminé guardou essa resposta",
-     "foco": []
+     "trecho": "E o legista disse há perguntas",
+     "foco": [],
+     "emenda": true
     }
    ]
   }

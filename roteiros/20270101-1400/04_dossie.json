@@ -16,7 +16,7 @@
   },
   {
    "id": "molde",
-   "texto": "O pneu cru, ainda sem banda de rodagem nem marcações, é colocado em um molde aquecido.",
+   "texto": "O pneu cru, ainda liso, sem banda de rodagem nem marcações, é colocado em um molde aquecido.",
    "trecho": "o pneu passa por um molde aquecido",
    "fonte": "NSC Total",
    "url": "https://www.nsctotal.com.br/auto/por-que-pneus-novos-vem-com-cabelinhos-o-real-o-motivo-da-fabricacao",
@@ -39,6 +39,18 @@
    "valores": []
   },
   {
+   "id": "bolha",
+   "texto": "É preciso eliminar as bolhas de ar entre a borracha e o molde.",
+   "trecho": "bolhas de ar",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
    "id": "furos",
    "texto": "O molde é perfurado com muitos orifícios pequenos de ventilação, por onde o ar escapa.",
    "trecho": "o molde é perfurado com inúmeros pequenos orifícios de ventilação",
@@ -52,10 +64,22 @@
   },
   {
    "id": "entra",
-   "texto": "Junto com o ar, um pouco de borracha passa por esses canais e endurece em forma de fio.",
+   "texto": "Junto com o ar, um pouco de borracha vaza por esses canais e endurece em forma de fio.",
    "trecho": "uma pequena quantidade de borracha também passa por esses canais",
    "fonte": "NSC Total",
    "url": "https://www.nsctotal.com.br/auto/por-que-pneus-novos-vem-com-cabelinhos-o-real-o-motivo-da-fabricacao",
+   "tipo": "noticia",
+   "acusacao": false,
+   "verificado": true,
+   "metodo": "conferido na página em 01/01/2027",
+   "valores": []
+  },
+  {
+   "id": "centenas",
+   "texto": "O pneu sai do molde com centenas de fios de borracha.",
+   "trecho": "centenas",
+   "fonte": "AutoPapo",
+   "url": "https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/",
    "tipo": "noticia",
    "acusacao": false,
    "verificado": true,

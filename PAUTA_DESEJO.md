@@ -17,6 +17,11 @@ do `TEMAS_AMPLOS.md`. Pauta precisa passar em duas portas:
   lugar/objeto/história que parece inventada mas é documentada, descoberta
   nova, recorde absurdo, bastidor que ninguém mostrou, número que não faz
   sentido até explicar.
+- **Primeiro quadro reconhecível (auditoria de 01/01/2027):** sem texto e sem
+  som, ele mostra uma coisa que a pessoa reconhece, e há algo estranho nela.
+  Cubo, pilha e gráfico ficam para o meio; abrir com eles só com ordem do
+  Matheus. Em 31/12, no mesmo formato e na mesma manhã, a janela fez 1.254 e o
+  sorvete 808; a pilha de cartões da Steam, 73, e o cubo de 1 bilhão, 76.
 - **Novidade de verdade:** o que acabou de aparecer ou quase ninguém viu —
   não assunto requentado de todo ano.
 - **Utilidade pública só disfarçada de curiosidade:** salário, feriado, lei e

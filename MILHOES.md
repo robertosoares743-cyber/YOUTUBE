@@ -46,6 +46,7 @@ Vídeo publicado com bom conteúdo e embalagem fraca recebe título/capa novos
 
 ## 7. Leitura de outlier
 
-Vídeo nosso com 3x ou mais a média recente da conta vira molde: registrar o
+Vídeo nosso com 3x ou mais a mediana dos últimos 9 Shorts, com 72 h no ar (em
+01/01/2027, cerca de 2.400), vira molde: registrar o
 que foi diferente (tema, formato, embalagem, gancho, horário) e gerar os
 próximos a partir dele, com variação. Outlier sem leitura é acaso perdido.

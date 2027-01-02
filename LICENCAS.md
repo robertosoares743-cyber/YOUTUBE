@@ -16,6 +16,23 @@
 
 Licença livre de direito autoral não dá direito sobre a marca. Os logos aparecem só para identificar a empresa de que o vídeo fala, e a descrição diz que não há vínculo.
 
+## Páginas citadas nos Shorts pendentes (01/01/2027)
+
+Citação curta, para comprovar o que a voz diz, com o nome do site na tela e o endereço na descrição. A página continua sendo de quem publicou.
+
+| Short | Cena | Página | Como aparece |
+|---|---|---|---|
+| `20270101-1300` | familia | https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney | trecho traduzido por nós |
+| `20270101-1300` | saiu | https://www.cbsnews.com/amp/colorado/news/coroner-answers-elusive-in-body-of-teen-found-in-chimney | trecho traduzido por nós |
+| `20270101-1301` | racha | https://www.nsctotal.com.br/noticias/entenda-a-funcao-essencial-dos-pontinhos-pretos-no-para-brisa | trecho original |
+| `20270101-1301` | uv | https://autopapo.com.br/noticia/pontinhos-pretos-vidros/ | trecho original |
+| `20270101-1302` | morta | https://www.em.com.br/emfoco/2026/12/26/a-caravela-portuguesa-boia-como-agua-viva-e-queima-como-agua-viva-mas-a-biologia-dela-conta-outra-historia/ | trecho original |
+| `20270101-1400` | freio | https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/ | trecho original |
+| `20270101-1400` | furos | https://autopapo.com.br/noticia/por-que-pneu-novo-pelinhos-para-que-servem/ | trecho original |
+| `20270101-1401` | bolinha | https://catracalivre.com.br/noticias/dedos-ficam-enrugados-agua-cientistas-explicam-efeito-acao/ | trecho original |
+| `20270101-1401` | teste | https://viva.com.br/saude-e-bem-estar/por-que-seus-dedos-ficam-enrugados-na-agua-ciencia-revela-o-verdadeiro-motivo.html | trecho original |
+| `20270101-1402` | fim | https://www.cbsnews.com/miami/news/fbi-closes-case-on-d-b-cooper-skyjacking-mystery | trecho traduzido por nós |
+
 ## Licença MIT do Fluent Emoji
 
 MIT License

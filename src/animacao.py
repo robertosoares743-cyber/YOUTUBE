@@ -4,6 +4,7 @@ import math
 import random
 import re
 import subprocess
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -101,6 +102,12 @@ VEU = {"foto": 0, "tela": .80, "numero": .60, "cena": .74, "documento": .55, "ab
 QPS_TELA = 15  # quadros por segundo das gravações de tela
 
 
+def tem_grifo(arq):
+    """A gravação da página tem trecho grifado? A imagem e o som da caneta (a08_editor) seguem a mesma resposta."""
+    ficha = arq / "ficha.json"
+    return ficha.is_file() and bool(json.loads(ficha.read_text(encoding="utf-8")).get("trecho"))
+
+
 @lru_cache(None)
 def _gravacao(arq):
     """Uma imagem parada ou a pasta com os quadros de uma gravação."""
@@ -124,6 +131,14 @@ def _desfocada(arq, w, h):
     pequena = im.resize((w // 12, h // 12), Image.BOX, box=(0, 0, larg, im.height)).filter(ImageFilter.GaussianBlur(3))
     cheia = Image.blend(pequena, Image.new("RGB", pequena.size, "#12305c"), .45).resize((w, h), Image.BICUBIC)
     return np.asarray(cheia)
+
+
+@lru_cache(2)
+def _atras(arq, w, h):
+    """Imagem que fica atrás da página no Short: pequena, desfocada e escura, para a cena anterior continuar à vista sem disputar a leitura."""
+    with Image.open(arq) as im:
+        im = ImageOps.fit(im.convert("RGB"), (w // 8, h // 8), Image.BOX).filter(ImageFilter.GaussianBlur(3))
+    return Image.blend(im, Image.new("RGB", im.size, "#070a10"), .55)
 
 
 def _degrade(a, b, h=512):
@@ -264,8 +279,9 @@ FOLGA = 1.15  # a foto é guardada um pouco maior que a tela, para a câmera and
 
 
 @lru_cache(4)
-def _cobrir(arq, w, h, veu=0, centro=.5):
-    """Foto recortada para cobrir a tela; o corte vertical privilegia o terço de cima, onde ficam rostos e fachadas."""
+def _cobrir(arq, w, h, veu=0, centro=.5, encher=0):
+    """Foto recortada para cobrir a tela; o corte vertical privilegia o terço de cima, onde ficam rostos e fachadas.
+    `encher` amplia a foto deitada até essa fração da altura, em volta do assunto: só na cena que pede."""
     with Image.open(arq) as im:
         im = im.convert("RGB")
         k = max(w * FOLGA / im.width, h * FOLGA / im.height)
@@ -274,7 +290,10 @@ def _cobrir(arq, w, h, veu=0, centro=.5):
             x = (fundo.width - round(w * FOLGA)) // 2
             fundo = fundo.crop((x, 0, x + round(w * FOLGA), round(h * FOLGA))).filter(ImageFilter.GaussianBlur(38))
             fundo = Image.blend(fundo, Image.new("RGB", fundo.size, "#070a10"), .45)
-            foto = im.resize((fundo.width, round(im.height * fundo.width / im.width)), Image.LANCZOS)
+            kf = max(fundo.width / im.width, encher * fundo.height / im.height)
+            foto = im.resize((round(im.width * kf), round(im.height * kf)), Image.LANCZOS)
+            x = min(max(round(centro * foto.width - fundo.width / 2), 0), foto.width - fundo.width)
+            foto = foto.crop((x, 0, x + fundo.width, foto.height))
             fundo.paste(foto, (0, round((fundo.height - foto.height) * .42)))
             return Image.blend(fundo, Image.new("RGB", fundo.size, "#070a10"), veu) if veu else fundo
         k = max(k, min(1.25 * k, w * FOLGA / (2 * max(min(centro, 1 - centro), .01) * im.width)))  # aproxima um pouco para o assunto caber no meio
@@ -396,6 +415,7 @@ class Palco:
     def __init__(self, tam, paleta, logos=None, foto=None, pasta="."):
         self.w, self.h = tam
         self.foto, self.pasta, self.veu, self.centro = foto, Path(pasta), 0.0, .5
+        self.fundo_img, self.encher = None, 0
         self.u, self.alto = min(tam) / 1080, tam[1] > tam[0]
         self.fundo, self.destaque = PALETAS[paleta]["fundo"], PALETAS[paleta]["destaque"]
         self.logos, self.agora, self.clima = logos or {}, 0.0, self.destaque
@@ -424,10 +444,13 @@ class Palco:
 
     def fotografia(self, t, d, veu):
         """Foto real cobrindo a tela, com movimento lento de câmera e véu escuro para o texto ler bem."""
-        w, h, im = self.w, self.h, _cobrir(self.foto, self.w, self.h, veu, self.centro)
+        w, h, im = self.w, self.h, _cobrir(self.foto, self.w, self.h, veu, self.centro, self.encher)
         q = ida(prog(t, 0, d)) if d else 0
+        if self.alto and d:  # no Short a foto já arranca andando
+            q = 1 - (1 - prog(t, 0, d)) ** 1.8
         sentido = 1 if im.width % 2 else -1
-        k = 1.04 + .09 * (q if sentido > 0 else 1 - q)
+        k = (1.02, .13) if self.alto else (1.04, .09)
+        k = k[0] + k[1] * (q if sentido > 0 else 1 - q)
         larg, alt, e = im.width * k / FOLGA, im.height * k / FOLGA, FOLGA / k
         x, y = (w - larg) / 2 + sentido * (q - .5) * min(40 * self.u, (larg - w) * .9), (h - alt) / 2
         # o Pillow faz isto cinco vezes mais rápido que o skia, com o véu já misturado na foto
@@ -923,6 +946,8 @@ class Palco:
         sombra = tinta("#000000", .75 * a)
         sombra.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, tam * .10))
         self.c.drawString(s, x, y + tam * .05, f, sombra)
+        if self.alto:  # contorno: a palavra não some em cima de objeto da mesma cor
+            self.c.drawString(s, x, y, f, traco("#0a0d13", tam * .11, a))
         self.c.drawString(s, x, y, f, tinta(h, a))
         return tam
 
@@ -932,9 +957,10 @@ class Palco:
         if not (v["titulo"] or v["texto"]):
             return
         if v.get("no_alto"):  # 3D: o objeto fica no meio e as palavras em cima dele, já no primeiro quadro, sem escurecer a cena
-            base, p = h * (.24 if not self.alto else .19), 1
+            base = base_do_titulo((w, h))
+            p = suave(prog(t, d - .45, .35)) if v.get("emenda") else 1  # na última cena, o título do gancho volta aos poucos e emenda com o começo
             self.c.drawRect(skia.Rect.MakeLTRB(-w, -h, 2 * w, base + 170 * u), skia.Paint(Shader=skia.GradientShader.MakeLinear(
-                [(0, base - 60 * u), (0, base + 170 * u)], [cor("#05070b", .38).toColor(), cor("#05070b", 0).toColor()])))
+                [(0, base - 60 * u), (0, base + 170 * u)], [cor("#05070b", .38 * p).toColor(), cor("#05070b", 0).toColor()])))
             if v["texto"]:
                 self.chamada(v["texto"], self.cx, base, (150 if not self.alto else 190) * u, AMARELO, p, "c", w * .86)
             if v["titulo"]:
@@ -957,18 +983,32 @@ class Palco:
         u, w, h = self.u, self.w, self.h
         arq = self.pasta / "telas" / v["texto"]
         quadros = _gravacao(str(arq))
-        im = _tela(quadros[min(len(quadros) - 1, int(t * QPS_TELA))])
-        prop = im.height / im.width
-        larg = min(w * (.90 if not self.alto else .96), (h * (.80 if not self.alto else .55) - 46 * u) / prop)  # a legenda falada fica livre
-        alt, barra = larg * prop, 46 * u
+        grifo = self.alto and tem_grifo(arq)  # só a gravação com grifo para no meio; rolagem e vídeo de tela passam no tempo deles
+        tg = t if t < 1 or not grifo else 1 + (t - 1) * 1.3 / max(.6, d - 1.7)  # no Short, o grifo anda com a fala e termina pouco antes dela
+        n = min(len(quadros) - 1, tg * QPS_TELA)
+        im = _tela(quadros[int(n)])
+        if grifo and tg > 1.2 and n % 1:  # a página já parou: misturar os vizinhos deixa o grifo correr liso
+            im = Image.blend(im, _tela(quadros[int(n) + 1]), n % 1)
+        prop, barra = im.height / im.width, (46 if not self.alto else 60) * u
+        larg = min(w * (.90 if not self.alto else .94), (h * (.80 if not self.alto else .55) - barra) / prop)  # a legenda falada fica livre
+        cresce = larg * (.04 * ida(prog(t, d * .5, .6)) + .006 * prog(t, 0, d)) if self.alto else 0
+        larg += cresce  # a janela inteira cresce de leve; aproximar o texto cortaria letra nas beiradas
+        alt = larg * prop
         em_pe = self.alto and v.get("foco")
         if em_pe:  # no Short, a janela fica quase quadrada e mostra só o trecho, bem maior
             fx0, fy0, fx1, fy1 = v["foco"]
             alt = larg * min(1.05, im.height / ((fx1 - fx0) * im.width))
         x, y = self.cx - larg / 2, (h * .045 if v["titulo"] else h * .07) if not self.alto else h * .17
+        if em_pe:  # para antes da legenda falada
+            alt = min(alt, h * (.685 if v["titulo"] else .71) - y - barra)
         e = suave(prog(t, 0, .4))
-        y += 40 * u * (1 - e)
-        if self.alto and not self.foto:  # em pé sobra tela: o fundo vira a própria gravação, desfocada
+        y += 40 * u * (1 - e) - cresce * prop / 2 + (h * .025 if self.alto and v["titulo"] else 0)
+        if self.alto and not self.foto and self.fundo_img and Path(self.fundo_img).is_file():
+            f = _atras(self.fundo_img, w, h)
+            z = .04 * prog(t, 0, d)
+            self.quadro[..., :3] = np.asarray(f.resize((w, h), Image.BICUBIC, box=(f.width * z, f.height * z, f.width * (1 - z), f.height * (1 - z))))
+            self.tela.notifyContentWillChange(skia.Surface.kDiscard_ContentChangeMode)
+        elif self.alto and not self.foto:  # em pé sobra tela: o fundo vira a própria gravação, desfocada
             self.quadro[..., :3] = _desfocada(str(quadros[-1]), w, h)
             self.tela.notifyContentWillChange(skia.Surface.kDiscard_ContentChangeMode)
         som = tinta("#000000", .55 * e)
@@ -979,10 +1019,10 @@ class Palco:
         self.c.drawRect(skia.Rect.MakeXYWH(x, y, larg, barra), tinta("#20252e"))
         for k, h_ in enumerate(("#ff5f57", "#febc2e", "#28c840")):
             self.c.drawCircle(x + (30 + 30 * k) * u, y + barra / 2, 8 * u, tinta(h_))
-        self.escrita(v["unidade"], self.cx, y + barra * .68, 22 * u, TINTA2, .9, False, "c")
+        self.escrita(v["unidade"], self.cx, y + barra * .68, (22 if not self.alto else 32) * u, TINTA2 if not self.alto else TINTA, .9, self.alto, "c")
         fx0, fy0, fx1, fy1 = v.get("foco") or (0, 0, 1, 1)
         z = ida(prog(t, .8, 1.0)) if v.get("foco") else 0
-        esc = (1 + (min(1 / (fx1 - fx0), 1 / (fy1 - fy0), 2.6) - 1) * z) * (1 + .010 * t)  # nunca fica parada
+        esc = (1 + (min(1 / (fx1 - fx0), 1 / (fy1 - fy0), 2.6) - 1) * z) * (1 + .010 * t * (not self.alto))  # nunca fica parada; no Short quem anda é a janela
         mx, my = .5 + ((fx0 + fx1) / 2 - .5) * z, .5 + ((fy0 + fy1) / 2 - .5) * z
         mx, my = min(max(mx, .5 / esc), 1 - .5 / esc), min(max(my, .5 / esc), 1 - .5 / esc)
         self.c.restore()
@@ -998,9 +1038,12 @@ class Palco:
         corte = (max(0, corte[0]), max(0, corte[1]), min(im.width, corte[2]), min(im.height, corte[3]))
         self.quadro[y0:y0 + ap, x0:x0 + lp, :3] = np.asarray(im.resize((lp, ap), Image.BILINEAR, box=corte))[:self.h - y0]
         self.tela.notifyContentWillChange(skia.Surface.kDiscard_ContentChangeMode)
-        if v["titulo"]:
-            topo = y + alt + barra + 18 * u if not self.alto else h * .095  # no Short a legenda falada fica logo abaixo da janela
-            self.paragrafo(v["titulo"], self.cx, topo, w * .86, (50 if not self.alto else 66) * u, 1 if not self.alto else 2, TINTA, suave(prog(t, .4, .4)))
+        if v["titulo"] and not self.alto:
+            self.paragrafo(v["titulo"], self.cx, y + alt + barra + 18 * u, w * .86, 50 * u, 1, TINTA, suave(prog(t, .4, .4)))
+        elif v["titulo"]:  # acima da janela, grande: uma linha, ou duas quando a frase é comprida; a legenda falada fica logo abaixo dela
+            uma = fonte(round(84 * u)).measureText(v["titulo"]) <= w * 1.06
+            tam, topo = (84 if uma else 70) * u, h * .195 - (130 if uma else 204) * u
+            self.paragrafo(v["titulo"], self.cx, topo, w * .90, tam, 1 if uma else 2, TINTA, suave(prog(t, .15, .35)))
 
     def documento(self, v, t, d):
         """Folha com um texto curto; o que está entre *asteriscos* é marcado enquanto a voz lê."""
@@ -1098,24 +1141,12 @@ class Palco:
         p.setFillType(skia.PathFillType.kEvenOdd)
         self.c.drawPath(p, tinta(h))
 
-    def selo(self, origem, t):
-        """Elemento fixo do canal (VISUAL.md): o selo dourado que diz de onde vem o que está na tela."""
-        u, conta = self.u, origem.startswith("Conta do canal")
-        texto = re.sub(r"^Conta do canal:?\s*", "", origem) if conta and ";" not in origem else origem
-        palavra, tam, p = "CONTA" if conta else "PROVA", (30 if not self.alto else 34) * u, suave(prog(t, .1, .35))
-        f, g = fonte(round(tam)), fonte(round(tam), False)
-        placa = f.measureText(palavra) + 86 * u
-        larg = self.w * (.88 if not self.alto else .90) - placa - 40 * u
-        linhas = [""]
-        for w in texto.split():
-            if linhas[-1] and g.measureText(f"{linhas[-1]} {w}") > larg and len(linhas) < 2:
-                linhas.append("")
-            linhas[-1] = f"{linhas[-1]} {w}".strip()
-        while linhas[-1] and g.measureText(linhas[-1]) > larg:
-            linhas[-1] = linhas[-1].rsplit(" ", 1)[0].rstrip(",;") + "…" if " " in linhas[-1] else ""
-        passo = tam * 1.25
-        alt = max(58 * u, passo * len(linhas) + 18 * u)
-        y = (self.h * .895 if not self.alto else self.h * .755) - alt  # acima da legenda falada
+    def selo(self, origem, t, palavra="PROVA", aberto=False):
+        """Elemento fixo do canal (VISUAL.md): o selo dourado que diz de onde vem o que está na tela.
+        "Foto: autor" vira FOTO; `aberto` mantém o selo que já estava na cena anterior, sem abrir de novo."""
+        u, p = self.u, 1 if aberto else suave(prog(t, .1, .35))
+        palavra, linhas, tam, placa, passo, alt, y = medida_do_selo((self.w, self.h), origem, palavra)
+        g = fonte(round(tam), False)
         total = placa + 40 * u + max(g.measureText(l) for l in linhas)
         x = self.cx - total * p / 2  # abre do meio para os lados
         self.c.save()
@@ -1461,7 +1492,7 @@ class Palco:
         self.c.drawCircle(x + 26 * u, (61 - 30 * (1 - p)) * u, 7 * u, tinta(self.destaque, p))
         self.escrita(texto, x + 44 * u, (71 - 30 * (1 - p)) * u, 28 * u, TINTA2, p, True, "e")
 
-    def desenhar(self, v, t, d, T, origem="", capitulo="", primeira=False, limpo=False):
+    def desenhar(self, v, t, d, T, origem="", capitulo="", primeira=False, limpo=False, palavra="", aberto=False):
         if v["tipo"] == "3d":  # o objeto já vem gravado como vídeo; aqui só entram as palavras grandes, como na foto
             v = {**v, "tipo": "foto", "no_alto": True}
         c, self.agora, self.real, self.horas = self.c, T, bool(limpo or self.foto), v.get("horas") or []
@@ -1487,8 +1518,9 @@ class Palco:
         c.restore()
         if sai > 0:
             c.restore()
-        if origem and not (v["tipo"] == "tela" and v["unidade"]):  # a barra da janela já diz de que site é
-            self.selo(origem, t)
+        some = self.alto and (primeira or v.get("emenda") and t > d - .3)  # no Short a abertura fica limpa, e o fim emenda com ela
+        if origem and not some and not (v["tipo"] == "tela" and v["unidade"]):  # a barra da janela já diz de que site é
+            self.selo(origem, t, palavra or "PROVA", self.alto and aberto)  # desenho 3D não é prova
         if v["tipo"] in ("foto", "numero", "documento"):  # nas outras, o alto do meio é do título ou da janela
             self.capitulo(capitulo, t, primeira)
         return self.quadro
@@ -1500,6 +1532,7 @@ def gravar(pedido):
     palco = Palco(p["tam"], p["paleta"], p["logos"], p.get("foto"), Path(p["pasta"]).parent)
     foco = p["visual"].get("foco") if p["visual"]["tipo"] == "foto" else None
     palco.centro = (foco[0] + foco[2]) / 2 if foco else .5  # em pé, o corte acompanha o assunto
+    palco.encher, palco.fundo_img = p["visual"].get("encher") or 0, p.get("fundo_img")
     w, h = p["tam"]
     fps, q, ini = p["fps"], p["quadros"], p["ini"]
     leg = f"format=yuv420p,{SELO_COR}[v]"
@@ -1512,11 +1545,11 @@ def gravar(pedido):
     else:
         ent, fx = crus, f"[0:v]{COR},{leg}"
     cmd = [ferramenta("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", *ent, "-filter_complex", fx, "-map", "[v]", "-frames:v", str(q),
-           "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-threads", "2", *MARCA_COR, "-video_track_timescale", "15360", p["saida"]]
+           "-r", str(fps), "-c:v", "libx264", *(("-preset", "faster", "-crf", "17") if h > w else ("-preset", "veryfast", "-crf", "20")), "-threads", "2", *MARCA_COR, "-video_track_timescale", "15360", p["saida"]]
     ff = subprocess.Popen(cmd, cwd=p["pasta"], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     try:
         for n in range(q):
-            ff.stdin.write(palco.desenhar(p["visual"], n / fps, q / fps, ini + n / fps, p["origem"], p["capitulo"], p["primeira"], bool(p.get("video"))).data)
+            ff.stdin.write(palco.desenhar(p["visual"], n / fps, q / fps, ini + n / fps, p["origem"], p["capitulo"], p["primeira"], bool(p.get("video")), p.get("palavra") or "", bool(p.get("aberto"))).data)
         ff.stdin.close()
     except (BrokenPipeError, OSError):
         pass
@@ -1524,6 +1557,43 @@ def gravar(pedido):
     if ff.wait():
         raise ErroModulo(f"FFmpeg falhou na cena {p['saida']}: {erro.strip()[-400:]}")
     return p["saida"]
+
+
+def medida_do_selo(tam, origem, palavra="PROVA"):
+    """(palavra, linhas, letra, largura da plaquinha, passo, altura, topo) do selo da fonte. `Palco.selo` desenha por esta conta, e a trava do 3D mede por ela."""
+    u, alto, conta = min(tam) / 1080, tam[1] > tam[0], origem.startswith("Conta do canal")
+    texto = re.sub(r"^Conta do canal:?\s*", "", origem) if conta and ";" not in origem else origem
+    if origem.startswith("Foto: "):
+        palavra, texto = "FOTO", origem[6:]
+    palavra, letra = "CONTA" if conta else palavra, (30 if not alto else 34) * u
+    g = fonte(round(letra), False)
+    placa = fonte(round(letra)).measureText(palavra) + 86 * u
+    larg = tam[0] * (.88 if not alto else .90) - placa - 40 * u
+    linhas = [""]
+    for w in texto.split():
+        if linhas[-1] and g.measureText(f"{linhas[-1]} {w}") > larg and len(linhas) < 2:
+            linhas.append("")
+        linhas[-1] = f"{linhas[-1]} {w}".strip()
+    while linhas[-1] and g.measureText(linhas[-1]) > larg:
+        linhas[-1] = linhas[-1].rsplit(" ", 1)[0].rstrip(",;") + "…" if " " in linhas[-1] else ""
+    passo = letra * 1.25
+    alt = max(58 * u, passo * len(linhas) + 18 * u)
+    return palavra, linhas, letra, placa, passo, alt, tam[1] * (.895 if not alto else .71) - alt  # acima da legenda falada
+
+
+def topo_do_selo(tam, origem="", palavra="PROVA"):
+    """Altura em que começa o selo da fonte: com duas linhas ele começa mais alto. Sem a origem, vale a de uma linha."""
+    return medida_do_selo(tam, origem, palavra)[-1]
+
+
+def base_do_titulo(tam):
+    """Linha em que se apoiam as palavras grandes por cima do 3D."""
+    return tam[1] * (.24 if tam[1] <= tam[0] else .19)
+
+
+def fim_do_titulo(tam, v):
+    """Até que altura vão as palavras grandes do 3D: "texto" para logo abaixo da linha de base, e "titulo" é a linha menor embaixo dele."""
+    return base_do_titulo(tam) + (135 * min(tam) / 1080 if v["titulo"] else tam[1] * .01)
 
 
 def capa(destino, paleta, texto, destaque, foto=None, icone="", selo="", centro=.5):
@@ -1554,6 +1624,16 @@ def capa(destino, paleta, texto, destaque, foto=None, icone="", selo="", centro=
     Image.fromarray(p.quadro[..., :3]).save(destino, optimize=True)
 
 
+def _vao_do_acento(cima, baixo, tam):
+    """Distância mínima entre as linhas da capa para o acento da maiúscula de baixo ("QUÊ") não entrar na linha de cima; 0 quando não há acento em cima da letra."""
+    if not any(unicodedata.combining(x) == 230 for x in unicodedata.normalize("NFD", baixo.upper())):
+        return 0
+    f, g, sobe, desce = fonte(round(tam), "impacto"), fonte(230, "impacto"), skia.Rect(), skia.Rect()
+    f.measureText(baixo.upper(), bounds=sobe)
+    g.measureText(cima.upper(), bounds=desce)
+    return desce.bottom() - sobe.top() + (tam + 230) * .055 + 24  # os dois contornos e uma folga
+
+
 def capa_vertical(destino, paleta, texto, destaque, foto):
     """Capa 1080x1920 do Short: a imagem real da abertura e até 4 palavras. O texto fica no miolo 4:5, que é o que a página inicial mostra."""
     p = Palco((1080, 1920), paleta)
@@ -1566,6 +1646,7 @@ def capa_vertical(destino, paleta, texto, destaque, foto):
         p.c.drawRect(skia.Rect.MakeWH(1080, 1920), skia.Paint(Shader=skia.GradientShader.MakeLinear(
             [skia.Point(0, 800), skia.Point(0, 1420)], [cor("#04060a", a).toColor() for a in (0, .88)])))
     y = 1560
-    for s, h in reversed(itens):  # de baixo para cima
-        y -= p.chamada(s, 540, y, 230, h, 1, "c", 920) * 1.18
+    for n, (s, h) in reversed(list(enumerate(itens))):  # de baixo para cima
+        k = p.chamada(s, 540, y, 230, h, 1, "c", 920)
+        y -= max(k * 1.18, _vao_do_acento(itens[n - 1][0], s, k) if n else 0)
     Image.fromarray(p.quadro[..., :3]).save(destino, quality=90)  # o YouTube recusa capa pesada; em JPG fica longe do limite

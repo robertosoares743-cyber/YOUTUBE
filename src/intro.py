@@ -10,7 +10,8 @@ import subprocess
 import numpy as np
 
 from .core.ff import ferramenta
-from .direcao import _pecas, completar
+from .direcao import _pecas, completar, palavras
+from .gates import parecidos
 
 PRIMEIRA_PALAVRA, PROMESSA, VIRADA, PLANO = .5, 3.2, 6.5, 3.2   # segundos
 GANCHO_MAX = 14   # palavras
@@ -20,7 +21,8 @@ ABRE = re.compile(r"\?|\bningu[ée]m\b|\bnunca\b|\bat[ée] hoje\b|\bsegredo|\bmi
 GENERICA = re.compile(r"\bvoc[êe] sab(?:e|ia)\b|\bj[áa] (?:parou pra|parou para|se perguntou)|\bsabia que\b|\bcuriosidade\b", re.I)
 CONTEXTO = re.compile(r"\bsegundo (?:o|a|os|as|um|uma|dados|pesquisa|estudo)\b|\bde acordo com\b|\bconforme\b|\b(?:a conta|o dado|o n[úu]mero|a estimativa|o c[áa]lculo) (?:[ée]|vem|foi)\b|\bprojeto de\b|\bpublicou\b|\bdivulgou\b|"
                       r"\b(?:lei|decreto|portaria|medida provis[óo]ria)\b|^(?:em|no|na|desde|durante)\b[^,.?!]{0,25}\b(?:1[5-9]|20)\d\d\b", re.I)
-VIRA = re.compile(r"\b(?:mas|s[óo] que|por[ée]m|na verdade|o contr[áa]rio|em vez disso|s[óo] existe porque)\b|(?:^|[.!?]\s+)n[ãa]o (?:[ée]|s[ãa]o|foi|foram|era|eram|tem|havia)\b", re.I)
+VIRA = re.compile(r"\b(?:mas|s[óo] que|por[ée]m|na verdade|o contr[áa]rio|em vez disso|s[óo] existe porque)\b|(?:^|[.!?]\s+)n[ãa]o (?:[ée]|s[ãa]o|foi|foram|era|eram|tem|havia)\b|"
+                  r"(?:^|[.!?]\s+)(?:errado|tire|sem|quem)\b|\bningu[ée]m\b|\bperde(?:m|u)?\b", re.I)  # mais de um jeito de virar: seis "Não é" seguidos soam como fórmula
 
 
 def _frases(t):
@@ -33,8 +35,27 @@ def numero_absurdo(t):
         re.search(r"\d+ ?(?:mil|milh|bilh|trilh|quatrilh|quintilh)", t, re.I))
 
 
-def texto(r):
-    """O que dá para conferir no roteiro, antes de gastar com voz e imagem."""
+def curiosidade(s):
+    """O campo `curiosidade` do Short: {acha, descobre, responde_em, segunda}. Ele prova a curiosidade que a lista de palavras de ABRE não reconhece.
+    Devolve (completa?, erros). Sem o campo, vale só a lista."""
+    c = s.get("curiosidade")
+    if not c:
+        return False, []
+    if faltam := [k for k in ("acha", "descobre", "responde_em", "segunda") if not str(c.get(k) or "").strip()]:
+        return False, [f"curiosidade sem {', '.join(faltam)}: diga o que a pessoa acha, o que descobre, onde a fala responde e o que ainda segura depois disso"]
+    fala, e = " ".join(palavras(s["narracao"])), []
+    onde = lambda k: f" {fala} ".find(f" {' '.join(palavras(c[k]))} ")
+    if parecidos(c["acha"], c["descobre"]) > .5:
+        e.append("curiosidade: 'acha' e 'descobre' dizem a mesma coisa: então não há descoberta")
+    if onde("responde_em") < 0:
+        e.append("curiosidade: 'responde_em' precisa ser um trecho literal da fala, depois do gancho")
+    if onde("segunda") < len(fala) / 2:
+        e.append("curiosidade: 'segunda' precisa ser um trecho literal da segunda metade da fala, com algo novo para quem já ouviu a resposta")
+    return not e, e
+
+
+def texto(r, novo=True):
+    """O que dá para conferir no roteiro, antes de gastar com voz e imagem. `novo` cobra também a terceira frase: peça já no ar não é julgada por regra que veio depois."""
     e = []
     for n, s in enumerate(r["shorts"], 1):
         g, corpo = s["gancho"].strip(), _frases(s["narracao"])
@@ -42,11 +63,13 @@ def texto(r):
             e.append(f"short {n}: gancho com {len(g.split())} palavras; o limite é {GANCHO_MAX}, para a promessa caber em 3 segundos")
         if len(_frases(g)) > 1:
             e.append(f"short {n}: o gancho é uma frase só")
-        if not (ABRE.search(g) or numero_absurdo(g)):
+        completa, faltas = curiosidade(s)
+        e += [f"short {n}: {x}" for x in faltas]
+        if not (completa or ABRE.search(g) or numero_absurdo(g)):
             e.append(f"short {n}: o gancho não abre nada ('{g[:50]}'): faça uma pergunta, mostre um segredo ou um número absurdo")
         if GENERICA.search(g):
             e.append(f"short {n}: 'você sabia' e parentes não seguram ninguém: vá direto à coisa")
-        for onde, f in (("gancho", g), *((("segunda frase", corpo[0]),) if corpo else ())):
+        for onde, f in zip(("gancho", "segunda frase", "terceira frase")[:3 if novo else 2], (g, *corpo)):
             if m := CONTEXTO.search(f):
                 e.append(f"short {n}: contexto na {onde} ('{m[0]}'): fonte, data e quem calculou vêm depois da virada")
         if not VIRA.search(" ".join(corpo[:2])):

@@ -20,6 +20,14 @@ def test_palavra_estrangeira_so_passa_depois_de_conferida(roteiro):
     assert gates.pronuncia(roteiro, {**DIC, "bloomberg": "Blúmberg"}) == []
 
 
+def test_pronuncia_so_olha_o_que_a_voz_le(roteiro):
+    roteiro["shorts"][0].update(titulo="A Bloomberg contou US$ 5", texto_capa="Kotaku", destaque_capa="US$ 5", resumo="Lido na Bloomberg.")
+    assert gates.pronuncia(roteiro, DIC) == []
+    roteiro["shorts"][0]["gancho"] = "A Bloomberg contou."
+    roteiro["shorts"][1]["narracao"] += " Foram US$ 5."
+    assert [e.split(":")[0] for e in gates.pronuncia(roteiro, DIC)] == ["short 1", "short 2"]
+
+
 def test_voz_le_a_grafia_conferida_e_sigla_curta_nao_e_suspeita():
     assert fala.falavel("A Rockstar e a Take-Two na internet.", DIC) == "A Róquistar e a Têik Tu na internet."
     assert fala.suspeitas("O PIX, a CVM e o GTA no Kotaku", DIC) == ["Kotaku"]
@@ -293,8 +301,10 @@ def _avulso(ctx, monkeypatch):
     entrada = {"roteiro": {"shorts": [s]}, "shorts": [s], "metadados": {"titulo": s["titulo"], "tags": [], "descricoes": ["Olhe."]}}
     enviados = []
     monkeypatch.setattr(a09_publicador, "_enviar", lambda yt, arq, t, d, tags, st, *a: enviados.append(st) or "abc")
-    for nome in ("leitura", "_capa_do_short", "_comentario_do_canal", "verificar"):
+    for nome in ("leitura", "_capa_do_short", "_comentario_do_canal", "verificar", "conferir_canal"):
         monkeypatch.setattr(a09_publicador, nome, lambda *a, **k: None)
+    for nome in ("_ultimos", "_legendas_do_short"):  # sem rede: o canal está vazio e as legendas entraram
+        monkeypatch.setattr(a09_publicador, nome, lambda *a, **k: [])
     return entrada, enviados
 
 
@@ -403,6 +413,65 @@ def test_envio_retoma_o_mesmo_pedido_quando_a_rede_cai(tmp_path, monkeypatch):
     Pedido.chamadas, Pedido.falhas = 0, 99
     with pytest.raises(ErroModulo, match="internet caiu"):
         pub._enviar(YT(), arq, "t", "d", [], {})
+
+
+def test_queda_de_dns_nao_derruba_a_postagem(ctx, tmp_path, monkeypatch):
+    """ServerNotFoundError não é OSError: saía cru, com o Short 1 no ar e o 2 sem subir."""
+    import httplib2
+    monkeypatch.setattr(a09_publicador.time, "sleep", lambda s: None)
+    arq = tmp_path / "s.mp4"
+    arq.write_bytes(b"x")
+
+    def cai(*a, **k):
+        raise httplib2.ServerNotFoundError("sem DNS")
+    yt = N(videos=lambda: N(insert=lambda **k: N(next_chunk=cai), list=lambda **k: N(execute=cai)), commentThreads=lambda: N(list=lambda **k: N(execute=cai)))
+    with pytest.raises(ErroModulo, match="internet caiu"):
+        a09_publicador._enviar(yt, arq, "t", "d", [], {})
+    (ctx.pasta / "c.jpg").write_bytes(b"x")
+    assert "sem DNS" in a09_publicador._capa_do_short(ctx, yt, {"capa": "c.jpg"}, {"n": 1, "id": "a"})
+    assert "sem DNS" in a09_publicador._comentario_do_canal(ctx, yt, 1, {"comentario": "E você?"}, {"id": "a"})
+    monkeypatch.setattr(a09_publicador, "comentarios_escritos", lambda c: {"T": "E você?"})
+    assert a09_publicador.comentar_no_ar(ctx, yt, [{"id": "a", "snippet": {"title": "T", "description": ""}, "status": {"privacyStatus": "public"}}]) == []
+    entrada, enviados = _avulso(ctx, monkeypatch)
+    s2 = {**entrada["shorts"][0], "titulo": "Outro"}
+    entrada = {"roteiro": {"shorts": [*entrada["shorts"], s2]}, "shorts": [*entrada["shorts"], s2], "metadados": {"titulo": "x", "tags": [], "descricoes": ["a", "b"]}}
+    a09_publicador.selar(ctx, entrada)
+    monkeypatch.setattr(a09_publicador, "verificar", cai)
+    assert a09_publicador.avulso(ctx, None, entrada)["pendente"] == [f"verificação do short {n}: sem rede (sem DNS)" for n in (1, 2)] and len(enviados) == 2
+
+    def recusado(*a):
+        raise ErroModulo("o YouTube recusou")
+    monkeypatch.setattr(a09_publicador, "verificar", recusado)
+    with pytest.raises(ErroModulo, match="recusou"):  # vídeo recusado continua parando tudo
+        a09_publicador.avulso(ctx, None, entrada)
+
+
+def _erro_http(status):
+    from googleapiclient.errors import HttpError
+    return HttpError(N(status=status, reason="quota"), b'{"error": {"message": "sem cota"}}')
+
+
+def test_erro_da_api_na_verificacao_nao_segura_o_segundo_short(ctx, monkeypatch):
+    entrada, enviados = _avulso(ctx, monkeypatch)
+    ctx.cfg["publicacao"]["lote_extra"] = {}
+    s2 = {**entrada["shorts"][0], "titulo": "Outro"}
+    entrada = {"roteiro": {"shorts": [*entrada["shorts"], s2]}, "shorts": [*entrada["shorts"], s2], "metadados": {"titulo": "x", "tags": [], "descricoes": ["a", "b"]}}
+    a09_publicador.selar(ctx, entrada)
+
+    def sem_cota(*a):
+        raise _erro_http(403)
+    monkeypatch.setattr(a09_publicador, "verificar", sem_cota)
+    r = a09_publicador.avulso(ctx, None, entrada)
+    assert len(enviados) == 2 and [p.split(":")[0] for p in r["pendente"]] == ["verificação do short 1", "verificação do short 2"] and "sem cota" in r["pendente"][0]
+
+
+@pytest.mark.parametrize("erro", [_erro_http(403), OSError("caiu")])
+def test_video_recusado_que_nao_fechou_para_tudo_e_diz_isso(erro):
+    def falha():
+        raise erro
+    yt = N(videos=lambda: N(list=lambda **k: N(execute=lambda: {"items": [{"status": {"uploadStatus": "rejected", "rejectionReason": "copyright"}}]}), update=lambda **k: N(execute=falha)))
+    with pytest.raises(ErroModulo, match="não voltou a privado"):
+        a09_publicador.verificar(yt, "v", lambda *a: True)
 
 
 def test_todo_short_leva_comentario_proprio(ctx, roteiro):
